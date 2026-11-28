@@ -72,6 +72,12 @@ public sealed record WcagIssue(string Code, IssueSeverity Severity, IssueCategor
     /// </summary>
     public string? DedupGroup { get; init; }
 
+    /// <summary>
+    /// Krytyczność względem standardu (krytyczny / wysoki / średni / niski): wynika z wagi, statusu i poziomu kryteriów
+    /// WCAG przypisanych do kodu, z wyjątkami z <see cref="IssueCriticalities.Exceptions"/>.
+    /// </summary>
+    public IssueCriticality Criticality => IssueCriticalities.Of(this);
+
     /// <summary>Kopia zgłoszenia z wystąpieniami (puste pomijane).</summary>
     public WcagIssue At(params IssueLocation?[] locations) => this with { Locations = locations.OfType<IssueLocation>().ToList() };
 

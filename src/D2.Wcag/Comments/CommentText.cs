@@ -16,7 +16,7 @@ internal sealed record CommentLine(IReadOnlyList<(string Text, bool Bold)> Segme
 internal sealed record CollectedIssue(WcagIssue Issue, IssueLocation? Location, string? Note);
 
 // Treść komentarzy:
-//   [KOD] Tytuł reguły  ·  WAGA (np. WYMAGANE → błąd; bez statusu specyfikacji sama waga)
+//   [KOD] Tytuł reguły  ·  WAGA (np. WYMAGANE → błąd; bez statusu specyfikacji sama waga)  ·  poziom krytyczności: …
 //   Problem: komunikat zgłoszenia
 //   Jak naprawić: instrukcja (pomijana, gdy zgłoszenie jej nie ma – siedzi wtedy w komunikacie)
 internal static class CommentText
@@ -31,6 +31,9 @@ internal static class CommentText
     public static string Weight(WcagIssue issue) => issue.Status is { } status
         ? $"{SpecStatuses.Label(status)} → {SeverityLabel(issue.Severity)}"
         : SeverityLabel(issue.Severity);
+
+    /// <summary>„poziom krytyczności: wysoki” – dopisek w wierszu tytułu komentarza.</summary>
+    public static string Criticality(WcagIssue issue) => $"poziom krytyczności: {Criticalities.Label(issue.Criticality)}";
 
     public static string Title(WcagIssue issue) => string.IsNullOrWhiteSpace(issue.Title) ? IssueLabels.Of(issue.Code) : issue.Title;
 
@@ -91,7 +94,7 @@ internal static class CommentText
 
     private static void AppendIssue(List<CommentLine> lines, WcagIssue issue)
     {
-        lines.Add(new CommentLine([($"[{Clean(issue.Code)}] {Clean(Title(issue))}", true), ($"  ·  {Weight(issue)}", false)]));
+        lines.Add(new CommentLine([($"[{Clean(issue.Code)}] {Clean(Title(issue))}", true), ($"  ·  {Weight(issue)}  ·  {Criticality(issue)}", false)]));
         AppendLabeled(lines, "Problem:", issue.Message);
         if (!string.IsNullOrWhiteSpace(issue.Fix))
         {

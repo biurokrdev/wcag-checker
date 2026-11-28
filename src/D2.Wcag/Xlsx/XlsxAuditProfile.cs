@@ -114,7 +114,17 @@ public sealed class XlsxAuditResult
         Criteria = criteria;
         Counts = counts;
         Summary = summary;
+        Score = XlsxScore.For(wcagVersion, criteria, findings);
     }
+
+    /// <summary>Liczba zgłoszeń na każdym poziomie krytyczności.</summary>
+    public CriticalityCounts CriticalityCounts => CriticalityCounts.Of(Findings.Select(f => f.Criticality));
+
+    /// <summary>
+    /// Wskaźnik automatyczny 0–100 po kryteriach WCAG profilu, z rozbiciem; <c>null</c>, gdy pliku nie odczytano. Nie jest
+    /// stopniem zgodności z WCAG – patrz <see cref="AutomaticScore.Disclaimer"/>.
+    /// </summary>
+    public AutomaticScore? Score { get; }
 
     public bool IsReadable { get; }
 

@@ -50,8 +50,10 @@ public sealed class WcagValidationResult
         IReadOnlyList<WcagIssue> issues,
         IReadOnlyList<OutlineEntry> outline,
         DocumentInfo? document,
-        IReadOnlyList<StructureNode>? structure = null)
+        IReadOnlyList<StructureNode>? structure = null,
+        AutomaticScore? score = null)
     {
+        Score = score;
         Structure = structure ?? [];
         IsDocumentReadable = isDocumentReadable;
         Standards = standards;
@@ -86,6 +88,15 @@ public sealed class WcagValidationResult
     public IEnumerable<WcagIssue> Warnings => Issues.Where(i => i.Severity == IssueSeverity.Warning);
 
     public IEnumerable<WcagIssue> Infos => Issues.Where(i => i.Severity == IssueSeverity.Info);
+
+    /// <summary>Liczba zgłoszeń na każdym poziomie krytyczności.</summary>
+    public CriticalityCounts CriticalityCounts => CriticalityCounts.Of(Issues.Select(i => i.Criticality));
+
+    /// <summary>
+    /// Wskaźnik automatyczny 0–100 (łączny i dla każdego standardu) z rozbiciem; <c>null</c>, gdy dokumentu nie dało się
+    /// odczytać. Nie jest stopniem zgodności – patrz <see cref="AutomaticScore.Disclaimer"/>.
+    /// </summary>
+    public AutomaticScore? Score { get; }
 
     /// <summary>Zgłoszenia jednego standardu (po kluczu „id/wersja”).</summary>
     public IEnumerable<WcagIssue> For(string standardKey) => Issues.Where(i => string.Equals(i.Standard, standardKey, StringComparison.OrdinalIgnoreCase));

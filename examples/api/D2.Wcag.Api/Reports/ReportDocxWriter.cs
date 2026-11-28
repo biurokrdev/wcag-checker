@@ -43,6 +43,8 @@ public static class ReportDocxWriter
             var d = response.Document;
             body.Append(Paragraph($"Dokument: tytuł „{d.Title ?? "brak"}”, autor „{d.Author ?? "brak"}”, język {d.Language ?? "brak"}, {d.Paragraphs} akapitów, {d.Headings} nagłówków, {d.Tables} tabel, {d.Images} obrazów."));
 
+            AppendScore(body, response);
+
             body.Append(Heading(2, "Podsumowanie kontroli"));
             foreach (var standard in response.SummaryTable.GroupBy(s => s.Standard))
             {
@@ -57,7 +59,7 @@ public static class ReportDocxWriter
                         r.Name,
                         r.Details.Count == 0
                             ? r.Note ?? ""
-                            : string.Join("\n", r.Details.Select(x => $"{x.Label}: {x.Message}{(x.Occurrences > 1 ? $" ({x.Occurrences} wystąpień)" : "")}")),
+                            : string.Join("\n", r.Details.Select(x => $"{x.Label} (poziom {x.CriticalityLabel}): {x.Message}{(x.Occurrences > 1 ? $" ({x.Occurrences} wystąpień)" : "")}")),
                     }).ToList(), [2000, 3000, 4360]));
                 }
             }
@@ -81,16 +83,17 @@ public static class ReportDocxWriter
             var verifiedCount = response.Findings.Count(f => options.Verified.Contains(f.Index));
             body.Append(Paragraph($"{response.Findings.Count} wystąpień, w tym {verifiedCount} oznaczonych jako zweryfikowane."));
             body.Append(Paragraph("Tabela wystąpień"));
-            body.Append(Table("Wystąpienia zgłoszeń", ["Nr", "Waga", "Zgłoszenie", "Standard", "Miejsce", "Komunikat", "Zweryfikowano"], response.Findings.Select(f => new[]
+            body.Append(Table("Wystąpienia zgłoszeń", ["Nr", "Waga", "Krytyczność", "Zgłoszenie", "Standard", "Miejsce", "Komunikat", "Zweryfikowano"], response.Findings.Select(f => new[]
             {
                 (f.Index + 1).ToString(CultureInfo.InvariantCulture),
                 SeverityLabel(f.Severity),
+                f.CriticalityLabel,
                 f.Label,
                 f.StandardName ?? f.Standard ?? "",
                 f.Location is { } l ? $"{KindLabel(l.Kind)}: „{l.Snippet}”{(f.OccurrenceCount > 1 ? $" ({f.Occurrence}/{f.OccurrenceCount})" : "")}" : "cały dokument",
                 f.Message,
                 options.Verified.Contains(f.Index) ? "tak" : "nie",
-            }).ToList(), [500, 1100, 1900, 1500, 2000, 1860, 500]));
+            }).ToList(), [500, 1000, 1000, 1700, 1300, 1700, 1660, 500]));
 
             if (options.IncludePreviews)
             {
@@ -107,6 +110,47 @@ public static class ReportDocxWriter
 
         return stream.ToArray();
     }
+
+    // Wskaźnik automatyczny: wartość, zastrzeżenie, rozbicie na standardy i sposób liczenia. Zastrzeżenie stoi zawsze
+    // bezpośrednio pod wartością – wskaźnik nie jest stopniem zgodności.
+    private static void AppendScore(Body body, ValidationResponse response)
+    {
+        var c = response.Criticality;
+        var criticality = $"Zgłoszenia według krytyczności: krytyczny: {c.Critical}, wysoki: {c.High}, średni: {c.Medium}, niski: {c.Low}.";
+        if (response.Score is not { } score)
+        {
+            body.Append(Paragraph(criticality));
+            return;
+        }
+
+        body.Append(Heading(2, "Wskaźnik automatyczny"));
+        body.Append(Paragraph($"{score.Label}: {score.ValueText}.", bold: true));
+        body.Append(Paragraph(score.Disclaimer, bold: true));
+        body.Append(Paragraph(criticality));
+        const string caption = "Wskaźnik automatyczny według standardów";
+        body.Append(Paragraph(caption));
+        var rows = score.Parts.Select(p => ScoreRow(p.Name, p.ValueText, p.Totals)).ToList();
+        if (score.Parts.Count > 1)
+        {
+            rows.Add(ScoreRow("Łącznie", score.ValueText, score.Totals));
+        }
+
+        body.Append(Table(caption, ["Standard", "Wskaźnik", "Policzone kontrole", "Bez wykrytych problemów", "Z ostrzeżeniem", "Z błędem", "Pominięte (ręczne)", "Suma wag"],
+            rows, [2260, 1100, 1000, 1100, 1000, 900, 1000, 1000]));
+        body.Append(Paragraph("Jak to policzono. " + score.Formula + " " + ScoreLabels.Breakdown(score.Totals, excel: false)));
+    }
+
+    private static string[] ScoreRow(string name, string value, ScoreTotalsDto t) =>
+    [
+        name,
+        value,
+        t.Counted.ToString(CultureInfo.InvariantCulture),
+        t.Passed.ToString(CultureInfo.InvariantCulture),
+        t.Warned.ToString(CultureInfo.InvariantCulture),
+        t.Failed.ToString(CultureInfo.InvariantCulture),
+        t.Excluded.ToString(CultureInfo.InvariantCulture),
+        $"{t.WeightEarned.ToString("0.#", CultureInfo.GetCultureInfo("pl-PL"))} z {t.WeightTotal}",
+    ];
 
     private static void AppendPreviews(MainDocumentPart main, Body body, StoredReport report, ReportExportOptions options)
     {

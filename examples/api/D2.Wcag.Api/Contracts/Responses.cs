@@ -25,11 +25,15 @@ public sealed record IssueDto(string Code, string Label, IssueSeverity Severity,
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Fix { get; init; }
 
+    /// <summary>Krytyczność względem standardu: Critical / High / Medium / Low.</summary>
+    public IssueCriticality Criticality { get; init; }
+
     public static IssueDto From(WcagIssue issue, IReadOnlySet<string> fixable) =>
         new(issue.Code, ReportBuilder.LabelOf(issue), issue.Severity, issue.Category, issue.Message, issue.Standard, fixable.Contains(issue.Code))
         {
             Status = issue.Status,
             Fix = issue.Fix,
+            Criticality = issue.Criticality,
         };
 }
 
@@ -97,6 +101,13 @@ public sealed record ValidationResponse(
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<StructureNodeDto>? Structure { get; init; }
 
+    // Liczba zgłoszeń (jak w „counts”) na każdym poziomie krytyczności.
+    public CriticalityCountsDto Criticality { get; init; } = new(0, 0, 0, 0);
+
+    // Wskaźnik automatyczny 0–100 z rozbiciem; nie jest stopniem zgodności (pole „disclaimer”). Pomijany, gdy brak.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ScoreDto? Score { get; init; }
+
     public static ValidationResponse From(WcagValidationResult result, string fileName, IReadOnlySet<string> fixable, StandardCatalog catalog, string? reportId = null)
     {
         var document = result.Document!;
@@ -115,6 +126,8 @@ public sealed record ValidationResponse(
             ReportBuilder.Findings(result, fixable))
         {
             Structure = result.Structure.Count == 0 ? null : result.Structure.Select(StructureNodeDto.From).ToList(),
+            Criticality = CriticalityCountsDto.From(result.CriticalityCounts),
+            Score = result.Score is { } score ? ScoreDto.From(score, ScoreLabels.WordFormula) : null,
         };
     }
 

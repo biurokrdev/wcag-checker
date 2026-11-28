@@ -115,7 +115,8 @@ public sealed class WcagDocxValidator : IWcagDocxValidator
             document.Tables.Count(),
             document.Body.Descendants<Drawing>().Count());
 
-        return new WcagValidationResult(isDocumentReadable: true, standards.Select(StandardInfo.From).ToList(), issues, outline, info, ContentStructure.Build(document));
+        return new WcagValidationResult(isDocumentReadable: true, standards.Select(StandardInfo.From).ToList(), issues, outline, info, ContentStructure.Build(document),
+            StandardScores.For(standards, issues));
     }
 
     // Stemplowanie zgłoszeń standardu: klucz standardu, status i waga dla istniejących kodów (LegacyStatuses),

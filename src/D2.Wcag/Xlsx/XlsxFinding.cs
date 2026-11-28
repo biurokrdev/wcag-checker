@@ -69,6 +69,12 @@ public sealed record XlsxFinding
 
     /// <summary>„+N kolejnych”: ile dalszych wystąpień tej reguły na tym arkuszu pominięto po przekroczeniu limitu.</summary>
     public int MoreCount { get; init; }
+
+    /// <summary>
+    /// Krytyczność (krytyczny / wysoki / średni / niski): wynika z wagi i poziomu powiązanych kryteriów, z wyjątkami
+    /// z <see cref="XlsxCriticalities.Exceptions"/>.
+    /// </summary>
+    public IssueCriticality Criticality => XlsxCriticalities.Of(this);
 }
 
 /// <summary>Pozycja checklisty – pytanie do oceny przez człowieka.</summary>
