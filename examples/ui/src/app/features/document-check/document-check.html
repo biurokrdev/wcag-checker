@@ -9,10 +9,10 @@
 
     <h2 class="field-label">Standardy</h2>
     @if (usesCatalog()) {
-    <!-- Word: blok bez zmian (bramka regresji document-check.word-gate.spec.ts). -->
+    <!-- Word: blok bez zmian (bramka regresji document-check.word-gate.spec.ts); inny jest tylko stan nieudanego pobrania listy. -->
     <div class="panel-soft">
-      @if (catalogError()) {
-        <div class="box error" role="alert" data-testid="catalog-error">Nie udało się pobrać listy standardów. {{ catalogError() }}</div>
+      @if (catalogError(); as problem) {
+        <app-notice [message]="problem" [dismissible]="false" (action)="loadCatalog()" data-testid="catalog-error" />
       } @else if (catalog().length === 0) {
         <p class="muted">Pobieranie listy standardów…</p>
       } @else {
@@ -109,8 +109,10 @@
         />
       }
       <button #pickButton type="button" class="link pick" (click)="openFilePicker()" [disabled]="!canSelectFile()" [attr.aria-describedby]="pickDescribedBy()" data-testid="pick-button">⊕ Wybierz plik</button>
-      @if (fileError()) {
-        <div class="box error file-error" role="alert" id="file-error" data-testid="file-error">{{ fileError() }}</div>
+      @if (fileError(); as problem) {
+        <!-- Komunikat przy polu pliku (Word i Excel): region z tekstem ma id i data-testid „file-error” (messageId) i opisuje
+             przycisk „Wybierz plik”; formularz zostaje, akcje: „Spróbuj ponownie”, „Wybierz inny plik”, zamknięcie. -->
+        <app-notice class="file-error" [message]="problem" messageId="file-error" (action)="onFileErrorAction($event)" (dismissed)="dismissFileError()" data-testid="upload-notice" />
       }
     </div>
   </form>

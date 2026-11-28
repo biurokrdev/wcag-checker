@@ -1,8 +1,8 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, from, map, switchMap, throwError } from 'rxjs';
 import { WcagVersion } from './file-types';
-import { ProblemDetails } from './models';
+import { errorMessage, errorMessageAsync, messageText } from './user-messages';
 import { XlsxCriteriaCatalog, XlsxExportRequest, XlsxReportFile, XlsxReportFormat, XlsxValidationResult } from './xlsx-models';
 
 // Klient REST dla api/wcag-workbooks (audyt dostępności skoroszytów Excel). Wywołania idą przez proxy (/api).
@@ -61,34 +61,13 @@ export class WcagWorkbooksService {
     return (plain?.[1] ?? plain?.[2])?.trim() || null;
   }
 
-  // Komunikat do pokazania przy polu pliku: sama treść odrzucenia (detail), bez nagłówka ProblemDetails.
+  // Komunikat jednym zdaniem z katalogu core/user-messages.ts (tytuł, przyczyna, następny krok).
   static errorMessage(err: unknown): string {
-    if (!(err instanceof HttpErrorResponse)) return 'Nieoczekiwany błąd.';
-    if (err.status === 0) return 'Brak połączenia z API.';
-    return WcagWorkbooksService.problemMessage(err.error as ProblemDetails | null) ?? `Błąd HTTP ${err.status}.`;
+    return messageText(errorMessage(err, { kind: 'xlsx', operation: 'validate' }));
   }
 
-  // Odpowiedź błędu eksportu przychodzi jako Blob (żądanie oczekuje pliku), więc ProblemDetails trzeba z niego odczytać.
+  // Odpowiedź błędu eksportu przychodzi jako Blob (żądanie oczekuje pliku) – katalog odczytuje z niego ProblemDetails.
   static async exportErrorMessage(err: unknown): Promise<string> {
-    if (!(err instanceof HttpErrorResponse)) return 'Nieoczekiwany błąd.';
-    if (err.status === 0) return 'Brak połączenia z API.';
-    if (err.status === 404) return 'Raport wygasł. Wczytaj skoroszyt ponownie.';
-    return WcagWorkbooksService.problemMessage(await WcagWorkbooksService.problem(err.error)) ?? `Błąd HTTP ${err.status}.`;
-  }
-
-  private static problemMessage(problem: ProblemDetails | null): string | null {
-    if (!problem || typeof problem !== 'object') return null;
-    if (problem.errors) return Object.values(problem.errors).flat().join(' ');
-    return problem.detail || problem.title || null;
-  }
-
-  private static async problem(body: unknown): Promise<ProblemDetails | null> {
-    try {
-      if (body instanceof Blob) return JSON.parse(await body.text()) as ProblemDetails;
-      if (typeof body === 'string') return JSON.parse(body) as ProblemDetails;
-      return body && typeof body === 'object' ? (body as ProblemDetails) : null;
-    } catch {
-      return null;
-    }
+    return messageText(await errorMessageAsync(err, { kind: 'xlsx', operation: 'export' }));
   }
 }

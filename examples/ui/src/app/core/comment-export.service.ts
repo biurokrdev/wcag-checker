@@ -1,7 +1,7 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, from, map, switchMap, throwError } from 'rxjs';
-import { ProblemDetails } from './models';
+import { errorMessageAsync, messageText } from './user-messages';
 
 // „Pobierz z komentarzami”: kopia sprawdzonego dokumentu z komentarzami Worda w miejscach uwag. API bierze dokument
 // i wyniki z raportu trzymanego w pamięci (reportId), więc pliku nie przesyła się ponownie.
@@ -54,24 +54,9 @@ export class CommentExportService {
     return (plain?.[1] ?? plain?.[2])?.trim() || null;
   }
 
-  // Odpowiedź błędu przychodzi jako Blob (żądanie oczekuje pliku), więc ProblemDetails trzeba z niego odczytać.
+  // Odpowiedź błędu przychodzi jako Blob (żądanie oczekuje pliku) – katalog core/user-messages.ts odczytuje z niego
+  // ProblemDetails i oddaje komunikat jednym zdaniem (tytuł, przyczyna, następny krok).
   static async errorMessage(err: unknown): Promise<string> {
-    if (!(err instanceof HttpErrorResponse)) return 'Nieoczekiwany błąd.';
-    if (err.status === 0) return 'Brak połączenia z API.';
-
-    const problem = await CommentExportService.problem(err.error);
-    if (problem?.title || problem?.detail) return [problem.title, problem.detail].filter(Boolean).join(' ');
-    if (err.status === 404) return 'Raport wygasł. Wczytaj dokument ponownie.';
-    return `Błąd HTTP ${err.status}.`;
-  }
-
-  private static async problem(body: unknown): Promise<ProblemDetails | null> {
-    try {
-      if (body instanceof Blob) return JSON.parse(await body.text()) as ProblemDetails;
-      if (typeof body === 'string') return JSON.parse(body) as ProblemDetails;
-      return body && typeof body === 'object' ? (body as ProblemDetails) : null;
-    } catch {
-      return null;
-    }
+    return messageText(await errorMessageAsync(err, { kind: 'docx', operation: 'comments' }));
   }
 }

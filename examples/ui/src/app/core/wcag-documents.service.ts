@@ -1,7 +1,8 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ExportRequest, FindingPreview, FixRequest, FixResult, ProblemDetails, ReportFormat, StandardsCatalog, ValidationResult } from './models';
+import { ExportRequest, FindingPreview, FixRequest, FixResult, ReportFormat, StandardsCatalog, ValidationResult } from './models';
+import { MessageOperation, errorMessage, messageText } from './user-messages';
 
 // Klient REST dla api/wcag-documents. Wywołania idą przez proxy (/api).
 @Injectable({ providedIn: 'root' })
@@ -47,14 +48,8 @@ export class WcagDocumentsService {
     return this.http.post(`${WcagDocumentsService.BASE}/reports/${encodeURIComponent(reportId)}/export?format=${format}`, request, { responseType: 'blob' });
   }
 
-  static errorMessage(err: unknown): string {
-    if (err instanceof HttpErrorResponse) {
-      if (err.status === 0) return 'Brak połączenia z API.';
-      const problem = err.error as ProblemDetails | null;
-      if (problem?.errors) return Object.values(problem.errors).flat().join(' ');
-      if (problem?.title || problem?.detail) return [problem.title, problem.detail].filter(Boolean).join(' ');
-      return `Błąd HTTP ${err.status}.`;
-    }
-    return 'Nieoczekiwany błąd.';
+  // Komunikat jednym zdaniem z katalogu core/user-messages.ts (tytuł, przyczyna, następny krok).
+  static errorMessage(err: unknown, operation: MessageOperation = 'validate'): string {
+    return messageText(errorMessage(err, { kind: 'docx', operation }));
   }
 }

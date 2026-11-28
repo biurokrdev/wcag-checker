@@ -6,6 +6,8 @@ import { workbookResult } from '../testing/xlsx-results';
 import { WcagWorkbooksService } from './wcag-workbooks.service';
 import { XlsxReportFile } from './xlsx-models';
 
+const EXPIRED = 'Raport wygasł. Wynik sprawdzania jest przechowywany tylko przez pewien czas i nie jest już dostępny. Wczytaj skoroszyt ponownie, żeby pobrać plik.';
+
 describe('WcagWorkbooksService', () => {
   let service: WcagWorkbooksService;
   let http: HttpTestingController;
@@ -70,30 +72,32 @@ describe('WcagWorkbooksService', () => {
     expect(WcagWorkbooksService.dispositionFileName('attachment; filename="a b.docx"')).toBe('a b.docx');
   });
 
-  it('turns rejections into the message shown next to the file field', () => {
+  // Teksty pochodzą z katalogu core/user-messages.ts (pełne pokrycie: user-messages.spec.ts); tu – że serwis z niego korzysta.
+  it('turns rejections into a plain-language message without technical codes', () => {
     const problem = (status: number, error: unknown) => new HttpErrorResponse({ status, error });
     expect(
       WcagWorkbooksService.errorMessage(
         problem(400, { title: 'Nie można przyjąć pliku.', detail: 'Wybrano typ pliku Excel, a przesłany plik to dokument Word (.docx). Dodaj plik .xlsx albo zmień typ pliku na Word.' }),
       ),
-    ).toBe('Wybrano typ pliku Excel, a przesłany plik to dokument Word (.docx). Dodaj plik .xlsx albo zmień typ pliku na Word.');
-    expect(WcagWorkbooksService.errorMessage(problem(400, { title: 'x', errors: { File: ['Nie przesłano pliku.'] } }))).toBe('Nie przesłano pliku.');
-    expect(WcagWorkbooksService.errorMessage(problem(422, { title: 'Skoroszytu nie da się odczytać.' }))).toBe('Skoroszytu nie da się odczytać.');
-    expect(WcagWorkbooksService.errorMessage(problem(0, null))).toBe('Brak połączenia z API.');
-    expect(WcagWorkbooksService.errorMessage(problem(500, null))).toBe('Błąd HTTP 500.');
-    expect(WcagWorkbooksService.errorMessage(new Error('x'))).toBe('Nieoczekiwany błąd.');
+    ).toBe('Plik nie pasuje do wybranego typu. Plik ma rozszerzenie .xlsx, ale jego zawartość to dokument Word. Dodaj plik .xlsx albo zmień typ pliku na Word i wczytaj ten plik z rozszerzeniem .docx.');
+    expect(WcagWorkbooksService.errorMessage(problem(400, { title: 'x', errors: { File: ['Nie przesłano pliku.'] } }))).toContain('Nie przesłano pliku.');
+    expect(WcagWorkbooksService.errorMessage(problem(422, { title: 'Skoroszytu nie da się odczytać.' }))).toContain('Nie udało się otworzyć skoroszytu.');
+    expect(WcagWorkbooksService.errorMessage(problem(0, null))).toContain('Nie udało się połączyć z usługą sprawdzania.');
+    expect(WcagWorkbooksService.errorMessage(problem(500, null))).toContain('Usługa sprawdzania napotkała błąd.');
+    expect(WcagWorkbooksService.errorMessage(new Error('x'))).toContain('Coś poszło nie tak.');
+    for (const status of [0, 400, 422, 500]) expect(WcagWorkbooksService.errorMessage(problem(status, null))).not.toMatch(/API|HTTP|\d{3}/);
   });
 
   it('reads the problem from a blob body on export errors and explains an expired report', async () => {
     const blobProblem = new Blob([JSON.stringify({ title: 'Nie można przyjąć pliku.', detail: 'Nieznany format raportu „rtf”; dostępne: docx, pdf.' })]);
-    expect(await WcagWorkbooksService.exportErrorMessage(new HttpErrorResponse({ status: 400, error: blobProblem }))).toBe('Nieznany format raportu „rtf”; dostępne: docx, pdf.');
-    expect(await WcagWorkbooksService.exportErrorMessage(new HttpErrorResponse({ status: 404, error: null }))).toBe('Raport wygasł. Wczytaj skoroszyt ponownie.');
-    expect(await WcagWorkbooksService.exportErrorMessage(new HttpErrorResponse({ status: 500, error: new Blob(['nie JSON']) }))).toBe('Błąd HTTP 500.');
+    expect(await WcagWorkbooksService.exportErrorMessage(new HttpErrorResponse({ status: 400, error: blobProblem }))).toBe('Nie można przygotować raportu. Nieznany format raportu „rtf”; dostępne: docx, pdf.');
+    expect(await WcagWorkbooksService.exportErrorMessage(new HttpErrorResponse({ status: 404, error: null }))).toBe(EXPIRED);
+    expect(await WcagWorkbooksService.exportErrorMessage(new HttpErrorResponse({ status: 500, error: new Blob(['nie JSON']) }))).toContain('Usługa sprawdzania napotkała błąd.');
   });
 
   it('emits export errors as Error with a ready Polish message', async () => {
     const result = firstValueFrom(service.export('r', 'docx', { checkedManual: [] }));
     http.expectOne((r) => r.url.endsWith('/export')).flush(new Blob(['{}']), { status: 404, statusText: 'Not Found' });
-    await expect(result).rejects.toThrow('Raport wygasł. Wczytaj skoroszyt ponownie.');
+    await expect(result).rejects.toThrow(EXPIRED);
   });
 });

@@ -1,7 +1,21 @@
 import { Component, ElementRef, Injector, OnDestroy, OnInit, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
-import { Subscription, finalize } from 'rxjs';
+import { Observable, Subscription, finalize, map, of, switchMap, tap } from 'rxjs';
 import { saveBlob } from '../../core/download';
 import { COMING_SOON_LABEL, DEFAULT_FILE_TYPE, FileTypeConfig, FileTypeId, WcagVersion, checkFile, fileTypeConfig } from '../../core/file-types';
+import { LoadedFile, LocalFileReadError, LocalFileReader, isOfficeLockFileName } from '../../core/local-file-reader';
+import {
+  MessageActionId,
+  MessageContext,
+  UserMessage,
+  errorMessage,
+  errorMessageAsync,
+  fileReadMessage,
+  fileRejectionMessage,
+  lockFileMessage,
+  messageText,
+  packageSignatureMessage,
+  unexpectedMessage,
+} from '../../core/user-messages';
 import { WcagDocumentsService } from '../../core/wcag-documents.service';
 import { WcagWorkbooksService } from '../../core/wcag-workbooks.service';
 import {
@@ -15,6 +29,7 @@ import {
 } from '../../core/xlsx-models';
 import { CommentExportButton } from '../comment-export/comment-export-button';
 import { FileTypePicker } from '../file-type/file-type-picker';
+import { Notice } from '../notifications/notice';
 import { XlsxChecklist } from '../xlsx-results/xlsx-checklist';
 import { XlsxCriteria } from '../xlsx-results/xlsx-criteria';
 import { XLSX_RESULTS_CSS_VARS } from '../xlsx-results/xlsx-results.colors';
@@ -38,14 +53,34 @@ import { XLSX_RESULT_SEVERITY, xlsxResultsViewModel } from '../results/xlsx-resu
 
 export type ReportTab = 'summary' | 'findings' | 'hierarchy';
 
+// Próba sprawdzenia pliku: plik wybrany przez użytkownika, jego kopia w pamięci (po udanym odczycie), typ i liczba podejść.
+interface PendingUpload {
+  source: File;
+  copy: File | null;
+  type: FileTypeConfig;
+  attempts: number;
+}
+
+// Problem z zawartością pliku rozpoznany w przeglądarce, niesiony strumieniem jak błąd odczytu albo usługi.
+class FileProblem extends Error {
+  constructor(readonly userMessage: UserMessage) {
+    super(userMessage.title);
+  }
+}
+
 // Kolejność zakładek raportu (strzałki, Home/End).
 export const REPORT_TABS: readonly ReportTab[] = ['summary', 'findings', 'hierarchy'];
 
 // Nad standardami sekcja „Typ pliku” (app-file-type-picker): Word działa jak dotąd, Excel ma własny standard
 // (WCAG + wybór wersji) i własne teksty pola pliku, PDF jest niedostępny. Wybory są pamiętane osobno dla typu.
-// Excel: plik sprawdzony w przeglądarce idzie do api/wcag-workbooks/validate z wybraną wersją WCAG; odrzucenie
-// z serwera jest pokazywane przy polu pliku (formularz zostaje), wynik – w tym samym raporcie co Word (adapter
-// xlsx-results.adapter.ts); w „Podsumowaniu” Excel ma własne sekcje (liczby, kryteria, checklista, zastrzeżenie).
+// Excel: plik sprawdzony w przeglądarce idzie do api/wcag-workbooks/validate z wybraną wersją WCAG; wynik – w tym samym
+// raporcie co Word (adapter xlsx-results.adapter.ts); w „Podsumowaniu” Excel ma własne sekcje (liczby, kryteria,
+// checklista, zastrzeżenie).
+// Plik: po wybraniu jest wczytywany do pamięci (LocalFileReader) i do usługi idzie kopia z pamięci – dokument otwarty
+// w Wordzie albo Excelu jest sprawdzany normalnie, a zapis w trakcie wysyłki jej nie przerywa. Problem z plikiem albo
+// z usługą pokazuje komunikat przy polu pliku (app-notice, teksty z core/user-messages.ts): formularz zostaje, można od
+// razu ponowić próbę albo wybrać inny plik. Wyjątek – Word i trzy odrzucenia pilnowane bramką regresji (plik inny niż
+// DOCX, pusty, za duży): zostają w dawnym panelu „Nie udało się przetworzyć dokumentu.” z przyciskiem „Wróć”.
 // Przebieg: wybór standardów i pliku DOCX (także przeciągnięciem) → analiza (API) → raport w trzech zakładkach
 // (wzorzec WAI-ARIA Tabs: strzałki, Home/End, roving tabindex). Raport renderuje wspólny ResultsViewModel
 // (core/results-view-model.ts) budowany adapterem formatu – Word i Excel używają tych samych bloków szablonu.
@@ -57,15 +92,17 @@ export const REPORT_TABS: readonly ReportTab[] = ['summary', 'findings', 'hierar
 // „Pokaż w wynikach walidacji” (z drzewa) → showFindingFromHierarchy, „Pokaż w hierarchii” (ze szczegółów) → showInHierarchy.
 @Component({
   selector: 'app-document-check',
-  imports: [HierarchyPanel, CommentExportButton, FileTypePicker, XlsxCriteria, XlsxChecklist],
+  imports: [HierarchyPanel, CommentExportButton, FileTypePicker, XlsxCriteria, XlsxChecklist, Notice],
   templateUrl: './document-check.html',
   styleUrl: './document-check.scss',
 })
 export class DocumentCheck implements OnInit, OnDestroy {
   static readonly PAGE_SIZE = 30;
+  private static readonly NO_PREVIEW = 'Podgląd jest niedostępny dla tego raportu. Wczytaj dokument ponownie, żeby go zobaczyć.';
 
   private readonly api = inject(WcagDocumentsService);
   private readonly workbooks = inject(WcagWorkbooksService);
+  private readonly reader = inject(LocalFileReader);
   private readonly injector = inject(Injector);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -86,7 +123,8 @@ export class DocumentCheck implements OnInit, OnDestroy {
   ].join('; ');
 
   protected readonly catalog = signal<Standard[]>([]);
-  protected readonly catalogError = signal<string | null>(null);
+  // Nieudane pobranie listy standardów: komunikat z akcją „Spróbuj ponownie” w sekcji „Standardy”.
+  protected readonly catalogError = signal<UserMessage | null>(null);
   protected readonly selected = signal<string[]>([]);
   protected readonly dragging = signal(false);
 
@@ -102,11 +140,15 @@ export class DocumentCheck implements OnInit, OnDestroy {
   });
   protected readonly wcagVersion = signal<WcagVersion>(DocumentCheck.defaultWcagVersion());
 
-  // Komunikat przy polu pliku dla typów innych niż Word (formularz zostaje widoczny); Word pokazuje błąd jak dotąd.
-  protected readonly fileError = signal<string | null>(null);
+  // Komunikat przy polu pliku (formularz zostaje widoczny): problem z plikiem albo z usługą sprawdzania, Word i Excel.
+  protected readonly fileError = signal<UserMessage | null>(null);
   // Tekst stałego regionu aria-live (zmiana listy standardów, przebieg audytu Excel).
   protected readonly liveMessage = signal('');
-  protected readonly pickDescribedBy = computed(() => (this.isWord() ? null : this.fileError() ? 'upload-hint file-error' : 'upload-hint'));
+  // Word nie ma identyfikatora podpowiedzi strefy (DOM bez zmian), więc przycisk opisuje tylko komunikat, gdy jest.
+  protected readonly pickDescribedBy = computed(() => {
+    if (this.isWord()) return this.fileError() ? 'file-error' : null;
+    return this.fileError() ? 'upload-hint file-error' : 'upload-hint';
+  });
 
   private readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileInput');
   private readonly pickButton = viewChild<ElementRef<HTMLButtonElement>>('pickButton');
@@ -211,6 +253,9 @@ export class DocumentCheck implements OnInit, OnDestroy {
       .join(', ');
   });
 
+  // Ostatnia nieudana próba (plik z dysku i – gdy odczyt się udał – jego kopia w pamięci) dla akcji „Spróbuj ponownie”.
+  private pending: PendingUpload | null = null;
+
   private request?: Subscription;
   private catalogRequest?: Subscription;
   private previewRequest?: Subscription;
@@ -218,12 +263,19 @@ export class DocumentCheck implements OnInit, OnDestroy {
   private exportRequest?: Subscription;
 
   ngOnInit(): void {
+    this.loadCatalog();
+  }
+
+  // Lista standardów Word z API; wywoływane też akcją „Spróbuj ponownie” komunikatu o nieudanym pobraniu.
+  protected loadCatalog(): void {
+    this.catalogError.set(null);
+    this.catalogRequest?.unsubscribe();
     this.catalogRequest = this.api.standards().subscribe({
       next: (c) => {
         this.catalog.set(c.standards);
         this.selected.set(c.default.filter((key) => c.standards.some((s) => s.key === key)));
       },
-      error: (e) => this.catalogError.set(WcagDocumentsService.errorMessage(e)),
+      error: (e) => this.catalogError.set(errorMessage(e, { kind: 'docx', operation: 'catalog' })),
     });
   }
 
@@ -256,6 +308,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     if (next === this.fileType() || !target.enabled || this.busy()) return;
 
     this.fileError.set(null);
+    this.pending = null;
     this.xlsxResult.set(null);
     this.dragging.set(false);
     this.fileType.set(next);
@@ -347,7 +400,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
     const reportId = this.result()?.reportId;
     if (!reportId) {
-      this.previewError.set('Podgląd niedostępny: raport nie ma identyfikatora (wczytaj dokument ponownie).');
+      this.previewError.set(DocumentCheck.NO_PREVIEW);
       return;
     }
 
@@ -357,7 +410,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
       .pipe(finalize(() => this.previewBusy.set(false)))
       .subscribe({
         next: (p) => this.preview.set(p),
-        error: (e) => this.previewError.set(WcagDocumentsService.errorMessage(e)),
+        error: (e) => this.previewError.set(messageText(errorMessage(e, { kind: 'docx', operation: 'preview' }))),
       });
   }
 
@@ -405,7 +458,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
     const reportId = this.result()?.reportId;
     if (!reportId) {
-      this.locationError.set('Podgląd niedostępny: raport nie ma identyfikatora (wczytaj dokument ponownie).');
+      this.locationError.set(DocumentCheck.NO_PREVIEW);
       return;
     }
 
@@ -415,7 +468,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
       .pipe(finalize(() => this.locationBusy.set(false)))
       .subscribe({
         next: (p) => this.locationPreview.set(p),
-        error: (e) => this.locationError.set(WcagDocumentsService.errorMessage(e)),
+        error: (e) => this.locationError.set(messageText(errorMessage(e, { kind: 'docx', operation: 'preview' }))),
       });
   }
 
@@ -495,7 +548,8 @@ export class DocumentCheck implements OnInit, OnDestroy {
       .pipe(finalize(() => this.exporting.set(null)))
       .subscribe({
         next: (blob) => saveBlob(blob, `${this.result()!.document.fileName.replace(/\.docx$/i, '')}_raport.docx`),
-        error: (e) => this.exportError.set(WcagDocumentsService.errorMessage(e)),
+        // Treść błędu przychodzi jako Blob (żądanie oczekuje pliku), stąd odczyt asynchroniczny.
+        error: (e: unknown) => void errorMessageAsync(e, { kind: 'docx', operation: 'export' }).then((m) => this.exportError.set(`Nie udało się pobrać raportu. ${messageText(m)}`)),
       });
   }
 
@@ -520,7 +574,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
           saveBlob(file.blob, file.fileName);
           this.liveMessage.set(`Pobrano raport ${file.fileName}.`);
         },
-        error: (e: unknown) => this.exportError.set(`Nie udało się pobrać raportu. ${e instanceof Error ? e.message : ''}`.trim()),
+        error: (e: unknown) => this.exportError.set(`Nie udało się pobrać raportu. ${e instanceof Error ? e.message : messageText(unexpectedMessage())}`),
       });
   }
 
@@ -535,7 +589,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     }
   }
 
-  // Po błędzie technicznym wynik (o ile był) zostaje, znika tylko komunikat.
+  // „Wróć” z panelu odrzucenia pliku Word: znika komunikat, wraca formularz.
   protected back(): void {
     this.request?.unsubscribe();
     this.busy.set(false);
@@ -588,80 +642,137 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   // ------------------------------------------------------------ wewnętrzne
 
+  // Plik wybrany w polu albo upuszczony na strefę. Kolejność: plik blokady Office (po nazwie) → rozszerzenie, pusty,
+  // rozmiar (checkFile) → wczytanie do pamięci → rozpoznanie kontenera OLE (hasło, stary format) → usługa sprawdzania.
   private handleFile(file: File): void {
     if (this.busy()) return;
 
     const type = this.typeConfig();
-    if (type.id !== 'docx') {
-      this.handleTypedFile(file, type);
-      return;
-    }
-
-    // Word: przebieg jak przed dodaniem wyboru typu pliku.
     this.reset();
-    const check = checkFile(file, type);
-    if (!check.ok) {
-      this.error.set(check.message);
-      return;
-    }
-
-    this.busy.set(true);
-    this.stage.set('Analiza dokumentu…');
-    this.request = this.api
-      .validate(file, this.selected())
-      .pipe(finalize(() => this.busy.set(false)))
-      .subscribe({
-        next: (r) => {
-          this.result.set(r);
-          this.verified.set(this.restoreVerified(r.reportId));
-        },
-        error: (e) => this.error.set(WcagDocumentsService.errorMessage(e)),
-      });
-  }
-
-  // Typy inne niż Word: plik niezgodny z typem nie trafia do audytu; komunikat zostaje przy polu, formularz jest widoczny.
-  private handleTypedFile(file: File, type: FileTypeConfig): void {
     this.fileError.set(null);
+    this.pending = null;
+
+    if (isOfficeLockFileName(file.name)) {
+      this.showFileProblem(lockFileMessage({ kind: type.id, fileName: file.name }), false);
+      return;
+    }
 
     const check = checkFile(file, type);
     if (!check.ok) {
-      this.fileError.set(check.message);
+      // Word: te trzy odrzucenia zostają w dawnym panelu z „Wróć” (bramka regresji document-check.word-gate.spec.ts).
+      if (type.id === 'docx') this.error.set(check.message);
+      else this.showFileProblem(fileRejectionMessage({ reason: check.reason, type, fileName: file.name, sizeBytes: file.size }), false);
+      // Plik usunięty albo przeniesiony po wybraniu przeglądarka zgłasza jako plik o rozmiarze 0 – próba odczytu odróżnia
+      // go od naprawdę pustego i podmienia komunikat „pusty” na właściwy.
+      if (check.reason === 'empty') this.explainEmptyFile(file, type);
       return;
     }
-    if (type.id === 'xlsx') this.handleXlsx(file, this.wcagVersion());
+    this.analyse({ source: file, copy: null, type, attempts: 0 });
   }
 
-  // Audyt XLSX: wywoływane wyłącznie dla typu Excel, po sprawdzeniu pliku w przeglądarce (rozszerzenie .xlsx, niepusty,
-  // do 20 MB), z wersją WCAG wybraną w sekcji „Standardy”. Na czas analizy formularz znika („Analiza skoroszytu…”).
-  // Ogłoszenia: początek – tylko stały region live (tekst „stage” nie jest regionem live), koniec – tylko fokus na nagłówku
-  // raportu (h2.report-title z tabindex="-1" wyłącznie dla Excela). Formularz z przyciskiem „Wybierz plik”, na którym był
-  // fokus, znika – bez przeniesienia fokus spadłby na body, a czytnik nie dowiedziałby się o wyniku. Fokus na nagłówku
-  // ogłasza „Raport: {plik}” i stawia użytkownika klawiatury na początku raportu, tak jak dawny osobny widok Excela.
-  // Odrzucenie z serwera (np. dokument Word wysłany jako .xlsx, plik zaszyfrowany) wraca przy polu pliku jak błąd
-  // przeglądarki: formularz zostaje, komunikat ma role="alert", fokus wraca na „Wybierz plik” (opisany komunikatem).
-  private handleXlsx(file: File, wcagVersion: WcagVersion): void {
+  // Wczytanie pliku do pamięci i wysłanie kopii do usługi. „Spróbuj ponownie” wraca tu z tym samym plikiem: po nieudanym
+  // odczycie czyta go jeszcze raz (blokada mogła zniknąć), po błędzie usługi wysyła kopię, która już jest w pamięci.
+  // Na czas analizy formularz znika („Analiza dokumentu…” / „Analiza skoroszytu…”).
+  // Ogłoszenia Excel: początek – tylko stały region live (tekst „stage” nie jest regionem live), koniec – tylko fokus na
+  // nagłówku raportu (h2.report-title z tabindex="-1" wyłącznie dla Excela). Formularz z przyciskiem „Wybierz plik”, na
+  // którym był fokus, znika – bez przeniesienia fokus spadłby na body, a czytnik nie dowiedziałby się o wyniku.
+  // Niepowodzenie (Word i Excel): formularz wraca, komunikat przy polu pliku ma role="alert", fokus wraca na „Wybierz plik”
+  // (opisany komunikatem).
+  private analyse(upload: PendingUpload): void {
+    const { type } = upload;
+    const xlsx = type.id === 'xlsx';
+    const ctx: MessageContext = { kind: type.id, fileName: upload.source.name, operation: 'validate' };
+    upload.attempts++;
     this.reset();
+    this.fileError.set(null);
+    this.pending = upload;
     this.busy.set(true);
-    this.stage.set('Analiza skoroszytu…');
-    this.liveMessage.set(`Analiza skoroszytu ${file.name}…`);
-    this.request = this.workbooks
-      .validate(file, wcagVersion)
-      .pipe(finalize(() => this.busy.set(false)))
+    this.stage.set(xlsx ? 'Analiza skoroszytu…' : 'Analiza dokumentu…');
+    if (xlsx) this.liveMessage.set(`Analiza skoroszytu ${upload.source.name}…`);
+
+    const content: Observable<File> = upload.copy ? of(upload.copy) : this.reader.read(upload.source).pipe(map((loaded) => DocumentCheck.inspect(loaded, ctx)));
+    this.request = content
+      .pipe(
+        tap((copy) => (upload.copy = copy)),
+        switchMap((file) => (xlsx ? this.workbooks.validate(file, this.wcagVersion()) : this.api.validate(file, this.selected()))),
+        finalize(() => this.busy.set(false)),
+      )
       .subscribe({
         next: (r) => {
-          this.xlsxResult.set(r);
-          this.verified.set(this.restoreVerified(r.reportId ?? null));
-          // Wynik ogłasza fokus przeniesiony na nagłówek raportu – drugi komunikat w regionie live dublowałby to
-          // ogłoszenie, więc region jest tylko czyszczony.
-          this.liveMessage.set('');
-          afterNextRender(() => this.reportTitle()?.nativeElement.focus(), { injector: this.injector });
+          this.pending = null;
+          if (xlsx) this.showWorkbookResult(r as XlsxValidationResult);
+          else this.showDocumentResult(r as ValidationResult);
         },
-        error: (e) => {
-          this.fileError.set(WcagWorkbooksService.errorMessage(e));
-          this.liveMessage.set('');
-          this.focusPickButton();
-        },
+        error: (e: unknown) => this.showFileProblem(this.uploadProblem(e, ctx, upload)),
       });
+  }
+
+  private showDocumentResult(r: ValidationResult): void {
+    this.result.set(r);
+    this.verified.set(this.restoreVerified(r.reportId));
+  }
+
+  private showWorkbookResult(r: XlsxValidationResult): void {
+    this.xlsxResult.set(r);
+    this.verified.set(this.restoreVerified(r.reportId ?? null));
+    // Wynik ogłasza fokus przeniesiony na nagłówek raportu – drugi komunikat w regionie live dublowałby to
+    // ogłoszenie, więc region jest tylko czyszczony.
+    this.liveMessage.set('');
+    afterNextRender(() => this.reportTitle()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  // Kopia w pamięci pozwala zajrzeć w pierwsze bajty: plik .docx/.xlsx będący kontenerem OLE jest zaszyfrowany hasłem
+  // albo zapisany w starym formacie – komunikat pojawia się bez wysyłania pliku.
+  private static inspect(loaded: LoadedFile, ctx: MessageContext): File {
+    if (loaded.signature !== 'other') throw new FileProblem(packageSignatureMessage(loaded.signature, ctx));
+    return loaded.file;
+  }
+
+  private uploadProblem(error: unknown, ctx: MessageContext, upload: PendingUpload): UserMessage {
+    if (error instanceof FileProblem) return error.userMessage;
+    if (error instanceof LocalFileReadError) return fileReadMessage(error, ctx, upload.attempts > 1);
+    return errorMessage(error, ctx);
+  }
+
+  // Komunikat przy polu pliku; formularz jest (albo zaraz będzie) widoczny. Po analizie formularz dopiero wraca na ekran,
+  // więc fokus trafia na „Wybierz plik”; przy odrzuceniu od razu po wyborze zostaje tam, gdzie był.
+  private showFileProblem(message: UserMessage, restoreFocus = true): void {
+    this.error.set(null);
+    this.fileError.set(message);
+    this.liveMessage.set('');
+    if (restoreFocus) this.focusPickButton();
+  }
+
+  private explainEmptyFile(file: File, type: FileTypeConfig): void {
+    file.arrayBuffer().then(
+      () => undefined,
+      (e: unknown) => {
+        // Użytkownik mógł już zamknąć komunikat albo wybrać inny plik – wtedy nic nie podmieniamy.
+        const stillShown = type.id === 'docx' ? this.error() !== null : this.fileError()?.code === 'empty';
+        if (!stillShown || this.busy()) return;
+        const name = (e as { name?: string } | null)?.name || 'Error';
+        const failure = new LocalFileReadError(name === 'NotFoundError' ? 'missing' : 'unreadable', file.name, name);
+        this.pending = { source: file, copy: null, type, attempts: 1 };
+        this.showFileProblem(fileReadMessage(failure, { kind: type.id, fileName: file.name }));
+      },
+    );
+  }
+
+  // Akcje komunikatu przy polu pliku.
+  protected onFileErrorAction(action: MessageActionId): void {
+    if (action === 'pick') {
+      this.openFilePicker();
+      return;
+    }
+    const upload = this.pending;
+    if (upload && !this.busy()) this.analyse(upload);
+  }
+
+  // Zamknięcie komunikatu (przycisk albo Escape): fokus wraca na „Wybierz plik”, żeby nie spadł na body.
+  protected dismissFileError(): void {
+    this.fileError.set(null);
+    this.pending = null;
+    this.pickButton()?.nativeElement.focus();
   }
 
   // Fokus na „Wybierz plik” po ponownym wyrenderowaniu formularza.
