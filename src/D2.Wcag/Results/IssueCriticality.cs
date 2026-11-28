@@ -271,7 +271,7 @@ public static class IssueCriticalities
             IssueCodes.LinkStyleMismatch, IssueCodes.FooterStyleMismatch, IssueCodes.TocHeadingInToc,
             IssueCodes.TocHeadingStyleMismatch, IssueCodes.ListBulletColorMismatch, IssueCodes.TableEmptyCell,
             IssueCodes.TableRowCanSplit, IssueCodes.TableBorderMismatch, IssueCodes.TableHeaderNotBold,
-            IssueCodes.TableAlignmentMismatch, IssueCodes.TitleSuffixInvalid, IssueCodes.AuthorNotInstitution,
+            IssueCodes.TableAlignmentMismatch, IssueCodes.TitleSuffixInvalid, IssueCodes.AuthorNotInstitution, IssueCodes.TitleNotExpected,
             IssueCodes.VariantMarkerUnbalanced, IssueCodes.VariantMarkerColorMismatch, IssueCodes.VariableColorMismatch,
             IssueCodes.VariantInflectionShortcut, IssueCodes.SampleMarkStyleMismatch);
         Add(IssueSeverity.Warning,
@@ -281,7 +281,7 @@ public static class IssueCriticalities
             IssueCodes.TrackedChangesPresent, IssueCodes.CommentsPresent, IssueCodes.TableIrregular,
             IssueCodes.TableCaptionMissing, IssueCodes.NestedTable, IssueCodes.CapsTextPresent, IssueCodes.ManualTabs,
             IssueCodes.DocumentMissingSections, IssueCodes.FloatingElementsPresent, IssueCodes.UnclearReadingOrder,
-            IssueCodes.FooterMissing, IssueCodes.PageNumbersMissing, IssueCodes.AuthorMissing, IssueCodes.AuthorPhraseMissing,
+            IssueCodes.FooterMissing, IssueCodes.PageNumbersMissing, IssueCodes.AuthorMissing, IssueCodes.AuthorPhraseMissing, IssueCodes.FooterTextMissing,
             IssueCodes.FormFieldLabelMissing, IssueCodes.MarginsMissing, IssueCodes.InvalidMargins, IssueCodes.PageFormatNotA4,
             IssueCodes.UnexpectedFont, IssueCodes.FontTooSmall, IssueCodes.TextColorNotAllowed,
             IssueCodes.HeadingSpacingMismatch, IssueCodes.FooterTitleMissing, IssueCodes.TocRequired,

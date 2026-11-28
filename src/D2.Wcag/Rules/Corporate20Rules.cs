@@ -905,6 +905,53 @@ internal sealed class Metadata20Rule(string institution) : IDocumentRule
 }
 
 /// <summary>
+/// Wartości oczekiwane dla konkretnego dokumentu, podane w parametrach standardu (ustawienia sprawdzania): tytuł
+/// i tekst stopki. Bez nich reguła nic nie zgłasza, więc wynik standardu jest taki jak bez ustawień.
+/// </summary>
+internal sealed class Expected20Rule(string institution, string? expectedTitle, string? expectedFooterText) : IDocumentRule
+{
+    public IEnumerable<WcagIssue> Check(DocxDocument document)
+    {
+        var title = document.Package.PackageProperties.Title?.Trim();
+        if (FullTitle() is { } expected && !string.IsNullOrEmpty(title) && !string.Equals(title, expected, StringComparison.OrdinalIgnoreCase))
+        {
+            yield return new WcagIssue(
+                IssueCodes.TitleNotExpected, IssueSeverity.Error, IssueCategory.Metadata,
+                $"Tytuł „{DocxDocument.Snippet(title)}” jest inny niż podany w ustawieniach: „{expected}”.").At(IssueLocation.Document("(metadane dokumentu)"));
+        }
+
+        if (!string.IsNullOrWhiteSpace(expectedFooterText))
+        {
+            var wanted = Normalize(expectedFooterText);
+            var footers = document.Main.FooterParts.Select(part => Normalize(part.Footer?.InnerText ?? "")).ToList();
+            if (!footers.Any(text => text.Contains(wanted, StringComparison.Ordinal)))
+            {
+                yield return new WcagIssue(
+                    IssueCodes.FooterTextMissing, IssueSeverity.Warning, IssueCategory.Structure,
+                    $"Stopka strony nie zawiera tekstu podanego w ustawieniach: „{expectedFooterText.Trim()}”.").At(IssueLocation.Document("(stopka strony)"));
+            }
+        }
+    }
+
+    // Tytuł z ustawień z dopiskiem instytucji (dopisek nie jest dublowany, gdy podano go w ustawieniach).
+    private string? FullTitle()
+    {
+        if (string.IsNullOrWhiteSpace(expectedTitle))
+        {
+            return null;
+        }
+
+        var suffix = ". " + institution;
+        var core = expectedTitle.Trim();
+        return core.EndsWith(suffix, StringComparison.OrdinalIgnoreCase) ? core : core.TrimEnd('.', ' ') + suffix;
+    }
+
+    // Porównanie tekstu stopki bez rozróżniania wielkości liter i odstępów (łamanie wierszy, spacje nierozdzielające).
+    private static string Normalize(string text) =>
+        new string(text.Where(c => !char.IsWhiteSpace(c) && c != '\u00A0').ToArray()).ToLowerInvariant();
+}
+
+/// <summary>
 /// G-14 i rozdz. 14: znaczniki wariantów zagnieżdżone i domknięte, znaczniki i [lub] w kolorze #AB0066, zapisy zmienne
 /// (&lt;…&gt;) w kolorze #0000FF, bez skrótów fleksyjnych w rodzaju „Zostałam [lub] em”.
 /// </summary>

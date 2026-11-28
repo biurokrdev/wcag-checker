@@ -29,11 +29,14 @@ public sealed class DocumentCheckService(
         catalog.Infos.Where(i => !_selection.IsHidden(i.Key)).Select(StandardDto.From).ToList(),
         [.. defaultProfile.Value.EffectiveStandards.Where(key => !_selection.IsHidden(key))]);
 
-    public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null)
+    public ValidationResponse Validate(
+        WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null,
+        string? expectedTitle = null, string? expectedFooterText = null)
     {
         var profile = Profile(standards, documentKind);
-        // Nazwa firmy z żądania: standard pism firmowych 2.0 sprawdza tytuł i autora z tą nazwą zamiast nazwy z konfiguracji.
-        var (ownValidator, ownFixer, ownCatalog) = institutions?.For(institution) is { } own
+        // Ustawienia z żądania: standard pism firmowych 2.0 sprawdza tytuł i autora z podaną nazwą firmy (zamiast nazwy
+        // z konfiguracji) oraz – gdy je podano – oczekiwany tytuł i tekst stopki.
+        var (ownValidator, ownFixer, ownCatalog) = institutions?.For(institution, expectedTitle, expectedFooterText) is { } own
             ? (own.Validator, own.Fixer, own.Catalog)
             : (validator, fixer, catalog);
         var result = ownValidator.Validate(document.Content, profile);

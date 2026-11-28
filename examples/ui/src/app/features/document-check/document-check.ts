@@ -788,7 +788,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
             ? this.api.prepare(file, this.settings())
             : xlsx
               ? this.workbooks.validate(file, this.wcagVersion())
-              : this.api.validate(file, this.selected(), this.documentKind(), this.settings().institution),
+              : this.api.validate(file, this.selected(), this.documentKind(), this.settings()),
         ),
         finalize(() => this.busy.set(false)),
       )

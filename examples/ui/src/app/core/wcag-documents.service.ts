@@ -20,13 +20,22 @@ export class WcagDocumentsService {
   // standards: klucze „id/wersja”; pusta lista = domyślne z konfiguracji API.
   // documentKind: pole documentKind idzie w żądaniu tylko dla wartości innej niż domyślna (szablon) – żądanie
   // szablonu ma dokładnie te same pola co przed wprowadzeniem rodzaju dokumentu.
-  // institution: nazwa firmy dla standardu pism 2.0 (tytuł, autor); pole idzie tylko wtedy, gdy ją podano.
-  validate(file: File, standards: string[], documentKind: DocumentKind = DEFAULT_DOCUMENT_KIND, institution = ''): Observable<ValidationResult> {
+  // expected: ustawienia dla standardu pism 2.0 – nazwa firmy (tytuł, autor), oczekiwany tytuł i tekst stopki; pola idą
+  // tylko wtedy, gdy je wypełniono.
+  validate(
+    file: File,
+    standards: string[],
+    documentKind: DocumentKind = DEFAULT_DOCUMENT_KIND,
+    expected: { institution?: string; title?: string; footerText?: string } = {},
+  ): Observable<ValidationResult> {
     const form = new FormData();
     form.append('file', file, file.name);
     for (const key of standards) form.append('standards', key);
     if (documentKind !== DEFAULT_DOCUMENT_KIND) form.append('documentKind', documentKind);
-    if (institution.trim()) form.append('institution', institution.trim());
+    for (const key of ['institution', 'title', 'footerText'] as const) {
+      const value = expected[key]?.trim();
+      if (value) form.append(key, value);
+    }
     return this.http.post<ValidationResult>(`${WcagDocumentsService.BASE}/validate`, form);
   }
 

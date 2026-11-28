@@ -159,12 +159,16 @@ describe('DocumentCheck – prepare document', () => {
     expect(loadPrepareSettings()).toEqual(DEFAULT_PREPARE_SETTINGS);
   });
 
-  it('shows the company name in both modes and the preparation settings only in the prepare mode', () => {
+  it('shows the same three fields in both modes and the scope options only in the prepare mode', () => {
     const { q, click, headings, openSettings } = render();
     openSettings();
 
+    // Sprawdzanie: pola są wartościami oczekiwanymi (podpowiedzi mówią o zgłoszeniach), bez wyboru zakresu.
     expect(q('setting-institution')).not.toBeNull();
-    expect(q('setting-title')).toBeNull();
+    expect(q('setting-title')).not.toBeNull();
+    expect(q('setting-footer-text')).not.toBeNull();
+    expect(q('settings')!.querySelector('#setting-title-hint')!.textContent).toBe('Inny tytuł w pliku będzie zgłoszony jako błąd. Puste pole = bez tej kontroli.');
+    expect(q('settings')!.querySelector('#setting-footer-hint')!.textContent).toBe('Brak tego tekstu w stopce będzie zgłoszony jako ostrzeżenie. Puste pole = bez tej kontroli.');
     expect(q('setting-options')).toBeNull();
 
     click('word-action-gallery');
@@ -172,6 +176,7 @@ describe('DocumentCheck – prepare document', () => {
     expect(q('document-kinds')).toBeNull();
     expect(q('setting-title')).not.toBeNull();
     expect(q('setting-footer-text')).not.toBeNull();
+    expect(q('settings')!.querySelector('#setting-title-hint')!.textContent).toBe('Puste pole = tytuł z pliku, a gdy go nie ma – z nazwy pliku.');
     const options = q('setting-options')!;
     expect(options.querySelector('legend')!.textContent).toBe('Co zrobić w dokumencie');
     expect(Array.from(options.querySelectorAll('.setting-option .setting-name')).map((n) => n.textContent)).toEqual([
@@ -260,14 +265,30 @@ describe('DocumentCheck – prepare document', () => {
     expect(second.q<HTMLInputElement>('setting-margins')!.checked).toBe(true);
   });
 
-  it('uses the company name from the settings when checking a document', () => {
-    const { type, selectFile, openSettings } = render();
+  it('checks a document against the company name, title and footer text from the settings', () => {
+    const { type, selectFile, openSettings, fields } = render();
     openSettings();
     type('setting-institution', 'SUN Leasing Sp. z o.o.');
+    type('setting-title', ' Regulamin promocji ');
+    type('setting-footer-text', 'SUN Leasing, Warszawa');
 
     selectFile(file());
     const request = http.expectOne(VALIDATE);
-    expect((request.request.body as FormData).get('institution')).toBe('SUN Leasing Sp. z o.o.');
+    expect(fields(request.request.body as FormData)).toEqual({
+      standards: 'wcag/2.1',
+      institution: 'SUN Leasing Sp. z o.o.',
+      title: 'Regulamin promocji',
+      footerText: 'SUN Leasing, Warszawa',
+    });
+    request.flush(validation());
+  });
+
+  it('sends no settings fields when checking with the defaults', () => {
+    const { selectFile, fields } = render();
+
+    selectFile(file());
+    const request = http.expectOne(VALIDATE);
+    expect(fields(request.request.body as FormData)).toEqual({ standards: 'wcag/2.1' });
     request.flush(validation());
   });
 

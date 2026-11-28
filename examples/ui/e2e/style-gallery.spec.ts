@@ -103,3 +103,26 @@ test('Word: lista standardów to WCAG 2.1 i standard pism 2.0, oba zaznaczone; G
   await expect(page.getByTestId('standards-line')).toContainText('Formatowanie z Galerii stylów');
   await expect(page.getByTestId('standards-line')).toContainText('Hierarchia treści');
 });
+
+test('Word: sprawdzanie z ustawieniami – inny tytuł to błąd, brak tekstu w stopce to ostrzeżenie', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('ul.standards input[type="checkbox"]').first()).toBeVisible();
+  await page.getByTestId('settings-toggle').click();
+  // Te same trzy pola co przy przygotowaniu dokumentu; bez wyboru zakresu.
+  await expect(page.getByTestId('setting-options')).toHaveCount(0);
+  await page.getByTestId('setting-title').fill('Regulamin promocji');
+  await page.getByTestId('setting-footer-text').fill('Tekst, którego w stopce nie ma');
+
+  const response = page.waitForResponse((r) => r.request().method() === 'POST' && /\/api\/wcag-documents\/validate/.test(r.url()));
+  await page.getByTestId('file-input').setInputFiles(resolve(SAMPLES_DIR, WORD_FILE_BAD));
+  const body = (await (await response).json()) as { findings: { code: string; severity: string; message: string }[] };
+
+  const title = body.findings.filter((f) => f.code === 'TITLE_NOT_EXPECTED');
+  expect(title).toHaveLength(1);
+  expect(title[0].severity).toBe('Error');
+  expect(title[0].message).toContain('Regulamin promocji');
+  const footer = body.findings.filter((f) => f.code === 'FOOTER_TEXT_MISSING');
+  expect(footer).toHaveLength(1);
+  expect(footer[0].severity).toBe('Warning');
+  await expect(page.locator('[data-testid="panel-summary"]')).toContainText('Tytuł zgodny z podanym w ustawieniach');
+});

@@ -18,6 +18,15 @@ public sealed class CheckDocumentRequest
     // Nazwa firmy (spółki), z którą standard pism firmowych 2.0 porównuje tytuł i autora; pusta = nazwa z konfiguracji API.
     [MaxLength(200)]
     public string? Institution { get; set; }
+
+    // Oczekiwany tytuł dokumentu (z dopiskiem firmy albo bez): inny tytuł w pliku = zgłoszenie TITLE_NOT_EXPECTED
+    // standardu pism 2.0; pusty = bez tej kontroli.
+    [MaxLength(500)]
+    public string? Title { get; set; }
+
+    // Tekst, który ma być w stopce strony: brak = zgłoszenie FOOTER_TEXT_MISSING standardu pism 2.0; pusty = bez tej kontroli.
+    [MaxLength(1000)]
+    public string? FooterText { get; set; }
 }
 
 // Wartość pola documentKind spoza listy: 400 „Nieznany rodzaj dokumentu.” (ProblemDetails, jak nieznany standard).

@@ -70,10 +70,16 @@ public sealed class InstitutionTools(
 {
     public string Default => string.IsNullOrWhiteSpace(corporate.Value.Institution) ? CorporateStandard20.DefaultInstitution : corporate.Value.Institution.Trim();
 
-    public (IWcagDocxValidator Validator, IWcagDocxFixer Fixer, StandardCatalog Catalog, string Institution) For(string? institution)
+    /// <param name="institution">Nazwa firmy; pusta = z konfiguracji.</param>
+    /// <param name="expectedTitle">Oczekiwany tytuł dokumentu; pusty = bez tej kontroli.</param>
+    /// <param name="expectedFooterText">Tekst, który ma być w stopce; pusty = bez tej kontroli.</param>
+    public (IWcagDocxValidator Validator, IWcagDocxFixer Fixer, StandardCatalog Catalog, string Institution) For(
+        string? institution, string? expectedTitle = null, string? expectedFooterText = null)
     {
-        var name = institution?.Trim();
-        if (string.IsNullOrEmpty(name) || string.Equals(name, Default, StringComparison.Ordinal))
+        var name = string.IsNullOrWhiteSpace(institution) ? Default : institution.Trim();
+        var title = string.IsNullOrWhiteSpace(expectedTitle) ? null : expectedTitle.Trim();
+        var footer = string.IsNullOrWhiteSpace(expectedFooterText) ? null : expectedFooterText.Trim();
+        if (title is null && footer is null && string.Equals(name, Default, StringComparison.Ordinal))
         {
             return (validator, fixer, catalog, Default);
         }
@@ -84,6 +90,8 @@ public sealed class InstitutionTools(
             Institution = name,
             Layout = corporate.Value.Layout,
             RegistrationDataStyles = corporate.Value.RegistrationDataStyles,
+            ExpectedTitle = title,
+            ExpectedFooterText = footer,
         };
         var own = catalog.With(new CorporateStandard20(options));
         return (new WcagDocxValidator(profile.Value, own), new WcagDocxFixer(profile.Value, own), own, name);

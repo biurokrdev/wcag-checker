@@ -37,7 +37,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<ActionResult<ValidationResponse>> Validate([FromForm] CheckDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        return Ok(service.Validate(document, request.Standards, DocumentKindField.Parse(request.DocumentKind), request.Institution));
+        return Ok(service.Validate(document, request.Standards, DocumentKindField.Parse(request.DocumentKind), request.Institution, request.Title, request.FooterText));
     }
 
     [HttpPost("fix")]

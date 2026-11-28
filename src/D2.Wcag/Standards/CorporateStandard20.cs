@@ -36,6 +36,19 @@ public sealed class CorporateStandard20Options
     public DocumentLayout20? Layout { get; set; }
 
     /// <summary>
+    /// Oczekiwany tytuł dokumentu (bez dopisku instytucji albo z nim). Podany – tytuł w pliku ma być dokładnie
+    /// „{tytuł}. {instytucja}”, inaczej zgłoszenie <c>TITLE_NOT_EXPECTED</c>. <c>null</c> albo pusty = bez tej kontroli.
+    /// </summary>
+    public string? ExpectedTitle { get; set; }
+
+    /// <summary>
+    /// Tekst, który ma być w stopce strony (np. nazwa spółki i adres). Podany – brak tekstu w stopkach dokumentu to
+    /// zgłoszenie <c>FOOTER_TEXT_MISSING</c>; porównanie bez rozróżniania wielkości liter i odstępów. <c>null</c> albo
+    /// pusty = bez tej kontroli.
+    /// </summary>
+    public string? ExpectedFooterText { get; set; }
+
+    /// <summary>
     /// Nazwy albo identyfikatory stylów akapitu z danymi rejestrowymi (bez rozróżniania wielkości liter i spacji; pasuje
     /// też styl oparty na takim stylu). <c>null</c> = <see cref="DefaultRegistrationDataStyles"/> (bindowanie list
     /// z konfiguracji dokleja wpisy, więc wartości domyślne nie są wpisane w listę). Akapit bez takiego stylu jest
@@ -117,6 +130,8 @@ public sealed class CorporateStandard20 : DocumentStandard
 
     private readonly IReadOnlyList<IDocumentRule> _finalRules;
 
+    private readonly List<StandardCheck> _expectedChecks = [];
+
     public CorporateStandard20(string? institution = null)
         : this(new CorporateStandard20Options { Institution = institution })
     {
@@ -127,7 +142,8 @@ public sealed class CorporateStandard20 : DocumentStandard
         ArgumentNullException.ThrowIfNull(options);
         _institution = string.IsNullOrWhiteSpace(options.Institution) ? DefaultInstitution : options.Institution.Trim();
         Layout = options.Layout;
-        LegacyFixes = LegacyFixes20.For(_institution);
+        var fixes = new Dictionary<string, string>(LegacyFixes20.For(_institution), StringComparer.Ordinal);
+        LegacyFixes = fixes;
         var registration = new RegistrationData20(options.RegistrationDataStyles ?? CorporateStandard20Options.DefaultRegistrationDataStyles);
 
         var rules = new List<IDocumentRule>
@@ -167,6 +183,32 @@ public sealed class CorporateStandard20 : DocumentStandard
             rules.Add(Layout20Rules.RegistrationDataPlacement(layout, registration));
         }
 
+        // Wartości oczekiwane z ustawień: reguła i jej kontrole istnieją tylko wtedy, gdy coś podano – bez ustawień
+        // wynik standardu (zgłoszenia, podsumowanie, wskaźnik) jest dokładnie taki jak dotąd.
+        var expectTitle = !string.IsNullOrWhiteSpace(options.ExpectedTitle);
+        var expectFooter = !string.IsNullOrWhiteSpace(options.ExpectedFooterText);
+        if (expectTitle || expectFooter)
+        {
+            rules.Add(new Expected20Rule(_institution, options.ExpectedTitle, options.ExpectedFooterText));
+        }
+
+        if (expectTitle)
+        {
+            _expectedChecks.Add(new("expected-title", "Stopka i metadane", "Tytuł zgodny z podanym w ustawieniach", [IssueCodes.TitleNotExpected]));
+            fixes[IssueCodes.TitleNotExpected] =
+                "1. Plik → Informacje → Właściwości → pole Tytuł. "
+                + "2. Wpisz tytuł podany w zgłoszeniu (albo popraw tytuł w ustawieniach sprawdzania, jeśli to on jest nieaktualny).";
+        }
+
+        if (expectFooter)
+        {
+            _expectedChecks.Add(new("expected-footer", "Stopka i metadane", "Stopka zawiera tekst podany w ustawieniach", [IssueCodes.FooterTextMissing]));
+            fixes[IssueCodes.FooterTextMissing] =
+                "1. Kliknij dwukrotnie stopkę strony. "
+                + "2. Wpisz tekst podany w zgłoszeniu (styl stopki: SUN Me 8 pt, #696969). "
+                + "3. Zamknij stopkę (Esc) i sprawdź, czy tekst jest na każdej stronie, na której ma być.";
+        }
+
         Rules = rules;
         // Dokument finalny: reguły zapisu oznaczeń szablonu (G-14, G-16) nie działają; zamiast nich każda pozostałość
         // szablonu jest błędem.
@@ -201,7 +243,7 @@ public sealed class CorporateStandard20 : DocumentStandard
 
     public override IReadOnlyList<IDocumentFix> Fixes { get; }
 
-    public override IReadOnlyList<StandardCheck> Checks => BuildChecks();
+    public override IReadOnlyList<StandardCheck> Checks => [.. BuildChecks(), .. _expectedChecks];
 
     /// <summary>
     /// Szablon: <see cref="Rules"/>. Dokument finalny: bez reguł wariantów (G-14) i napisu WZÓR (G-16), za to
@@ -210,7 +252,7 @@ public sealed class CorporateStandard20 : DocumentStandard
     public override IReadOnlyList<IDocumentRule> RulesFor(WcagDocumentKind kind) => kind == WcagDocumentKind.Final ? _finalRules : Rules;
 
     /// <summary>W dokumencie finalnym sekcję „Warianty i oznaczenia” (G-14, G-16) zastępuje sekcja „Dokument finalny”.</summary>
-    public override IReadOnlyList<StandardCheck> ChecksFor(WcagDocumentKind kind) => kind == WcagDocumentKind.Final ? FinalChecks : Checks;
+    public override IReadOnlyList<StandardCheck> ChecksFor(WcagDocumentKind kind) => kind == WcagDocumentKind.Final ? [.. FinalChecks, .. _expectedChecks] : Checks;
 
     private static IReadOnlyList<StandardCheck> FinalChecks { get; } = BuildFinalChecks();
 

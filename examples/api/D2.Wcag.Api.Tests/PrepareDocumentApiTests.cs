@@ -130,6 +130,36 @@ public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains(IssueCodes.AuthorNotInstitution, (await Body<ValidationResponse>(other)).Findings.Select(f => f.Code));
     }
 
+    // Sprawdzanie z tymi samymi ustawieniami co przygotowanie: tytuł i tekst stopki są porównywane z dokumentem.
+    [Fact]
+    public async Task Check_ComparesTheTitleAndFooterTextFromTheSettings_AndThePreparedCopyPasses()
+    {
+        (string, string)[] settings = [("institution", "SUN Leasing Sp. z o.o."), ("title", "Regulamin promocji"), ("footerText", "SUN Leasing, Warszawa")];
+
+        async Task<List<FindingDto>> Check(byte[] document, params (string, string)[] extra)
+        {
+            var response = await _client.PostAsync($"{Base}/validate", Form(document, "regulamin.docx", [("standards", "firmowy/2.0"), .. extra]));
+            Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
+            return (await Body<ValidationResponse>(response)).Findings.ToList();
+        }
+
+        var other = new DocxBuilder { Title = "Cennik usług. SUN Leasing Sp. z o.o.", Author = "SUN Leasing Sp. z o.o." }.Heading(1, "A").Paragraph("Treść.").Build();
+        var found = await Check(other, settings);
+        var title = Assert.Single(found, f => f.Code == IssueCodes.TitleNotExpected);
+        Assert.Equal(IssueSeverity.Error, title.Severity);
+        Assert.Contains("„Regulamin promocji. SUN Leasing Sp. z o.o.”", title.Message);
+        Assert.False(string.IsNullOrWhiteSpace(title.Fix));
+        var footer = Assert.Single(found, f => f.Code == IssueCodes.FooterTextMissing);
+        Assert.Equal(IssueSeverity.Warning, footer.Severity);
+
+        // Bez ustawień tych kontroli nie ma.
+        Assert.DoesNotContain(await Check(other), f => f.Code is IssueCodes.TitleNotExpected or IssueCodes.FooterTextMissing);
+
+        var prepared = await Prepare(Untidy(), [.. settings, ("metadata", "true"), ("footer", "true")]);
+        Assert.DoesNotContain(await Check(Convert.FromBase64String(prepared.DocumentBase64), settings),
+            f => f.Code is IssueCodes.TitleNotExpected or IssueCodes.FooterTextMissing);
+    }
+
     [Fact]
     public async Task NotAWordFile_Is400()
     {

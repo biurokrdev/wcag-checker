@@ -488,6 +488,8 @@ Kody zgłaszane tylko przy włączonych parametrach standardu (np. własna wersj
 |---|---|---|---|---|---|---|---|
 | `UNEXPECTED_FONT` | Czcionka inna niż wymagana | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
 | `FONT_TOO_SMALL` | Za mała czcionka | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
+| `TITLE_NOT_EXPECTED` | Tytuł inny niż podany w ustawieniach | błąd | – | – | **wysoki** | domyślna | Błąd bez statusu WYMAGANE i bez kryterium poziomu A. |
+| `FOOTER_TEXT_MISSING` | Stopka bez tekstu podanego w ustawieniach | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
 | `MANUAL_CHECK_SUGGESTED` | Zalecane sprawdzenie ręczne | informacja | – | – | **niski** | domyślna | Informacja. |
 
 Wiersze Word łącznie (kod × standard): krytyczny: 14, wysoki: 44, średni: 45, niski: 4. Wyjątków w tabeli: 36.

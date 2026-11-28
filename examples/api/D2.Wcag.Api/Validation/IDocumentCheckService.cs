@@ -10,7 +10,11 @@ public interface IDocumentCheckService
 
     /// <param name="documentKind">Rodzaj dokumentu z żądania; <c>null</c> = pole pominięte (szablon).</param>
     /// <param name="institution">Nazwa firmy dla standardu pism firmowych 2.0; <c>null</c> albo pusta = z konfiguracji.</param>
-    ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null);
+    /// <param name="expectedTitle">Oczekiwany tytuł dokumentu (standard pism 2.0); pusty = bez tej kontroli.</param>
+    /// <param name="expectedFooterText">Tekst, który ma być w stopce (standard pism 2.0); pusty = bez tej kontroli.</param>
+    ValidationResponse Validate(
+        WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null,
+        string? expectedTitle = null, string? expectedFooterText = null);
 
     FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language, WcagDocumentKind? documentKind = null);
 

@@ -38,18 +38,17 @@
           <input type="text" maxlength="200" [value]="settings().institution" (input)="setSetting('institution', $any($event.target).value)" aria-describedby="setting-institution-hint" data-testid="setting-institution" />
           <span class="setting-hint" id="setting-institution-hint">Autor dokumentu i dopisek w tytule według standardu pism 2.0. Puste pole = nazwa domyślna usługi.</span>
         </label>
-        @if (galleryMode()) {
+        <!-- Te same trzy pola w obu trybach: przygotowanie wpisuje je do dokumentu, sprawdzanie porównuje z dokumentem. -->
           <label class="setting-field">
             <span class="setting-name">Tytuł dokumentu</span>
             <input type="text" maxlength="500" [value]="settings().title" (input)="setSetting('title', $any($event.target).value)" aria-describedby="setting-title-hint" data-testid="setting-title" />
-            <span class="setting-hint" id="setting-title-hint">Puste pole = tytuł z pliku, a gdy go nie ma – z nazwy pliku.</span>
+            <span class="setting-hint" id="setting-title-hint">{{ galleryMode() ? 'Puste pole = tytuł z pliku, a gdy go nie ma – z nazwy pliku.' : 'Inny tytuł w pliku będzie zgłoszony jako błąd. Puste pole = bez tej kontroli.' }}</span>
           </label>
           <label class="setting-field">
             <span class="setting-name">Tekst stopki</span>
             <input type="text" maxlength="1000" [value]="settings().footerText" (input)="setSetting('footerText', $any($event.target).value)" aria-describedby="setting-footer-hint" data-testid="setting-footer-text" />
-            <span class="setting-hint" id="setting-footer-hint">Np. nazwa spółki i adres. Puste pole = sama stopka z numerem strony.</span>
+            <span class="setting-hint" id="setting-footer-hint">{{ galleryMode() ? 'Np. nazwa spółki i adres. Puste pole = sama stopka z numerem strony.' : 'Brak tego tekstu w stopce będzie zgłoszony jako ostrzeżenie. Puste pole = bez tej kontroli.' }}</span>
           </label>
-        }
       </div>
       @if (galleryMode()) {
         <fieldset class="setting-options" data-testid="setting-options">

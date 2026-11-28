@@ -80,7 +80,13 @@ Macierz pokrycia kryteriów WCAG 2.1 (`id`, `name`, `level`, `coverage`: `Automa
 curl -F "file=@samples/przyklad.docx" -F standards=wcag/2.1 -F standards=firmowy/2.0 http://localhost:5100/api/wcag-documents/validate
 ```
 
-Pole `institution` (opcjonalne) żądania `validate`: nazwa firmy, z którą standard pism firmowych 2.0 porównuje tytuł i autora dokumentu, zamiast nazwy z konfiguracji – przy wielu spółkach nazwa różni się między dokumentami.
+Pola ustawień (opcjonalne) żądania `validate`, te same co w `prepare` – przygotowanie wpisuje je do dokumentu, sprawdzanie porównuje z dokumentem (standard pism firmowych 2.0):
+
+- `institution` – nazwa firmy, z którą porównywane są tytuł i autor, zamiast nazwy z konfiguracji (przy wielu spółkach nazwa różni się między dokumentami);
+- `title` – oczekiwany tytuł dokumentu (z dopiskiem firmy albo bez); inny tytuł w pliku = błąd `TITLE_NOT_EXPECTED`;
+- `footerText` – tekst, który ma być w stopce strony; brak = ostrzeżenie `FOOTER_TEXT_MISSING` (porównanie bez rozróżniania wielkości liter i odstępów).
+
+Puste pole = bez tej kontroli: bez ustawień wynik (zgłoszenia, podsumowanie, wskaźnik) jest taki sam jak dotąd.
 
 ### `GET /api/wcag-documents/reports/{reportId}/findings/{index}/preview`
 
@@ -211,7 +217,7 @@ Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etyki
    - **Podsumowanie**: dla każdego standardu blok z pomarańczowym paskiem (jak „Standard WCAG”), a w nim zwijane sekcje z szarym paskiem tytułu i liczbą błędów/ostrzeżeń/kontroli ręcznych (WCAG: Dokument, Struktura, Tekst, Obrazy, Tabele, Łącza, Formularze, Weryfikacja ręczna; standard firmowy: jedna sekcja). Każda sekcja to tabela „Status | Kontrola | Szczegóły”: status jako kolorowe słowo `Zatwierdzono` / `Błąd` / `Ostrzeżenie` / `Informacja` / `Ręczna weryfikacja`, szczegóły jako „Kod X – komunikat (n wystąpień)”. Osobny blok „Kryteria WCAG 2.1” ze zwiniętą tabelą kryteriów i strukturą nagłówków.
    - **Wyniki walidacji**: po lewej lista wystąpień (numer, waga, kod, numer wystąpienia, fragment tekstu), po 30 na stronę ze stronicowaniem; kliknięcie zaznacza wiersz. Po prawej opis: komunikat, standard, kryteria WCAG, kategoria, miejsce (rodzaj elementu, historia, fragment, numer wystąpienia), stan weryfikacji z małym przyciskiem „Oznacz jako zweryfikowane” / „Cofnij weryfikację”, a pod nim podgląd dociągany z API: powiększony wycinek i cała strona schematu z łososiową ramką dokładnie wokół elementu. Zweryfikowane pozycje mają zielony znacznik na liście i licznik w zakładce; stan jest pamiętany w przeglądarce per raport i trafia do raportu DOCX.
 
-**Przygotuj dokument** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Przygotuj dokument” chowa standardy i rodzaj dokumentu. Sekcja „Ustawienia” ma nazwę firmy (bierze udział także w sprawdzaniu – pole `institution` żądania `validate`), a w tym trybie także tytuł dokumentu, tekst stopki i pola wyboru zakresu (metadane, stopka, marginesy, bezpieczne poprawki); ustawienia poza tytułem są pamiętane w przeglądarce. Wczytany plik idzie do `prepare`, a po chwili pojawia się panel „Dokument jest przygotowany” z przyciskami „Pobierz plik” i „Sprawdź przygotowany plik” (zwykły raport dla kopii – co zostało do poprawienia ręcznie), listą zmian i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
+**Przygotuj dokument** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Przygotuj dokument” chowa standardy i rodzaj dokumentu. Ustawienia są schowane pod przyciskiem „Ustawienia…” przy nagłówku sekcji (to odstępstwa od domyślnych) i mają w obu trybach te same trzy pola – nazwę firmy, tytuł dokumentu i tekst stopki: przygotowanie wpisuje je do dokumentu, sprawdzanie porównuje z dokumentem (pola `institution`, `title`, `footerText` żądania `validate`). W trybie przygotowania dochodzą pola wyboru zakresu (metadane, stopka, marginesy, bezpieczne poprawki); ustawienia poza tytułem są pamiętane w przeglądarce. Wczytany plik idzie do `prepare`, a po chwili pojawia się panel „Dokument jest przygotowany” z przyciskami „Pobierz plik” i „Sprawdź przygotowany plik” (zwykły raport dla kopii – co zostało do poprawienia ręcznie), listą zmian i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
 
 Automatyczna naprawa i raport PDF są dostępne w API (`fix`, `export?format=pdf`), ale ekran ich nie pokazuje.
 

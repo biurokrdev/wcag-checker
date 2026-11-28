@@ -258,6 +258,12 @@ public static class IssueCodes
 
     public const string AuthorNotInstitution = "AUTHOR_NOT_INSTITUTION";
 
+    /// <summary>Tytuł dokumentu inny niż oczekiwany, podany w parametrach standardu (<c>ExpectedTitle</c>).</summary>
+    public const string TitleNotExpected = "TITLE_NOT_EXPECTED";
+
+    /// <summary>Stopka strony nie zawiera tekstu podanego w parametrach standardu (<c>ExpectedFooterText</c>).</summary>
+    public const string FooterTextMissing = "FOOTER_TEXT_MISSING";
+
     public const string VariantMarkerUnbalanced = "VARIANT_MARKER_UNBALANCED";
 
     public const string VariantMarkerColorMismatch = "VARIANT_MARKER_COLOR_MISMATCH";
