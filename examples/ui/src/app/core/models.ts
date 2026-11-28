@@ -1,5 +1,7 @@
 // Kontrakt api/wcag-documents (standards, validate, fix). Enumy przychodzą jako nazwy.
 
+import { DocumentKind } from './document-kind';
+
 export type ValidationOutcome = 'Valid' | 'Invalid';
 export type IssueSeverity = 'Info' | 'Warning' | 'Error';
 export type IssueCategory =
@@ -366,6 +368,8 @@ export interface ValidationResult {
   findings: Finding[];
   // Drzewo treści dokumentu; API pomija je, gdy puste.
   structure?: StructureNode[] | null;
+  // Rodzaj dokumentu, dla którego wykonano sprawdzenie; API pomija pole, gdy żądanie go nie podało (szablon).
+  documentKind?: DocumentKind | null;
 }
 
 export interface AppliedFix {

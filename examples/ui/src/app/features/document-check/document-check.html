@@ -70,6 +70,24 @@
     </div>
     }
 
+    @if (isWord()) {
+    <!-- Rodzaj dokumentu (tylko Word; Excel nie ma wariantów ani zmiennych). Osobna sekcja między „Standardy”
+         a „Plik szablonu”: bramka regresji Word porównuje tamte dwie sekcje (nagłówek + następny element). -->
+    <h2 class="field-label">Rodzaj dokumentu</h2>
+    <div class="panel-soft">
+      <fieldset class="document-kinds" aria-describedby="document-kind-hint" data-testid="document-kinds">
+        <legend class="visually-hidden">Rodzaj dokumentu</legend>
+        @for (k of documentKinds; track k.id) {
+          <label class="document-kind">
+            <input type="radio" name="document-kind" [value]="k.id" [checked]="k.id === documentKind()" (change)="documentKind.set(k.id)" [attr.data-testid]="'document-kind-' + k.id" />
+            <span>{{ k.label }}</span>
+          </label>
+        }
+      </fieldset>
+      <p class="document-kind-hint" id="document-kind-hint" data-testid="document-kind-hint">{{ documentKindHint }}</p>
+    </div>
+    }
+
     <h2 class="field-label">{{ typeConfig().uploadTitle }}</h2>
     <!-- Klasa i zmienne kolorów tylko poza Wordem. Atrybut style jest wiązany w całości ([attr.style]: null usuwa atrybut), żeby
          po powrocie do Worda nie zostawał pusty style="" – DOM Worda jest identyczny jak we wzorcu bramki także po przełączeniu typu. -->
