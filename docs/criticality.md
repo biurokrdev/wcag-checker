@@ -215,8 +215,9 @@ dlatego rozbicie „Jak to policzono” jest pokazywane razem z liczbą.
   `XlsxAuditResult.CriticalityCounts` i `.Score` (`AutomaticScore` → `Parts` → `Items`).
 - **API**: pola `criticality` / `criticalityLabel` przy zgłoszeniach i szczegółach podsumowania, liczniki `criticality`
   i obiekt `score` w odpowiedzi – patrz `docs/contracts.md` i `docs/xlsx-contracts.md`.
-- **Eksport**: raport DOCX/PDF ma sekcję „Wskaźnik automatyczny” (wartość, zastrzeżenie, rozbicie, sposób liczenia)
-  i krytyczność w tabeli zgłoszeń; komentarze w dokumencie Word mają dopisek „poziom krytyczności: …”.
+- **Eksport**: raport DOCX/PDF podaje wartość wskaźnika z zastrzeżeniem na stronie 1, rozbicie i sposób liczenia
+  w załączniku B, a zgłoszenia jako karty w grupach według krytyczności (`docs/raport-uklad.md`); komentarze
+  w dokumencie Word mają dopisek „poziom krytyczności: …”.
 - **Ekran**: blok wskaźnika u góry zakładki „Podsumowanie”, liczniki krytyczności, odznaka krytyczności na liście
   i w szczegółach zgłoszenia (zawsze tekstem, nie samym kolorem).
 
