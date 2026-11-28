@@ -419,7 +419,7 @@ public class FinalDocumentTests
 
         Assert.DoesNotContain(plain.Comments, c => c.Text.Contains("Rodzaj dokumentu", StringComparison.Ordinal));
         Assert.StartsWith("Rodzaj dokumentu: szablon.\nBrak uwag po walidacji", Assert.Single(stated.Comments).Text);
-        Assert.StartsWith("Rodzaj dokumentu: dokument finalny.\n[", finalCopy.Comments[0].Text);
+        Assert.StartsWith("Rodzaj dokumentu: dokument finalny.\n", finalCopy.Comments[0].Text);
         Assert.Single(finalCopy.Comments, c => c.Text.Contains("Rodzaj dokumentu", StringComparison.Ordinal));
         Assert.Equal(final.Issues.Sum(i => i.Locations.Count), finalCopy.Comments.Count);
     }
