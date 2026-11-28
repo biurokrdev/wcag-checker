@@ -611,6 +611,39 @@
   }
 }
 
+// Sekcja „Rodzaj dokumentu” (Word): dwa pola wyboru w fieldset i zdanie wyjaśnienia; układ jak wybór wersji WCAG.
+.document-kinds {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+
+  // Fokus na szarym panelu w indygo (pomarańczowy z reguły globalnej ma tu za niski kontrast).
+  input:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.document-kind {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  // Wiersz z polem ma co najmniej 24 px wysokości (cel dotykowy).
+  min-height: 1.75rem;
+  padding: 0.2rem 0;
+  cursor: pointer;
+
+  input {
+    margin: 0;
+  }
+}
+
+.document-kind-hint {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
 .required-note {
   margin: 0 0 0.9rem 1.75rem;
   font-size: 0.9rem;

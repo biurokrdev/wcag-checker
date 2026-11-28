@@ -20,6 +20,13 @@ public sealed record CommentOptions
     /// <c>null</c> = z wyniku walidacji (<see cref="WcagValidationResult.Standards"/>), o ile go podano.
     /// </summary>
     public IReadOnlyList<string>? StandardNames { get; init; }
+
+    /// <summary>
+    /// Rodzaj dokumentu do podania w komentarzach: pierwszy komentarz kopii zaczyna się wtedy wierszem
+    /// „Rodzaj dokumentu: szablon.” albo „Rodzaj dokumentu: dokument finalny.”. <c>null</c> = bez tego wiersza;
+    /// przy zapisie z wyniku walidacji dokument finalny (<see cref="WcagValidationResult.DocumentKind"/>) jest podawany sam.
+    /// </summary>
+    public WcagDocumentKind? DocumentKind { get; init; }
 }
 
 /// <summary>Rodzaj dopisanego komentarza.</summary>

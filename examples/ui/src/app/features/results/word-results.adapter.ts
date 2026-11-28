@@ -1,3 +1,4 @@
+import { DOCUMENT_KIND_LABEL, documentKindOf } from '../../core/document-kind';
 import {
   CATEGORY_LABEL,
   Finding,
@@ -62,6 +63,8 @@ export function wordResultsViewModel(r: ValidationResult): ResultsViewModel {
       facts: [
         { label: 'Standardy', value: standardsLine(r), testId: 'standards-line' },
         { label: 'Dokument', value: documentLine(r) },
+        // Rodzaj, dla którego wykonano sprawdzenie; API pomija pole dla szablonu z żądania bez documentKind.
+        { label: 'Rodzaj dokumentu', value: DOCUMENT_KIND_LABEL[documentKindOf(r.documentKind)], testId: 'document-kind-line' },
       ],
       counts: { error: r.counts.errors, warning: r.counts.warnings, 'needs-review': 0, info: r.counts.infos },
       criticalityCounts: resultCriticalityCounts(r.criticality),

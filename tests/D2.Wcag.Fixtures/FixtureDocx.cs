@@ -59,6 +59,9 @@ public sealed partial class FixtureDocx
     /// <summary>Nagłówek strony z logo i napisem WZÓR.</summary>
     public bool WithHeader { get; set; } = true;
 
+    /// <summary>Napis WZÓR w nagłówku strony; <c>false</c> = nagłówek z samym logo (gotowe pismo, nie wzór).</summary>
+    public bool WithSampleMark { get; set; } = true;
+
     /// <summary>Domyślna stopka „Strona: X z Y. Tytuł”; <c>false</c> = dokument bez stopki (albo stopki dodaje <see cref="Sections"/>).</summary>
     public bool WithFooter { get; set; } = true;
 
@@ -262,8 +265,12 @@ public sealed partial class FixtureDocx
 
         // Logo poziome 44 × 10 mm z tekstem alternatywnym ze specyfikacji; napis WZÓR w nagłówku = na każdej stronie.
         header.Header = new Header(
-            new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = "Gwka" }), new Run(Picture("rId1", 1U, "Logo", $"{Bank} logo", 44 * 36000L, 10 * 36000L))),
-            new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = "Wzr" }), new Run(new Text("WZÓR"))));
+            new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = "Gwka" }), new Run(Picture("rId1", 1U, "Logo", $"{Bank} logo", 44 * 36000L, 10 * 36000L))));
+        if (WithSampleMark)
+        {
+            header.Header.Append(new Paragraph(new ParagraphProperties(new ParagraphStyleId { Val = "Wzr" }), new Run(new Text("WZÓR"))));
+        }
+
         return id;
     }
 

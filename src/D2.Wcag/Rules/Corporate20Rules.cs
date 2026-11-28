@@ -1072,8 +1072,9 @@ internal sealed partial class Variants20Rule : IDocumentRule
     [GeneratedRegex(@"\[lub\]", RegexOptions.IgnoreCase)]
     private static partial Regex Or();
 
+    // Wzorzec zapisu zmiennego; korzysta z niego także wykrywanie pozostałości w dokumencie finalnym (TemplateLeftovers).
     [GeneratedRegex(@"<[^<>\s][^<>]{0,60}>")]
-    private static partial Regex Variable();
+    internal static partial Regex Variable();
 
     // Wyraz, [lub], a po nim sama końcówka 1–3 liter (np. „Zostałam [lub] em”, „poinformowana [lub] y”).
     // Końcówka małymi literami (bez IgnoreCase), żeby „PLN [lub] EUR” (pełne alternatywy) nie było skrótem.

@@ -13,6 +13,8 @@ public static class FixtureCatalog
         ("hierarchy-broken", HierarchyBrokenFixture.Build),
         ("audit20-gaps", Audit20GapsFixture.Build),
         ("edge", EdgeFixture.Build),
+        ("final-clean", FinalDocumentFixtures.BuildClean),
+        ("final-leftovers", FinalDocumentFixtures.BuildLeftovers),
     ];
 
     public static byte[] Build(string name) => All.Single(f => f.Name == name).Build();

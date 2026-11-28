@@ -63,6 +63,7 @@ app.UseExceptionHandler(handler => handler.Run(async ctx =>
     {
         DocumentRejectedException => (StatusCodes.Status400BadRequest, "Nie można przyjąć pliku."),
         StandardNotFoundException => (StatusCodes.Status400BadRequest, "Nieznany standard."),
+        D2.Wcag.Api.Contracts.UnknownDocumentKindException => (StatusCodes.Status400BadRequest, "Nieznany rodzaj dokumentu."),
         UnreadableDocumentException => (StatusCodes.Status422UnprocessableEntity, "Dokumentu nie da się odczytać."),
         CommentExportRejectedException => (StatusCodes.Status422UnprocessableEntity, "Nie można przygotować kopii z komentarzami."),
         InvalidLocationException => (StatusCodes.Status400BadRequest, "Nieprawidłowe miejsce w dokumencie."),

@@ -1,6 +1,7 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
+import { DEFAULT_DOCUMENT_KIND, DocumentKind } from './document-kind';
 import { ExportRequest, FindingPreview, FixRequest, FixResult, ProblemDetails, ReportFormat, StandardsCatalog, ValidationResult } from './models';
 
 // Klient REST dla api/wcag-documents. Wywołania idą przez proxy (/api).
@@ -15,17 +16,21 @@ export class WcagDocumentsService {
   }
 
   // standards: klucze „id/wersja”; pusta lista = domyślne z konfiguracji API.
-  validate(file: File, standards: string[]): Observable<ValidationResult> {
+  // documentKind: pole documentKind idzie w żądaniu tylko dla wartości innej niż domyślna (szablon) – żądanie
+  // szablonu ma dokładnie te same pola co przed wprowadzeniem rodzaju dokumentu.
+  validate(file: File, standards: string[], documentKind: DocumentKind = DEFAULT_DOCUMENT_KIND): Observable<ValidationResult> {
     const form = new FormData();
     form.append('file', file, file.name);
     for (const key of standards) form.append('standards', key);
+    if (documentKind !== DEFAULT_DOCUMENT_KIND) form.append('documentKind', documentKind);
     return this.http.post<ValidationResult>(`${WcagDocumentsService.BASE}/validate`, form);
   }
 
-  fix(file: File, standards: string[], request: FixRequest): Observable<FixResult> {
+  fix(file: File, standards: string[], request: FixRequest, documentKind: DocumentKind = DEFAULT_DOCUMENT_KIND): Observable<FixResult> {
     const form = new FormData();
     form.append('file', file, file.name);
     for (const key of standards) form.append('standards', key);
+    if (documentKind !== DEFAULT_DOCUMENT_KIND) form.append('documentKind', documentKind);
     if (request.title) form.append('title', request.title);
     if (request.author) form.append('author', request.author);
     if (request.language) form.append('language', request.language);

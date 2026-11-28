@@ -1,5 +1,6 @@
 import { Component, ElementRef, Injector, OnDestroy, OnInit, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { Subscription, finalize } from 'rxjs';
+import { DEFAULT_DOCUMENT_KIND, DOCUMENT_KIND_HINT, DOCUMENT_KIND_OPTIONS, DocumentKind } from '../../core/document-kind';
 import { saveBlob } from '../../core/download';
 import { COMING_SOON_LABEL, DEFAULT_FILE_TYPE, FileTypeConfig, FileTypeId, WcagVersion, checkFile, fileTypeConfig } from '../../core/file-types';
 import { WcagDocumentsService } from '../../core/wcag-documents.service';
@@ -105,6 +106,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
     return standards.kind === 'fixed' ? standards : null;
   });
   protected readonly wcagVersion = signal<WcagVersion>(DocumentCheck.defaultWcagVersion());
+  // Rodzaj dokumentu Word (szablon / dokument finalny). Jak wybór standardów: zostaje po zmianie typu pliku
+  // i po „Zakończ” – nie jest częścią wyniku, więc reset() go nie rusza.
+  protected readonly documentKind = signal<DocumentKind>(DEFAULT_DOCUMENT_KIND);
+  protected readonly documentKinds = DOCUMENT_KIND_OPTIONS;
+  protected readonly documentKindHint = DOCUMENT_KIND_HINT;
 
   // Komunikat przy polu pliku dla typów innych niż Word (formularz zostaje widoczny); Word pokazuje błąd jak dotąd.
   protected readonly fileError = signal<string | null>(null);
@@ -612,7 +618,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.busy.set(true);
     this.stage.set('Analiza dokumentu…');
     this.request = this.api
-      .validate(file, this.selected())
+      .validate(file, this.selected(), this.documentKind())
       .pipe(finalize(() => this.busy.set(false)))
       .subscribe({
         next: (r) => {

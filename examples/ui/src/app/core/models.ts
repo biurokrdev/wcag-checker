@@ -1,6 +1,7 @@
 // Kontrakt api/wcag-documents (standards, validate, fix). Enumy przychodzą jako nazwy.
 
 import { Criticality, CriticalityCounts, Score } from './score-models';
+import { DocumentKind } from './document-kind';
 
 export type ValidationOutcome = 'Valid' | 'Invalid';
 export type IssueSeverity = 'Info' | 'Warning' | 'Error';
@@ -378,6 +379,8 @@ export interface ValidationResult {
   criticality?: CriticalityCounts;
   // Wskaźnik automatyczny 0–100 z rozbiciem; nie jest stopniem zgodności (score.disclaimer).
   score?: Score | null;
+  // Rodzaj dokumentu, dla którego wykonano sprawdzenie; API pomija pole, gdy żądanie go nie podało (szablon).
+  documentKind?: DocumentKind | null;
 }
 
 export interface AppliedFix {

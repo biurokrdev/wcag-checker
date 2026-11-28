@@ -86,6 +86,17 @@ Parametry wzięte z kodu reguł (nie z założeń): A4 11906 × 16838 twipów, m
 
 **Sprzeczność `firmowy/1.9` i `firmowy/2.0`.** Standard 1.9 wymaga, żeby tytuł i autor zawierały frazę „SUN Example Company S. A.” (`MetadataPhraseRule`), a 2.0 – żeby autor był dokładnie „Example Company S. A.”, a tytuł kończył się dopiskiem „. Example Company S. A.” (`Metadata20Rule`). Tytuł da się pogodzić („SUN Example Company S. A. – potwierdzenie warunków współpracy. Example Company S. A.”), autora nie. Decyzja: plik zgodny ma 0 błędów i 0 ostrzeżeń w każdym standardzie z zestawu, który można wybrać razem bez sprzeczności (`wcag/2.1`, `firmowy/2.0`, `style/1.0`, `hierarchia/1.0`), a z `firmowy/1.9` daje wyłącznie nieusuwalne ostrzeżenie `AUTHOR_PHRASE_MISSING` (sprawdza to test `CompliantLetter_WithCorporate19_HasOnlyTheUnavoidableAuthorWarning`).
 
+### Rodzaj dokumentu: pliki przykładowe jako dokument finalny
+
+Manifesty `*.expected.json` opisują wynik dla **szablonu** (rodzaj domyślny) i nie mają profili dokumentu finalnego; oczekiwania dla dokumentu finalnego pilnuje `tests/D2.Wcag.Tests/Final/FinalSamplesTests.cs` i test e2e `examples/ui/e2e/document-kind.spec.ts`.
+
+| Plik | Jako szablon | Jako dokument finalny |
+|---|---|---|
+| `przyklad_pismo_zgodne.docx` | 0 błędów, 0 ostrzeżeń | **to samo** – pismo jest gotowym pismem z danymi (bez wariantów, zapisów zmiennych i napisu WZÓR), więc reguły pozostałości szablonu niczego nie zgłaszają; bez `firmowy/2.0` na liście standardów dochodzi zestaw „Dokument finalny: pozostałości szablonu” (bez zgłoszeń) |
+| `szablon_pisma_2.0.docx` | 0 błędów, 0 ostrzeżeń (`wcag/2.1 + firmowy/2.0`) | **niepoprawny**: `FIN-VARIANT-MARKER`, `FIN-VARIABLE`, `FIN-SAMPLE-MARK` – to szablon, więc ma warianty, zapisy zmienne i napis WZÓR w nagłówku strony |
+
+Fixtury testowe dokumentu finalnego (`tests/fixtures/final-clean.docx` – gotowe pismo bez pozostałości, `final-leftovers.docx` – pismo wypełnione częściowo) nie są plikami przykładowymi i leżą poza `samples/`.
+
 ### `przyklad_pismo_niezgodne.docx` – problem → miejsce → kod
 
 Pismo na papierze Letter w dwóch sekcjach (strona 1: sekcja bez stopki, od strony 2: druga sekcja ze stopką). Kody w nawiasie dotyczą standardu, który je zgłasza.

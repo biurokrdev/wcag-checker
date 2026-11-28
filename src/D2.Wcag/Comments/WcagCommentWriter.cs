@@ -27,6 +27,11 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
         var effective = options.StandardNames is null
             ? options with { StandardNames = result.Standards.Select(s => s.Name).ToList() }
             : options;
+        if (effective.DocumentKind is null && result.DocumentKind == WcagDocumentKind.Final)
+        {
+            effective = effective with { DocumentKind = result.DocumentKind };
+        }
+
         return Annotate(docx, result.Issues, effective);
     }
 
@@ -154,6 +159,12 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
         else if (ordered.Count == 0)
         {
             ordered.Add(new Placement(whole, CommentKind.NoIssues, null, null, CommentText.NoIssues(options.StandardNames), -1));
+        }
+
+        // Rodzaj dokumentu (jeśli podany) otwiera pierwszy komentarz kopii – ten, od którego zaczyna się lektura uwag.
+        if (options.DocumentKind is { } documentKind)
+        {
+            ordered[0] = ordered[0] with { Lines = [CommentText.DocumentKind(documentKind), .. ordered[0].Lines] };
         }
 
         var commentsPart = main.WordprocessingCommentsPart;

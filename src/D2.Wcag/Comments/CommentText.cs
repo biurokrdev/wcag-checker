@@ -80,6 +80,9 @@ internal static class CommentText
         return lines;
     }
 
+    /// <summary>Wiersz otwierający pierwszy komentarz kopii, gdy podano rodzaj dokumentu.</summary>
+    public static CommentLine DocumentKind(WcagDocumentKind kind) => CommentLine.Plain($"Rodzaj dokumentu: {WcagDocumentKinds.Label(kind)}.");
+
     public static List<CommentLine> NoIssues(IReadOnlyList<string>? standardNames)
     {
         var names = (standardNames ?? []).Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => Clean(n.Trim())).ToList();

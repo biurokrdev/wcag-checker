@@ -79,7 +79,7 @@ describe('DocumentCheck – file type', () => {
 
   it('shows the file type tiles above the standards with Word selected', () => {
     const { q, headings } = render();
-    expect(headings()).toEqual(['Typ pliku', 'Standardy', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Typ pliku', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
     expect(q<HTMLInputElement>('file-type-docx')!.checked).toBe(true);
     expect(q<HTMLInputElement>('file-type-xlsx')!.checked).toBe(false);
     expect(q<HTMLInputElement>('file-type-pdf')!.disabled).toBe(true);
@@ -92,7 +92,7 @@ describe('DocumentCheck – file type', () => {
     q<HTMLInputElement>('file-type-pdf')!.closest('label')!.click();
 
     expect(q<HTMLInputElement>('file-type-docx')!.checked).toBe(true);
-    expect(headings()).toEqual(['Typ pliku', 'Standardy', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Typ pliku', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
     expect(live()).toBe('');
   });
 
@@ -100,7 +100,7 @@ describe('DocumentCheck – file type', () => {
     const { q, headings } = render();
     const docx = fileTypeConfig('docx');
     expect(q('file-input')!.getAttribute('accept')).toBe(docx.accept);
-    expect(headings()[2]).toBe(docx.uploadTitle);
+    expect(headings().at(-1)).toBe(docx.uploadTitle);
     expect(q('dropzone')!.textContent).toContain(docx.uploadHint);
   });
 

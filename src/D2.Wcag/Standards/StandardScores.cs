@@ -11,11 +11,11 @@ namespace D2.Wcag.Standards;
 public static class StandardScores
 {
     /// <summary>Wskaźnik dla zgłoszeń <paramref name="issues"/> (ostemplowanych kluczem standardu) i zastosowanych standardów.</summary>
-    public static AutomaticScore For(IReadOnlyList<IDocumentStandard> standards, IReadOnlyList<WcagIssue> issues)
+    public static AutomaticScore For(IReadOnlyList<IDocumentStandard> standards, IReadOnlyList<WcagIssue> issues, WcagDocumentKind kind = WcagDocumentKind.Template)
     {
         ArgumentNullException.ThrowIfNull(standards);
         ArgumentNullException.ThrowIfNull(issues);
-        return new AutomaticScore(AutomaticScore.WordLabel, standards.Select(s => Part(s, issues)).ToList());
+        return new AutomaticScore(AutomaticScore.WordLabel, standards.Select(s => Part(s, issues, kind)).ToList());
     }
 
     /// <summary>Krytyczność nominalna kontroli: najwyższa z krytyczności nominalnych jej kodów; bez kodów – niska.</summary>
@@ -28,11 +28,12 @@ public static class StandardScores
             : check.Codes.Max(code => IssueCriticalities.NominalCriticality(standard, code));
     }
 
-    private static ScorePart Part(IDocumentStandard standard, IReadOnlyList<WcagIssue> issues)
+    private static ScorePart Part(IDocumentStandard standard, IReadOnlyList<WcagIssue> issues, WcagDocumentKind kind)
     {
         var key = standard.Key();
         var own = issues.Where(i => string.Equals(i.Standard, key, StringComparison.OrdinalIgnoreCase)).ToList();
-        var checks = standard.Checks;
+        // Kontrole właściwe dla rodzaju dokumentu (dokument finalny ma własną sekcję zamiast wariantów).
+        var checks = standard.ChecksFor(kind);
         if (checks.Count == 0)
         {
             checks = standard.Descriptors

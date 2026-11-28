@@ -39,7 +39,7 @@ describe('wordResultsViewModel', () => {
     const vm = wordResultsViewModel(result());
     expect(vm.format).toBe('docx');
     expect(vm.summary.verdict).toEqual({ text: 'Wynik: niepoprawny. 1 błąd.', tone: 'bad' });
-    expect(vm.summary.facts.map((f) => f.label)).toEqual(['Standardy', 'Dokument']);
+    expect(vm.summary.facts.map((f) => f.label)).toEqual(['Standardy', 'Dokument', 'Rodzaj dokumentu']);
     expect(vm.summary.facts[1].value).toBe('tytuł: brak · autor: Jan · język: pl-PL · akapity: 3 · nagłówki: 1 · tabele: 0 · obrazy: 0');
     expect(vm.summary.counts).toEqual({ error: 1, warning: 0, 'needs-review': 0, info: 0 });
     expect(vm.actions.map((a) => a.id)).toEqual(['export-docx', 'export-comments', 'finish']);
@@ -109,5 +109,19 @@ describe('wordResultsViewModel', () => {
       '22 problemy',
       '25 problemów',
     ]);
+  });
+});
+
+describe('wordResultsViewModel – document kind', () => {
+  const kindFact = (r: ValidationResult) => wordResultsViewModel(r).summary.facts.find((f) => f.testId === 'document-kind-line')!;
+
+  it('states "szablon" when the API omits the kind (request without documentKind) or echoes "template"', () => {
+    expect(kindFact(result())).toEqual({ label: 'Rodzaj dokumentu', value: 'szablon', testId: 'document-kind-line' });
+    expect(kindFact(result({ documentKind: null })).value).toBe('szablon');
+    expect(kindFact(result({ documentKind: 'template' })).value).toBe('szablon');
+  });
+
+  it('states "dokument finalny" when the document was validated as final', () => {
+    expect(kindFact(result({ documentKind: 'final' })).value).toBe('dokument finalny');
   });
 });

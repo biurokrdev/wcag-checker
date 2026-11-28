@@ -10,6 +10,29 @@ public sealed class CheckDocumentRequest
 
     // Klucze standardów „id/wersja” (pole powtarzane); pusto = domyślne z konfiguracji API.
     public List<string>? Standards { get; set; }
+
+    // Rodzaj dokumentu: template (szablon, domyślnie) albo final (dokument finalny – pozostałości szablonu są błędami).
+    // Inna wartość = 400 „Nieznany rodzaj dokumentu.” (DocumentKindField.Parse).
+    public string? DocumentKind { get; set; }
+}
+
+// Wartość pola documentKind spoza listy: 400 „Nieznany rodzaj dokumentu.” (ProblemDetails, jak nieznany standard).
+public sealed class UnknownDocumentKindException(string value)
+    : Exception($"Nieznany rodzaj dokumentu „{value}”. Dozwolone wartości: template (szablon), final (dokument finalny).");
+
+// Pole formularza documentKind wspólne dla walidacji i naprawy.
+public static class DocumentKindField
+{
+    // null albo puste = pole pominięte (szablon, bez podawania rodzaju w odpowiedzi i raporcie).
+    public static WcagDocumentKind? Parse(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return null;
+        }
+
+        return WcagDocumentKinds.TryParse(value, out var kind) ? kind : throw new UnknownDocumentKindException(value.Trim());
+    }
 }
 
 // JSON do eksportu raportu: które wystąpienia człowiek oznaczył jako zweryfikowane i czy dołączyć wycinki podglądu.
@@ -30,6 +53,9 @@ public sealed class FixDocumentRequest
     public IFormFile? File { get; set; }
 
     public List<string>? Standards { get; set; }
+
+    // Jak w walidacji: naprawa sprawdza dokument przed i po, więc rodzaj dokumentu przechodzi do obu wyników.
+    public string? DocumentKind { get; set; }
 
     [MaxLength(500)]
     public string? Title { get; set; }
