@@ -1,9 +1,9 @@
 import { Finding } from './models';
-import { formatWeight, resultCriticality, resultCriticalityCounts, resultScore, scoreBreakdown } from './results-score';
+import { formatWeight, resultCriticality, resultCriticalityCounts, resultScore, scoreBreakdown, scoreCoverage } from './results-score';
 import { SCORE_DISCLAIMER } from './score-models';
 import { WORD_SCORE_LABELS, wordFinding } from '../features/results/word-results.adapter';
 import { XLSX_SCORE_LABELS, xlsxResultsViewModel } from '../features/results/xlsx-results.adapter';
-import { noDataScore, wordScore, xlsxScore } from '../testing/score';
+import { noDataScore, totals, wordScore, xlsxScore } from '../testing/score';
 import { finding, workbookResult } from '../testing/xlsx-results';
 
 const FORBIDDEN = /\bzgodn[yae]\b|\bspełnia\b|zaliczon|dostępny cyfrowo|w pełni dostępn|brak błędów|certyfikat/i;
@@ -67,6 +67,22 @@ describe('results-score (criticality and automatic score in the shared view mode
     expect(texts).not.toMatch(FORBIDDEN);
     expect(score.disclaimer.replaceAll('nie potwierdza zgodności', '')).not.toMatch(FORBIDDEN);
     expect(texts).not.toContain('%');
+  });
+
+  it('states the coverage in one plain sentence with Polish number agreement', () => {
+    const word = (counted: number, excluded: number) => scoreCoverage(totals({ counted, excluded }), WORD_SCORE_LABELS);
+    const excel = (counted: number, excluded: number) => scoreCoverage(totals({ counted, excluded }), XLSX_SCORE_LABELS);
+
+    expect(resultScore(wordScore(), WORD_SCORE_LABELS)!.coverage).toBe('Policzono 4 z 5 kontroli; 1 wymaga sprawdzenia przez człowieka.');
+    expect(word(47, 14)).toBe('Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.');
+    expect(word(47, 3)).toBe('Policzono 47 z 50 kontroli; 3 wymagają sprawdzenia przez człowieka.');
+    expect(word(61, 0)).toBe('Policzono 61 z 61 kontroli.');
+    expect(excel(2, 53)).toBe('Policzono 2 z 55 kryteriów; 53 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.');
+    expect(excel(30, 25)).toBe('Policzono 30 z 55 kryteriów; 25 wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.');
+    expect(excel(0, 1)).toBe('Policzono 0 z 1 kryterium; 1 wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.');
+    expect(excel(0, 12)).toBe('Policzono 0 z 12 kryteriów; 12 wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.');
+    // Excel: zdanie pokrycia nie sugeruje zgodności.
+    expect(excel(2, 53)).not.toMatch(FORBIDDEN);
   });
 
   it('keeps "brak danych" as null (never 100) and returns null when the API sent no score', () => {

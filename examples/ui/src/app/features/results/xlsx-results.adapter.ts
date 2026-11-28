@@ -59,6 +59,12 @@ export const XLSX_SCORE_LABELS: ResultScoreLabels = {
   basisHeader: 'Poziom',
   itemsGenitive: 'kryteriów',
   excludedReason: 'ocena ręczna, nie dotyczy albo zależy od programu',
+  itemGenitive: 'kryterium',
+  excludedClause: [
+    'wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu',
+    'wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu',
+    'wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu',
+  ],
 };
 
 const XLSX_ACTIONS: ResultAction[] = [

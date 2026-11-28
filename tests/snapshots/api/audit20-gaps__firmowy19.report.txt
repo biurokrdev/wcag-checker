@@ -5,19 +5,20 @@ Obrazy: 0
 
 Raport z automatycznej analizy dokumentu „audit20-gaps.docx”
 W skrócie
-Kontrole automatyczne wykryły 4 problemy w 4 miejscach (błędy: 0, ostrzeżenia: 4, informacje: 0).
+Kontrole automatyczne nie wykryły błędów; zgłosiły 4 ostrzeżenia w 4 miejscach.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 80 na 100.
+Policzono 2 z 2 kontroli.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | audit20-gaps.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | Standard pism firmowych 1.9 |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 4 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | – | 0 | 0 |
 | średni | ostrzeżenie | 4 | 4 |

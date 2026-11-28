@@ -8,17 +8,18 @@ W skrócie
 Kontrole automatyczne wykryły 4 problemy w 4 miejscach (błędy: 4, ostrzeżenia: 0, informacje: 0).
 Najpierw popraw problemy krytyczne (0) i wysokie (4).
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 44 na 100.
+Policzono 6 z 6 kontroli.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | przyklad_v1.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | Hierarchia treści |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 4 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | błąd | 4 | 4 |
 | średni | – | 0 | 0 |

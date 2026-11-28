@@ -46,7 +46,7 @@ describe('ScoreBlock', () => {
     expect(text(q('score-disclaimer'))).toBe(SCORE_DISCLAIMER);
     // Zastrzeżenie stoi w dokumencie tuż za wartością i paskiem, przed licznikami i tabelami.
     const order = Array.from(el.querySelectorAll('[data-testid]')).map((n) => n.getAttribute('data-testid'));
-    expect(order.indexOf('score-disclaimer')).toBe(order.indexOf('score-meter') + 1);
+    expect(order.slice(order.indexOf('score-meter'), order.indexOf('score-meter') + 3)).toEqual(['score-meter', 'score-coverage', 'score-disclaimer']);
     expect(order.indexOf('score-disclaimer')).toBeLessThan(order.indexOf('criticality-counts'));
     // Bez znaku procentu: to nie jest „zgodność w X%”.
     expect(text(q('score-block'))).not.toContain('%');
@@ -65,6 +65,21 @@ describe('ScoreBlock', () => {
     expect(meter.getAttribute('aria-labelledby')).toBe(heading.id);
     expect(q('score-block')!.getAttribute('aria-labelledby')).toBe(heading.id);
     expect(meter.querySelector<HTMLElement>('.fill')!.style.width).toBe('58%');
+    // Pokrycie jest opisem paska: czytnik ekranu odczyta je razem z wartością.
+    expect(meter.getAttribute('aria-describedby')).toBe(q('score-coverage')!.id);
+  });
+
+  it('always shows the coverage right under the value: how many items were counted and how many were left out', () => {
+    const wordBlock = render(word());
+    expect(wordBlock.text(wordBlock.q('score-coverage'))).toBe('Policzono 4 z 5 kontroli; 1 wymaga sprawdzenia przez człowieka.');
+    // Widoczne bez rozwijania „Jak to policzono”.
+    expect(wordBlock.q('score-coverage')!.closest('details')).toBeNull();
+    expect(wordBlock.q<HTMLDetailsElement>('score-how')!.open).toBe(false);
+
+    const excelBlock = render(excel());
+    expect(excelBlock.text(excelBlock.q('score-coverage'))).toBe(
+      'Policzono 3 z 5 kryteriów; 2 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.',
+    );
   });
 
   it('lists the criticality counts with text labels, from the most to the least critical', () => {
@@ -126,6 +141,7 @@ describe('ScoreBlock', () => {
     expect(text(q('score-value'))).toBe('brak danych');
     expect(q('score-meter')).toBeNull();
     expect(text(q('score-no-data'))).toContain('wskaźnika nie policzono');
+    expect(text(q('score-coverage'))).toBe('Policzono 0 z 2 kryteriów; 2 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.');
     expect(text(q('score-disclaimer'))).toBe(SCORE_DISCLAIMER);
     expect(q('criticality-counts')).toBeNull();
     expect(text(q('score-block'))).not.toContain('100 na 100');

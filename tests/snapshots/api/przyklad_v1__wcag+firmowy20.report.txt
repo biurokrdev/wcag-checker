@@ -5,20 +5,21 @@ Obrazy: 0
 
 Raport z automatycznej analizy dokumentu „przyklad_v1.docx”
 W skrócie
-Kontrole automatyczne wykryły 31 problemów w 80 miejscach (błędy: 21, ostrzeżenia: 8, informacje: 2).
+Kontrole automatyczne wykryły 29 problemów (błędy: 21, ostrzeżenia: 8) i przekazały 2 informacje – razem 31 zgłoszeń w 80 miejscach.
 Najpierw popraw problemy krytyczne (3) i wysokie (18). Człowiek musi jeszcze sprawdzić 19 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 58 na 100.
+Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | przyklad_v1.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | WCAG 2.1 AA (dokument Word); Standard pism firmowych 2.0 |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 80 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | błąd | 3 | 3 |
 | wysoki | błąd | 18 | 53 |
 | średni | ostrzeżenie | 8 | 22 |

@@ -5,20 +5,21 @@ Obrazy: 0
 
 Raport z automatycznej analizy dokumentu „direct-formatting.docx”
 W skrócie
-Kontrole automatyczne wykryły 1 problem w 1 miejscu (błędy: 0, ostrzeżenia: 1, informacje: 0).
+Kontrole automatyczne nie wykryły błędów; zgłosiły 1 ostrzeżenie w 1 miejscu.
 Człowiek musi jeszcze sprawdzić 6 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 98 na 100.
+Policzono 23 z 29 kontroli; 6 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | direct-formatting.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | Standard pism firmowych 2.0 |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 1 miejsca |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | – | 0 | 0 |
 | średni | ostrzeżenie | 1 | 1 |

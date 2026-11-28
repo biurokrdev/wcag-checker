@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.RegularExpressions;
 using D2.Wcag.Api.Contracts;
+using D2.Wcag.Api.Reports;
 using D2.Wcag.Api.Workbooks;
 using D2.Wcag.Docx;
 using D2.Wcag.Tests;
@@ -236,13 +237,16 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
         var score = result.Score!;
         AssertInOrder(text,
             "W skrócie",
-            $"Kontrole automatyczne wykryły {result.Issues.Count} problemów w {result.Findings.Count} miejscach",
+            "Kontrole automatyczne wykryły ",
+            $"razem {result.Issues.Count} zgłoszeń w {result.Findings.Count} miejscach.",
             "Najpierw popraw problemy krytyczne",
             "Człowiek musi jeszcze sprawdzić",
             $"{score.Label}: {score.ValueText}.",
+            $"Policzono {score.Totals.Counted} z {score.Totals.Counted + score.Totals.Excluded} kontroli; {score.Totals.Excluded} ",
+            " sprawdzenia przez człowieka.",
             score.Disclaimer,
             "Sprawdzany plik",
-            "Rodzaj dokumentu" + "szablon (domyślnie)",
+            "Rodzaj dokumentu" + "szablon" + "Sprawdzono według",
             "Sprawdzenie ręczne" + "Anna Nowak; sprawdzono ręcznie 0 z",
             "Zgłoszenia według krytyczności",
             "Co poprawić w pierwszej kolejności",
@@ -251,7 +255,7 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
             "Jak to policzono.");
 
         // Liczby na stronie 1 zgadzają się z licznikami API: problemy = zgłoszenia, miejsca = wystąpienia.
-        var counts = body.Elements<Table>().Single(t => t.InnerText.StartsWith("KrytycznośćWagaProblemyMiejsca", StringComparison.Ordinal));
+        var counts = body.Elements<Table>().Single(t => t.InnerText.StartsWith("KrytycznośćWagaZgłoszeniaMiejsca", StringComparison.Ordinal));
         var rows = counts.Elements<TableRow>().Skip(1).Select(r => r.Elements<TableCell>().Select(c => c.InnerText).ToList()).ToList();
         Assert.Equal(
             [result.Criticality.Critical, result.Criticality.High, result.Criticality.Medium, result.Criticality.Low, result.Issues.Count],
@@ -281,6 +285,38 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
         Assert.DoesNotContain("poprawny", text);
     }
 
+    // Informacja nie jest problemem; liczby „razem” zgadzają się z wierszem „Razem” tabeli „Zgłoszenia według krytyczności”.
+    [Theory]
+    [InlineData(3, 2, 0, 12, "Kontrole automatyczne wykryły 5 problemów w 12 miejscach (błędy: 3, ostrzeżenia: 2, informacje: 0).")]
+    [InlineData(1, 0, 0, 1, "Kontrole automatyczne wykryły 1 problem w 1 miejscu (błędy: 1, ostrzeżenia: 0, informacje: 0).")]
+    [InlineData(2, 1, 1, 9, "Kontrole automatyczne wykryły 3 problemy (błędy: 2, ostrzeżenia: 1) i przekazały 1 informację – razem 4 zgłoszenia w 9 miejscach.")]
+    [InlineData(0, 1, 1, 2, "Kontrole automatyczne nie wykryły błędów; zgłosiły 1 ostrzeżenie i 1 informację – razem 2 zgłoszenia w 2 miejscach.")]
+    [InlineData(0, 5, 2, 30, "Kontrole automatyczne nie wykryły błędów; zgłosiły 5 ostrzeżeń i 2 informacje – razem 7 zgłoszeń w 30 miejscach.")]
+    [InlineData(0, 2, 0, 3, "Kontrole automatyczne nie wykryły błędów; zgłosiły 2 ostrzeżenia w 3 miejscach.")]
+    [InlineData(0, 0, 1, 1, "Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały 1 informację.")]
+    [InlineData(0, 0, 0, 0, "Kontrole automatyczne nie zgłosiły żadnych pozycji.")]
+    public void WordReport_FirstSentence_NeverCallsAnInformationAProblem(int errors, int warnings, int infos, int places, string expected)
+    {
+        Assert.Equal(expected, ReportDocxWriter.VerdictLead(errors, warnings, infos, places));
+    }
+
+    [Theory]
+    [InlineData(false, 47, 14, "Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.")]
+    [InlineData(false, 47, 3, "Policzono 47 z 50 kontroli; 3 wymagają sprawdzenia przez człowieka.")]
+    [InlineData(false, 47, 1, "Policzono 47 z 48 kontroli; 1 wymaga sprawdzenia przez człowieka.")]
+    [InlineData(false, 61, 0, "Policzono 61 z 61 kontroli.")]
+    [InlineData(true, 2, 53, "Policzono 2 z 55 kryteriów; 53 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.")]
+    [InlineData(true, 30, 25, "Policzono 30 z 55 kryteriów; 25 wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.")]
+    [InlineData(true, 43, 12, "Policzono 43 z 55 kryteriów; 12 wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.")]
+    [InlineData(true, 0, 1, "Policzono 0 z 1 kryterium; 1 wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.")]
+    public void ScoreCoverage_IsOnePlainSentence_WithPolishNumberAgreement(bool excel, int counted, int excluded, string expected)
+    {
+        var sentence = ScoreLabels.Coverage(new ScoreTotalsDto(counted, counted, 0, 0, excluded, 0, 0), excel);
+
+        Assert.Equal(expected, sentence);
+        Assert.DoesNotMatch(@"(?i)\bzgodn|spełnia|zaliczon", sentence);
+    }
+
     [Fact]
     public async Task WorkbookReport_HasTheSharedOutline()
     {
@@ -306,6 +342,8 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
             result.Summary,
             "Wynik automatyczny nie potwierdza zgodności z WCAG.",
             $"{result.Score!.Label}: {result.Score.ValueText}.",
+            $"Policzono {result.Score.Totals.Counted} z {result.Score.Totals.Counted + result.Score.Totals.Excluded} kryteriów; {result.Score.Totals.Excluded} ",
+            " tego pliku albo ",
             result.Score.Disclaimer,
             "Sprawdzany plik",
             "Zgłoszenia według krytyczności",
@@ -319,7 +357,7 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
             .Aggregate(text[..text.IndexOf("Załącznik A.", StringComparison.Ordinal)], (t, c) => t.Replace(c.Hint!, " "));
         Assert.All(result.Findings.Select(f => f.Code).Distinct(), code => Assert.DoesNotContain(code, main));
 
-        var counts = body.Elements<Table>().Single(t => t.InnerText.StartsWith("KrytycznośćWagaProblemyMiejsca", StringComparison.Ordinal));
+        var counts = body.Elements<Table>().Single(t => t.InnerText.StartsWith("KrytycznośćWagaZgłoszeniaMiejsca", StringComparison.Ordinal));
         var rows = counts.Elements<TableRow>().Skip(1).Select(r => r.Elements<TableCell>().Select(c => c.InnerText).ToList()).ToList();
         Assert.Equal(
             [result.Criticality.Critical, result.Criticality.High, result.Criticality.Medium, result.Criticality.Low, result.Findings.Count],

@@ -8,17 +8,18 @@ W skrócie
 Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały 1 informację.
 Człowiek musi jeszcze sprawdzić 18 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Policzono 24 z 32 kontroli; 8 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | clean.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | WCAG 2.1 AA (dokument Word) |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 1 miejsca |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | – | 0 | 0 |
 | średni | – | 0 | 0 |

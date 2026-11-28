@@ -105,7 +105,7 @@ internal static partial class ReportSections
 
     // ---- strona 1
 
-    /// <summary>Liczba problemów (kart) i miejsc na każdym poziomie krytyczności.</summary>
+    /// <summary>Liczba zgłoszeń (kart) i miejsc na każdym poziomie krytyczności; informacja też jest zgłoszeniem, ale nie „problemem”.</summary>
     public static void CriticalityTable(ReportLayout layout, IReadOnlyList<ReportCard> cards, string fileNoun)
     {
         var rows = Levels.Select(level =>
@@ -123,8 +123,8 @@ internal static partial class ReportSections
         rows.Add(["Razem", ReportLayout.Dash, N(cards.Count), N(cards.Sum(c => c.Places.Count))]);
         layout.Table(
             "Zgłoszenia według krytyczności",
-            $"Liczba problemów i liczba miejsc w {fileNoun} na poziomach krytyczności: krytyczny, wysoki, średni i niski, z wierszem sumy.",
-            ["Krytyczność", "Waga", "Problemy", "Miejsca"], rows, [3, 5, 2, 2]);
+            $"Liczba zgłoszeń i liczba miejsc w {fileNoun} na poziomach krytyczności: krytyczny, wysoki, średni i niski, z wierszem sumy.",
+            ["Krytyczność", "Waga", "Zgłoszenia", "Miejsca"], rows, [3, 5, 2, 2]);
     }
 
     /// <summary>Do pięciu najważniejszych kart, każda jednym wierszem z numerem zgłoszenia i pierwszym miejscem.</summary>
@@ -302,8 +302,11 @@ internal static partial class ReportSections
 
     // ---- wskaźnik
 
-    /// <summary>Wartość wskaźnika i zastrzeżenie bezpośrednio pod nią – dosłownie z odpowiedzi API.</summary>
-    public static void ScoreBlock(ReportLayout layout, ScoreDto? score)
+    /// <summary>
+    /// Wartość wskaźnika, bezpośrednio pod nią pokrycie (ile pozycji policzono, ile pominięto) i zastrzeżenie –
+    /// wartość i zastrzeżenie dosłownie z odpowiedzi API, pokrycie z jej liczników.
+    /// </summary>
+    public static void ScoreBlock(ReportLayout layout, ScoreDto? score, bool excel)
     {
         if (score is null)
         {
@@ -311,6 +314,7 @@ internal static partial class ReportSections
         }
 
         layout.Lead($"{score.Label}: {score.ValueText}.");
+        layout.Text(ScoreLabels.Coverage(score.Totals, excel));
         layout.Text(score.Disclaimer);
     }
 

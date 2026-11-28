@@ -8,6 +8,7 @@ W skrócie
 Kontrole automatyczne wykryły 4 problemy w 13 miejscach (błędy: 4, ostrzeżenia: 0, informacje: 0).
 Najpierw popraw problemy krytyczne (3) i wysokie (1). Człowiek musi jeszcze sprawdzić 6 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 80 na 100.
+Policzono 25 z 31 kontroli; 6 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
@@ -18,7 +19,7 @@ Tabela 1. Sprawdzany plik
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 13 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | błąd | 3 | 11 |
 | wysoki | błąd | 1 | 2 |
 | średni | – | 0 | 0 |

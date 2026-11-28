@@ -37,12 +37,20 @@ Kontrakty API, nazwy plików (`<nazwa>_raport.docx|pdf`) i parametry eksportu (`
 
 ## 3. Strona 1
 
-- **Zdanie wyniku (Word)** – jedno z trzech: „Kontrole automatyczne wykryły N problemów w M miejscach (błędy: …, ostrzeżenia: …, informacje: …).”, „Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały N informacji.”, „Kontrole automatyczne nie zgłosiły żadnych pozycji.” Pod nim: ile jest problemów krytycznych i wysokich oraz ile pozycji musi sprawdzić człowiek.
+- **Zdanie wyniku (Word)** (`ReportDocxWriter.VerdictLead`) – z liczby zgłoszeń według wagi. „Problemami” są tylko błędy i ostrzeżenia; informacja jest zgłoszeniem, ale nie problemem. Liczby „razem” są takie jak w wierszu „Razem” tabeli „Zgłoszenia według krytyczności”. Warianty:
+  - są błędy, bez informacji: „Kontrole automatyczne wykryły 5 problemów w 12 miejscach (błędy: 3, ostrzeżenia: 2, informacje: 0).”;
+  - są błędy i informacje: „Kontrole automatyczne wykryły 3 problemy (błędy: 2, ostrzeżenia: 1) i przekazały 1 informację – razem 4 zgłoszenia w 9 miejscach.”;
+  - tylko ostrzeżenia: „Kontrole automatyczne nie wykryły błędów; zgłosiły 2 ostrzeżenia w 3 miejscach.”;
+  - ostrzeżenia i informacje: „Kontrole automatyczne nie wykryły błędów; zgłosiły 1 ostrzeżenie i 1 informację – razem 2 zgłoszenia w 2 miejscach.”;
+  - tylko informacje: „Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały 1 informację.”;
+  - nic: „Kontrole automatyczne nie zgłosiły żadnych pozycji.”
+
+  Pod nim: ile jest problemów krytycznych i wysokich oraz ile pozycji musi sprawdzić człowiek.
 - **Zdanie wyniku (Excel)** – zdanie `summary` z biblioteki, dosłownie, a pod nim zastrzeżenie „Wynik automatyczny nie potwierdza zgodności z WCAG.”
 - **Problem i miejsce** – „problem” to jedno zgłoszenie reguły (jedna karta), „miejsce” to jedno wystąpienie. Obie liczby są zawsze nazwane.
-- **Wskaźnik** – „{etykieta}: {wartość}.” i bezpośrednio pod nim zastrzeżenie z odpowiedzi API. Rozbicie i sposób liczenia są w załączniku B.
-- **Sprawdzany plik** – plik, rodzaj dokumentu (Word; bez wyboru w żądaniu: „szablon (domyślnie)”), standardy albo profil, data analizy, stan sprawdzenia ręcznego (z nazwiskiem osoby sprawdzającej, gdy podano).
-- **Zgłoszenia według krytyczności** – dla każdego poziomu: wagi, liczba problemów, liczba miejsc; wiersz „Razem”.
+- **Wskaźnik** – „{etykieta}: {wartość}.”, bezpośrednio pod nim **zdanie pokrycia** z liczników odpowiedzi API (`ScoreLabels.Coverage`), a pod nim zastrzeżenie z odpowiedzi API. Pokrycie mówi, z ilu pozycji policzono wartość: „Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.” (Word), „Policzono 2 z 55 kryteriów; 53 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.” (Excel; bez słów sugerujących zgodność). Gdy nic nie pominięto: „Policzono 61 z 61 kontroli.” Rozbicie i sposób liczenia są w załączniku B.
+- **Sprawdzany plik** – plik, rodzaj dokumentu (Word: „szablon” albo „dokument finalny”; żądanie bez pola `documentKind` to szablon, bez dopisku), standardy albo profil, data analizy, stan sprawdzenia ręcznego (z nazwiskiem osoby sprawdzającej, gdy podano).
+- **Zgłoszenia według krytyczności** – dla każdego poziomu: wagi, liczba zgłoszeń (kolumna „Zgłoszenia” – także informacje, dlatego nie „Problemy”), liczba miejsc; wiersz „Razem”.
 - **Co poprawić w pierwszej kolejności** – lista numerowana: tytuł zgłoszenia, pierwsze miejsce (i liczba pozostałych), numer zgłoszenia i poziom. Bez zgłoszeń: odesłanie do rozdziału „Do sprawdzenia przez człowieka”.
 
 ## 4. Karta zgłoszenia

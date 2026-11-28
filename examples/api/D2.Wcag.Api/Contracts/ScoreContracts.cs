@@ -99,6 +99,34 @@ public static class ScoreLabels
         _ => "poza wskaźnikiem",
     };
 
+    /// <summary>
+    /// Pokrycie wskaźnika jednym zdaniem – stoi bezpośrednio przy wartości (raport do pobrania; ekran buduje to samo zdanie
+    /// z „totals”): „Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.” (Word),
+    /// „Policzono 2 z 55 kryteriów; 53 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.” (Excel).
+    /// </summary>
+    public static string Coverage(ScoreTotalsDto t, bool excel)
+    {
+        var all = t.Counted + t.Excluded;
+        var items = excel ? (all == 1 ? "kryterium" : "kryteriów") : "kontroli";
+        var counted = $"Policzono {t.Counted} z {all} {items}";
+        if (t.Excluded == 0)
+        {
+            return counted + ".";
+        }
+
+        var mod10 = t.Excluded % 10;
+        var mod100 = t.Excluded % 100;
+        var plural = t.Excluded != 1 && mod10 is >= 2 and <= 4 && mod100 is < 12 or > 14;
+        var rest = (excel, plural) switch
+        {
+            (false, false) => "wymaga sprawdzenia przez człowieka",
+            (false, true) => "wymagają sprawdzenia przez człowieka",
+            (true, false) => "wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu",
+            (true, true) => "wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu",
+        };
+        return $"{counted}; {t.Excluded} {rest}.";
+    }
+
     /// <summary>„Policzono kontroli: 24 (bez wykrytych problemów: 18, z ostrzeżeniem: 2, z błędem: 4); pominięto: 7 (weryfikacja ręczna). Suma wag: 55,5 z 71.”</summary>
     public static string Breakdown(ScoreTotalsDto t, bool excel)
     {

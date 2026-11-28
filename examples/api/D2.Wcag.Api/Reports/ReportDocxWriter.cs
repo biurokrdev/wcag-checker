@@ -54,7 +54,7 @@ public static class ReportDocxWriter
                 layout.Text("Wynik kontroli automatycznych nie potwierdza zgodności ze standardami; część wymagań ocenia tylko człowiek.");
             }
 
-            ScoreBlock(layout, r.Score);
+            ScoreBlock(layout, r.Score, excel: false);
             FileTable(layout, report, options);
             CriticalityTable(layout, cards, "dokumencie");
             Priorities(layout, cards);
@@ -79,6 +79,37 @@ public static class ReportDocxWriter
 
     // ---- strona 1
 
+    /// <summary>
+    /// Pierwsze zdanie raportu z liczb zgłoszeń (kart) według wagi i liczby miejsc. Informacja nie jest problemem:
+    /// „problemy” to tylko błędy i ostrzeżenia, a liczba zgłoszeń i miejsc „razem” jest taka jak w wierszu „Razem”
+    /// tabeli „Zgłoszenia według krytyczności”.
+    /// </summary>
+    public static string VerdictLead(int errors, int warnings, int infos, int places)
+    {
+        var inPlaces = $"w {Count(places, "miejscu", "miejscach", "miejscach")}";
+        var total = $"razem {Count(errors + warnings + infos, "zgłoszenie", "zgłoszenia", "zgłoszeń")} {inPlaces}";
+        var infoCount = Count(infos, "informację", "informacje", "informacji");
+        if (errors > 0)
+        {
+            var problems = Count(errors + warnings, "problem", "problemy", "problemów");
+            return infos == 0
+                ? $"Kontrole automatyczne wykryły {problems} {inPlaces} (błędy: {N(errors)}, ostrzeżenia: {N(warnings)}, informacje: 0)."
+                : $"Kontrole automatyczne wykryły {problems} (błędy: {N(errors)}, ostrzeżenia: {N(warnings)}) i przekazały {infoCount} – {total}.";
+        }
+
+        if (warnings > 0)
+        {
+            var warningCount = Count(warnings, "ostrzeżenie", "ostrzeżenia", "ostrzeżeń");
+            return infos == 0
+                ? $"Kontrole automatyczne nie wykryły błędów; zgłosiły {warningCount} {inPlaces}."
+                : $"Kontrole automatyczne nie wykryły błędów; zgłosiły {warningCount} i {infoCount} – {total}.";
+        }
+
+        return infos > 0
+            ? $"Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały {infoCount}."
+            : "Kontrole automatyczne nie zgłosiły żadnych pozycji.";
+    }
+
     // Zdania wyniku z liczb; nigdy „poprawny”, „zgodny” ani „spełnia”. Pierwsze zdanie jest wyróżnione.
     private static IEnumerable<(string Sentence, bool Lead)> Verdict(IReadOnlyList<ReportCard> cards, int manual)
     {
@@ -86,19 +117,7 @@ public static class ReportDocxWriter
         var errors = cards.Count(c => c.SeverityRank == 2);
         var warnings = cards.Count(c => c.SeverityRank == 1);
         var infos = cards.Count - errors - warnings;
-        if (errors + warnings > 0)
-        {
-            yield return ($"Kontrole automatyczne wykryły {Count(cards.Count, "problem", "problemy", "problemów")} w {Count(places, "miejscu", "miejscach", "miejscach")} "
-                + $"(błędy: {N(errors)}, ostrzeżenia: {N(warnings)}, informacje: {N(infos)}).", true);
-        }
-        else if (infos > 0)
-        {
-            yield return ($"Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały {Count(infos, "informację", "informacje", "informacji")}.", true);
-        }
-        else
-        {
-            yield return ("Kontrole automatyczne nie zgłosiły żadnych pozycji.", true);
-        }
+        yield return (VerdictLead(errors, warnings, infos, places), true);
 
         var critical = cards.Count(c => c.Criticality == IssueCriticality.Critical);
         var high = cards.Count(c => c.Criticality == IssueCriticality.High);
@@ -122,9 +141,9 @@ public static class ReportDocxWriter
     private static void FileTable(ReportLayout layout, StoredReport report, ReportExportOptions options)
     {
         var r = report.Response;
-        var kind = WcagDocumentKinds.TryParse(r.DocumentKind, out var declared)
-            ? WcagDocumentKinds.Label(declared)
-            : WcagDocumentKinds.Label(WcagDocumentKind.Template) + " (domyślnie)";
+        // Brak pola w odpowiedzi = szablon. Ekran wysyła documentKind tylko dla dokumentu finalnego, a zawsze pokazuje
+        // zaznaczoną opcję, więc raport nie rozróżnia szablonu wybranego od domyślnego.
+        var kind = WcagDocumentKinds.Label(WcagDocumentKinds.TryParse(r.DocumentKind, out var declared) ? declared : WcagDocumentKind.Template);
         var verified = r.Findings.Count(f => options.Verified.Contains(f.Index));
         var manualState = $"sprawdzono ręcznie {N(verified)} z {Count(r.Findings.Count, "miejsca", "miejsc", "miejsc")}";
         layout.Table(

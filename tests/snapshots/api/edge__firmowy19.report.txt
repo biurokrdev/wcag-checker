@@ -8,17 +8,18 @@ W skrócie
 Kontrole automatyczne wykryły 2 problemy w 2 miejscach (błędy: 1, ostrzeżenia: 1, informacje: 0).
 Najpierw popraw problemy krytyczne (0) i wysokie (1).
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 40 na 100.
+Policzono 2 z 2 kontroli.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | edge.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | Standard pism firmowych 1.9 |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 2 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | błąd | 1 | 1 |
 | średni | ostrzeżenie | 1 | 1 |

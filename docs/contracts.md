@@ -510,9 +510,14 @@ Pełny opis reguł, tabela wyjątków, wzór i przykłady: [`docs/criticality.md
 
 ### Eksport
 
-- Raport DOCX/PDF: sekcja „Wskaźnik automatyczny” (wartość, zastrzeżenie, liczniki krytyczności, tabela standardów,
-  „Jak to policzono”) przed „Podsumowaniem kontroli”; kolumna „Krytyczność” w tabeli wystąpień; dopisek „(poziom …)”
-  przy szczegółach kontroli. Raport nadal przechodzi własną walidację WCAG (`ExportApiTests`).
+- Raport DOCX/PDF ma układ opisany w `docs/raport-uklad.md` (wspólny dla Word i Excel; wcześniejszy układ z sekcją
+  „Wskaźnik automatyczny” przed „Podsumowaniem kontroli” i kolumną „Krytyczność” w tabeli wystąpień już nie obowiązuje).
+  Na stronie 1, w rozdziale „W skrócie”, stoją kolejno: wartość wskaźnika („{etykieta}: {wartość}.”), **zdanie pokrycia**
+  (`ScoreLabels.Coverage`: „Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.”, w Excelu „Policzono 2 z 55
+  kryteriów; 53 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.”) i zastrzeżenie; dalej tabela
+  „Zgłoszenia według krytyczności” (kolumny: Krytyczność, Waga, Zgłoszenia, Miejsca). Krytyczność jest cechą karty
+  zgłoszenia, a rozbicie wskaźnika („Jak to policzono”, tabela standardów albo kryteriów) jest w załączniku B.
+  Raport nadal przechodzi własną walidację (`ReportLayoutTests`, `ExportApiTests`).
 - Komentarze w dokumencie: wiersz tytułu kończy się „  ·  poziom krytyczności: …”.
 
 ### UI
@@ -521,15 +526,31 @@ Pełny opis reguł, tabela wyjątków, wzór i przykłady: [`docs/criticality.md
   `ResultFinding.criticality`, `ResultsSummary.criticalityCounts` i `.score` – wypełniają oba adaptery; `null`, gdy API
   pól nie podało (raport wygląda wtedy jak wcześniej).
 - `features/score/`: `app-score-block` (blok u góry zakładki „Podsumowanie”: liczba, pasek `role="meter"` z
-  `aria-valuetext`, zastrzeżenie, liczniki, wiersze standardów, `<details>` „Jak to policzono”) i `app-criticality-badge`
+  `aria-valuetext`, zdanie pokrycia, zastrzeżenie, liczniki, wiersze standardów, `<details>` „Jak to policzono”) i `app-criticality-badge`
   (odznaka z tekstem; lista wyników, szczegóły, podsumowanie). Kolory w `score.colors.ts`, kontrast w `score.colors.spec.ts`.
+- **Pokrycie wskaźnika** (`ResultScore.coverage`, `scoreCoverage` w `core/results-score.ts`, `data-testid="score-coverage"`):
+  zawsze widoczne zdanie bezpośrednio pod wartością i paskiem, przed zastrzeżeniem – bez rozwijania „Jak to policzono”.
+  Powstaje z `score.totals`: „Policzono {counted} z {counted + excluded} kontroli; {excluded} wymaga sprawdzenia przez
+  człowieka.” (Word – pominięte są kontrole ręczne) albo „Policzono {counted} z {counted + excluded} kryteriów; {excluded}
+  wymaga oceny ręcznej, nie dotyczy tego pliku albo zależy od programu.” (Excel – pominięte są kryteria o takich statusach);
+  orzeczenie odmienia się z liczbą („1 wymaga”, „3 wymagają”, „14 wymaga”), a bez pozycji pominiętych zdanie kończy się
+  po liczbie („Policzono 61 z 61 kontroli.”). Zdanie jest też opisem paska (`aria-describedby`), więc czytnik ekranu
+  odczyta je razem z wartością; `aria-valuetext` zostaje „{wartość} na 100”. To samo zdanie buduje API w raporcie
+  (`ScoreLabels.Coverage`) – oba miejsca mają testy na te same przykłady.
 
 ### Snapshoty
 
-`tests/snapshots/lib`, `xlsx` i `api` zmieniły się wyłącznie o nowe pola (`criticality`, `criticalityLabel`,
-`criticalityCounts`, `score`), dopisek w komentarzach i nową sekcję/kolumnę raportu; żadne zgłoszenie nie doszło, nie
-znikło i nie zmieniło miejsca. Sprawdza to `eng/snapshot-additive-check.py <repo> <ref-bazowy>` (porównanie z wersją
-bazową po usunięciu nowych pól).
+Snapshoty wyników (`tests/snapshots/lib/*.json`, `xlsx/*.json`, `api/*.validate.json`) i komentarzy
+(`lib/*.comments.txt`) zmieniły się wyłącznie o nowe pola (`criticality`, `criticalityLabel`, `criticalityCounts`,
+`score`) i dopisek w komentarzach; żadne zgłoszenie nie doszło, nie znikło i nie zmieniło miejsca. Sprawdza to
+`eng/snapshot-additive-check.py <repo> <ref-bazowy>` (np. `python eng/snapshot-additive-check.py . 892385e`): porównuje
+każdy taki plik z wersją bazową po usunięciu nowych pól i kończy się kodem 0, gdy wszystkie są identyczne (1, gdy
+którykolwiek się różni albo został usunięty). Skrypt osobno, bez wpływu na kod wyjścia, wypisuje:
+
+- **raporty** `api/*.report.txt` – „układ raportu zmieniony celowo”: tekst raportu do pobrania ma nowy układ
+  (`docs/raport-uklad.md`), więc porównanie „po usunięciu nowych pól” go nie dotyczy; treści raportu pilnują
+  `ReportLayoutTests` (kompletność zgłoszeń i miejsc, kolejność rozdziałów, sformułowania) i same snapshoty;
+- **pliki nowe** – nieobecne w wersji bazowej (`lib/final/*`, `api/final/*`, `api/renderer/*`), więc nie ma ich z czym porównać.
 
 ## 13. Rodzaj dokumentu: szablon albo dokument finalny
 
@@ -588,12 +609,12 @@ Zasady wykrywania (wszystkie historie: treść, nagłówki i stopki, przypisy; t
 - `POST api/wcag-documents/validate`, `fix`, `fix/file`: opcjonalne pole formularza `documentKind` = `template` | `final` (bez rozróżniania wielkości liter). Brak pola albo pusta wartość = szablon. Inna wartość → `400` ProblemDetails, tytuł „Nieznany rodzaj dokumentu.”, szczegóły z listą dozwolonych wartości.
 - Odpowiedź (`ValidationResponse`, także `before`/`after` naprawy): `documentKind` = `"template"` albo `"final"`. Pole jest **pomijane, gdy żądanie go nie podało** (jak pozostałe pola dodane po pierwszym kontrakcie) – odpowiedź na dotychczasowe żądanie się nie zmienia. Rodzaj inny niż szablon jest podawany zawsze (np. `Final` ustawiony w konfiguracji).
 - `summaryTable` powstaje z `ChecksFor(rodzaj)`; zestaw `dokument-finalny/1.0` ma w niej własną sekcję „Dokument finalny”.
-- Raport w pamięci (`StoredReport.Response`) niesie rodzaj. Eksport raportu (DOCX/PDF) ma w tabeli „Sprawdzany plik” na stronie 1 wiersz „Rodzaj dokumentu”: „szablon”, „dokument finalny” albo – gdy odpowiedź nie ma `documentKind` – „szablon (domyślnie)” (układ raportu: `docs/raport-uklad.md`). Kopia z komentarzami zaczyna pierwszy komentarz wierszem „Rodzaj dokumentu: …” tylko wtedy, gdy odpowiedź ma `documentKind`.
+- Raport w pamięci (`StoredReport.Response`) niesie rodzaj. Eksport raportu (DOCX/PDF) ma w tabeli „Sprawdzany plik” na stronie 1 wiersz „Rodzaj dokumentu”: „szablon” albo „dokument finalny”; odpowiedź bez `documentKind` to szablon – bez dopisku „(domyślnie)”, bo ekran wysyła pole tylko dla dokumentu finalnego, a zawsze pokazuje zaznaczoną opcję (układ raportu: `docs/raport-uklad.md`). Kopia z komentarzami zaczyna pierwszy komentarz wierszem „Rodzaj dokumentu: …” tylko wtedy, gdy odpowiedź ma `documentKind`.
 
 ### UI
 
 - Formularz Word: sekcja „Rodzaj dokumentu” (między „Standardy” a „Plik szablonu”) – `fieldset` z legendą, dwa pola wyboru: „Szablon (może zawierać warianty i zmienne)” (domyślnie) i „Dokument finalny (z danymi)”, pod nimi zdanie wyjaśnienia powiązane przez `aria-describedby`. Excel sekcji nie ma.
-- Pole `documentKind` idzie w żądaniu **tylko dla dokumentu finalnego**: żądanie szablonu ma te same pola co wcześniej (bramka regresji `document-check.word-gate.spec.ts`, wzorzec bez zmian). Skutek: raport eksportowany z ekranu dla szablonu podaje rodzaj jako „szablon (domyślnie)”.
+- Pole `documentKind` idzie w żądaniu **tylko dla dokumentu finalnego**: żądanie szablonu ma te same pola co wcześniej (bramka regresji `document-check.word-gate.spec.ts`, wzorzec bez zmian). Raport eksportowany z ekranu dla szablonu podaje rodzaj jako „szablon” – tak samo jak dla żądania z `documentKind=template`.
 - Wybór zostaje po zmianie typu pliku i po „Zakończ”. Nagłówek raportu na ekranie podaje „Rodzaj dokumentu: szablon / dokument finalny” (`ResultsSummary.facts`, `data-testid="document-kind-line"`).
 
 ### Testy

@@ -171,8 +171,9 @@ public class ScoreApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains("Suma wag: 36 z 133.", text);
         Assert.Contains("Zgłoszenia według krytyczności: krytyczny: 5, wysoki: 42, średni: 31, niski: 5.", text);
         Assert.Contains("Krytyczność", text);
-        // Zastrzeżenie stoi bezpośrednio po wartości wskaźnika, na stronie 1; rozbicie – w załączniku B.
-        Assert.Contains("27 na 100." + Disclaimer, text);
+        // Pokrycie i zastrzeżenie stoją bezpośrednio po wartości wskaźnika, na stronie 1; rozbicie – w załączniku B.
+        Assert.Contains("27 na 100." + ScoreLabels.Coverage(result.Score!.Totals, excel: false) + Disclaimer, text);
+        Assert.Matches(@"27 na 100\.Policzono \d+ z \d+ kontroli; \d+ wymagaj?ą? sprawdzenia przez człowieka\.", text);
         Assert.True(text.IndexOf(Disclaimer, StringComparison.Ordinal) < text.IndexOf("Co poprawić w pierwszej kolejności", StringComparison.Ordinal));
         Assert.True(text.IndexOf("Jak to policzono.", StringComparison.Ordinal) > text.IndexOf("Załącznik B.", StringComparison.Ordinal));
         Assert.DoesNotContain("zgodność z WCAG: ", text, StringComparison.OrdinalIgnoreCase);
@@ -250,8 +251,8 @@ public class ScoreApiTests : IClassFixture<DefaultApiTestHost>
 
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var text = DocxText(await response.Content.ReadAsByteArrayAsync());
-        Assert.Contains($"Wskaźnik automatyczny: {result.Score.Value} na 100.", text);
-        Assert.Contains(Disclaimer, text);
+        Assert.Contains($"Wskaźnik automatyczny: {result.Score.Value} na 100." + ScoreLabels.Coverage(result.Score.Totals, excel: true) + Disclaimer, text);
+        Assert.Matches(@"na 100\.Policzono \d+ z \d+ kryteriów; \d+ wymagaj?ą? oceny ręcznej, nie dotycz", text);
         Assert.Contains("Kryteria policzone we wskaźniku automatycznym", text);
         Assert.Contains("Jak to policzono.", text);
         Assert.Contains("Zgłoszenia według krytyczności", text);

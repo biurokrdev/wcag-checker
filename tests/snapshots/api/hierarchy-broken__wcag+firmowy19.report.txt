@@ -5,20 +5,21 @@ Obrazy: 0
 
 Raport z automatycznej analizy dokumentu „hierarchy-broken.docx”
 W skrócie
-Kontrole automatyczne wykryły 11 problemów w 13 miejscach (błędy: 3, ostrzeżenia: 6, informacje: 2).
+Kontrole automatyczne wykryły 9 problemów (błędy: 3, ostrzeżenia: 6) i przekazały 2 informacje – razem 11 zgłoszeń w 13 miejscach.
 Najpierw popraw problemy krytyczne (0) i wysokie (3). Człowiek musi jeszcze sprawdzić 16 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 86 na 100.
+Policzono 26 z 34 kontroli; 8 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | hierarchy-broken.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | WCAG 2.1 AA (dokument Word); Standard pism firmowych 1.9 |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 13 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | błąd | 3 | 5 |
 | średni | ostrzeżenie | 6 | 6 |

@@ -44,6 +44,8 @@ export const WORD_SCORE_LABELS: ResultScoreLabels = {
   basisHeader: 'Krytyczność',
   itemsGenitive: 'kontroli',
   excludedReason: 'weryfikacja ręczna',
+  itemGenitive: 'kontroli',
+  excludedClause: ['wymaga sprawdzenia przez człowieka', 'wymagają sprawdzenia przez człowieka', 'wymaga sprawdzenia przez człowieka'],
 };
 
 const WORD_ACTIONS: ResultAction[] = [

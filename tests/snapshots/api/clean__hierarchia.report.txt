@@ -7,17 +7,18 @@ Raport z automatycznej analizy dokumentu „clean.docx”
 W skrócie
 Kontrole automatyczne nie zgłosiły żadnych pozycji.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Policzono 6 z 6 kontroli.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | clean.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | Hierarchia treści |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 0 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | – | 0 | 0 |
 | średni | – | 0 | 0 |

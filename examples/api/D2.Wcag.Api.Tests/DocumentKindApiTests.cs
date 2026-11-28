@@ -194,8 +194,10 @@ public class DocumentKindApiTests : IClassFixture<DefaultApiTestHost>
         var (template, _) = await Validate("clean", "template", "firmowy/2.0");
         var (final, _) = await Validate("clean", "final", "firmowy/2.0");
 
-        // Raport zawsze podaje rodzaj dokumentu; gdy żądanie go nie wskazało – z dopiskiem, że to wartość domyślna.
-        Assert.Contains("Rodzaj dokumentu | szablon (domyślnie)", await ExportedTableRows(omitted.ReportId));
+        // Raport zawsze podaje rodzaj dokumentu; żądanie bez pola to szablon – bez dopisku „(domyślnie)”, bo ekran
+        // wysyła pole tylko dla dokumentu finalnego, a zawsze pokazuje zaznaczoną opcję.
+        Assert.Contains("Rodzaj dokumentu | szablon", await ExportedTableRows(omitted.ReportId));
+        Assert.DoesNotContain(await ExportedTableRows(omitted.ReportId), row => row.Contains("domyślnie", StringComparison.Ordinal));
         Assert.Contains("Rodzaj dokumentu | szablon", await ExportedTableRows(template.ReportId));
         var rows = await ExportedTableRows(final.ReportId);
         Assert.Contains("Rodzaj dokumentu | dokument finalny", rows);

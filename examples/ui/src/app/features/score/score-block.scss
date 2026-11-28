@@ -67,6 +67,12 @@
   }
 }
 
+// Pokrycie wskaźnika: zwykłe zdanie tuż pod wartością, zawsze widoczne.
+.score-coverage {
+  margin: 0.5rem 0 0;
+  color: var(--sc-text);
+}
+
 .score-disclaimer {
   margin: 0.75rem 0 0;
   padding: 0.5rem 0.75rem;

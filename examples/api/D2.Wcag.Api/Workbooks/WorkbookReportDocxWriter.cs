@@ -64,7 +64,7 @@ public static class WorkbookReportDocxWriter
                 layout.Text("Skoroszyt zawiera makra. Makra nie są uruchamiane ani oceniane przez audyt.");
             }
 
-            ScoreBlock(layout, r.Score);
+            ScoreBlock(layout, r.Score, excel: true);
             layout.Table(
                 "Sprawdzany plik",
                 "Dane sprawdzanego skoroszytu: nazwa pliku, profil kryteriów, data analizy i stan checklisty oceny ręcznej.",

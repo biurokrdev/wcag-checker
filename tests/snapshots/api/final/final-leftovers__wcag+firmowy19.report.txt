@@ -5,9 +5,10 @@ Obrazy: 0
 
 Raport z automatycznej analizy dokumentu „final-leftovers.docx”
 W skrócie
-Kontrole automatyczne wykryły 6 problemów w 14 miejscach (błędy: 4, ostrzeżenia: 1, informacje: 1).
+Kontrole automatyczne wykryły 5 problemów (błędy: 4, ostrzeżenia: 1) i przekazały 1 informację – razem 6 zgłoszeń w 14 miejscach.
 Najpierw popraw problemy krytyczne (3) i wysokie (1). Człowiek musi jeszcze sprawdzić 18 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 82 na 100.
+Policzono 29 z 37 kontroli; 8 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
@@ -18,7 +19,7 @@ Tabela 1. Sprawdzany plik
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 14 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | błąd | 3 | 11 |
 | wysoki | błąd | 1 | 1 |
 | średni | ostrzeżenie | 1 | 1 |

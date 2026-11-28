@@ -5,20 +5,21 @@ Obrazy: 0
 
 Raport z automatycznej analizy dokumentu „edge.docx”
 W skrócie
-Kontrole automatyczne wykryły 9 problemów w 11 miejscach (błędy: 3, ostrzeżenia: 5, informacje: 1).
+Kontrole automatyczne wykryły 8 problemów (błędy: 3, ostrzeżenia: 5) i przekazały 1 informację – razem 9 zgłoszeń w 11 miejscach.
 Najpierw popraw problemy krytyczne (1) i wysokie (2). Człowiek musi jeszcze sprawdzić 22 pozycje – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 89 na 100.
+Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | edge.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | WCAG 2.1 AA (dokument Word); Standard pism firmowych 2.0 |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 11 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | błąd | 1 | 1 |
 | wysoki | błąd | 2 | 2 |
 | średni | ostrzeżenie | 5 | 7 |

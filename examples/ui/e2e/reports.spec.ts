@@ -69,6 +69,19 @@ for (const c of cases) {
     await expect(meter).toHaveAttribute('aria-valuenow', String(score.value));
     await expect(meter).toHaveAttribute('aria-valuetext', `${score.value} na 100`);
     await expect(page.getByTestId('score-disclaimer')).toHaveText(SCORE_DISCLAIMER);
+    // Pokrycie wskaźnika: zawsze widoczne zdanie pod wartością (bez rozwijania „Jak to policzono”), liczby z odpowiedzi API.
+    const coverage = page.getByTestId('score-coverage');
+    await expect(coverage).toBeVisible();
+    const all = score.totals.counted + score.totals.excluded;
+    await expect(coverage).toContainText(`Policzono ${score.totals.counted} z ${all} ${isWord ? 'kontroli' : 'kryteriów'}`);
+    if (score.totals.excluded > 0) {
+      await expect(coverage).toHaveText(
+        isWord
+          ? new RegExp(`; ${score.totals.excluded} wymagaj?ą? sprawdzenia przez człowieka\\.$`)
+          : new RegExp(`; ${score.totals.excluded} wymagaj?ą? oceny ręcznej, nie dotycz(y|ą) tego pliku albo zależ(y|ą) od programu\\.$`),
+      );
+    }
+    await expect(meter).toHaveAttribute('aria-describedby', (await coverage.getAttribute('id'))!);
     await expect(block).not.toContainText('%');
     const levels = ['critical', 'high', 'medium', 'low'] as const;
     for (const level of levels) {

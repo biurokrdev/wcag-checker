@@ -13,6 +13,7 @@
           [attr.aria-valuenow]="s.value"
           [attr.aria-valuetext]="s.valueText"
           [attr.aria-labelledby]="headingId"
+          [attr.aria-describedby]="headingId + '-coverage'"
           data-testid="score-meter"
         >
           <div class="fill" [style.width.%]="s.value"></div>
@@ -25,6 +26,7 @@
       }
     </div>
 
+    <p class="score-coverage" [id]="headingId + '-coverage'" data-testid="score-coverage">{{ s.coverage }}</p>
     <p class="score-disclaimer" data-testid="score-disclaimer">{{ s.disclaimer }}</p>
 
     @if (counts(); as c) {

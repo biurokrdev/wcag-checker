@@ -69,6 +69,8 @@ export interface ResultScore {
   basisHeader: string;
   // „Policzono kontroli: 47 (…); pominięto: 14 (weryfikacja ręczna). Suma wag: 36 z 133.”
   breakdown: string;
+  // Pokrycie wskaźnika, zawsze widoczne pod wartością: „Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.”
+  coverage: string;
 }
 
 export interface ResultScoreLabels {
@@ -79,6 +81,11 @@ export interface ResultScoreLabels {
   itemsGenitive: string;
   // Powód wyłączenia pozycji: „weryfikacja ręczna” / „ocena ręczna, nie dotyczy albo zależy od programu”.
   excludedReason: string;
+  // Dopełniacz liczby pojedynczej („z 1 kontroli” / „z 1 kryterium”).
+  itemGenitive: string;
+  // Orzeczenie o pozycjach pominiętych w zdaniu pokrycia, w odmianie dla 1, 2–4 i 5+ pozycji
+  // („wymaga sprawdzenia przez człowieka”, „wymagają …”, „wymaga …”).
+  excludedClause: readonly [string, string, string];
 }
 
 export function formatWeight(value: number): string {
@@ -91,6 +98,20 @@ export function scoreBreakdown(totals: ScoreTotals, labels: ResultScoreLabels): 
     `z błędem: ${totals.failed}); pominięto: ${totals.excluded} (${labels.excludedReason}). ` +
     `Suma wag: ${formatWeight(totals.weightEarned)} z ${totals.weightTotal}.`
   );
+}
+
+function pluralForm(n: number): 0 | 1 | 2 {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  return n === 1 ? 0 : mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14) ? 1 : 2;
+}
+
+// Zdanie pokrycia – to samo co w raporcie do pobrania (ScoreLabels.Coverage w API):
+// „Policzono 2 z 55 kryteriów; 53 wymagają oceny ręcznej, nie dotyczą tego pliku albo zależą od programu.”
+export function scoreCoverage(totals: ScoreTotals, labels: ResultScoreLabels): string {
+  const all = totals.counted + totals.excluded;
+  const counted = `Policzono ${totals.counted} z ${all} ${all === 1 ? labels.itemGenitive : labels.itemsGenitive}`;
+  return totals.excluded === 0 ? `${counted}.` : `${counted}; ${totals.excluded} ${labels.excludedClause[pluralForm(totals.excluded)]}.`;
 }
 
 function scoreItem(item: ScoreItem): ResultScoreItem {
@@ -127,5 +148,6 @@ export function resultScore(score: Score | null | undefined, labels: ResultScore
     itemHeader: labels.itemHeader,
     basisHeader: labels.basisHeader,
     breakdown: scoreBreakdown(score.totals, labels),
+    coverage: scoreCoverage(score.totals, labels),
   };
 }

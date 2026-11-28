@@ -8,17 +8,18 @@ W skrócie
 Kontrole automatyczne wykryły 14 problemów w 14 miejscach (błędy: 8, ostrzeżenia: 6, informacje: 0).
 Najpierw popraw problemy krytyczne (0) i wysokie (8).
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 25 na 100.
+Policzono 5 z 5 kontroli.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
 Tabela 1. Sprawdzany plik
 | Pozycja | Wartość |
 | Plik | direct-formatting.docx |
-| Rodzaj dokumentu | szablon (domyślnie) |
+| Rodzaj dokumentu | szablon |
 | Sprawdzono według | Formatowanie z Galerii stylów |
 | Data analizy | <data> |
 | Sprawdzenie ręczne | sprawdzono ręcznie 0 z 14 miejsc |
 
 Tabela 2. Zgłoszenia według krytyczności
-| Krytyczność | Waga | Problemy | Miejsca |
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
 | krytyczny | – | 0 | 0 |
 | wysoki | błąd | 8 | 8 |
 | średni | ostrzeżenie | 6 | 6 |

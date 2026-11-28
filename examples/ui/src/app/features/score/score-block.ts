@@ -6,7 +6,8 @@ import { SCORE_CSS_VARS } from './score.colors';
 let nextId = 0;
 
 // Blok wskaźnika automatycznego u góry zakładki „Podsumowanie” – ten sam dla Word i Excel. Pokazuje liczbę 0–100
-// (tekstem i paskiem role="meter" z aria-valuetext), zastrzeżenie bezpośrednio pod nią, liczniki krytyczności, wiersze
+// (tekstem i paskiem role="meter" z aria-valuetext), bezpośrednio pod nią zawsze widoczne zdanie pokrycia („Policzono
+// 2 z 55 kryteriów; …” – także opis paska przez aria-describedby) i zastrzeżenie, potem liczniki krytyczności, wiersze
 // standardów i zwijane „Jak to policzono” z rozbiciem. Bez progu „zaliczenia”: pasek ma neutralny kolor, a brak
 // policzonych pozycji to „brak danych”, nie 100.
 @Component({
