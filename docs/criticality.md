@@ -490,7 +490,7 @@ Kody zgłaszane tylko przy włączonych parametrach standardu (np. własna wersj
 | `FONT_TOO_SMALL` | Za mała czcionka | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
 | `MANUAL_CHECK_SUGGESTED` | Zalecane sprawdzenie ręczne | informacja | – | – | **niski** | domyślna | Informacja. |
 
-Wiersze Word łącznie (kod × standard): krytyczny: 14, wysoki: 44, średni: 45, niski: 4. Wyjątków w tabeli: 35.
+Wiersze Word łącznie (kod × standard): krytyczny: 14, wysoki: 44, średni: 45, niski: 4. Wyjątków w tabeli: 36.
 
 ### Skoroszyty Excel
 
@@ -533,3 +533,14 @@ Waga zgłoszenia Excela wynika z typu kontroli: automatyczna przy kryterium A/AA
 Kody Excel według krytyczności: krytyczny: 3, wysoki: 2, średni: 0, niski: 5; heurystyki (średni albo niski, zależnie od pewności): 20; pozycje checklisty bez krytyczności: 1. Wyjątków w tabeli: 1.
 
 <!-- END GENERATED: criticality -->
+
+## Reguły dokumentu finalnego (rodzaj „dokument finalny”)
+
+Te reguły działają tylko wtedy, gdy plik sprawdzono jako dokument finalny, dlatego nie ma ich w tabelach generowanych z rejestru szablonu powyżej.
+
+| Kod | Zgłoszenie | Krytyczność | Skąd |
+|---|---|---|---|
+| `FIN-VARIANT-MARKER` | Znacznik wariantu w dokumencie finalnym | krytyczny | reguła domyślna: błąd o statusie WYMAGANE – pismo z niewybranym wariantem nie powinno wyjść do adresata |
+| `FIN-VARIABLE` | Niewypełniony zapis zmienny w dokumencie finalnym | krytyczny | reguła domyślna: jak wyżej – brakuje danych w treści |
+| `FIN-SAMPLE-MARK` | Napis WZÓR w dokumencie finalnym | krytyczny | reguła domyślna: dokument oznaczony jako wzór nie jest dokumentem finalnym |
+| `F20-FINAL-TEMPLATE-COLOR` | Kolor oznaczeń szablonu w dokumencie finalnym | wysoki | wyjątek: wymóg wyglądu, treść pozostaje czytelna |

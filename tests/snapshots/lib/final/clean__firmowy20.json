@@ -404,31 +404,31 @@
     },
     "score": {
       "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
-      "value": 88,
+      "value": 84,
       "totals": {
         "counted": 25,
         "passed": 22,
         "warned": 0,
         "failed": 3,
         "excluded": 6,
-        "weightTotal": 73,
+        "weightTotal": 76,
         "weightEarned": 64,
-        "value": 88
+        "value": 84
       },
       "parts": [
         {
           "key": "firmowy/2.0",
           "name": "Standard pism firmowych 2.0",
-          "value": 88,
+          "value": 84,
           "totals": {
             "counted": 25,
             "passed": 22,
             "warned": 0,
             "failed": 3,
             "excluded": 6,
-            "weightTotal": 73,
+            "weightTotal": 76,
             "weightEarned": 64,
-            "value": 88
+            "value": 84
           },
           "items": [
             {
@@ -581,22 +581,22 @@
             {
               "id": "final-variants",
               "name": "Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub])",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Failed"
             },
             {
               "id": "final-variables",
               "name": "Bez niewypełnionych zapisów zmiennych (<…>)",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Failed"
             },
             {
               "id": "final-sample-mark",
               "name": "Bez napisu WZÓR",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Failed"
             },
             {

@@ -173,5 +173,8 @@ public class CriticalityTests
     internal static IEnumerable<string> Codes(IDocumentStandard standard) =>
         standard.Checks.SelectMany(c => c.Codes).Concat(standard.Descriptors.Select(d => d.Code)).Distinct(StringComparer.Ordinal);
 
-    private static bool Knows(IDocumentStandard standard, string code) => Codes(standard).Contains(code, StringComparer.Ordinal);
+    // Kod zna standard z rejestru szablonu albo – dla rodzaju „dokument finalny” – zestaw reguł pozostałości szablonu.
+    private static bool Knows(IDocumentStandard standard, string code) =>
+        Codes(standard).Contains(code, StringComparer.Ordinal)
+        || D2.Wcag.Rules.FinalDocumentRules.Descriptors.Any(d => string.Equals(d.Code, code, StringComparison.Ordinal));
 }

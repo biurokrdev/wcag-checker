@@ -96,7 +96,7 @@
       {
         "code": "F20-FINAL-TEMPLATE-COLOR",
         "severity": "Error",
-        "criticality": "Critical",
+        "criticality": "High",
         "category": "Text",
         "standard": "firmowy/2.0",
         "message": "2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa.",
@@ -239,38 +239,38 @@
       }
     ],
     "criticalityCounts": {
-      "critical": 4,
-      "high": 0,
+      "critical": 3,
+      "high": 1,
       "medium": 0,
       "low": 0
     },
     "score": {
       "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
-      "value": 84,
+      "value": 80,
       "totals": {
         "counted": 25,
         "passed": 21,
         "warned": 0,
         "failed": 4,
         "excluded": 6,
-        "weightTotal": 73,
+        "weightTotal": 76,
         "weightEarned": 61,
-        "value": 84
+        "value": 80
       },
       "parts": [
         {
           "key": "firmowy/2.0",
           "name": "Standard pism firmowych 2.0",
-          "value": 84,
+          "value": 80,
           "totals": {
             "counted": 25,
             "passed": 21,
             "warned": 0,
             "failed": 4,
             "excluded": 6,
-            "weightTotal": 73,
+            "weightTotal": 76,
             "weightEarned": 61,
-            "value": 84
+            "value": 80
           },
           "items": [
             {
@@ -423,22 +423,22 @@
             {
               "id": "final-variants",
               "name": "Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub])",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Failed"
             },
             {
               "id": "final-variables",
               "name": "Bez niewypełnionych zapisów zmiennych (<…>)",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Failed"
             },
             {
               "id": "final-sample-mark",
               "name": "Bez napisu WZÓR",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Failed"
             },
             {

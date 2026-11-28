@@ -253,8 +253,8 @@
         "warned": 0,
         "failed": 0,
         "excluded": 14,
-        "weightTotal": 138,
-        "weightEarned": 138,
+        "weightTotal": 141,
+        "weightEarned": 141,
         "value": 100
       },
       "parts": [
@@ -501,8 +501,8 @@
             "warned": 0,
             "failed": 0,
             "excluded": 6,
-            "weightTotal": 73,
-            "weightEarned": 73,
+            "weightTotal": 76,
+            "weightEarned": 76,
             "value": 100
           },
           "items": [
@@ -656,22 +656,22 @@
             {
               "id": "final-variants",
               "name": "Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub])",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Passed"
             },
             {
               "id": "final-variables",
               "name": "Bez niewypełnionych zapisów zmiennych (<…>)",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Passed"
             },
             {
               "id": "final-sample-mark",
               "name": "Bez napisu WZÓR",
-              "criticality": "High",
-              "weight": 3,
+              "criticality": "Critical",
+              "weight": 4,
               "outcome": "Passed"
             },
             {
