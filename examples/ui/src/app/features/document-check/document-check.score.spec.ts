@@ -7,6 +7,7 @@ import { XlsxValidationResult } from '../../core/xlsx-models';
 import { axeViolations } from '../../testing/a11y';
 import { noDataScore, wordScore, xlsxScore } from '../../testing/score';
 import { finding as xlsxFinding, noFindingsResult, workbookResult } from '../../testing/xlsx-results';
+import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 
 const STANDARDS = '/api/wcag-documents/standards';
@@ -106,7 +107,9 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      // Plik jest wczytywany do pamięci przed wysyłką (LocalFileReader, asynchronicznie); zamiennik oddaje go od razu,
+      // więc żądanie jest dostępne zaraz po wyborze pliku.
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     localStorage.clear();

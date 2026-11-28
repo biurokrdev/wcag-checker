@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { DOCUMENT_KIND_HINT } from '../../core/document-kind';
 import { StandardsCatalog, ValidationResult } from '../../core/models';
 import { axeViolations } from '../../testing/a11y';
+import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 
 // Sekcja „Rodzaj dokumentu” (tylko Word): szablon (domyślnie) albo dokument finalny. Pole documentKind idzie
@@ -93,7 +94,9 @@ describe('DocumentCheck – document kind (template / final)', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      // Plik jest wczytywany do pamięci przed wysyłką (LocalFileReader, asynchronicznie); zamiennik oddaje go od razu,
+      // więc żądanie jest dostępne zaraz po wyborze pliku.
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
   });
@@ -206,6 +209,42 @@ describe('DocumentCheck – document kind (template / final)', () => {
     selectFile(file('pismo.docx'));
 
     expect((http.expectOne(VALIDATE).request.body as FormData).has('documentKind')).toBe(false);
+  });
+
+  // Błąd usługi: formularz wraca z komunikatem przy polu pliku; sekcja „Rodzaj dokumentu” zostaje z tym samym wyborem,
+  // a „Spróbuj ponownie” wysyła plik jeszcze raz z tym samym rodzajem.
+  it('keeps the section next to the upload notice and re-sends documentKind=final on "Spróbuj ponownie"', () => {
+    const { q, radio, choose, selectFile, fixture, headings } = render();
+    choose('final');
+    selectFile(file('pismo.docx'));
+    http.expectOne(VALIDATE).error(new ProgressEvent('error'));
+    fixture.detectChanges();
+
+    expect(q('upload-notice')).toBeTruthy();
+    expect(headings()).toEqual(['Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(radio('final').checked).toBe(true);
+
+    q('notice-action-retry')!.click();
+    fixture.detectChanges();
+
+    const body = http.expectOne(VALIDATE).request.body as FormData;
+    expect(Array.from(body.keys())).toEqual(['file', 'standards', 'documentKind']);
+    expect(body.getAll('documentKind')).toEqual(['final']);
+    expect((body.get('file') as File).name).toBe('pismo.docx');
+  });
+
+  // Formularz jest widoczny razem z komunikatem, więc rodzaj można jeszcze poprawić – ponowienie bierze bieżący wybór.
+  it('uses the kind chosen while the notice is shown when the upload is retried', () => {
+    const { q, choose, selectFile, fixture } = render();
+    selectFile(file('pismo.docx'));
+    http.expectOne(VALIDATE).error(new ProgressEvent('error'));
+    fixture.detectChanges();
+
+    choose('final');
+    q('notice-action-retry')!.click();
+    fixture.detectChanges();
+
+    expect((http.expectOne(VALIDATE).request.body as FormData).getAll('documentKind')).toEqual(['final']);
   });
 
   it('does not send the Word document kind with an Excel workbook', () => {
