@@ -387,7 +387,7 @@ Zakres: 3 sample + 5 fixtur × profile `wcag`, `firmowy19`, `firmowy20`, `wcag+f
 - `tests/snapshots/lib/{doc}.structure.json` – drzewo (od A4).
 - `tests/snapshots/api/{doc}__{profil}.validate.json` – odpowiedź API, `reportId` → `"<id>"`.
 - `tests/snapshots/api/standards.json`.
-- `tests/snapshots/api/{doc}__{profil}.report.txt` – eksport DOCX jako tekst akapitów i komórek; data → `<data>`; liczba obrazów; właściwości pakietu bez `Created`.
+- `tests/snapshots/api/{doc}__{profil}.report.txt` – eksport DOCX jako tekst akapitów i komórek; wiersz „Data analizy” → `<data>`; liczba obrazów; właściwości pakietu bez `Created`.
 - PDF: tylko nagłówek `%PDF-` i liczba stron przy `IncludePreviews=false`.
 - Poza snapshotem: rastry, geometria ramek, podglądy (zależne od czcionek systemu).
 
@@ -581,12 +581,12 @@ Zasady wykrywania (wszystkie historie: treść, nagłówki i stopki, przypisy; t
 - `POST api/wcag-documents/validate`, `fix`, `fix/file`: opcjonalne pole formularza `documentKind` = `template` | `final` (bez rozróżniania wielkości liter). Brak pola albo pusta wartość = szablon. Inna wartość → `400` ProblemDetails, tytuł „Nieznany rodzaj dokumentu.”, szczegóły z listą dozwolonych wartości.
 - Odpowiedź (`ValidationResponse`, także `before`/`after` naprawy): `documentKind` = `"template"` albo `"final"`. Pole jest **pomijane, gdy żądanie go nie podało** (jak pozostałe pola dodane po pierwszym kontrakcie) – odpowiedź na dotychczasowe żądanie się nie zmienia. Rodzaj inny niż szablon jest podawany zawsze (np. `Final` ustawiony w konfiguracji).
 - `summaryTable` powstaje z `ChecksFor(rodzaj)`; zestaw `dokument-finalny/1.0` ma w niej własną sekcję „Dokument finalny”.
-- Raport w pamięci (`StoredReport.Response`) niesie rodzaj, więc eksport raportu (DOCX/PDF) ma w nagłówku wiersz „Rodzaj dokumentu: szablon.” / „Rodzaj dokumentu: dokument finalny.”, a kopia z komentarzami zaczyna nim pierwszy komentarz – w obu przypadkach tylko wtedy, gdy odpowiedź ma `documentKind`.
+- Raport w pamięci (`StoredReport.Response`) niesie rodzaj. Eksport raportu (DOCX/PDF) ma w tabeli „Sprawdzany plik” na stronie 1 wiersz „Rodzaj dokumentu”: „szablon”, „dokument finalny” albo – gdy odpowiedź nie ma `documentKind` – „szablon (domyślnie)” (układ raportu: `docs/raport-uklad.md`). Kopia z komentarzami zaczyna pierwszy komentarz wierszem „Rodzaj dokumentu: …” tylko wtedy, gdy odpowiedź ma `documentKind`.
 
 ### UI
 
 - Formularz Word: sekcja „Rodzaj dokumentu” (między „Standardy” a „Plik szablonu”) – `fieldset` z legendą, dwa pola wyboru: „Szablon (może zawierać warianty i zmienne)” (domyślnie) i „Dokument finalny (z danymi)”, pod nimi zdanie wyjaśnienia powiązane przez `aria-describedby`. Excel sekcji nie ma.
-- Pole `documentKind` idzie w żądaniu **tylko dla dokumentu finalnego**: żądanie szablonu ma te same pola co wcześniej (bramka regresji `document-check.word-gate.spec.ts`, wzorzec bez zmian). Skutek: raport eksportowany z ekranu dla szablonu nie ma wiersza „Rodzaj dokumentu” – jak przed zmianą.
+- Pole `documentKind` idzie w żądaniu **tylko dla dokumentu finalnego**: żądanie szablonu ma te same pola co wcześniej (bramka regresji `document-check.word-gate.spec.ts`, wzorzec bez zmian). Skutek: raport eksportowany z ekranu dla szablonu podaje rodzaj jako „szablon (domyślnie)”.
 - Wybór zostaje po zmianie typu pliku i po „Zakończ”. Nagłówek raportu na ekranie podaje „Rodzaj dokumentu: szablon / dokument finalny” (`ResultsSummary.facts`, `data-testid="document-kind-line"`).
 
 ### Testy

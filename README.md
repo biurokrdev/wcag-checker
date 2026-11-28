@@ -186,7 +186,7 @@ Console.WriteLine(WcagDocumentKinds.Label(result.DocumentKind));   // „dokumen
 
 Pozostałości wykrywa standard `firmowy/2.0`; gdy nie ma go w profilu, walidator sam dołącza zestaw `dokument-finalny/1.0` („Dokument finalny: pozostałości szablonu”, widoczny w `result.Standards`), więc rodzaj dokumentu działa przy każdym zestawie standardów. Własny standard rozróżnia rodzaje przez `RulesFor(kind)` i `ChecksFor(kind)`.
 
-Przykładowa aplikacja: pole formularza `documentKind` = `template` | `final` w `POST /api/wcag-documents/validate` (i `fix`), w odpowiedzi `documentKind`, w eksporcie raportu i w kopii z komentarzami wiersz „Rodzaj dokumentu: …”; na ekranie sekcja „Rodzaj dokumentu” w formularzu Word. Szczegóły, reguły wykrywania i decyzje: [docs/contracts.md](docs/contracts.md), pkt 12.
+Przykładowa aplikacja: pole formularza `documentKind` = `template` | `final` w `POST /api/wcag-documents/validate` (i `fix`), w odpowiedzi `documentKind`, w eksporcie raportu wiersz „Rodzaj dokumentu” w tabeli „Sprawdzany plik” (zawsze; bez pola w żądaniu: „szablon (domyślnie)”), w kopii z komentarzami wiersz „Rodzaj dokumentu: …”; na ekranie sekcja „Rodzaj dokumentu” w formularzu Word. Szczegóły, reguły wykrywania i decyzje: [docs/contracts.md](docs/contracts.md), pkt 12.
 
 ## Galeria stylów i hierarchia treści
 
