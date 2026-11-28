@@ -34,6 +34,8 @@ public sealed class SchematicDocxRenderer : IDisposable
     private readonly Dictionary<(bool Bold, int SizeTenths), SKFont> _fonts = [];
     private readonly Dictionary<string, (SKBitmap? Bitmap, string? Format, int Bytes)> _images = new(StringComparer.Ordinal);
     private readonly List<List<Action<SKCanvas>>> _pages = [];
+    private const float EmptyParagraphMarkerWidthPx = 120f;
+    private const float EmptyParagraphMarkerMinHeightPx = 12f;
     private readonly Dictionary<string, List<Placement>> _placements = new(StringComparer.Ordinal);
     private readonly float _pageWidth;
     private readonly float _pageHeight;
@@ -800,9 +802,18 @@ public sealed class SchematicDocxRenderer : IDisposable
 
         public void EndParagraph(string? paragraphKey, float spacingAfter)
         {
+            var top = Y;
             FlushLine();
             if (paragraphKey is not null)
             {
+                // Akapit bez treści (pusty wiersz) nie ma prostokątów linii: dostaje wąski znacznik w miejscu, w którym
+                // stoi, żeby zgłoszenie do pustego akapitu też dało się pokazać na wycinku.
+                if (_paragraphRects.Count == 0)
+                {
+                    var markerLeft = Left + _paragraphIndent;
+                    owner.Place(paragraphKey, Page, new SKRect(markerLeft, top, markerLeft + EmptyParagraphMarkerWidthPx, Math.Max(Y, top + EmptyParagraphMarkerMinHeightPx)));
+                }
+
                 foreach (var (pageKey, rect) in _paragraphRects)
                 {
                     owner.Place(paragraphKey, int.Parse(pageKey, System.Globalization.CultureInfo.InvariantCulture), rect);

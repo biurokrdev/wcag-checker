@@ -48,6 +48,8 @@ body:TableCell:0:0 | 0 | 94 685 397 719
 body:TableCell:0:1 | 0 | 397 685 699 719
 body:TableCell:0:2 | 0 | 94 719 397 753
 body:TableCell:0:3 | 0 | 397 719 699 753
+endnotes:Paragraph:0 | 2 | 94 134 214 146
+endnotes:Paragraph:1 | 2 | 94 140 214 152
 footer/0:Paragraph:0 | 0 | 94 1059 101 1074
 footer/0:Paragraph:0 | 1 | 94 1059 101 1074
 footer/0:Paragraph:0 | 2 | 94 1059 101 1074
@@ -66,3 +68,5 @@ footer/0:Run:0:3 | 2 | 94 1059 101 1074
 footer/0:Run:0:4 | 0 | 94 1059 101 1074
 footer/0:Run:0:4 | 1 | 94 1059 101 1074
 footer/0:Run:0:4 | 2 | 94 1059 101 1074
+footnotes:Paragraph:0 | 1 | 94 134 214 146
+footnotes:Paragraph:1 | 1 | 94 140 214 152

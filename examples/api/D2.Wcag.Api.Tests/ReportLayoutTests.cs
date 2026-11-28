@@ -425,17 +425,25 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
     }
 
     [Fact]
-    public async Task WordReport_PutsOnePreviewInACard_WithAltTextAndCaption()
+    public async Task WordReport_PutsAPreviewForEveryLocatedPlace_WithAltTextAndCaption()
     {
         var (result, docx) = await ExportWord("przyklad_pismo_niezgodne");
 
         using var package = WordprocessingDocument.Open(new MemoryStream(docx), false);
         var main = package.MainDocumentPart!;
-        var cards = Headings(main.Document.Body!, 4).Count;
-        var images = main.ImageParts.Count();
-        Assert.InRange(images, 1, cards);
-        Assert.True(images < result.Findings.Count, "jeden wycinek na kartę, nie na wystąpienie");
-        Assert.Equal(images, Regex.Matches(main.Document.Body!.InnerText, @"Rysunek \d+\. Miejsce nr \d+ na schemacie strony").Count);
+        var text = main.Document.Body!.InnerText;
+        var captions = Regex.Matches(text, @"Rysunek \d+\. Miejsce nr (\d+) na schemacie strony").Select(m => int.Parse(m.Groups[1].Value)).ToList();
+        Assert.Equal(main.ImageParts.Count(), captions.Count);
+        Assert.Equal(captions.Count, captions.Distinct().Count());
+
+        // Wycinek jest obowiązkowy dla każdego wystąpienia wskazanego w treści dokumentu (nie jeden na kartę).
+        var inBody = result.Findings
+            .Where(f => f.Location is { Kind: not LocationKind.Document, Story: "body" })
+            .Select(f => f.Index + 1)
+            .ToList();
+        Assert.NotEmpty(inBody);
+        Assert.Empty(inBody.Except(captions));
+        Assert.True(captions.Count > Headings(main.Document.Body!, 4).Count / 2, "wycinki przy wystąpieniach, nie pojedynczo");
         Assert.All(main.Document.Body!.Descendants<DocumentFormat.OpenXml.Drawing.Wordprocessing.DocProperties>(),
             p => Assert.StartsWith("Schematyczny wycinek strony", p.Description?.Value));
     }

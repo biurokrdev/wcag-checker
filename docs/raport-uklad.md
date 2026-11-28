@@ -68,11 +68,13 @@ Jak naprawić: 3 kroki.
   2. …
 [wycinek schematu strony]
 Rysunek 12. Miejsce nr 34 na schemacie strony 1 z 3: akapit: „1. Zakres współpracy”.
+[wycinek schematu strony]
+Rysunek 13. Miejsce nr 35 …
 ```
 
 - **Word** – jedna karta to kolejne wystąpienia tego samego zgłoszenia (ten sam kod, standard, waga i komunikat). „Wymaganie”: nazwa standardu, kryteria WCAG zgłoszenia i status wymagania w standardzie. Właściwości zgłoszenia (jest / powinno być) są osobnymi akapitami pod komunikatem.
 - **Excel** – jedna karta to zgłoszenia tej samej reguły o tej samej wadze, krytyczności, kryteriach i instrukcji. Gdy komunikaty miejsc się różnią, każdy stoi przy swoim miejscu razem z dowodem („Dowód: …”) i dopiskiem „+N kolejnych wystąpień…”. Wiersz cech ma dodatkowo „Rodzaj kontroli” z pewnością heurystyki.
-- **Wycinek** – tylko w raporcie Word i tylko gdy `includePreviews`: jeden na kartę, dla pierwszego miejsca niesprawdzonego ręcznie, które da się pokazać; najwyżej 100 w raporcie. Rozmiar do 11 × 4 cm, tekst alternatywny i podpis.
+- **Wycinki** – tylko w raporcie Word i tylko gdy `includePreviews`: **jeden dla każdego miejsca** karty, które da się wskazać na schemacie strony (w kolejności miejsc, także pusty akapit); zgłoszenia dotyczące całego dokumentu wycinka nie mają. Limit bezpieczeństwa: 1000 wycinków w raporcie (pominięte są wtedy wymienione liczbą w załączniku o metodzie). Rozmiar do 11 × 4 cm, tekst alternatywny i podpis „Rysunek N. Miejsce nr …”.
 - Miejsce dotyczące całego pliku to „cały dokument” albo „Skoroszyt”.
 
 ## 5. Wygląd

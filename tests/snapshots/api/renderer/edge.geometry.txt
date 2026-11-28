@@ -76,6 +76,8 @@ footer/0:Run:0:3 | 0 | 48 1084 231 1100
 footer/0:Run:0:3 | 1 | 48 1084 231 1100
 footer/0:Run:0:4 | 0 | 48 1084 231 1100
 footer/0:Run:0:4 | 1 | 48 1084 231 1100
+footnotes:Paragraph:0 | 1 | 48 87 168 99
+footnotes:Paragraph:1 | 1 | 48 93 168 105
 footnotes:Paragraph:2 | 1 | 48 100 303 114
 footnotes:Run:2:1 | 1 | 48 100 303 114
 header/0:Drawing:0 | 0 | 48 10 85 25

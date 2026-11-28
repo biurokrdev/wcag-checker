@@ -8,7 +8,7 @@ using static D2.Wcag.Api.Reports.ReportSections;
 namespace D2.Wcag.Api.Reports;
 
 /// <param name="Institution">Nazwa instytucji w tytule i autorze pakietu (wymaganie standardu pism 2.0); null = domyślna.</param>
-public sealed record ReportExportOptions(IReadOnlySet<int> Verified, bool IncludePreviews, string? Reviewer, int MaxPreviews = 100, string? Institution = null);
+public sealed record ReportExportOptions(IReadOnlySet<int> Verified, bool IncludePreviews, string? Reviewer, int MaxPreviews = 1000, string? Institution = null);
 
 // Raport z automatycznej analizy dokumentu Word jako DOCX. Układ wspólny z raportem Excel (docs/raport-uklad.md):
 // strona 1 – wynik, wskaźnik z zastrzeżeniem, dane pliku, liczby i lista „co poprawić najpierw”; dalej karty zgłoszeń
@@ -67,7 +67,7 @@ public static class ReportDocxWriter
             Requirements(layout, r);
             PlaceIndex(layout, cards);
             AppendixPassed(layout, r);
-            AppendixMethod(layout, r, previews.Used > 0);
+            AppendixMethod(layout, r, previews.Used > 0, previews.Skipped, options.MaxPreviews);
             layout.Heading(2, "Załącznik C. Legenda i słowniczek");
             Legend(layout, excel: false);
 
@@ -193,7 +193,7 @@ public static class ReportDocxWriter
                 group.Select(f => new ReportPlace(f.Index + 1, Where(f.Location), Checked: options.Verified.Contains(f.Index)) { Group = PlaceGroup(f.Location) }).ToList(),
                 first.Fix)
             {
-                Figure = () => previews.For(group),
+                Figures = () => previews.For(group),
             };
         }).ToList();
     }
@@ -275,22 +275,26 @@ public static class ReportDocxWriter
         _ => "",
     };
 
-    // Wycinki podglądu: jeden na kartę (pierwsze miejsce niesprawdzone ręcznie, które da się pokazać), najwyżej MaxPreviews.
+    // Wycinki podglądu: jeden na każde miejsce karty, które da się pokazać na schemacie strony (w kolejności miejsc),
+    // najwyżej MaxPreviews w raporcie.
     private sealed class Previews(StoredReport report, ReportExportOptions options) : IDisposable
     {
         private SchematicDocxRenderer? _renderer;
 
         public int Used { get; private set; }
 
-        public ReportFigure? For(IReadOnlyList<FindingDto> group)
+        /// <summary>Liczba miejsc, których wycinek pominięto przez limit <c>MaxPreviews</c>.</summary>
+        public int Skipped { get; private set; }
+
+        public IReadOnlyList<ReportFigure> For(IReadOnlyList<FindingDto> group)
         {
-            if (!options.IncludePreviews || Used >= options.MaxPreviews)
+            var figures = new List<ReportFigure>();
+            if (!options.IncludePreviews)
             {
-                return null;
+                return figures;
             }
 
-            var located = group.Where(f => f.Location is { Kind: not LocationKind.Document }).ToList();
-            foreach (var finding in located.Where(f => !options.Verified.Contains(f.Index)).Concat(located.Where(f => options.Verified.Contains(f.Index))))
+            foreach (var finding in group.Where(f => f.Location is { Kind: not LocationKind.Document }))
             {
                 var location = finding.Location!;
                 _renderer ??= new SchematicDocxRenderer(report.Document);
@@ -300,15 +304,21 @@ public static class ReportDocxWriter
                     continue;
                 }
 
+                if (Used >= options.MaxPreviews)
+                {
+                    Skipped++;
+                    continue;
+                }
+
                 Used++;
                 var element = ElementLabel(location);
-                return new ReportFigure(
+                figures.Add(new ReportFigure(
                     zoom,
                     $"Schematyczny wycinek strony {N(preview.Page)} z {N(preview.PageCount)} sprawdzanego dokumentu z ramką wokół elementu: {element}.",
-                    $"Miejsce nr {N(finding.Index + 1)} na schemacie strony {N(preview.Page)} z {N(preview.PageCount)}: {Where(location)}.");
+                    $"Miejsce nr {N(finding.Index + 1)} na schemacie strony {N(preview.Page)} z {N(preview.PageCount)}: {Where(location)}."));
             }
 
-            return null;
+            return figures;
         }
 
         public void Dispose() => _renderer?.Dispose();
@@ -479,7 +489,7 @@ public static class ReportDocxWriter
         }
     }
 
-    private static void AppendixMethod(ReportLayout layout, ValidationResponse r, bool hasFigures)
+    private static void AppendixMethod(ReportLayout layout, ValidationResponse r, bool hasFigures, int skippedFigures, int maxPreviews)
     {
         layout.Heading(2, "Załącznik B. Metoda i ograniczenia");
         layout.Text("Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.");
@@ -490,7 +500,12 @@ public static class ReportDocxWriter
             + "Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.");
         if (hasFigures)
         {
-            layout.Text("Wycinki stron w kartach są schematyczne: pokazują miejsce elementu, a nie wierny wygląd strony w Wordzie. Każda karta ma najwyżej jeden wycinek.");
+            layout.Text("Wycinki stron w kartach są schematyczne: pokazują miejsce elementu, a nie wierny wygląd strony w Wordzie. "
+                + "Wycinek ma każde miejsce zgłoszenia, które da się wskazać na stronie; zgłoszenia dotyczące całego dokumentu wycinka nie mają.");
+            if (skippedFigures > 0)
+            {
+                layout.Text($"Raport zawiera pierwsze {N(maxPreviews)} wycinków; pominięto wycinki dla {Count(skippedFigures, "miejsca", "miejsc", "miejsc")}.");
+            }
         }
 
         layout.Text(PdfNote);

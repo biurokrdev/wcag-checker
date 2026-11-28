@@ -32,8 +32,8 @@ internal sealed record ReportCard(
     /// <summary>Dodatkowa cecha w wierszu cech, np. „Rodzaj kontroli: …”.</summary>
     public (string Label, string Value)? Extra { get; init; }
 
-    /// <summary>Wycinek podglądu liczony dopiero przy zapisie karty; null = bez wycinka.</summary>
-    public Func<ReportFigure?>? Figure { get; init; }
+    /// <summary>Wycinki podglądu miejsc karty (w kolejności miejsc), liczone dopiero przy zapisie karty.</summary>
+    public Func<IReadOnlyList<ReportFigure>>? Figures { get; init; }
 
     public string Numbers => ReportSections.Numbers(Places.Select(p => p.Number));
 }
@@ -246,7 +246,7 @@ internal static partial class ReportSections
             }
         }
 
-        if (card.Figure?.Invoke() is { } figure)
+        foreach (var figure in card.Figures?.Invoke() ?? [])
         {
             layout.Figure(figure.Image, figure.AltText, figure.Caption);
         }
