@@ -413,10 +413,10 @@
   .finding {
     width: 100%;
     display: grid;
-    grid-template-columns: 2.4rem auto auto auto auto;
+    grid-template-columns: 2.4rem auto auto auto auto auto;
     grid-template-areas:
-      'nr severity code occ check'
-      'nr snippet snippet snippet snippet';
+      'nr severity crit code occ check'
+      'nr snippet snippet snippet snippet snippet';
     column-gap: 0.6rem;
     justify-content: start;
     text-align: left;
@@ -453,6 +453,25 @@
     .code {
       grid-area: code;
       font-weight: 600;
+    }
+
+    // Odznaka krytyczności stoi zaraz za wagą. Pozostałe elementy wiersza mają pola nazwane wprost, żeby brak odznaki
+    // (starsze API) nie przesuwał ich w wolną kolumnę.
+    app-criticality-badge {
+      grid-area: crit;
+      align-self: center;
+    }
+
+    > span:nth-child(2) {
+      grid-area: severity;
+    }
+
+    > .muted {
+      grid-area: occ;
+    }
+
+    > .status-ok {
+      grid-area: check;
     }
 
     .snippet {

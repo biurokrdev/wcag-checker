@@ -4,7 +4,19 @@
   flex: none;
 }
 
+// Przedrostek „krytyczność: ” tylko dla czytników ekranu (wariant krótki); styl lokalny, bo klasa nie jest globalna.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .crit {
+  position: relative;
   display: inline-block;
   padding: 0 0.45rem;
   border: 1px solid transparent;

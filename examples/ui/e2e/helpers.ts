@@ -99,10 +99,27 @@ export interface ApiFinding {
   index: number;
   code: string;
   severity: string;
+  criticality: 'Critical' | 'High' | 'Medium' | 'Low';
+  criticalityLabel: string;
   location: { key?: string | null; kind?: string | null } | null;
 }
 
+// Wskaźnik automatyczny z odpowiedzi API – tylko pola używane w testach.
+export interface ApiScore {
+  label: string;
+  value?: number;
+  valueText: string;
+  disclaimer: string;
+  totals: { counted: number; passed: number; warned: number; failed: number; excluded: number; weightTotal: number; weightEarned: number };
+  parts: { key: string; name: string; value?: number; valueText: string }[];
+}
+
+export const SCORE_DISCLAIMER =
+  'Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.';
+
 export interface ApiResult {
+  score: ApiScore;
+  criticality: { critical: number; high: number; medium: number; low: number };
   findings: ApiFinding[];
   structure?: unknown;
   reportId?: string | null;
@@ -192,8 +209,11 @@ export async function collectFindings(page: Page): Promise<{ codes: string[]; in
     await expect(findingButtons(page).first()).not.toHaveAttribute('data-testid', first ?? '');
   }
 
+  // Po kliknięciu czekamy na przerysowanie listy (jak przy „Następna ›”): stan przycisku odczytany przed nim bywa nieaktualny.
   while ((await page.getByTestId('pager-prev').count()) && !(await page.getByTestId('pager-prev').isDisabled())) {
+    const first = await findingButtons(page).first().getAttribute('data-testid');
     await page.getByTestId('pager-prev').click();
+    await expect(findingButtons(page).first()).not.toHaveAttribute('data-testid', first ?? '');
   }
   return { codes, indices };
 }
@@ -201,10 +221,14 @@ export async function collectFindings(page: Page): Promise<{ codes: string[]; in
 // Przechodzi pagerem na stronę z pozycją i klika ją.
 export async function openFinding(page: Page, index: number): Promise<void> {
   await tab(page, 'findings').click();
+  await expect(findingButtons(page).first()).toBeVisible();
   const target = page.getByTestId(`finding-${index}`);
   for (let guard = 0; guard < 100 && !(await target.isVisible()); guard++) {
-    const first = Number((await findingButtons(page).first().getAttribute('data-testid'))!.replace('finding-', ''));
+    const firstId = (await findingButtons(page).first().getAttribute('data-testid'))!;
+    const first = Number(firstId.replace('finding-', ''));
     await page.getByTestId(index < first ? 'pager-prev' : 'pager-next').click();
+    // Czekamy na przerysowanie strony listy, zanim sprawdzimy widoczność pozycji.
+    await expect(findingButtons(page).first()).not.toHaveAttribute('data-testid', firstId);
   }
   await target.click();
   await expect(target).toHaveClass(/selected/);
