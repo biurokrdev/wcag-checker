@@ -3,7 +3,7 @@
 
 Dla każdego zmienionego pliku w tests/snapshots porównuje wersję z gałęzi bazowej (git show BASE:plik) z wersją bieżącą
 po usunięciu NOWYCH pól/fragmentów. Po usunięciu obie wersje muszą być identyczne (łącznie z kolejnością zgłoszeń).
-Użycie: python snapdiff.py <repo> <base-ref>
+Użycie: python eng/snapshot-additive-check.py <repo> <ref-bazowy>
 """
 import io
 import json
