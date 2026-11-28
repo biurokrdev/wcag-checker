@@ -139,8 +139,10 @@ describe('DocumentCheck – prepare document', () => {
     expect(q('settings-toggle')).toBeNull();
     const panel = q('settings')!;
     expect(panel.id).toBe('settings-panel');
-    const head = panel.firstElementChild!;
+    // Nagłówek stoi nad panelem i wygląda jak nagłówki pozostałych sekcji (.field-label).
+    const head = panel.previousElementSibling!;
     expect(head.querySelector('h3')!.textContent).toBe('Ustawienia');
+    expect(head.querySelector('h3')!.classList.contains('field-label')).toBe(true);
     expect(document.activeElement).toBe(head.querySelector('h3'));
     const hide = q<HTMLButtonElement>('settings-hide')!;
     expect(hide.textContent!.trim()).toBe('Ukryj');

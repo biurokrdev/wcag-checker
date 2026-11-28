@@ -843,22 +843,21 @@
   }
 
   .settings-panel {
-    margin: 0.75rem 0 0;
+    margin: 0;
   }
 }
 
-// Nagłówek panelu ustawień z przyciskiem „Ukryj” po prawej.
+// Nagłówek sekcji ustawień (wygląd jak .field-label pozostałych sekcji) z przyciskiem „Ukryj” po prawej, nad panelem.
 .settings-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 0.9rem;
+  margin: 1.1rem 0 0.55rem;
 }
 
 .settings-title {
   margin: 0;
-  font-size: 1.05rem;
 
   &:focus-visible {
     outline: 2px solid var(--indigo);

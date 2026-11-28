@@ -32,11 +32,12 @@
     </div>
 
     @if (settingsOpen()) {
+    <!-- Nagłówek jak przy pozostałych sekcjach („Typ pliku”, „Co zrobić z plikiem”): nad panelem, z przyciskiem po prawej. -->
+    <div class="settings-head">
+      <h3 class="field-label settings-title" id="settings-title" #settingsTitle tabindex="-1">Ustawienia</h3>
+      <button type="button" class="secondary small" aria-expanded="true" aria-controls="settings-panel" (click)="closeSettings()" data-testid="settings-hide">Ukryj</button>
+    </div>
     <div class="panel-soft settings-panel" id="settings-panel" role="group" aria-labelledby="settings-title" data-testid="settings">
-      <div class="settings-head">
-        <h3 class="settings-title" id="settings-title" #settingsTitle tabindex="-1">Ustawienia</h3>
-        <button type="button" class="secondary small" aria-expanded="true" aria-controls="settings-panel" (click)="closeSettings()" data-testid="settings-hide">Ukryj</button>
-      </div>
       <div class="setting-fields">
         <label class="setting-field">
           <span class="setting-name">Nazwa firmy</span>
