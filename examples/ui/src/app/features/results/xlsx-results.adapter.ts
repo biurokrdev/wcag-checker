@@ -1,3 +1,4 @@
+import { ResultScoreLabels, resultCriticality, resultCriticalityCounts, resultScore } from '../../core/results-score';
 import {
   ResultAction,
   ResultCheckType,
@@ -51,6 +52,15 @@ const MONO_KINDS: ReadonlySet<XlsxLocationKind> = new Set<XlsxLocationKind>(['Ce
 
 // „Zakończ” jak w raporcie Word: ta sama etykieta i to samo miejsce. Dawny raport Excel miał „Sprawdź kolejny”;
 // działanie się nie zmienia (formularz wraca z tym samym typem i wersją WCAG, fokus na „Wybierz plik”).
+// Excel: pozycjami wskaźnika są kryteria WCAG profilu, a waga wynika z poziomu kryterium (A albo AA).
+export const XLSX_SCORE_LABELS: ResultScoreLabels = {
+  partHeader: 'Profil',
+  itemHeader: 'Kryterium',
+  basisHeader: 'Poziom',
+  itemsGenitive: 'kryteriów',
+  excludedReason: 'ocena ręczna, nie dotyczy albo zależy od programu',
+};
+
 const XLSX_ACTIONS: ResultAction[] = [
   { id: 'export-docx', label: 'Pobierz raport (docx)', available: true },
   { id: 'export-pdf', label: 'Pobierz raport (pdf)', available: true },
@@ -74,6 +84,8 @@ export function xlsxResultsViewModel(r: XlsxValidationResult): ResultsViewModel 
         { label: 'Zastrzeżenie', value: r.disclaimer || XLSX_DISCLAIMER, testId: 'disclaimer-line' },
       ],
       counts: { error: r.counts.errors, warning: r.counts.warnings, 'needs-review': r.counts.needsReview, info: r.counts.info },
+      criticalityCounts: resultCriticalityCounts(r.criticality),
+      score: resultScore(r.score, XLSX_SCORE_LABELS),
       standards: [r.profile.profileName],
       profile: r.profile.profileName,
       validatedAt: null,
@@ -110,6 +122,7 @@ export function xlsxFinding(f: XlsxFinding, index: number, profileName: string):
     code: f.code,
     severity: XLSX_RESULT_SEVERITY[f.severity],
     severityLabel: XLSX_RESULT_SEVERITY_LABEL[f.severity],
+    criticality: resultCriticality(f.criticality),
     title: f.title,
     message: f.message,
     fix: f.fixInstruction || null,

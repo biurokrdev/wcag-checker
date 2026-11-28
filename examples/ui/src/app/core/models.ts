@@ -1,5 +1,7 @@
 // Kontrakt api/wcag-documents (standards, validate, fix). Enumy przychodzą jako nazwy.
 
+import { Criticality, CriticalityCounts, Score } from './score-models';
+
 export type ValidationOutcome = 'Valid' | 'Invalid';
 export type IssueSeverity = 'Info' | 'Warning' | 'Error';
 export type IssueCategory =
@@ -266,6 +268,9 @@ export interface SummaryDetail {
   message: string;
   occurrences: number;
   severity: IssueSeverity;
+  // Krytyczność zgłoszenia; starsze API jej nie podaje.
+  criticality?: Criticality;
+  criticalityLabel?: string;
 }
 
 export interface SummaryRow {
@@ -327,6 +332,9 @@ export interface Finding {
   fix?: string | null;
   scope?: IssueScope | null;
   details?: FindingDetail[] | null;
+  // Krytyczność względem standardu (docs/criticality.md); starsze API jej nie podaje.
+  criticality?: Criticality;
+  criticalityLabel?: string;
 }
 
 export interface PreviewFrame {
@@ -366,6 +374,10 @@ export interface ValidationResult {
   findings: Finding[];
   // Drzewo treści dokumentu; API pomija je, gdy puste.
   structure?: StructureNode[] | null;
+  // Liczba zgłoszeń (jak „counts”) na każdym poziomie krytyczności; starsze API jej nie podaje.
+  criticality?: CriticalityCounts;
+  // Wskaźnik automatyczny 0–100 z rozbiciem; nie jest stopniem zgodności (score.disclaimer).
+  score?: Score | null;
 }
 
 export interface AppliedFix {

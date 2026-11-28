@@ -88,6 +88,7 @@ export function xlsxViewFindings(): ResultFinding[] {
     code: f.code,
     severity: SEVERITY[f.severity],
     severityLabel: f.severityLabel,
+    criticality: null,
     title: f.title,
     message: f.message,
     fix: f.fixInstruction,

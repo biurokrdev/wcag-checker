@@ -3,6 +3,8 @@
 // features/results/xlsx-results.adapter.ts (XLSX). Szablon nie sięga do surowych odpowiedzi API – tylko do tego modelu
 // (wyjątki: podgląd stron Word i drzewo treści Word, które są danymi wyłącznie tego formatu).
 
+import { ResultCriticality, ResultScore } from './results-score';
+
 export type ResultFormat = 'docx' | 'xlsx';
 
 // Wagi w jednym systemie odznak. „needs-review” ma tylko Excel (heurystyka o niskiej pewności).
@@ -37,6 +39,10 @@ export interface ResultsSummary {
   // Wiersze dl.facts w nagłówku raportu (Word: Standardy, Dokument; Excel: Profil, Skoroszyt…).
   facts: ResultFact[];
   counts: Record<ResultSeverity, number>;
+  // Liczba zgłoszeń na każdym poziomie krytyczności; null, gdy API ich nie podało.
+  criticalityCounts: Record<ResultCriticality, number> | null;
+  // Wskaźnik automatyczny z rozbiciem (blok u góry „Podsumowania”); null, gdy API go nie podało.
+  score: ResultScore | null;
   standards: string[];
   // Profil (Excel: „WCAG 2.2 AA”); Word: null.
   profile: string | null;
@@ -60,6 +66,8 @@ export interface ResultFinding {
   code: string;
   severity: ResultSeverity;
   severityLabel: string;
+  // Krytyczność (odznaka obok wagi, zawsze z tekstem); null, gdy API jej nie podało.
+  criticality: ResultCriticality | null;
   // Tytuł zgłoszenia (etykieta reguły).
   title: string;
   message: string;

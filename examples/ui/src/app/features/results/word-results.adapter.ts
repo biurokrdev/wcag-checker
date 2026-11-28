@@ -10,6 +10,7 @@ import {
   ValidationResult,
   issueLabel,
 } from '../../core/models';
+import { ResultScoreLabels, resultCriticality, resultCriticalityCounts, resultScore } from '../../core/results-score';
 import {
   HierarchyIssue,
   ResultAction,
@@ -35,6 +36,15 @@ export function isHierarchyCode(code: string): boolean {
 
 const SEVERITY: Record<IssueSeverity, ResultSeverity> = { Error: 'error', Warning: 'warning', Info: 'info' };
 
+// Word: pozycjami wskaźnika są kontrole standardów, a waga wynika z krytyczności nominalnej kontroli.
+export const WORD_SCORE_LABELS: ResultScoreLabels = {
+  partHeader: 'Standard',
+  itemHeader: 'Kontrola',
+  basisHeader: 'Krytyczność',
+  itemsGenitive: 'kontroli',
+  excludedReason: 'weryfikacja ręczna',
+};
+
 const WORD_ACTIONS: ResultAction[] = [
   { id: 'export-docx', label: 'Pobierz raport (docx)', available: true },
   { id: 'export-comments', label: 'Pobierz z komentarzami', available: true },
@@ -54,6 +64,8 @@ export function wordResultsViewModel(r: ValidationResult): ResultsViewModel {
         { label: 'Dokument', value: documentLine(r) },
       ],
       counts: { error: r.counts.errors, warning: r.counts.warnings, 'needs-review': 0, info: r.counts.infos },
+      criticalityCounts: resultCriticalityCounts(r.criticality),
+      score: resultScore(r.score, WORD_SCORE_LABELS),
       standards: r.standards.map((s) => s.name),
       profile: null,
       validatedAt: null,
@@ -84,6 +96,7 @@ export function wordFinding(f: Finding): ResultFinding {
     code: f.code,
     severity: SEVERITY[f.severity],
     severityLabel: SEVERITY_LABEL[f.severity],
+    criticality: resultCriticality(f.criticality),
     title: issueLabel(f.code, f.label),
     message: f.message,
     fix: f.fix ?? null,
