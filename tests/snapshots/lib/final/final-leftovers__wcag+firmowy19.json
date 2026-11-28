@@ -1,0 +1,270 @@
+{
+  "documentKind": "Final",
+  "result": {
+    "outcome": "Invalid",
+    "summary": "4 błędy, 1 ostrzeżenie, 1 informacja.",
+    "standards": [
+      {
+        "key": "wcag/2.1",
+        "id": "wcag",
+        "version": "2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "confirmed": true
+      },
+      {
+        "key": "firmowy/1.9",
+        "id": "firmowy",
+        "version": "1.9",
+        "name": "Standard pism firmowych 1.9",
+        "confirmed": true
+      },
+      {
+        "key": "dokument-finalny/1.0",
+        "id": "dokument-finalny",
+        "version": "1.0",
+        "name": "Dokument finalny: pozostałości szablonu",
+        "confirmed": true,
+        "note": "Dołączany samoczynnie, gdy sprawdzany plik oznaczono jako dokument finalny."
+      }
+    ],
+    "document": {
+      "title": "Potwierdzenie zawarcia umowy. Example Company S. A.",
+      "author": "Example Company S. A.",
+      "language": "pl-PL",
+      "paragraphs": 13,
+      "headings": 3,
+      "tables": 0,
+      "images": 0
+    },
+    "outline": [
+      {
+        "level": 1,
+        "text": "Potwierdzenie zawarcia umowy"
+      },
+      {
+        "level": 2,
+        "text": "Dane umowy"
+      },
+      {
+        "level": 2,
+        "text": "Kontakt"
+      }
+    ],
+    "structure": [
+      {
+        "kind": "Heading",
+        "text": "Potwierdzenie zawarcia umowy",
+        "key": "body:Paragraph:0",
+        "level": 1,
+        "count": 1,
+        "styleName": "Nagłówek 1",
+        "children": [
+          {
+            "kind": "Paragraphs",
+            "text": "WZÓR",
+            "key": "body:Paragraph:1",
+            "count": 3,
+            "styleName": "Normalny",
+            "children": []
+          },
+          {
+            "kind": "Heading",
+            "text": "Dane umowy",
+            "key": "body:Paragraph:4",
+            "level": 2,
+            "count": 1,
+            "styleName": "Nagłówek 2",
+            "children": [
+              {
+                "kind": "Paragraphs",
+                "text": "Umowa nr <numer umowy> z dnia <data zawarcia umowy> obowiązu…",
+                "key": "body:Paragraph:5",
+                "count": 5,
+                "styleName": "Normalny",
+                "children": []
+              }
+            ]
+          },
+          {
+            "kind": "Heading",
+            "text": "Kontakt",
+            "key": "body:Paragraph:10",
+            "level": 2,
+            "count": 1,
+            "styleName": "Nagłówek 2",
+            "children": [
+              {
+                "kind": "Paragraphs",
+                "text": "W razie pytań napisz do doradcy: Jan Kowalski <jan.kowalski@…",
+                "key": "body:Paragraph:11",
+                "count": 2,
+                "styleName": "Normalny",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "code": "FIN-VARIABLE",
+        "severity": "Error",
+        "category": "Text",
+        "standard": "dokument-finalny/1.0",
+        "message": "Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością.",
+        "locations": [
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "<imię i nazwisko>",
+            "range": {
+              "start": 56,
+              "length": 17
+            }
+          },
+          {
+            "key": "body:Paragraph:5",
+            "snippet": "<numer umowy>",
+            "range": {
+              "start": 9,
+              "length": 13
+            }
+          },
+          {
+            "key": "body:Paragraph:5",
+            "snippet": "<data zawarcia umowy>",
+            "range": {
+              "start": 30,
+              "length": 21
+            }
+          },
+          {
+            "key": "footer/0:Paragraph:0",
+            "snippet": "<tytuł dokumentu>",
+            "range": {
+              "start": 29,
+              "length": 17
+            }
+          }
+        ],
+        "status": "Required",
+        "title": "Niewypełniony zapis zmienny w dokumencie finalnym",
+        "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
+        "scope": "Range"
+      },
+      {
+        "code": "FIN-VARIANT-MARKER",
+        "severity": "Error",
+        "category": "Text",
+        "standard": "dokument-finalny/1.0",
+        "message": "Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników.",
+        "locations": [
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "[wariant 1]",
+            "range": {
+              "start": 9,
+              "length": 11
+            }
+          },
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "[lub]",
+            "range": {
+              "start": 26,
+              "length": 5
+            }
+          },
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "[koniec wariantu 1]",
+            "range": {
+              "start": 36,
+              "length": 19
+            }
+          },
+          {
+            "key": "body:Paragraph:7",
+            "snippet": "[wariant 2]",
+            "range": {
+              "start": 0,
+              "length": 11
+            }
+          },
+          {
+            "key": "body:Paragraph:9",
+            "snippet": "[koniec wariantu 2]",
+            "range": {
+              "start": 0,
+              "length": 19
+            }
+          }
+        ],
+        "status": "Required",
+        "title": "Znacznik wariantu w dokumencie finalnym",
+        "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
+        "scope": "Range"
+      },
+      {
+        "code": "TITLE_PHRASE_MISSING",
+        "severity": "Error",
+        "category": "Metadata",
+        "standard": "firmowy/1.9",
+        "message": "Tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+        "locations": [
+          {
+            "key": "body:Document:0",
+            "snippet": "(metadane dokumentu)"
+          }
+        ]
+      },
+      {
+        "code": "FIN-SAMPLE-MARK",
+        "severity": "Error",
+        "category": "Quality",
+        "standard": "dokument-finalny/1.0",
+        "message": "Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być.",
+        "locations": [
+          {
+            "key": "body:Paragraph:1",
+            "snippet": "WZÓR"
+          },
+          {
+            "key": "header/0:Paragraph:1",
+            "snippet": "WZÓR"
+          }
+        ],
+        "status": "Required",
+        "title": "Napis WZÓR w dokumencie finalnym",
+        "fix": "1. Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny. 2. Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny. 3. Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa. 4. Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”.",
+        "scope": "Paragraph"
+      },
+      {
+        "code": "AUTHOR_PHRASE_MISSING",
+        "severity": "Warning",
+        "category": "Metadata",
+        "standard": "firmowy/1.9",
+        "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+        "locations": [
+          {
+            "key": "body:Document:0",
+            "snippet": "(metadane dokumentu)"
+          }
+        ]
+      },
+      {
+        "code": "MANUAL_CHECK_SUGGESTED",
+        "severity": "Info",
+        "category": "Document",
+        "standard": "wcag/2.1",
+        "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+        "locations": [
+          {
+            "key": "body:Document:0",
+            "snippet": ""
+          }
+        ]
+      }
+    ]
+  }
+}
