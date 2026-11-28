@@ -47,6 +47,15 @@ public interface IDocumentStandard
     /// wagi, tytułu, zakresu ani komunikatu. Domyślnie pusto, czyli bez zmian.
     /// </summary>
     IReadOnlyDictionary<string, string> LegacyFixes => DocumentStandard.NoLegacyFixes;
+
+    /// <summary>
+    /// Reguły dla danego rodzaju dokumentu; domyślnie <see cref="Rules"/> niezależnie od rodzaju. Standard, który
+    /// rozróżnia szablon i dokument finalny, zwraca dla <see cref="WcagDocumentKind.Template"/> dokładnie <see cref="Rules"/>.
+    /// </summary>
+    IReadOnlyList<IDocumentRule> RulesFor(WcagDocumentKind kind) => Rules;
+
+    /// <summary>Kontrole do tabeli podsumowania dla danego rodzaju dokumentu; domyślnie <see cref="Checks"/>.</summary>
+    IReadOnlyList<StandardCheck> ChecksFor(WcagDocumentKind kind) => Checks;
 }
 
 /// <summary>Opis standardu w wyniku walidacji i w API.</summary>
@@ -104,4 +113,8 @@ public abstract class DocumentStandard : IDocumentStandard
     internal static IReadOnlyDictionary<string, string> NoLegacyFixes { get; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
     public virtual IReadOnlyDictionary<string, string> LegacyFixes => NoLegacyFixes;
+
+    public virtual IReadOnlyList<IDocumentRule> RulesFor(WcagDocumentKind kind) => Rules;
+
+    public virtual IReadOnlyList<StandardCheck> ChecksFor(WcagDocumentKind kind) => Checks;
 }

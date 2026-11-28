@@ -26,11 +26,26 @@ public sealed class WcagValidationProfile
     /// <summary>Język wpisywany przy naprawie, gdy dokument go nie ma, np. <c>pl-PL</c>.</summary>
     public string DefaultLanguage { get; set; } = "pl-PL";
 
+    /// <summary>
+    /// Rodzaj dokumentu: szablon (domyślnie; warianty, zapisy zmienne i napis WZÓR są dozwolone i sprawdzane)
+    /// albo dokument finalny (pozostawione oznaczenia szablonu są błędami).
+    /// </summary>
+    public WcagDocumentKind DocumentKind { get; set; } = WcagDocumentKind.Template;
+
     /// <summary>Kopia profilu z innym zestawem standardów.</summary>
     public WcagValidationProfile WithStandards(params string[] standards) => new()
     {
         Standards = [.. standards],
         DefaultLanguage = DefaultLanguage,
+        DocumentKind = DocumentKind,
+    };
+
+    /// <summary>Kopia profilu z innym rodzajem dokumentu.</summary>
+    public WcagValidationProfile WithDocumentKind(WcagDocumentKind kind) => new()
+    {
+        Standards = [.. Standards ?? []],
+        DefaultLanguage = DefaultLanguage,
+        DocumentKind = kind,
     };
 
     internal void EnsureUsable()
@@ -38,6 +53,11 @@ public sealed class WcagValidationProfile
         if (string.IsNullOrWhiteSpace(DefaultLanguage))
         {
             throw new ArgumentException("Profil musi mieć domyślny język (DefaultLanguage), np. pl-PL.");
+        }
+
+        if (!Enum.IsDefined(DocumentKind))
+        {
+            throw new ArgumentException("Profil ma nieznany rodzaj dokumentu (DocumentKind); dozwolone: Template, Final.");
         }
 
         Standards ??= [];

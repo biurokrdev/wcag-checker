@@ -115,6 +115,8 @@ public sealed class CorporateStandard20 : DocumentStandard
 
     private readonly string _institution;
 
+    private readonly IReadOnlyList<IDocumentRule> _finalRules;
+
     public CorporateStandard20(string? institution = null)
         : this(new CorporateStandard20Options { Institution = institution })
     {
@@ -166,6 +168,14 @@ public sealed class CorporateStandard20 : DocumentStandard
         }
 
         Rules = rules;
+        // Dokument finalny: reguły zapisu oznaczeń szablonu (G-14, G-16) nie działają; zamiast nich każda pozostałość
+        // szablonu jest błędem.
+        _finalRules =
+        [
+            .. rules.Where(rule => rule is not (Variants20Rule or SampleMark20Rule)),
+            .. FinalDocumentRules.Leftovers(),
+            FinalDocumentRules.TemplateColors(),
+        ];
         Fixes =
         [
             new MarginsFix(MarginPt),
@@ -192,6 +202,36 @@ public sealed class CorporateStandard20 : DocumentStandard
     public override IReadOnlyList<IDocumentFix> Fixes { get; }
 
     public override IReadOnlyList<StandardCheck> Checks => BuildChecks();
+
+    /// <summary>
+    /// Szablon: <see cref="Rules"/>. Dokument finalny: bez reguł wariantów (G-14) i napisu WZÓR (G-16), za to
+    /// z regułami pozostałości szablonu (<see cref="FinalDocumentCodes"/>).
+    /// </summary>
+    public override IReadOnlyList<IDocumentRule> RulesFor(WcagDocumentKind kind) => kind == WcagDocumentKind.Final ? _finalRules : Rules;
+
+    /// <summary>W dokumencie finalnym sekcję „Warianty i oznaczenia” (G-14, G-16) zastępuje sekcja „Dokument finalny”.</summary>
+    public override IReadOnlyList<StandardCheck> ChecksFor(WcagDocumentKind kind) => kind == WcagDocumentKind.Final ? FinalChecks : Checks;
+
+    private static IReadOnlyList<StandardCheck> FinalChecks { get; } = BuildFinalChecks();
+
+    private static IReadOnlyList<StandardCheck> BuildFinalChecks()
+    {
+        var checks = new List<StandardCheck>();
+        foreach (var check in BuildChecks())
+        {
+            if (check.Id == "g14")
+            {
+                checks.AddRange(FinalDocumentRules.LeftoverChecks());
+                checks.Add(new("final-template-colors", FinalDocumentStandard.Section, "Bez kolorów oznaczeń szablonu (#0000FF, #AB0066)", [FinalDocumentCodes.TemplateColor]));
+            }
+            else if (check.Id != "g16")
+            {
+                checks.Add(check);
+            }
+        }
+
+        return checks;
+    }
 
     public override IReadOnlyDictionary<string, SpecStatus> LegacyStatuses => Statuses;
 

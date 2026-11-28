@@ -24,23 +24,24 @@ public sealed class WcagDocxValidator : IWcagDocxValidator
     public WcagValidationResult Validate(byte[] docx, WcagValidationProfile? profile = null)
     {
         ArgumentNullException.ThrowIfNull(docx);
-        var standards = ResolveStandards(profile);
+        var kind = (profile ?? _defaultProfile).DocumentKind;
+        var standards = ForKind(ResolveStandards(profile), kind);
         var infos = standards.Select(StandardInfo.From).ToList();
 
         if (docx.Length == 0)
         {
-            return WcagValidationResult.Unreadable("Plik jest pusty.", infos);
+            return WcagValidationResult.Unreadable("Plik jest pusty.", infos, kind);
         }
 
         using var stream = new MemoryStream(docx, writable: false);
         if (!DocxOpener.TryOpen(stream, editable: false, out var document, out var error))
         {
-            return WcagValidationResult.Unreadable(error!, infos);
+            return WcagValidationResult.Unreadable(error!, infos, kind);
         }
 
         using (document!.Package)
         {
-            return Validate(document, standards);
+            return Validate(document, standards, kind);
         }
     }
 
@@ -74,14 +75,23 @@ public sealed class WcagDocxValidator : IWcagDocxValidator
         return Catalog.Resolve(profile);
     }
 
-    internal static WcagValidationResult Validate(DocxDocument document, IReadOnlyList<IDocumentStandard> standards)
+    /// <summary>
+    /// Standardy faktycznie stosowane dla rodzaju dokumentu: dla dokumentu finalnego, gdy żaden wybrany standard nie
+    /// wykrywa pozostałości szablonu, na końcu dochodzi <see cref="FinalDocumentStandard"/>. Dla szablonu bez zmian.
+    /// </summary>
+    internal static IReadOnlyList<IDocumentStandard> ForKind(IReadOnlyList<IDocumentStandard> standards, WcagDocumentKind kind) =>
+        kind == WcagDocumentKind.Final && !standards.Any(s => FinalDocumentRules.Covers(s.RulesFor(kind)))
+            ? [.. standards, FinalDocumentStandard.Instance]
+            : standards;
+
+    internal static WcagValidationResult Validate(DocxDocument document, IReadOnlyList<IDocumentStandard> standards, WcagDocumentKind kind = WcagDocumentKind.Template)
     {
         // Dwa standardy mogą sprawdzać to samo (np. hierarchię nagłówków sprawdza WCAG i standard firmowy 2.0);
         // identyczne zgłoszenie zostaje raz, przypisane do pierwszego standardu w profilu. Waga wchodzi do klucza,
         // więc ostrzeżenie jednego standardu nie połyka błędu drugiego. Zgłoszenia z grupą deduplikacji scalają się
         // po grupie i wystąpieniach, niezależnie od kodu.
         var issues = standards
-            .SelectMany(standard => Stamp(standard, standard.Rules.SelectMany(rule => rule.Check(document))))
+            .SelectMany(standard => Stamp(standard, standard.RulesFor(kind).SelectMany(rule => rule.Check(document))))
             .DistinctBy(DedupKey)
             .OrderByDescending(i => i.Severity)
             .ThenBy(i => i.Category)
@@ -115,7 +125,7 @@ public sealed class WcagDocxValidator : IWcagDocxValidator
             document.Tables.Count(),
             document.Body.Descendants<Drawing>().Count());
 
-        return new WcagValidationResult(isDocumentReadable: true, standards.Select(StandardInfo.From).ToList(), issues, outline, info, ContentStructure.Build(document));
+        return new WcagValidationResult(isDocumentReadable: true, standards.Select(StandardInfo.From).ToList(), issues, outline, info, ContentStructure.Build(document), kind);
     }
 
     // Stemplowanie zgłoszeń standardu: klucz standardu, status i waga dla istniejących kodów (LegacyStatuses),
