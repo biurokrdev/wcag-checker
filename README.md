@@ -171,6 +171,23 @@ Gdy profil łączy `wcag/2.1` z `firmowy/2.0`, zgłoszenia identyczne co do kodu
 
 Uwaga do G-15: biały identyfikator SIGNOTEK, którego wymaga specyfikacja, standard WCAG zgłosi jako `HIDDEN_TEXT_LOW_CONTRAST`; specyfikacja sama każe ocenić to osobno.
 
+## Rodzaj dokumentu: szablon albo dokument finalny
+
+Profil mówi też, czym jest sprawdzany plik: `WcagDocumentKind.Template` (domyślnie) albo `WcagDocumentKind.Final`.
+
+```csharp
+var final = new WcagValidationProfile().WithStandards("wcag/2.1", "firmowy/2.0").WithDocumentKind(WcagDocumentKind.Final);
+var result = validator.Validate(docxBytes, final);
+Console.WriteLine(WcagDocumentKinds.Label(result.DocumentKind));   // „dokument finalny”
+```
+
+- **Szablon** – jak dotąd: plik może zawierać warianty (`[wariant N]`, `[koniec wariantu N]`, `[lub]`), zapisy zmienne (`<…>`) i napis WZÓR, a standard 2.0 sprawdza ich zapis i kolory (G-14, G-16).
+- **Dokument finalny** – gotowe pismo z danymi: reguły G-14 i G-16 nie działają, a każda pozostałość szablonu jest błędem (WYMAGANE) z miejscem w dokumencie i instrukcją naprawy: `FIN-VARIANT-MARKER` (znacznik wariantu), `FIN-VARIABLE` (niewypełniony zapis zmienny), `FIN-SAMPLE-MARK` (napis WZÓR, także znak wodny) oraz – tylko w `firmowy/2.0` – `F20-FINAL-TEMPLATE-COLOR` (tekst w kolorze oznaczeń szablonu #0000FF / #AB0066). Adres e-mail albo WWW w nawiasach ostrych i zapis matematyczny (`a < b`, `<5 i 10>`) nie są zapisem zmiennym.
+
+Pozostałości wykrywa standard `firmowy/2.0`; gdy nie ma go w profilu, walidator sam dołącza zestaw `dokument-finalny/1.0` („Dokument finalny: pozostałości szablonu”, widoczny w `result.Standards`), więc rodzaj dokumentu działa przy każdym zestawie standardów. Własny standard rozróżnia rodzaje przez `RulesFor(kind)` i `ChecksFor(kind)`.
+
+Przykładowa aplikacja: pole formularza `documentKind` = `template` | `final` w `POST /api/wcag-documents/validate` (i `fix`), w odpowiedzi `documentKind`, w eksporcie raportu i w kopii z komentarzami wiersz „Rodzaj dokumentu: …”; na ekranie sekcja „Rodzaj dokumentu” w formularzu Word. Szczegóły, reguły wykrywania i decyzje: [docs/contracts.md](docs/contracts.md), pkt 12.
+
 ## Galeria stylów i hierarchia treści
 
 Dwa standardy poza profilem domyślnym – wybiera się je jawnie (`WithStandards("style/1.0", "hierarchia/1.0")`, pole `standards` w API, pola wyboru na ekranie). Zgłoszenia niosą tytuł, status, instrukcję naprawy w Wordzie i – gdzie to ma sens – tabelę właściwości (`WcagIssue.Title`, `Status`, `Fix`, `Details`); kodów `STY-…` i `HIER-…` nie ma w `IssueCodes`.
@@ -251,6 +268,7 @@ Ograniczenia:
 |---|---|
 | `IsDocumentReadable` | `false`, gdy pliku nie da się otworzyć jako DOCX (pusty, nie ZIP, uszkodzony); jedynym zgłoszeniem jest wtedy `INVALID_DOCUMENT` |
 | `Standards` | standardy, według których sprawdzono dokument: `Key`, `Id`, `Version`, `Name`, `Confirmed`, `Note` |
+| `DocumentKind` | rodzaj dokumentu, dla którego wykonano sprawdzenie: `Template` (szablon) albo `Final` (dokument finalny); sekcja [Rodzaj dokumentu](#rodzaj-dokumentu-szablon-albo-dokument-finalny) |
 | `Outcome`, `IsValid` | `Invalid`, gdy jest choć jeden błąd; ostrzeżenia i informacje nie zmieniają werdyktu |
 | `Issues`, `Errors`, `Warnings`, `Infos`, `For(key)` | zgłoszenia: `Code` (stały), `Severity`, `Category`, `Message` po polsku, `Standard` (klucz), `Locations` (wystąpienia); najpierw błędy, potem ostrzeżenia, na końcu informacje |
 | `Outline` | nagłówki (poziom, tekst) w kolejności występowania |

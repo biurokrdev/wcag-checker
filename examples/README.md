@@ -74,6 +74,7 @@ Macierz pokrycia kryteriów WCAG 2.1 (`id`, `name`, `level`, `coverage`: `Automa
 |---|---|
 | `file` | DOCX do 20 MB; format rozpoznawany po zawartości, nie po nazwie |
 | `standards` | klucz „id/wersja”, pole powtarzane; pusto = domyślne z konfiguracji |
+| `documentKind` | rodzaj dokumentu: `template` (szablon, domyślnie) albo `final` (dokument finalny – pozostałości szablonu są błędami `FIN-…`); inna wartość = `400` „Nieznany rodzaj dokumentu.”. Odpowiedź powtarza pole `documentKind` tylko wtedy, gdy żądanie je podało; eksport raportu i kopia z komentarzami mają wtedy wiersz „Rodzaj dokumentu: …” (docs/contracts.md, pkt 12) |
 
 ```
 curl -F "file=@samples/przyklad.docx" -F standards=wcag/2.1 -F standards=firmowy/2.0 http://localhost:5100/api/wcag-documents/validate
@@ -97,7 +98,7 @@ Raport walidacji do pobrania: nagłówek z werdyktem, datą, standardami i metad
 
 | Pole | Wartość |
 |---|---|
-| `file`, `standards` | jak wyżej; naprawy pochodzą z tych samych standardów co reguły |
+| `file`, `standards`, `documentKind` | jak wyżej; naprawy pochodzą z tych samych standardów co reguły, a wyniki `before` i `after` są liczone dla podanego rodzaju dokumentu |
 | `title`, `author`, `language` | opcjonalne; wpisywane do metadanych, gdy dokument ich nie ma (bez `title` tytułem staje się nazwa pliku; bez `language` język z profilu) |
 
 Odpowiedź: `fileName` (nazwa poprawionego pliku), `changed`, `applied[]` (co zmieniono), `before` i `after` (wyniki jak z `validate`), `documentBase64` (poprawiony DOCX).

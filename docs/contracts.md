@@ -445,3 +445,67 @@ Sygnatury z pkt 2–6 są zaimplementowane jak wyżej. Różnice i dodatki (wszy
 - `api/{doc}__{profil}.report.txt`: eksport z `IncludePreviews=false`; ostatnia linia `PDF: %PDF-, strony: N` (liczba stron schematu zależy od czcionek systemu – przy pracy na innej maszynie może wymagać `UPDATE_SNAPSHOTS=1`).
 - `lib/{doc}.structure.json` nie istnieje – dodaje go A4; projekcja `lib/*.json` wypisuje `structure` dopiero, gdy drzewo jest niepuste.
 - Fixtury budują się przez `FixtureDocx` (jawne `rId`, `Normalize` pakietu); kolejność stopek w `edge`: `footer/0` domyślna sekcji 1, `footer/1` pierwsza strona, `footer/2` strony parzyste, `footer/3` domyślna sekcji 2.
+
+## 12. Rodzaj dokumentu: szablon albo dokument finalny
+
+Decyzja użytkownika: sprawdzany plik jest **szablonem** (może zawierać warianty, zapisy zmienne i napis WZÓR – wszystko działa jak dotąd) albo **dokumentem finalnym** z danymi – wtedy pozostałości szablonu są **błędami**.
+
+### Biblioteka
+
+- `WcagDocumentKind { Template, Final }` (`src/D2.Wcag/Model/WcagDocumentKind.cs`), `WcagDocumentKinds.Label` („szablon”, „dokument finalny”), `Value`/`TryParse` (`template`, `final`).
+- `WcagValidationProfile.DocumentKind` (domyślnie `Template`; bindowalne z konfiguracji, np. `Wcag:DocumentKind`), `WithDocumentKind(kind)`; `WithStandards` zachowuje rodzaj.
+- `WcagValidationResult.DocumentKind` – rodzaj, dla którego wykonano sprawdzenie (także dla pliku nieczytelnego). Naprawa (`WcagDocxFixer`) waliduje przed i po tym samym profilem, więc `Before`/`After` mają ten sam rodzaj.
+- `IDocumentStandard.RulesFor(kind)` i `ChecksFor(kind)` (metody domyślne interfejsu = `Rules`/`Checks`; `DocumentStandard` ma je jako wirtualne). Walidator uruchamia `RulesFor(profile.DocumentKind)`. Dla `Template` każdy wbudowany standard zwraca dokładnie `Rules` i `Checks`, więc **wynik szablonu jest bajt w bajt taki jak przed zmianą** (snapshoty `tests/snapshots/lib/*.json` i `tests/snapshots/api/*` bez zmian). `Descriptors` standardu opisują rejestr szablonu – reguł dokumentu finalnego w nim nie ma.
+- `CommentOptions.DocumentKind` (`null` = nie podawaj): pierwszy komentarz kopii zaczyna się wierszem „Rodzaj dokumentu: …”. `Annotate(docx, result, …)` podaje sam tylko dokument finalny (snapshoty komentarzy szablonu bez zmian).
+
+### Reguły pominięte w dokumencie finalnym (`firmowy/2.0`)
+
+| Reguła | Kody |
+|---|---|
+| `Variants20Rule` (G-14, rozdz. 14) | `VARIANT_MARKER_UNBALANCED`, `VARIANT_MARKER_COLOR_MISMATCH`, `VARIABLE_COLOR_MISMATCH`, `VARIANT_INFLECTION_SHORTCUT`, `VARIANT_SLASH_ALTERNATIVE` |
+| `SampleMark20Rule` (G-16, rozdz. 15) | `SAMPLE_MARK_STYLE_MISMATCH`, `SAMPLE_MARK_NOT_ON_EVERY_PAGE` |
+
+Innych pojęć „tylko dla szablonu” reguły nie mają: `wcag/2.1`, `firmowy/1.9`, `hierarchia/1.0` nie znają wariantów ani zmiennych, a `style/1.0` tylko dopuszcza style „Zapis zmienny” i „Znacznik wariantu” jak każdy inny styl z Galerii (bez reguły do wyłączenia). Paleta 2.0 (`TEXT_COLOR_NOT_ALLOWED`, `TEXT_COLOR_USAGE_MISMATCH`) i typografia nagłówków dalej dopuszczają #0000FF i #AB0066 – w dokumencie finalnym kolory te zgłasza osobna reguła (niżej).
+
+### Reguły dodane w dokumencie finalnym
+
+Wszystkie: status WYMAGANE → błąd, tytuł i instrukcja naprawy w deskryptorze (`src/D2.Wcag/Rules/Final/FinalDocumentRules.cs`, kody w `FinalDocumentCodes`), bez kryteriów WCAG (`WcagStandard.CriteriaFor` puste), bez naprawy automatycznej.
+
+| Kod | Tytuł | Wystąpienie | Tabela podsumowania |
+|---|---|---|---|
+| `FIN-VARIANT-MARKER` | Znacznik wariantu w dokumencie finalnym | akapit + zakres znaków znacznika (`Range`), każdy znacznik osobno | `final-variants` |
+| `FIN-VARIABLE` | Niewypełniony zapis zmienny w dokumencie finalnym | akapit + zakres znaków `<…>` | `final-variables` |
+| `FIN-SAMPLE-MARK` | Napis WZÓR w dokumencie finalnym | akapit (treść, nagłówek strony) albo akapit ze znakiem wodnym | `final-sample-mark` |
+| `F20-FINAL-TEMPLATE-COLOR` (tylko `firmowy/2.0`) | Kolor oznaczeń szablonu w dokumencie finalnym | fragment tekstu (run) w kolorze #0000FF albo #AB0066 | `final-template-colors` |
+
+Zasady wykrywania (wszystkie historie: treść, nagłówki i stopki, przypisy; tekst akapitu według `ParagraphTextMap`, więc znacznik rozbity formatowaniem na kilka runów też jest znajdowany):
+
+- **Znaczniki wariantów**: `[wariant N]`, `[koniec wariantu N]`, `[lub]`, bez rozróżniania wielkości liter; luźniej niż w szablonie – także bez numeru i z dodatkowymi spacjami (`[wariant]`, `[ lub ]`), bo w dokumencie finalnym pozostałością jest każdy taki nawias. Inne nawiasy kwadratowe (`[1]`, `[zob. regulamin]`) nie są zgłaszane.
+- **Zapisy zmienne**: wzorzec szablonu `<[^<>\s][^<>]{0,60}>` (`Variants20Rule.Variable`) zawężony przez `TemplateLeftovers.IsPlaceholder`, żeby zwykła treść nie była błędem. Pomijane: adres e-mail i adres WWW w nawiasach ostrych (`<jan@example.org>`, `<https://…>`, `<www.…>`, `<mailto:…>`); zapis matematyczny – treść nie zaczyna się literą (`<5 i 10>`), kończy się spacją (`<b i c > d`) albo nawias przylega do litery lub cyfry (`a<b i c>d`, `x<y, y>2`). Sam znak `<` ze spacją po nim (`saldo < 5000`) nie pasuje już do wzorca szablonu. Skutek uboczny: zapis zmienny przyklejony do litery (`nr<numer>`) nie zostanie zgłoszony.
+- **Napis WZÓR**: akapit o treści dokładnie „WZÓR” poza tabelą (jak w regule szablonu) oraz znak wodny Worda (kształt VML `v:textpath string="WZÓR"`), w dowolnej historii.
+- **Kolory oznaczeń szablonu**: tekst w kolorze zapisu zmiennego albo znacznika i komentarza, np. wstawiona wartość, której nie przywrócono koloru; pomijane są same znaczniki i zapisy zmienne (zgłoszone wyżej) oraz łącza (`LINK_STYLE_MISMATCH`).
+
+### Gdzie reguły działają (decyzja)
+
+- **`firmowy/2.0` w profilu**: reguły należą do tego standardu (`RulesFor(Final)` = `Rules` bez `Variants20Rule` i `SampleMark20Rule`, plus cztery reguły wyżej). W tabeli podsumowania sekcję „Warianty i oznaczenia” (G-14, G-16) zastępuje sekcja „Dokument finalny”.
+- **Bez `firmowy/2.0`**: walidator sam dołącza na końcu zestaw `dokument-finalny/1.0` („Dokument finalny: pozostałości szablonu”, `FinalDocumentStandard`) z trzema regułami `FIN-…`. Uzasadnienie: deklaracja „dokument finalny” dotyczy pliku, nie standardu – przy domyślnym zestawie `wcag/2.1 + firmowy/1.9` wybór rodzaju nie może być bez skutku. Zgłoszenia nie są przypisywane do WCAG ani do standardu 1.9 (nie wymyślamy kryteriów); zestawu nie ma w `StandardCatalog` ani w `GET standards`, więc nie da się go wybrać ani odznaczyć, a kod integrujący znajdzie go przez `FinalDocumentStandard.Find(key)`. Reguła kolorów zostaje tylko w 2.0, bo znaczenie #0000FF i #AB0066 definiuje paleta guidebooka.
+- Warunek dołączenia: żaden wybrany standard nie zgłasza `FIN-VARIANT-MARKER` w `RulesFor(Final)` – własny standard może więc przejąć te kontrole, dodając `FinalDocumentRules.Leftovers()`.
+
+### API
+
+- `POST api/wcag-documents/validate`, `fix`, `fix/file`: opcjonalne pole formularza `documentKind` = `template` | `final` (bez rozróżniania wielkości liter). Brak pola albo pusta wartość = szablon. Inna wartość → `400` ProblemDetails, tytuł „Nieznany rodzaj dokumentu.”, szczegóły z listą dozwolonych wartości.
+- Odpowiedź (`ValidationResponse`, także `before`/`after` naprawy): `documentKind` = `"template"` albo `"final"`. Pole jest **pomijane, gdy żądanie go nie podało** (jak pozostałe pola dodane po pierwszym kontrakcie) – odpowiedź na dotychczasowe żądanie się nie zmienia. Rodzaj inny niż szablon jest podawany zawsze (np. `Final` ustawiony w konfiguracji).
+- `summaryTable` powstaje z `ChecksFor(rodzaj)`; zestaw `dokument-finalny/1.0` ma w niej własną sekcję „Dokument finalny”.
+- Raport w pamięci (`StoredReport.Response`) niesie rodzaj, więc eksport raportu (DOCX/PDF) ma w nagłówku wiersz „Rodzaj dokumentu: szablon.” / „Rodzaj dokumentu: dokument finalny.”, a kopia z komentarzami zaczyna nim pierwszy komentarz – w obu przypadkach tylko wtedy, gdy odpowiedź ma `documentKind`.
+
+### UI
+
+- Formularz Word: sekcja „Rodzaj dokumentu” (między „Standardy” a „Plik szablonu”) – `fieldset` z legendą, dwa pola wyboru: „Szablon (może zawierać warianty i zmienne)” (domyślnie) i „Dokument finalny (z danymi)”, pod nimi zdanie wyjaśnienia powiązane przez `aria-describedby`. Excel sekcji nie ma.
+- Pole `documentKind` idzie w żądaniu **tylko dla dokumentu finalnego**: żądanie szablonu ma te same pola co wcześniej (bramka regresji `document-check.word-gate.spec.ts`, wzorzec bez zmian). Skutek: raport eksportowany z ekranu dla szablonu nie ma wiersza „Rodzaj dokumentu” – jak przed zmianą.
+- Wybór zostaje po zmianie typu pliku i po „Zakończ”. Nagłówek raportu na ekranie podaje „Rodzaj dokumentu: szablon / dokument finalny” (`ResultsSummary.facts`, `data-testid="document-kind-line"`).
+
+### Testy
+
+- Biblioteka: `tests/D2.Wcag.Tests/Final/*` (reguły, fałszywe trafienia, zestaw samoczynny, rejestr standardu 2.0, pliki z `samples/`), fixtury `final-clean` i `final-leftovers`, snapshoty `tests/snapshots/lib/final/{doc}__{profil}.json` (z polem `documentKind`).
+- API: `DocumentKindApiTests`, snapshoty `tests/snapshots/api/final/*`.
+- UI: `document-check.document-kind.spec.ts`, `word-results.adapter.spec.ts`; e2e `examples/ui/e2e/document-kind.spec.ts`.
