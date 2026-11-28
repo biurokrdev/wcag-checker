@@ -7,13 +7,21 @@ Raport walidacji dokumentu „audit20-gaps.docx”
 Wynik: niepoprawny. 1 błąd, 2 ostrzeżenia, 1 informacja.
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word).
 Dokument: tytuł „brak”, autor „brak”, język pl-PL, 54 akapitów, 7 nagłówków, 3 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 90 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 1, wysoki: 0, średni: 2, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 90 na 100 | 24 | 21 | 2 | 1 | 8 | 58,5 z 65 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 24 (bez wykrytych problemów: 21, z ostrzeżeniem: 2, z błędem: 1); pominięto: 8 (weryfikacja ręczna). Suma wag: 58,5 z 65.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Poprawność pliku DOCX | – |
-| Błąd | Tytuł dokumentu w metadanych | Brak tytułu dokumentu: Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). |
-| Ostrzeżenie | Autor w metadanych | Brak autora dokumentu: Dokument nie ma autora w metadanych. |
+| Błąd | Tytuł dokumentu w metadanych | Brak tytułu dokumentu (poziom krytyczny): Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). |
+| Ostrzeżenie | Autor w metadanych | Brak autora dokumentu (poziom średni): Dokument nie ma autora w metadanych. |
 | Zatwierdzono | Język dokumentu | – |
 | Zatwierdzono | Wersja ostateczna (bez zmian śledzonych i komentarzy) | – |
 | Zatwierdzono | Sekcje i ustawienia strony | – |
@@ -21,7 +29,7 @@ Sekcja „Dokument”
 | Zatwierdzono | Spis treści w długim dokumencie | – |
 Sekcja „Struktura”
 | Status | Kontrola | Szczegóły |
-| Ostrzeżenie | Hierarchia nagłówków | Pominięty poziom nagłówka: Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. |
+| Ostrzeżenie | Hierarchia nagłówków | Pominięty poziom nagłówka (poziom średni): Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. |
 | Zatwierdzono | Nagłówki jako style, nie formatowanie | – |
 | Zatwierdzono | Kolejność odczytu (elementy pływające, pola tekstowe) | – |
 | Zatwierdzono | Treść strukturalna | – |
@@ -59,7 +67,7 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Kryteria WCAG 2.1
 2 kryteria spełnione, 1 niespełnione, 15 do przeglądu ręcznego.
 Tabela stanu kryteriów WCAG 2.1
@@ -85,10 +93,10 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 4 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Brak tytułu dokumentu | WCAG 2.1 AA (dokument Word) | dokument: „(metadane dokumentu)” | Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). | nie |
-| 2 | ostrzeżenie | Pominięty poziom nagłówka | WCAG 2.1 AA (dokument Word) | akapit: „Listy z nadpisaniami” | Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. | nie |
-| 3 | ostrzeżenie | Brak autora dokumentu | WCAG 2.1 AA (dokument Word) | dokument: „(metadane dokumentu)” | Dokument nie ma autora w metadanych. | nie |
-| 4 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | krytyczny | Brak tytułu dokumentu | WCAG 2.1 AA (dokument Word) | dokument: „(metadane dokumentu)” | Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). | nie |
+| 2 | ostrzeżenie | średni | Pominięty poziom nagłówka | WCAG 2.1 AA (dokument Word) | akapit: „Listy z nadpisaniami” | Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. | nie |
+| 3 | ostrzeżenie | średni | Brak autora dokumentu | WCAG 2.1 AA (dokument Word) | dokument: „(metadane dokumentu)” | Dokument nie ma autora w metadanych. | nie |
+| 4 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
 PDF: %PDF-, strony: 6

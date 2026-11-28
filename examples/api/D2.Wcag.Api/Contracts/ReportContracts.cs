@@ -24,7 +24,13 @@ public enum CheckStatus
     ManualReview,
 }
 
-public sealed record SummaryDetailDto(string Code, string Label, string Message, int Occurrences, IssueSeverity Severity);
+public sealed record SummaryDetailDto(string Code, string Label, string Message, int Occurrences, IssueSeverity Severity)
+{
+    /// <summary>Krytyczność zgłoszenia (krytyczny / wysoki / średni / niski) – docs/criticality.md.</summary>
+    public IssueCriticality Criticality { get; init; }
+
+    public string CriticalityLabel => Criticalities.Label(Criticality);
+}
 
 public sealed record SummaryRowDto(string Id, string Name, CheckStatus Status, IReadOnlyList<SummaryDetailDto> Details, string? Note);
 
@@ -86,6 +92,12 @@ public sealed record FindingDto(
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? StatusLabel { get; init; }
 
+    /// <summary>Krytyczność względem standardu: Critical / High / Medium / Low (reguły i wyjątki: docs/criticality.md).</summary>
+    public IssueCriticality Criticality { get; init; }
+
+    /// <summary>„krytyczny”, „wysoki”, „średni”, „niski”.</summary>
+    public string CriticalityLabel => Criticalities.Label(Criticality);
+
     /// <summary>Instrukcja naprawy („Jak naprawić”).</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Fix { get; init; }
@@ -128,6 +140,7 @@ public static class ReportBuilder
                 {
                     Status = issue.Status,
                     StatusLabel = issue.Status is { } status ? SpecStatuses.Label(status) : null,
+                    Criticality = issue.Criticality,
                     Fix = issue.Fix,
                     Scope = issue.Scope,
                     Details = details,
@@ -182,7 +195,7 @@ public static class ReportBuilder
     /// <summary>Tytuł zgłoszenia: z reguły (nowe reguły niosą go same) albo ze słownika kodów.</summary>
     public static string LabelOf(WcagIssue issue) => issue.Title ?? IssueLabels.Of(issue.Code);
 
-    private static SummaryDetailDto Detail(WcagIssue issue) => new(issue.Code, LabelOf(issue), issue.Message, Math.Max(1, issue.Locations.Count), issue.Severity);
+    private static SummaryDetailDto Detail(WcagIssue issue) => new(issue.Code, LabelOf(issue), issue.Message, Math.Max(1, issue.Locations.Count), issue.Severity) { Criticality = issue.Criticality };
 
     private static CheckStatus Status(StandardCheck? check, IReadOnlyList<WcagIssue> matched)
     {

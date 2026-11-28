@@ -3,6 +3,8 @@ import { WcagVersion } from './file-types';
 // Kontrakty api/wcag-workbooks (audyt dostępności skoroszytów Excel) i polskie etykiety widoku wyników.
 // Pola opisane jako opcjonalne API pomija, gdy nie mają wartości; listy są zawsze obecne.
 
+import { Criticality, CriticalityCounts, Score } from './score-models';
+
 export type XlsxSeverity = 'Error' | 'Warning' | 'NeedsReview' | 'Info';
 export type XlsxCheckType = 'Auto' | 'Heuristic' | 'Manual';
 // 'SoftwareDependent' – kryterium realizuje program użyty do otwarcia pliku; narzędzie go nie ocenia (to nie jest „Nie dotyczy”).
@@ -54,6 +56,9 @@ export interface XlsxFinding {
   moreCount: number;
   // Etykieta zgłoszenia spoza WCAG z API („dobra praktyka, nie wymóg WCAG” / „informacja, poza WCAG”); komunikat jej nie powtarza.
   categoryLabel?: string;
+  // Krytyczność (docs/criticality.md); starsze API jej nie podaje.
+  criticality?: Criticality;
+  criticalityLabel?: string;
 }
 
 export interface XlsxManualCheck {
@@ -118,6 +123,10 @@ export interface XlsxValidationResult {
   sheets: string[];
   // Struktura skoroszytu do zakładki „Hierarchia dokumentu”; starsze API jej nie podaje (pusty stan zakładki).
   structure?: XlsxStructure;
+  // Liczba zgłoszeń na każdym poziomie krytyczności; starsze API jej nie podaje.
+  criticality?: CriticalityCounts;
+  // Wskaźnik automatyczny 0–100 po kryteriach profilu; nigdy nie jest stopniem zgodności z WCAG.
+  score?: Score | null;
 }
 
 // Struktura skoroszytu (API: WorkbookStructureDto, biblioteka: XlsxWorkbookOutline). „key” węzła to klucz lokalizacji

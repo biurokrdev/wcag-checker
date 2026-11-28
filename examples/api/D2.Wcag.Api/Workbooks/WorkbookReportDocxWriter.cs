@@ -1,4 +1,5 @@
 using System.Globalization;
+using D2.Wcag.Api.Contracts;
 using D2.Wcag.Xlsx;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
@@ -60,6 +61,7 @@ public static class WorkbookReportDocxWriter
             }
 
             AppendCounts(body, r, checkedManual);
+            AppendScore(body, r);
             AppendFindings(body, r);
             AppendCriteria(body, r);
             AppendChecklist(body, r, checkedManual);
@@ -96,6 +98,34 @@ public static class WorkbookReportDocxWriter
         ], [7000, 2360]));
     }
 
+    // Wskaźnik automatyczny – nigdy „X% zgodności z WCAG”. Wartość, zastrzeżenie bezpośrednio pod nią, rozbicie i sposób liczenia.
+    private static void AppendScore(Body body, WorkbookValidationResponse r)
+    {
+        if (r.Score is not { } score)
+        {
+            return;
+        }
+
+        body.Append(Heading(2, "Wskaźnik automatyczny"));
+        body.Append(Paragraph($"{score.Label}: {score.ValueText}.", bold: true));
+        body.Append(Paragraph(score.Disclaimer, bold: true));
+        var c = r.Criticality;
+        body.Append(Paragraph($"Zgłoszenia według krytyczności: krytyczny: {c.Critical}, wysoki: {c.High}, średni: {c.Medium}, niski: {c.Low}."));
+        const string caption = "Kryteria policzone we wskaźniku automatycznym";
+        body.Append(Paragraph(caption));
+        var t = score.Totals;
+        body.Append(Table(caption, ["Pozycja", "Liczba"],
+        [
+            ["Kryteria policzone (ocenione automatycznie)", Number(t.Counted)],
+            ["w tym: brak wykrytych problemów (wynik 1)", Number(t.Passed)],
+            ["w tym: ostrzeżenie heurystyki o wysokiej pewności (wynik 0,5)", Number(t.Warned)],
+            ["w tym: niespełnione (wynik 0)", Number(t.Failed)],
+            ["Kryteria pominięte (ocena ręczna, nie dotyczy albo zależy od programu)", Number(t.Excluded)],
+            ["Suma wag (poziom A – 4, poziom AA – 3)", $"{t.WeightEarned.ToString("0.#", CultureInfo.GetCultureInfo("pl-PL"))} z {t.WeightTotal}"],
+        ], [7000, 2360]));
+        body.Append(Paragraph("Jak to policzono. " + score.Formula));
+    }
+
     private static void AppendFindings(Body body, WorkbookValidationResponse r)
     {
         body.Append(Heading(2, "Zgłoszenia"));
@@ -118,7 +148,7 @@ public static class WorkbookReportDocxWriter
             body.Append(Heading(3, title));
             var caption = group.Key is null ? "Zgłoszenia dotyczące całego skoroszytu" : $"Zgłoszenia na arkuszu „{group.Key}”";
             body.Append(Paragraph(caption));
-            body.Append(Table(caption, ["Nr", "Waga", "Zgłoszenie", "Kryterium", "Miejsce", "Opis i dowód", "Jak naprawić"],
+            body.Append(Table(caption, ["Nr", "Waga i krytyczność", "Zgłoszenie", "Kryterium", "Miejsce", "Opis i dowód", "Jak naprawić"],
                 group.Select(FindingRow).ToList(), [500, 1100, 1700, 1300, 1500, 1830, 1430]));
         }
     }
@@ -136,7 +166,7 @@ public static class WorkbookReportDocxWriter
             + (f.Evidence.Count == 0 ? "" : "\nDowód: " + string.Join("; ", f.Evidence.Select(e => $"{e.Name}: {e.Value}")))
             + (f.MoreCount > 0 ? $"\n+{f.MoreCount} kolejnych wystąpień tej reguły na tym arkuszu." : "");
         // Instrukcje mają postać „1. … 2. …”; bez wstępu komórka wyglądałaby jak lista wpisana ręcznie (LIST_MISSING_SEMANTIC).
-        return [Number(f.Index + 1), f.SeverityLabel, what, criteria, place, description, "Kroki: " + f.FixInstruction];
+        return [Number(f.Index + 1), f.SeverityLabel + "\nKrytyczność: " + f.CriticalityLabel, what, criteria, place, description, "Kroki: " + f.FixInstruction];
     }
 
     private static void AppendCriteria(Body body, WorkbookValidationResponse r)

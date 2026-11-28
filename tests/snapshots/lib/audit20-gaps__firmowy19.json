@@ -375,6 +375,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -388,6 +389,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -401,6 +403,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -414,6 +417,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -424,5 +428,58 @@
         }
       ]
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 80,
+    "totals": {
+      "counted": 2,
+      "passed": 1,
+      "warned": 1,
+      "failed": 0,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 4,
+      "value": 80
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 80,
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 1,
+          "failed": 0,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 4,
+          "value": 80
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
 }

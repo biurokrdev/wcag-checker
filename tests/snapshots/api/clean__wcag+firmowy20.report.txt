@@ -7,6 +7,16 @@ Raport walidacji dokumentu „clean.docx”
 Wynik: poprawny. Dokument spełnia wszystkie automatycznie sprawdzane wymagania (1 informacja).
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word); Standard pism firmowych 2.0.
 Dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 30 akapitów, 7 nagłówków, 1 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 0, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 100 na 100 | 24 | 24 | 0 | 0 | 8 | 65 z 65 |
+| Standard pism firmowych 2.0 | 100 na 100 | 23 | 23 | 0 | 0 | 6 | 68 z 68 |
+| Łącznie | 100 na 100 | 47 | 47 | 0 | 0 | 14 | 133 z 133 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 47 (bez wykrytych problemów: 47, z ostrzeżeniem: 0, z błędem: 0); pominięto: 14 (weryfikacja ręczna). Suma wag: 133 z 133.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
@@ -59,7 +69,7 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Standard pism firmowych 2.0
 Sekcja „Format strony i ustawienia bazowe”
 | Status | Kontrola | Szczegóły |
@@ -133,7 +143,7 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 1 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
 PDF: %PDF-, strony: 8

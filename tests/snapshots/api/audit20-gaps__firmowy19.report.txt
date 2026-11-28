@@ -7,19 +7,27 @@ Raport walidacji dokumentu „audit20-gaps.docx”
 Wynik: poprawny. 4 ostrzeżenia.
 Data sprawdzenia: <data>. Standardy: Standard pism firmowych 1.9.
 Dokument: tytuł „brak”, autor „brak”, język pl-PL, 54 akapitów, 7 nagłówków, 3 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 80 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 4, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Standard pism firmowych 1.9 | 80 na 100 | 2 | 1 | 1 | 0 | 0 | 4 z 5 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 2 (bez wykrytych problemów: 1, z ostrzeżeniem: 1, z błędem: 0); pominięto: 0 (weryfikacja ręczna). Suma wag: 4 z 5.
 Podsumowanie kontroli
 Standard pism firmowych 1.9
 Sekcja „Standard pism firmowych 1.9”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Fraza „SUN Example Company S. A.” w tytule i autorze | – |
-| Ostrzeżenie | Marginesy 36 pt | Marginesy inne niż wymagane: Margines górny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane: Margines dolny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane: Margines lewy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane: Margines prawy ma 70,9 pt, a wymagane jest 36 pt. |
+| Ostrzeżenie | Marginesy 36 pt | Marginesy inne niż wymagane (poziom średni): Margines górny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom średni): Margines dolny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom średni): Margines lewy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom średni): Margines prawy ma 70,9 pt, a wymagane jest 36 pt. |
 Wyniki walidacji
 4 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | ostrzeżenie | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines górny ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 2 | ostrzeżenie | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines dolny ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 3 | ostrzeżenie | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines lewy ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 4 | ostrzeżenie | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines prawy ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines górny ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 2 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines dolny ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 3 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines lewy ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 4 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines prawy ma 70,9 pt, a wymagane jest 36 pt. | nie |
 
-PDF: %PDF-, strony: 1
+PDF: %PDF-, strony: 2

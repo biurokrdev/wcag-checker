@@ -257,8 +257,29 @@ Ograniczenia:
 | `Structure` | drzewo treści: nagłówki, grupy akapitów, listy i tabele (sekcja [Panel hierarchii treści](#panel-hierarchii-treści)) |
 | `Document` | tytuł, autor, język, liczba akapitów, nagłówków, tabel i obrazów |
 | `Summary` | jedno zdanie, np. „3 błędy, 2 ostrzeżenia, 1 informacja.” |
+| `CriticalityCounts` | liczba zgłoszeń na każdym poziomie krytyczności (krytyczny, wysoki, średni, niski) |
+| `Score` | wskaźnik automatyczny 0–100 z rozbiciem na standardy; nie jest stopniem zgodności ([Krytyczność i wskaźnik automatyczny](#krytyczność-i-wskaźnik-automatyczny)) |
 
 `WcagFixResult`: `Document` (poprawiony DOCX; bez zmian, gdy nie było co naprawiać), `Applied` (kod i opis każdej zmiany), `Changed`, `Before`, `After` (wyniki walidacji tym samym profilem), `Remaining` (co zostało do ręcznej poprawki, bez informacji).
+
+### Krytyczność i wskaźnik automatyczny
+
+Każde zgłoszenie ma krytyczność `Criticality`: krytyczny / wysoki / średni / niski. Wynika z danych zgłoszenia (waga,
+status wymagania, poziom kryterium WCAG), a odstępstwa są w jednej tabeli wyjątków na moduł (`IssueCriticalities.Exceptions`,
+`XlsxCriticalities.Exceptions`). `Score` to wskaźnik automatyczny 0–100: ważony krytycznością udział kontroli automatycznych
+bez zastrzeżeń, łączny i dla każdego standardu, z rozbiciem (`Totals`, `Parts[].Items`).
+
+```csharp
+var result = validator.ValidateFile("pismo.docx");
+foreach (var issue in result.Errors.Where(i => i.Criticality == IssueCriticality.Critical)) { /* najpierw te */ }
+
+Console.WriteLine($"{result.Score!.Label}: {AutomaticScore.ValueText(result.Score.Value)}");   // „… : 27 na 100”
+Console.WriteLine(AutomaticScore.Disclaimer);
+```
+
+Wskaźnik **nie potwierdza zgodności**: zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny
+ręcznej, a wskaźnik nie ma progu zaliczenia. Reguły, pełna tabela „kod → krytyczność”, wzór i przykłady rachunku:
+[docs/criticality.md](docs/criticality.md).
 
 ### Wystąpienia
 

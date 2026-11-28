@@ -314,10 +314,13 @@ public class XlsxSnapshotTests
         disclaimer = XlsxAuditResult.Disclaimer,
         workbook = result.Workbook,
         counts = result.Counts,
+        criticalityCounts = result.IsReadable ? result.CriticalityCounts : null,
+        score = D2.Wcag.Tests.Core.LibrarySnapshotTests.ProjectScore(result.Score),
         findings = result.Findings.Select(f => new
         {
             code = f.Code,
             severity = f.Severity,
+            criticality = f.Criticality,
             checkType = f.CheckType,
             confidence = f.Confidence,
             title = f.Title,

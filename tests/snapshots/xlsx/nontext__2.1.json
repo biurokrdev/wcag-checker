@@ -25,10 +25,400 @@
     "info": 3,
     "manualChecks": 28
   },
+  "criticalityCounts": {
+    "critical": 3,
+    "high": 1,
+    "medium": 4,
+    "low": 9
+  },
+  "score": {
+    "label": "Wskaźnik automatyczny",
+    "value": 17,
+    "totals": {
+      "counted": 3,
+      "passed": 0,
+      "warned": 1,
+      "failed": 2,
+      "excluded": 47,
+      "weightTotal": 12,
+      "weightEarned": 2,
+      "value": 17
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (arkusz Excel)",
+        "value": 17,
+        "totals": {
+          "counted": 3,
+          "passed": 0,
+          "warned": 1,
+          "failed": 2,
+          "excluded": 47,
+          "weightTotal": 12,
+          "weightEarned": 2,
+          "value": 17
+        },
+        "items": [
+          {
+            "id": "1.1.1",
+            "name": "1.1.1 Treść nietekstowa",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "1.2.1",
+            "name": "1.2.1 Tylko audio lub tylko wideo (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.2",
+            "name": "1.2.2 Napisy rozszerzone (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.3",
+            "name": "1.2.3 Audiodeskrypcja lub alternatywa tekstowa dla mediów (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.4",
+            "name": "1.2.4 Napisy rozszerzone (na żywo)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.5",
+            "name": "1.2.5 Audiodeskrypcja (nagranie)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.1",
+            "name": "1.3.1 Informacje i relacje",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.2",
+            "name": "1.3.2 Zrozumiała kolejność",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.4",
+            "name": "1.3.4 Orientacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.5",
+            "name": "1.3.5 Określenie pożądanej wartości",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.2",
+            "name": "1.4.2 Kontrola odtwarzania dźwięku",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.3",
+            "name": "1.4.3 Kontrast (minimum)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.4",
+            "name": "1.4.4 Zmiana rozmiaru tekstu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.11",
+            "name": "1.4.11 Kontrast elementów nietekstowych",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.12",
+            "name": "1.4.12 Odstępy w tekście",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.13",
+            "name": "1.4.13 Treść spod kursora lub fokusu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.1",
+            "name": "2.1.1 Klawiatura",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.2",
+            "name": "2.1.2 Bez pułapki na klawiaturę",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.4",
+            "name": "2.1.4 Jednoznakowe skróty klawiaturowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.2.1",
+            "name": "2.2.1 Dostosowanie czasu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.2.2",
+            "name": "2.2.2 Pauza, zatrzymanie, ukrycie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.3.1",
+            "name": "2.3.1 Trzy błyski lub wartości poniżej progu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.1",
+            "name": "2.4.1 Możliwość pominięcia bloków",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.2",
+            "name": "2.4.2 Tytuł strony",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.3",
+            "name": "2.4.3 Kolejność fokusu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.4",
+            "name": "2.4.4 Cel łącza (w kontekście)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Warned"
+          },
+          {
+            "id": "2.4.5",
+            "name": "2.4.5 Wiele dróg",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.6",
+            "name": "2.4.6 Nagłówki i etykiety",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.7",
+            "name": "2.4.7 Widoczny fokus",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.1",
+            "name": "2.5.1 Gesty dotykowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.2",
+            "name": "2.5.2 Rezygnacja ze wskazania",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.3",
+            "name": "2.5.3 Etykieta w nazwie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.4",
+            "name": "2.5.4 Aktywowanie ruchem",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.1.1",
+            "name": "3.1.1 Język strony",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.1.2",
+            "name": "3.1.2 Język części",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.1",
+            "name": "3.2.1 Po otrzymaniu fokusu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.2",
+            "name": "3.2.2 Podczas wprowadzania danych",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.3",
+            "name": "3.2.3 Spójna nawigacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.4",
+            "name": "3.2.4 Spójna identyfikacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.1",
+            "name": "3.3.1 Identyfikacja błędu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.2",
+            "name": "3.3.2 Etykiety lub instrukcje",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.3",
+            "name": "3.3.3 Sugestie korekty błędów",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.4",
+            "name": "3.3.4 Zapobieganie błędom (prawnym, finansowym, w danych)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.1",
+            "name": "4.1.1 Poprawność kodu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.2",
+            "name": "4.1.2 Nazwa, rola, wartość",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "4.1.3",
+            "name": "4.1.3 Komunikaty o stanie",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  },
   "findings": [
     {
       "code": "XL-ALT-MISSING",
       "severity": "Error",
+      "criticality": "Critical",
       "checkType": "Auto",
       "title": "Obiekt bez tekstu alternatywnego",
       "wcag": [
@@ -60,6 +450,7 @@
     {
       "code": "XL-CHART-ALT",
       "severity": "Error",
+      "criticality": "High",
       "checkType": "Auto",
       "title": "Wykres bez opisu alternatywnego",
       "wcag": [
@@ -87,6 +478,7 @@
     {
       "code": "XL-CONTROL",
       "severity": "Error",
+      "criticality": "Critical",
       "checkType": "Auto",
       "title": "Kontrolka bez nazwy",
       "wcag": [
@@ -118,6 +510,7 @@
     {
       "code": "XL-CONTROL",
       "severity": "Error",
+      "criticality": "Critical",
       "checkType": "Auto",
       "title": "Kontrolka bez nazwy",
       "wcag": [
@@ -153,6 +546,7 @@
     {
       "code": "XL-ALT-POOR",
       "severity": "Warning",
+      "criticality": "Medium",
       "checkType": "Heuristic",
       "confidence": 0.85,
       "title": "Tekst alternatywny nie opisuje obiektu",
@@ -185,6 +579,7 @@
     {
       "code": "XL-ALT-MISSING",
       "severity": "Warning",
+      "criticality": "Medium",
       "checkType": "Heuristic",
       "confidence": 0.85,
       "title": "Obiekt bez tekstu alternatywnego",
@@ -213,6 +608,7 @@
     {
       "code": "XL-ALT-POOR",
       "severity": "Warning",
+      "criticality": "Medium",
       "checkType": "Heuristic",
       "confidence": 0.9,
       "title": "Tekst alternatywny nie opisuje obiektu",
@@ -245,6 +641,7 @@
     {
       "code": "XL-LINK-TEXT",
       "severity": "Warning",
+      "criticality": "Medium",
       "checkType": "Heuristic",
       "confidence": 0.9,
       "title": "Tekst łącza nie wskazuje celu",
@@ -269,6 +666,7 @@
     {
       "code": "XL-TEXTBOX",
       "severity": "NeedsReview",
+      "criticality": "Low",
       "checkType": "Heuristic",
       "confidence": 0.5,
       "title": "Treść w polu tekstowym poza siatką komórek",
@@ -294,6 +692,7 @@
     {
       "code": "XL-CHART-COLOR",
       "severity": "NeedsReview",
+      "criticality": "Low",
       "checkType": "Heuristic",
       "confidence": 0.5,
       "title": "Serie wykresu rozróżnione wyłącznie kolorem",
@@ -326,6 +725,7 @@
     {
       "code": "XL-CHART-COLOR",
       "severity": "NeedsReview",
+      "criticality": "Low",
       "checkType": "Heuristic",
       "confidence": 0.5,
       "title": "Serie wykresu rozróżnione wyłącznie kolorem",
@@ -359,6 +759,7 @@
     {
       "code": "XL-LINK-TEXT",
       "severity": "NeedsReview",
+      "criticality": "Low",
       "checkType": "Heuristic",
       "confidence": 0.6,
       "title": "Tekst łącza nie wskazuje celu",
@@ -384,6 +785,7 @@
     {
       "code": "XL-LINK-TEXT",
       "severity": "NeedsReview",
+      "criticality": "Low",
       "checkType": "Heuristic",
       "confidence": 0.6,
       "title": "Tekst łącza nie wskazuje celu",
@@ -409,6 +811,7 @@
     {
       "code": "XL-LINK-TEXT",
       "severity": "NeedsReview",
+      "criticality": "Low",
       "checkType": "Heuristic",
       "confidence": 0.6,
       "title": "Tekst łącza nie wskazuje celu",
@@ -438,6 +841,7 @@
     {
       "code": "XL-CHART-TITLE",
       "severity": "Info",
+      "criticality": "Low",
       "checkType": "Auto",
       "title": "Wykres bez tytułu lub tytułów osi",
       "bestPractice": true,
@@ -464,6 +868,7 @@
     {
       "code": "XL-CHART-TITLE",
       "severity": "Info",
+      "criticality": "Low",
       "checkType": "Auto",
       "title": "Wykres bez tytułu lub tytułów osi",
       "bestPractice": true,
@@ -491,6 +896,7 @@
     {
       "code": "XL-LINK-URL",
       "severity": "Info",
+      "criticality": "Low",
       "checkType": "Auto",
       "title": "Tekst łącza jest surowym adresem",
       "bestPractice": true,

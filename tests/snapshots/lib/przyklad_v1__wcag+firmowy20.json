@@ -173,6 +173,7 @@
     {
       "code": "IMAGE_MISSING_ALT_TEXT",
       "severity": "Error",
+      "criticality": "Critical",
       "category": "Images",
       "standard": "wcag/2.1",
       "message": "Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego.",
@@ -186,6 +187,7 @@
     {
       "code": "EMPTY_HEADING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "wcag/2.1",
       "message": "Nagłówek poziomu 1 w akapicie 15 jest pusty.",
@@ -199,6 +201,7 @@
     {
       "code": "TABLE_ALIGNMENT_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1: 4 komórki nie są wyrównane do lewej i do środka w pionie.",
@@ -226,6 +229,7 @@
     {
       "code": "TABLE_BORDER_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1 nie ma wszystkich krawędzi 1 pt w kolorze #000000.",
@@ -241,6 +245,7 @@
     {
       "code": "TABLE_EMPTY_CELL",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1: 4 puste komórki; wpisz „Brak danych”, „0” albo inną wartość słowną.",
@@ -268,6 +273,7 @@
     {
       "code": "TABLE_MISSING_HEADERS",
       "severity": "Error",
+      "criticality": "Critical",
       "category": "Tables",
       "standard": "wcag/2.1",
       "message": "Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka).",
@@ -281,6 +287,7 @@
     {
       "code": "TABLE_ROW_CAN_SPLIT",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1: 2 wiersze mogą dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
@@ -296,6 +303,7 @@
     {
       "code": "INVALID_HYPERLINK",
       "severity": "Error",
+      "criticality": "High",
       "category": "Hyperlinks",
       "standard": "wcag/2.1",
       "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
@@ -309,6 +317,7 @@
     {
       "code": "LINK_STYLE_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Hyperlinks",
       "standard": "firmowy/2.0",
       "message": "1 fragment łącza nie ma stylu łącza: kolor #7724FF z podkreśleniem.",
@@ -323,6 +332,7 @@
     {
       "code": "TEXT_LOW_CONTRAST",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "wcag/2.1",
       "message": "2 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”.",
@@ -340,6 +350,7 @@
     {
       "code": "FOOTER_TITLE_MISSING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Structure",
       "standard": "firmowy/2.0",
       "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
@@ -355,6 +366,7 @@
     {
       "code": "AUTHOR_NOT_INSTITUTION",
       "severity": "Error",
+      "criticality": "High",
       "category": "Metadata",
       "standard": "firmowy/2.0",
       "message": "Autor „Krzysztof Rybka” ma być zastąpiony nazwą banku „Example Company S. A.”.",
@@ -369,6 +381,7 @@
     {
       "code": "TITLE_MISSING",
       "severity": "Error",
+      "criticality": "Critical",
       "category": "Metadata",
       "standard": "wcag/2.1",
       "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
@@ -382,6 +395,7 @@
     {
       "code": "BODY_TEXT_SIZE_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "2 fragmenty tekstu podstawowego mają rozmiar spoza standardu; wymagane 10 pt (dopuszczalnie 12 albo 14 pt).",
@@ -400,6 +414,7 @@
     {
       "code": "FONT_FAMILY_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "14 fragmentów tekstu ma czcionkę spoza standardu (Calibri Light, Arial, Calibri); tekst: SUN Me, H1: SUN Display.",
@@ -467,6 +482,7 @@
     {
       "code": "FOOTER_STYLE_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
@@ -485,6 +501,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -500,6 +517,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -515,6 +533,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -530,6 +549,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -545,6 +565,7 @@
     {
       "code": "LINE_SPACING_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "14 akapitów ma interlinię inną niż wymagane 1,2 (wielokrotna, w:line=288).",
@@ -612,6 +633,7 @@
     {
       "code": "BRAND_IMAGE_MISMATCH",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Images",
       "standard": "firmowy/2.0",
       "message": "1 logo lub symbol graficzny jest niezgodny z rozdz. 5 guidebooka (tekst alternatywny, wymiary).",
@@ -626,6 +648,7 @@
     {
       "code": "CONTENT_BEFORE_HEADING",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Headings",
       "standard": "wcag/2.1",
       "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”.",
@@ -639,6 +662,7 @@
     {
       "code": "FAKE_HEADING",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Headings",
       "standard": "wcag/2.1",
       "message": "2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”.",
@@ -656,6 +680,7 @@
     {
       "code": "TABLE_TITLE_MISSING",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1 nie ma tytułu w tekście alternatywnym (Właściwości tabeli → Tekst alternatywny → Tytuł); decyzja biznesowa.",
@@ -670,6 +695,7 @@
     {
       "code": "REPEATED_BLANKS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Text",
       "standard": "wcag/2.1",
       "message": "Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu.",
@@ -683,6 +709,7 @@
     {
       "code": "UNCLEAR_READING_ORDER",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Structure",
       "standard": "wcag/2.1",
       "message": "Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu.",
@@ -696,6 +723,7 @@
     {
       "code": "BODY_TEXT_SIZE_MISMATCH",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "12 fragmentów tekstu jest powiększonych do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.",
@@ -754,6 +782,7 @@
     {
       "code": "TEXT_COLOR_NOT_ALLOWED",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "3 fragmenty tekstu mają kolor spoza dozwolonej palety (#ED7D31, #0563C1); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.",
@@ -776,6 +805,7 @@
     {
       "code": "MANUAL_CHECK_SUGGESTED",
       "severity": "Info",
+      "criticality": "Low",
       "category": "Document",
       "standard": "wcag/2.1",
       "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
@@ -789,6 +819,7 @@
     {
       "code": "TABLE_DESCRIPTION_MISSING",
       "severity": "Info",
+      "criticality": "Low",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1 nie ma opisu w tekście alternatywnym (dłuższego od tytułu); guidebook go rekomenduje.",
@@ -800,5 +831,474 @@
       ],
       "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Opis napisz, co tabela przedstawia (dłużej niż w tytule) → OK."
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 3,
+    "high": 18,
+    "medium": 8,
+    "low": 2
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 58,
+    "totals": {
+      "counted": 47,
+      "passed": 27,
+      "warned": 5,
+      "failed": 15,
+      "excluded": 14,
+      "weightTotal": 133,
+      "weightEarned": 77,
+      "value": 58
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 63,
+        "totals": {
+          "counted": 24,
+          "passed": 16,
+          "warned": 2,
+          "failed": 6,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 41,
+          "value": 63
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      },
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 53,
+        "totals": {
+          "counted": 23,
+          "passed": 11,
+          "warned": 3,
+          "failed": 9,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 36,
+          "value": 53
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g04",
+            "name": "G-04 Wyrównanie do lewej, bez justowania",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g02",
+            "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "g03",
+            "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g05",
+            "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g06",
+            "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g07",
+            "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g08",
+            "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g09",
+            "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "g10",
+            "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "g11",
+            "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g12",
+            "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g13",
+            "name": "G-13 Język dokumentu ustawiony",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g14",
+            "name": "G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g16",
+            "name": "G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-g07",
+            "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g10",
+            "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g13",
+            "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g15",
+            "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  }
 }

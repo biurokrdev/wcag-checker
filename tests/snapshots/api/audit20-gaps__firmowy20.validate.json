@@ -36,7 +36,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji."
+      "fix": "1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji.",
+      "criticality": "High"
     },
     {
       "code": "TABLE_ALIGNMENT_MISMATCH",
@@ -47,7 +48,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
+      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku).",
+      "criticality": "High"
     },
     {
       "code": "TABLE_BORDER_MISMATCH",
@@ -58,7 +60,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK."
+      "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK.",
+      "criticality": "High"
     },
     {
       "code": "TABLE_EMPTY_CELL",
@@ -69,7 +72,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
+      "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki.",
+      "criticality": "High"
     },
     {
       "code": "TABLE_HEADER_NOT_BOLD",
@@ -80,7 +84,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz wiersz nagłówka tabeli. 2. Narzędzia główne → Pogrubienie (Ctrl+B). 3. Jeśli pogrubienie ma dawać styl tabeli: Projekt tabeli → zaznacz „Wiersz nagłówka” i sprawdź, że komórka nie ma wyłączonego pogrubienia."
+      "fix": "1. Zaznacz wiersz nagłówka tabeli. 2. Narzędzia główne → Pogrubienie (Ctrl+B). 3. Jeśli pogrubienie ma dawać styl tabeli: Projekt tabeli → zaznacz „Wiersz nagłówka” i sprawdź, że komórka nie ma wyłączonego pogrubienia.",
+      "criticality": "High"
     },
     {
       "code": "TABLE_ROW_CAN_SPLIT",
@@ -91,7 +96,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK."
+      "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK.",
+      "criticality": "High"
     },
     {
       "code": "LIST_BULLET_COLOR_MISMATCH",
@@ -101,7 +107,8 @@
       "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK."
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK.",
+      "criticality": "High"
     },
     {
       "code": "VARIANT_SLASH_ALTERNATIVE",
@@ -112,7 +119,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066)."
+      "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066).",
+      "criticality": "High"
     },
     {
       "code": "F20-FOOTER-MISSING",
@@ -123,7 +131,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Wstawianie → Stopka → Edytuj stopkę. 2. Nadaj akapitowi styl „Stopka” (SUN Me 8 pt, #696969, interlinia 1,2). 3. Wpisz „Strona: ”, wstaw pole numeru strony (Wstawianie → Szybkie części → Pole → Page), wpisz „ z ”, wstaw pole NumPages, a po nim „. ” i tytuł dokumentu. 4. Jeśli stopki brakuje tylko w jednej sekcji, włącz w niej Nagłówek i stopka → Połącz z poprzednim. 5. Zamknij stopkę klawiszem Esc."
+      "fix": "1. Wstawianie → Stopka → Edytuj stopkę. 2. Nadaj akapitowi styl „Stopka” (SUN Me 8 pt, #696969, interlinia 1,2). 3. Wpisz „Strona: ”, wstaw pole numeru strony (Wstawianie → Szybkie części → Pole → Page), wpisz „ z ”, wstaw pole NumPages, a po nim „. ” i tytuł dokumentu. 4. Jeśli stopki brakuje tylko w jednej sekcji, włącz w niej Nagłówek i stopka → Połącz z poprzednim. 5. Zamknij stopkę klawiszem Esc.",
+      "criticality": "High"
     },
     {
       "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
@@ -134,7 +143,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”."
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.",
+      "criticality": "High"
     },
     {
       "code": "FOOTER_TITLE_MISSING",
@@ -145,7 +155,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc."
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc.",
+      "criticality": "High"
     },
     {
       "code": "AUTHOR_MISSING",
@@ -156,7 +167,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”."
+      "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”.",
+      "criticality": "High"
     },
     {
       "code": "TITLE_MISSING",
@@ -167,7 +179,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Plik → Informacje → Właściwości → pole Tytuł. 2. Wpisz tytuł w postaci „[Tytuł dokumentu]. Example Company S. A.”."
+      "fix": "1. Plik → Informacje → Właściwości → pole Tytuł. 2. Wpisz tytuł w postaci „[Tytuł dokumentu]. Example Company S. A.”.",
+      "criticality": "Critical"
     },
     {
       "code": "F20-REGISTRATION-DATA-FORMAT",
@@ -178,7 +191,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit)."
+      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
+      "criticality": "High"
     },
     {
       "code": "F20-REGISTRATION-DATA-FORMAT",
@@ -189,7 +203,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit)."
+      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
+      "criticality": "High"
     },
     {
       "code": "FOOTER_STYLE_MISMATCH",
@@ -199,7 +214,8 @@
       "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj).",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -210,7 +226,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -221,7 +238,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -232,7 +250,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -243,7 +262,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "PAGE_FORMAT_NOT_A4",
@@ -254,7 +274,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Układ → Rozmiar → A4 (21 cm × 29,7 cm). 2. Gdy dokument ma kilka sekcji: Układ → Rozmiar → Więcej rozmiarów papieru → Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Rozmiar → A4 (21 cm × 29,7 cm). 2. Gdy dokument ma kilka sekcji: Układ → Rozmiar → Więcej rozmiarów papieru → Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "LIST_NUMBER_NOT_BOLD",
@@ -264,7 +285,8 @@
       "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK."
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK.",
+      "criticality": "Medium"
     },
     {
       "code": "F20-FOOTER-FORMAT",
@@ -275,7 +297,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Recommended",
-      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages)."
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
+      "criticality": "Medium"
     }
   ],
   "outline": [
@@ -326,35 +349,45 @@
               "label": "Marginesy inne niż wymagane",
               "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "PAGE_FORMAT_NOT_A4",
               "label": "Strona inna niż A4",
               "message": "Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -439,7 +472,9 @@
               "label": "Pominięty poziom nagłówka",
               "message": "Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -475,14 +510,18 @@
               "label": "Punktor w niedozwolonym kolorze",
               "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
               "occurrences": 2,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "LIST_NUMBER_NOT_BOLD",
               "label": "Numer listy bez pogrubienia",
               "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
               "occurrences": 2,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -504,14 +543,18 @@
               "label": "Pusta komórka tabeli",
               "message": "Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "TABLE_ROW_CAN_SPLIT",
               "label": "Wiersz tabeli może dzielić się między strony",
               "message": "Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -526,21 +569,27 @@
               "label": "Wyrównanie w tabeli niezgodne ze standardem",
               "message": "Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.",
               "occurrences": 2,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "TABLE_BORDER_MISMATCH",
               "label": "Krawędzie tabeli inne niż 1 pt czarne",
               "message": "Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "TABLE_HEADER_NOT_BOLD",
               "label": "Nagłówek tabeli bez pogrubienia",
               "message": "Tabela 2: 1 komórka nagłówka nie jest pogrubiona.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -583,35 +632,45 @@
               "label": "Brak stopki",
               "message": "Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
               "label": "Brak pola numeru strony w stopce",
               "message": "Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "FOOTER_TITLE_MISSING",
               "label": "Stopka bez tytułu dokumentu",
               "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "FOOTER_STYLE_MISMATCH",
               "label": "Stopka niezgodna ze stylem",
               "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
               "occurrences": 2,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "F20-FOOTER-FORMAT",
               "label": "Stopka w innej postaci niż „Strona: X z Y. Tytuł”",
               "message": "Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -626,14 +685,18 @@
               "label": "Dane rejestrowe w niewłaściwym formacie",
               "message": "Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "F20-REGISTRATION-DATA-FORMAT",
               "label": "Dane rejestrowe w niewłaściwym formacie",
               "message": "Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -648,14 +711,18 @@
               "label": "Brak autora dokumentu",
               "message": "Dokument nie ma autora w metadanych.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "TITLE_MISSING",
               "label": "Brak tytułu dokumentu",
               "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -684,7 +751,9 @@
               "label": "Alternatywa z ukośnikiem zamiast [lub]",
               "message": "2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.",
               "occurrences": 2,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -774,6 +843,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji."
     },
     {
@@ -799,6 +870,8 @@
       "occurrenceCount": 2,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
     },
     {
@@ -824,6 +897,8 @@
       "occurrenceCount": 2,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
     },
     {
@@ -849,6 +924,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK."
     },
     {
@@ -874,6 +951,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
     },
     {
@@ -899,6 +978,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wiersz nagłówka tabeli. 2. Narzędzia główne → Pogrubienie (Ctrl+B). 3. Jeśli pogrubienie ma dawać styl tabeli: Projekt tabeli → zaznacz „Wiersz nagłówka” i sprawdź, że komórka nie ma wyłączonego pogrubienia."
     },
     {
@@ -924,6 +1005,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK."
     },
     {
@@ -947,6 +1030,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK."
     },
     {
@@ -970,6 +1055,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK."
     },
     {
@@ -999,6 +1086,8 @@
       "occurrenceCount": 2,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066)."
     },
     {
@@ -1028,6 +1117,8 @@
       "occurrenceCount": 2,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066)."
     },
     {
@@ -1053,6 +1144,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Wstawianie → Stopka → Edytuj stopkę. 2. Nadaj akapitowi styl „Stopka” (SUN Me 8 pt, #696969, interlinia 1,2). 3. Wpisz „Strona: ”, wstaw pole numeru strony (Wstawianie → Szybkie części → Pole → Page), wpisz „ z ”, wstaw pole NumPages, a po nim „. ” i tytuł dokumentu. 4. Jeśli stopki brakuje tylko w jednej sekcji, włącz w niej Nagłówek i stopka → Połącz z poprzednim. 5. Zamknij stopkę klawiszem Esc.",
       "scope": "Section"
     },
@@ -1079,6 +1172,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.",
       "scope": "HeaderFooter"
     },
@@ -1105,6 +1200,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc."
     },
     {
@@ -1130,6 +1227,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”."
     },
     {
@@ -1157,6 +1256,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Plik → Informacje → Właściwości → pole Tytuł. 2. Wpisz tytuł w postaci „[Tytuł dokumentu]. Example Company S. A.”."
     },
     {
@@ -1182,6 +1283,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
       "scope": "Paragraph",
       "details": [
@@ -1224,6 +1327,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
       "scope": "Paragraph",
       "details": [
@@ -1271,6 +1376,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
     },
     {
@@ -1294,6 +1401,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
     },
     {
@@ -1319,6 +1428,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -1344,6 +1455,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -1369,6 +1482,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -1394,6 +1509,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -1419,6 +1536,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Rozmiar → A4 (21 cm × 29,7 cm). 2. Gdy dokument ma kilka sekcji: Układ → Rozmiar → Więcej rozmiarów papieru → Zastosuj do: Cały dokument → OK."
     },
     {
@@ -1442,6 +1561,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK."
     },
     {
@@ -1465,6 +1586,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK."
     },
     {
@@ -1490,6 +1613,8 @@
       "occurrenceCount": 1,
       "status": "Recommended",
       "statusLabel": "REKOMENDOWANE",
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
       "scope": "HeaderFooter"
     }
@@ -1817,5 +1942,333 @@
       "level": 1,
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 1,
+    "high": 20,
+    "medium": 2,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 56,
+    "valueText": "56 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 23,
+      "passed": 14,
+      "warned": 0,
+      "failed": 9,
+      "excluded": 6,
+      "weightTotal": 68,
+      "weightEarned": 38
+    },
+    "parts": [
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 56,
+        "valueText": "56 na 100",
+        "totals": {
+          "counted": 23,
+          "passed": 14,
+          "warned": 0,
+          "failed": 9,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 38
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g04",
+            "name": "G-04 Wyrównanie do lewej, bez justowania",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g02",
+            "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g03",
+            "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g05",
+            "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g06",
+            "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g07",
+            "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g08",
+            "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g09",
+            "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g10",
+            "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g11",
+            "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g12",
+            "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g13",
+            "name": "G-13 Język dokumentu ustawiony",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g14",
+            "name": "G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g16",
+            "name": "G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "manual-g07",
+            "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g10",
+            "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g13",
+            "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g15",
+            "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      }
+    ]
+  }
 }

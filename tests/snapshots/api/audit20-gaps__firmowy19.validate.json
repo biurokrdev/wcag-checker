@@ -34,7 +34,8 @@
       "category": "Quality",
       "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Medium"
     },
     {
       "code": "INVALID_MARGINS",
@@ -43,7 +44,8 @@
       "category": "Quality",
       "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Medium"
     },
     {
       "code": "INVALID_MARGINS",
@@ -52,7 +54,8 @@
       "category": "Quality",
       "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Medium"
     },
     {
       "code": "INVALID_MARGINS",
@@ -61,7 +64,8 @@
       "category": "Quality",
       "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Medium"
     }
   ],
   "outline": [
@@ -119,28 +123,36 @@
               "label": "Marginesy inne niż wymagane",
               "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -169,7 +181,9 @@
         "snippet": "(ustawienia strony)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 1,
@@ -191,7 +205,9 @@
         "snippet": "(ustawienia strony)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 2,
@@ -213,7 +229,9 @@
         "snippet": "(ustawienia strony)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 3,
@@ -235,7 +253,9 @@
         "snippet": "(ustawienia strony)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     }
   ],
   "structure": [
@@ -561,5 +581,75 @@
       "level": 1,
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 80,
+    "valueText": "80 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 2,
+      "passed": 1,
+      "warned": 1,
+      "failed": 0,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 4
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 80,
+        "valueText": "80 na 100",
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 1,
+          "failed": 0,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 4
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
 }

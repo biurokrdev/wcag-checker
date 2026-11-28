@@ -29,12 +29,39 @@ public class LibrarySnapshotTests
         outline = result.Outline,
         structure = result.Structure.Count == 0 ? null : result.Structure,
         issues = result.Issues.Select(ProjectIssue).ToList(),
+        criticalityCounts = result.CriticalityCounts,
+        score = ProjectScore(result.Score),
+    };
+
+    /// <summary>Wskaźnik w snapshocie: wartość, rozbicie i pozycje każdej części (wspólne dla Worda i Excela).</summary>
+    internal static object? ProjectScore(AutomaticScore? score) => score is null ? null : new
+    {
+        label = score.Label,
+        value = score.Value,
+        totals = score.Totals,
+        parts = score.Parts.Select(p => new
+        {
+            key = p.Key,
+            name = p.Name,
+            value = p.Value,
+            totals = p.Totals,
+            items = p.Items.Select(i => new
+            {
+                id = i.Id,
+                name = i.Name,
+                criticality = i.Criticality,
+                level = i.Level,
+                weight = i.Weight,
+                outcome = i.Outcome,
+            }).ToList(),
+        }).ToList(),
     };
 
     private static object ProjectIssue(WcagIssue issue) => new
     {
         code = issue.Code,
         severity = issue.Severity,
+        criticality = issue.Criticality,
         category = issue.Category,
         standard = issue.Standard,
         message = issue.Message,

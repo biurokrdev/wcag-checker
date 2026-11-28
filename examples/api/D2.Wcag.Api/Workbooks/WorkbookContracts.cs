@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using D2.Wcag.Api.Contracts;
 using D2.Wcag.Packages;
 using D2.Wcag.Xlsx;
 using D2.Wcag.Xlsx.Criteria;
@@ -110,6 +111,12 @@ public sealed record WorkbookFindingDto(
     // Pomijana dla zgłoszeń powiązanych z kryterium.
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CategoryLabel = null)
 {
+    // Krytyczność: Critical / High / Medium / Low (reguły i wyjątki: docs/criticality.md).
+    public IssueCriticality Criticality { get; init; }
+
+    // „krytyczny”, „wysoki”, „średni”, „niski”.
+    public string CriticalityLabel => Criticalities.Label(Criticality);
+
     public static WorkbookFindingDto From(XlsxFinding f, int index) => new(
         index,
         f.Code,
@@ -127,7 +134,10 @@ public sealed record WorkbookFindingDto(
         // Zgłoszenie bez powiązania z kryterium to zawsze dobra praktyka, także gdy reguła nie ustawiła znacznika.
         f.BestPractice || f.Wcag.Count == 0,
         f.MoreCount,
-        f.BestPractice || f.Wcag.Count == 0 ? f.CategoryLabel ?? XlsxFinding.BestPracticeLabel : null);
+        f.BestPractice || f.Wcag.Count == 0 ? f.CategoryLabel ?? XlsxFinding.BestPracticeLabel : null)
+    {
+        Criticality = f.Criticality,
+    };
 }
 
 public sealed record WorkbookManualCheckDto(
@@ -184,6 +194,13 @@ public sealed record WorkbookValidationResponse(
     // Struktura skoroszytu do zakładki „Hierarchia dokumentu” (pole dodatkowe, tylko do odczytu; eksport z niego nie korzysta).
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] WorkbookStructureDto? Structure = null)
 {
+    // Liczba zgłoszeń na każdym poziomie krytyczności.
+    public CriticalityCountsDto Criticality { get; init; } = new(0, 0, 0, 0);
+
+    // Wskaźnik automatyczny 0–100 po kryteriach profilu, z rozbiciem; nigdy nie jest stopniem zgodności z WCAG.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ScoreDto? Score { get; init; }
+
     public WorkbookValidationResponse WithReportId(string id) => this with { ReportId = id };
 
     public static WorkbookValidationResponse From(XlsxAuditResult result, string fileName, long sizeBytes, OfficePackageKind format)
@@ -211,7 +228,11 @@ public sealed record WorkbookValidationResponse(
             manual,
             result.Criteria.Select(WorkbookCriterionDto.From).ToList(),
             sheets,
-            result.Outline is null ? null : WorkbookStructureDto.From(result.Outline));
+            result.Outline is null ? null : WorkbookStructureDto.From(result.Outline))
+        {
+            Criticality = CriticalityCountsDto.From(result.CriticalityCounts),
+            Score = result.Score is { } score ? ScoreDto.From(score, ScoreLabels.ExcelFormula) : null,
+        };
     }
 }
 

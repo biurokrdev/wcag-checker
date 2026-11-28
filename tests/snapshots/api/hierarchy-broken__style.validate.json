@@ -36,7 +36,8 @@
       "standard": "style/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 4” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie."
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 4” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "criticality": "High"
     },
     {
       "code": "STY-DIRECT-OVERRIDE",
@@ -47,7 +48,8 @@
       "standard": "style/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie."
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "criticality": "High"
     }
   ],
   "outline": [
@@ -114,7 +116,9 @@
               "label": "Formatowanie ręczne inne niż w stylu",
               "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: poziom konspektu (poziom 3, w stylu: tekst podstawowy).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -143,7 +147,9 @@
               "label": "Akapit udaje nagłówek",
               "message": "Akapit „Postanowienia ogólne” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 4.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -189,6 +195,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 4” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
       "scope": "Paragraph",
       "details": [
@@ -231,6 +239,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
       "scope": "Paragraph",
       "details": [
@@ -594,5 +604,105 @@
       "label": "1.",
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 2,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 50,
+    "valueText": "50 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 5,
+      "passed": 3,
+      "warned": 0,
+      "failed": 2,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 6
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 50,
+        "valueText": "50 na 100",
+        "totals": {
+          "counted": 5,
+          "passed": 3,
+          "warned": 0,
+          "failed": 2,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 6
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
 }

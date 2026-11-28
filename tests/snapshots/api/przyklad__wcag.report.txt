@@ -7,12 +7,20 @@ Raport walidacji dokumentu „przyklad.docx”
 Wynik: niepoprawny. 7 błędów, 4 ostrzeżenia, 1 informacja.
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word).
 Dokument: tytuł „brak”, autor „Krzysztof Rybka”, język pl-PL, 13 akapitów, 0 nagłówków, 1 tabel, 2 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 63 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 4, wysoki: 3, średni: 4, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 63 na 100 | 24 | 16 | 2 | 6 | 8 | 41 z 65 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 24 (bez wykrytych problemów: 16, z ostrzeżeniem: 2, z błędem: 6); pominięto: 8 (weryfikacja ręczna). Suma wag: 41 z 65.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Poprawność pliku DOCX | – |
-| Błąd | Tytuł dokumentu w metadanych | Brak tytułu dokumentu: Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). |
+| Błąd | Tytuł dokumentu w metadanych | Brak tytułu dokumentu (poziom krytyczny): Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). |
 | Zatwierdzono | Autor w metadanych | – |
 | Zatwierdzono | Język dokumentu | – |
 | Zatwierdzono | Wersja ostateczna (bez zmian śledzonych i komentarzy) | – |
@@ -21,29 +29,29 @@ Sekcja „Dokument”
 | Zatwierdzono | Spis treści w długim dokumencie | – |
 Sekcja „Struktura”
 | Status | Kontrola | Szczegóły |
-| Błąd | Hierarchia nagłówków | Pusty nagłówek: Nagłówek poziomu 1 w akapicie 15 jest pusty. ⏎ Treść przed pierwszym nagłówkiem: Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. ⏎ Brak nagłówków w dokumencie: Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu. |
-| Ostrzeżenie | Nagłówki jako style, nie formatowanie | Nagłówek zrobiony formatowaniem: 2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”. (2 wystąpień) |
+| Błąd | Hierarchia nagłówków | Pusty nagłówek (poziom wysoki): Nagłówek poziomu 1 w akapicie 15 jest pusty. ⏎ Treść przed pierwszym nagłówkiem (poziom średni): Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. ⏎ Brak nagłówków w dokumencie (poziom średni): Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu. |
+| Ostrzeżenie | Nagłówki jako style, nie formatowanie | Nagłówek zrobiony formatowaniem (poziom średni): 2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”. (2 wystąpień) |
 | Zatwierdzono | Kolejność odczytu (elementy pływające, pola tekstowe) | – |
 | Zatwierdzono | Treść strukturalna | – |
-| Ostrzeżenie | Układ bez tabulatorów i pustych znaków | Odstępy zrobione pustymi znakami: Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu. |
+| Ostrzeżenie | Układ bez tabulatorów i pustych znaków | Odstępy zrobione pustymi znakami (poziom średni): Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu. |
 | Zatwierdzono | Listy jako listy | – |
 Sekcja „Tekst”
 | Status | Kontrola | Szczegóły |
-| Błąd | Kontrast tekstu z tłem | Biały tekst bez tła: 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. (3 wystąpień) ⏎ Za mały kontrast tekstu: 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. (4 wystąpień) |
+| Błąd | Kontrast tekstu z tłem | Biały tekst bez tła (poziom krytyczny): 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. (3 wystąpień) ⏎ Za mały kontrast tekstu (poziom wysoki): 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. (4 wystąpień) |
 | Zatwierdzono | Tekst bez długich ciągów wielkich liter | – |
 | Zatwierdzono | Wyrównanie do lewej (zalecenie) | – |
 Sekcja „Obrazy”
 | Status | Kontrola | Szczegóły |
-| Błąd | Tekst alternatywny obrazów | Obraz bez tekstu alternatywnego: Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego. |
+| Błąd | Tekst alternatywny obrazów | Obraz bez tekstu alternatywnego (poziom krytyczny): Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego. |
 Sekcja „Tabele”
 | Status | Kontrola | Szczegóły |
-| Błąd | Wiersz nagłówkowy tabel | Tabela bez wiersza nagłówkowego: Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka). |
+| Błąd | Wiersz nagłówkowy tabel | Tabela bez wiersza nagłówkowego (poziom krytyczny): Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka). |
 | Zatwierdzono | Regularna siatka bez scaleń | – |
 | Zatwierdzono | Podpis tabeli | – |
 | Zatwierdzono | Bez tabel zagnieżdżonych i tabel układu | – |
 Sekcja „Łącza”
 | Status | Kontrola | Szczegóły |
-| Błąd | Opisowe i jednoznaczne łącza | Nieopisowe lub zepsute łącze: Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”. |
+| Błąd | Opisowe i jednoznaczne łącza | Nieopisowe lub zepsute łącze (poziom wysoki): Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”. |
 Sekcja „Formularze”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Etykiety pól formularza | – |
@@ -59,7 +67,7 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Kryteria WCAG 2.1
 2 kryteria spełnione, 6 niespełnionych, 10 do przeglądu ręcznego.
 Tabela stanu kryteriów WCAG 2.1
@@ -85,24 +93,24 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 18 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Obraz bez tekstu alternatywnego | WCAG 2.1 AA (dokument Word) | obraz: „obraz „Obraz 1”” | Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego. | nie |
-| 2 | błąd | Pusty nagłówek | WCAG 2.1 AA (dokument Word) | akapit: „” | Nagłówek poziomu 1 w akapicie 15 jest pusty. | nie |
-| 3 | błąd | Tabela bez wiersza nagłówkowego | WCAG 2.1 AA (dokument Word) | tabela: „tabela 1” | Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka). | nie |
-| 4 | błąd | Nieopisowe lub zepsute łącze | WCAG 2.1 AA (dokument Word) | łącze: „www.dupeczki.pl” | Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”. | nie |
-| 5 | błąd | Biały tekst bez tła | WCAG 2.1 AA (dokument Word) | fragment tekstu: „Lubię jak mi żona ssie” (1/3) | 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. | nie |
-| 6 | błąd | Biały tekst bez tła | WCAG 2.1 AA (dokument Word) | fragment tekstu: „kutango” (2/3) | 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. | nie |
-| 7 | błąd | Biały tekst bez tła | WCAG 2.1 AA (dokument Word) | fragment tekstu: „.” (3/3) | 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. | nie |
-| 8 | błąd | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „Jebać TEKOM (2,8:1)” (1/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
-| 9 | błąd | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „Kutas (2,8:1)” (2/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
-| 10 | błąd | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „boko (2,8:1)” (3/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
-| 11 | błąd | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „też jest spoko (2,8:1)” (4/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
-| 12 | błąd | Brak tytułu dokumentu | WCAG 2.1 AA (dokument Word) | dokument: „(metadane dokumentu)” | Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). | nie |
-| 13 | ostrzeżenie | Treść przed pierwszym nagłówkiem | WCAG 2.1 AA (dokument Word) | akapit: „Jebać TEKOM” | Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. | nie |
-| 14 | ostrzeżenie | Nagłówek zrobiony formatowaniem | WCAG 2.1 AA (dokument Word) | akapit: „Jebać TEKOM” (1/2) | 2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”. | nie |
-| 15 | ostrzeżenie | Nagłówek zrobiony formatowaniem | WCAG 2.1 AA (dokument Word) | akapit: „Kutas boko też jest spoko” (2/2) | 2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”. | nie |
-| 16 | ostrzeżenie | Odstępy zrobione pustymi znakami | WCAG 2.1 AA (dokument Word) | akapit: „(puste akapity)” | Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu. | nie |
-| 17 | ostrzeżenie | Brak nagłówków w dokumencie | WCAG 2.1 AA (dokument Word) | dokument: „” | Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu. | nie |
-| 18 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | krytyczny | Obraz bez tekstu alternatywnego | WCAG 2.1 AA (dokument Word) | obraz: „obraz „Obraz 1”” | Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego. | nie |
+| 2 | błąd | wysoki | Pusty nagłówek | WCAG 2.1 AA (dokument Word) | akapit: „” | Nagłówek poziomu 1 w akapicie 15 jest pusty. | nie |
+| 3 | błąd | krytyczny | Tabela bez wiersza nagłówkowego | WCAG 2.1 AA (dokument Word) | tabela: „tabela 1” | Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka). | nie |
+| 4 | błąd | wysoki | Nieopisowe lub zepsute łącze | WCAG 2.1 AA (dokument Word) | łącze: „www.dupeczki.pl” | Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”. | nie |
+| 5 | błąd | krytyczny | Biały tekst bez tła | WCAG 2.1 AA (dokument Word) | fragment tekstu: „Lubię jak mi żona ssie” (1/3) | 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. | nie |
+| 6 | błąd | krytyczny | Biały tekst bez tła | WCAG 2.1 AA (dokument Word) | fragment tekstu: „kutango” (2/3) | 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. | nie |
+| 7 | błąd | krytyczny | Biały tekst bez tła | WCAG 2.1 AA (dokument Word) | fragment tekstu: „.” (3/3) | 3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”. | nie |
+| 8 | błąd | wysoki | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „Jebać TEKOM (2,8:1)” (1/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
+| 9 | błąd | wysoki | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „Kutas (2,8:1)” (2/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
+| 10 | błąd | wysoki | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „boko (2,8:1)” (3/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
+| 11 | błąd | wysoki | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „też jest spoko (2,8:1)” (4/4) | 4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”. | nie |
+| 12 | błąd | krytyczny | Brak tytułu dokumentu | WCAG 2.1 AA (dokument Word) | dokument: „(metadane dokumentu)” | Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). | nie |
+| 13 | ostrzeżenie | średni | Treść przed pierwszym nagłówkiem | WCAG 2.1 AA (dokument Word) | akapit: „Jebać TEKOM” | Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. | nie |
+| 14 | ostrzeżenie | średni | Nagłówek zrobiony formatowaniem | WCAG 2.1 AA (dokument Word) | akapit: „Jebać TEKOM” (1/2) | 2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”. | nie |
+| 15 | ostrzeżenie | średni | Nagłówek zrobiony formatowaniem | WCAG 2.1 AA (dokument Word) | akapit: „Kutas boko też jest spoko” (2/2) | 2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”. | nie |
+| 16 | ostrzeżenie | średni | Odstępy zrobione pustymi znakami | WCAG 2.1 AA (dokument Word) | akapit: „(puste akapity)” | Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu. | nie |
+| 17 | ostrzeżenie | średni | Brak nagłówków w dokumencie | WCAG 2.1 AA (dokument Word) | dokument: „” | Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu. | nie |
+| 18 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
-PDF: %PDF-, strony: 8
+PDF: %PDF-, strony: 10

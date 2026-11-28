@@ -7,6 +7,14 @@ Raport walidacji dokumentu „edge.docx”
 Wynik: niepoprawny. 2 błędy, 2 ostrzeżenia, 1 informacja.
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word).
 Dokument: tytuł „Przypadki brzegowe. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 21 akapitów, 3 nagłówków, 1 tabel, 1 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 85 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 1, wysoki: 1, średni: 2, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 85 na 100 | 24 | 20 | 2 | 2 | 8 | 55 z 65 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 24 (bez wykrytych problemów: 20, z ostrzeżeniem: 2, z błędem: 2); pominięto: 8 (weryfikacja ręczna). Suma wag: 55 z 65.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
@@ -15,7 +23,7 @@ Sekcja „Dokument”
 | Zatwierdzono | Tytuł dokumentu w metadanych | – |
 | Zatwierdzono | Autor w metadanych | – |
 | Zatwierdzono | Język dokumentu | – |
-| Ostrzeżenie | Wersja ostateczna (bez zmian śledzonych i komentarzy) | Komentarze w dokumencie: Dokument zawiera 1 komentarz; usuń je przed publikacją. |
+| Ostrzeżenie | Wersja ostateczna (bez zmian śledzonych i komentarzy) | Komentarze w dokumencie (poziom średni): Dokument zawiera 1 komentarz; usuń je przed publikacją. |
 | Zatwierdzono | Sekcje i ustawienia strony | – |
 | Zatwierdzono | Numer strony w stopce albo nagłówku | – |
 | Zatwierdzono | Spis treści w długim dokumencie | – |
@@ -23,18 +31,18 @@ Sekcja „Struktura”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Hierarchia nagłówków | – |
 | Zatwierdzono | Nagłówki jako style, nie formatowanie | – |
-| Ostrzeżenie | Kolejność odczytu (elementy pływające, pola tekstowe) | Elementy pływające poza kolejnością odczytu: Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. (2 wystąpień) |
+| Ostrzeżenie | Kolejność odczytu (elementy pływające, pola tekstowe) | Elementy pływające poza kolejnością odczytu (poziom średni): Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. (2 wystąpień) |
 | Zatwierdzono | Treść strukturalna | – |
 | Zatwierdzono | Układ bez tabulatorów i pustych znaków | – |
 | Zatwierdzono | Listy jako listy | – |
 Sekcja „Tekst”
 | Status | Kontrola | Szczegóły |
-| Błąd | Kontrast tekstu z tłem | Za mały kontrast tekstu: 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. |
+| Błąd | Kontrast tekstu z tłem | Za mały kontrast tekstu (poziom wysoki): 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. |
 | Zatwierdzono | Tekst bez długich ciągów wielkich liter | – |
 | Zatwierdzono | Wyrównanie do lewej (zalecenie) | – |
 Sekcja „Obrazy”
 | Status | Kontrola | Szczegóły |
-| Błąd | Tekst alternatywny obrazów | Obraz bez tekstu alternatywnego: Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. |
+| Błąd | Tekst alternatywny obrazów | Obraz bez tekstu alternatywnego (poziom krytyczny): Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. |
 Sekcja „Tabele”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Wiersz nagłówkowy tabel | – |
@@ -59,7 +67,7 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Kryteria WCAG 2.1
 3 kryteria spełnione, 2 niespełnione, 13 do przeglądu ręcznego.
 Tabela stanu kryteriów WCAG 2.1
@@ -85,12 +93,12 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 6 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Obraz bez tekstu alternatywnego | WCAG 2.1 AA (dokument Word) | fragment tekstu: „(obiekt VML)” | Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. | nie |
-| 2 | błąd | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „rozjaśniony akcent (2,4:1)” | 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. | nie |
-| 3 | ostrzeżenie | Komentarze w dokumencie | WCAG 2.1 AA (dokument Word) | akapit: „(komentarz)” | Dokument zawiera 1 komentarz; usuń je przed publikacją. | nie |
-| 4 | ostrzeżenie | Elementy pływające poza kolejnością odczytu | WCAG 2.1 AA (dokument Word) | obraz: „(element pływający)” (1/2) | Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. | nie |
-| 5 | ostrzeżenie | Elementy pływające poza kolejnością odczytu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „(pole tekstowe)” (2/2) | Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. | nie |
-| 6 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | krytyczny | Obraz bez tekstu alternatywnego | WCAG 2.1 AA (dokument Word) | fragment tekstu: „(obiekt VML)” | Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. | nie |
+| 2 | błąd | wysoki | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „rozjaśniony akcent (2,4:1)” | 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. | nie |
+| 3 | ostrzeżenie | średni | Komentarze w dokumencie | WCAG 2.1 AA (dokument Word) | akapit: „(komentarz)” | Dokument zawiera 1 komentarz; usuń je przed publikacją. | nie |
+| 4 | ostrzeżenie | średni | Elementy pływające poza kolejnością odczytu | WCAG 2.1 AA (dokument Word) | obraz: „(element pływający)” (1/2) | Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. | nie |
+| 5 | ostrzeżenie | średni | Elementy pływające poza kolejnością odczytu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „(pole tekstowe)” (2/2) | Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. | nie |
+| 6 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
 PDF: %PDF-, strony: 6

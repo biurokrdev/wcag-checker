@@ -445,3 +445,88 @@ Sygnatury z pkt 2–6 są zaimplementowane jak wyżej. Różnice i dodatki (wszy
 - `api/{doc}__{profil}.report.txt`: eksport z `IncludePreviews=false`; ostatnia linia `PDF: %PDF-, strony: N` (liczba stron schematu zależy od czcionek systemu – przy pracy na innej maszynie może wymagać `UPDATE_SNAPSHOTS=1`).
 - `lib/{doc}.structure.json` nie istnieje – dodaje go A4; projekcja `lib/*.json` wypisuje `structure` dopiero, gdy drzewo jest niepuste.
 - Fixtury budują się przez `FixtureDocx` (jawne `rId`, `Normalize` pakietu); kolejność stopek w `edge`: `footer/0` domyślna sekcji 1, `footer/1` pierwsza strona, `footer/2` strony parzyste, `footer/3` domyślna sekcji 2.
+
+## 12. Krytyczność zgłoszeń i wskaźnik automatyczny
+
+Pełny opis reguł, tabela wyjątków, wzór i przykłady: [`docs/criticality.md`](criticality.md). Tu tylko kontrakt.
+
+### Biblioteka
+
+- `IssueCriticality { Low, Medium, High, Critical }` (rosnąco – da się porównywać); etykiety i wagi w jednym miejscu:
+  `Criticalities.Label` („krytyczny”, „wysoki”, „średni”, „niski”), `Criticalities.Weight` (4, 3, 2, 1).
+- `WcagIssue.Criticality` – wyliczana: `IssueCriticalities.Of(kod, waga, status)` = wyjątek z `IssueCriticalities.Exceptions`
+  (tylko dla błędu) albo reguła domyślna `IssueCriticalities.Default(waga, status, poziomy WCAG kodu)`. Zgłoszenie nie
+  przechowuje krytyczności – nowa reguła niczego nie ustawia.
+- `IssueCriticalities.Nominal(standard, kod)` / `NominalCriticality(standard, kod)` – najwyższa waga i krytyczność, jaką kod
+  może dać w standardzie (deskryptor → `LegacyStatuses` → `BuiltInSeverities`; kod nieznany = błąd). Reguły włączane
+  parametrem standardu (układ dokumentu 2.0) są w `IssueCriticalities.OptionalDescriptors`.
+- `WcagValidationResult.CriticalityCounts` (`CriticalityCounts(Critical, High, Medium, Low)`) i `.Score`
+  (`AutomaticScore`; `null`, gdy dokumentu nie odczytano).
+- `AutomaticScore(Label, Parts)` → `Value` (0–100 albo `null` = brak danych), `Totals`; `ScorePart(Key, Name, Items)` →
+  `Value`, `Totals`; `ScoreItem(Id, Name, Weight, Outcome)` + `Criticality` / `Level`, `Credit`;
+  `ScoreOutcome { Passed, Warned, Failed, Excluded }`; `ScoreTotals(Counted, Passed, Warned, Failed, Excluded, WeightTotal, WeightEarned)`.
+  Stałe: `AutomaticScore.Disclaimer`, `WordLabel`, `ExcelLabel`, `PassedCredit` = 1, `WarnedCredit` = 0,5, `FailedCredit` = 0.
+- `StandardScores.For(standardy, zgłoszenia)` – wskaźnik Worda po kontrolach standardów; walidator woła go sam.
+- Kolejność `Issues` bez zmian (waga, kategoria, kod).
+
+### API – `api/wcag-documents` (pola addytywne)
+
+| Gdzie | Pole | Wartość |
+|---|---|---|
+| `findings[]` | `criticality`, `criticalityLabel` | `Critical` / `High` / `Medium` / `Low` i etykieta po polsku |
+| `issues[]`, `wcag.criteria[].issues[]` | `criticality` | jak wyżej |
+| `summaryTable[].rows[].details[]` | `criticality`, `criticalityLabel` | krytyczność zgłoszenia w wierszu kontroli |
+| odpowiedź | `criticality` | `{ critical, high, medium, low }` – liczba zgłoszeń (jak `counts`, nie wystąpień) |
+| odpowiedź | `score` | wskaźnik automatyczny, patrz niżej |
+
+`score` (`ScoreDto`, `Contracts/ScoreContracts.cs`, wspólny z `api/wcag-workbooks`):
+
+```json
+{
+  "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+  "value": 27,
+  "valueText": "27 na 100",
+  "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+  "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). …",
+  "weights": { "critical": 4, "high": 3, "medium": 2, "low": 1, "passed": 1, "warned": 0.5, "failed": 0 },
+  "totals": { "counted": 47, "passed": 7, "warned": 16, "failed": 24, "excluded": 14, "weightTotal": 133, "weightEarned": 36 },
+  "parts": [
+    {
+      "key": "wcag/2.1", "name": "WCAG 2.1 AA (dokument Word)", "value": 42, "valueText": "42 na 100",
+      "totals": { "counted": 24, "passed": 6, "warned": 11, "failed": 7, "excluded": 8, "weightTotal": 65, "weightEarned": 27 },
+      "items": [
+        { "id": "title", "name": "Tytuł dokumentu w metadanych", "weight": 4, "outcome": "Warned", "outcomeLabel": "ostrzeżenie", "credit": 0.5, "criticality": "Critical", "criticalityLabel": "krytyczny" }
+      ]
+    }
+  ]
+}
+```
+
+- `value` jest pomijane, gdy nie policzono żadnej pozycji („brak danych”; `valueText` jest zawsze). Nigdy 100 „z braku danych”.
+- `disclaimer` jest częścią kontraktu: klient pokazuje go przy każdej prezentacji `value`. Wskaźnik nie jest stopniem
+  zgodności z WCAG i nie ma progu zaliczenia.
+- `parts[].items[]` to wiersze `summaryTable` tego standardu (to samo `id`) z wynikiem `Passed` / `Warned` / `Failed`
+  albo `Excluded` (kontrola ręczna); test `ScoreApiTests` pilnuje zgodności ze statusem wiersza.
+
+### Eksport
+
+- Raport DOCX/PDF: sekcja „Wskaźnik automatyczny” (wartość, zastrzeżenie, liczniki krytyczności, tabela standardów,
+  „Jak to policzono”) przed „Podsumowaniem kontroli”; kolumna „Krytyczność” w tabeli wystąpień; dopisek „(poziom …)”
+  przy szczegółach kontroli. Raport nadal przechodzi własną walidację WCAG (`ExportApiTests`).
+- Komentarze w dokumencie: wiersz tytułu kończy się „  ·  poziom krytyczności: …”.
+
+### UI
+
+- `core/score-models.ts` (pola API), `core/results-score.ts` (model widoku: `ResultCriticality`, `ResultScore`),
+  `ResultFinding.criticality`, `ResultsSummary.criticalityCounts` i `.score` – wypełniają oba adaptery; `null`, gdy API
+  pól nie podało (raport wygląda wtedy jak wcześniej).
+- `features/score/`: `app-score-block` (blok u góry zakładki „Podsumowanie”: liczba, pasek `role="meter"` z
+  `aria-valuetext`, zastrzeżenie, liczniki, wiersze standardów, `<details>` „Jak to policzono”) i `app-criticality-badge`
+  (odznaka z tekstem; lista wyników, szczegóły, podsumowanie). Kolory w `score.colors.ts`, kontrast w `score.colors.spec.ts`.
+
+### Snapshoty
+
+`tests/snapshots/lib`, `xlsx` i `api` zmieniły się wyłącznie o nowe pola (`criticality`, `criticalityLabel`,
+`criticalityCounts`, `score`), dopisek w komentarzach i nową sekcję/kolumnę raportu; żadne zgłoszenie nie doszło, nie
+znikło i nie zmieniło miejsca. Sprawdza to `eng/snapshot-additive-check.py <repo> <ref-bazowy>` (porównanie z wersją
+bazową po usunięciu nowych pól).

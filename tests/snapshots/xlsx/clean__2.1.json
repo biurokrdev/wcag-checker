@@ -25,6 +25,395 @@
     "info": 0,
     "manualChecks": 18
   },
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik automatyczny",
+    "value": 100,
+    "totals": {
+      "counted": 1,
+      "passed": 1,
+      "warned": 0,
+      "failed": 0,
+      "excluded": 49,
+      "weightTotal": 4,
+      "weightEarned": 4,
+      "value": 100
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (arkusz Excel)",
+        "value": 100,
+        "totals": {
+          "counted": 1,
+          "passed": 1,
+          "warned": 0,
+          "failed": 0,
+          "excluded": 49,
+          "weightTotal": 4,
+          "weightEarned": 4,
+          "value": 100
+        },
+        "items": [
+          {
+            "id": "1.1.1",
+            "name": "1.1.1 Treść nietekstowa",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.1",
+            "name": "1.2.1 Tylko audio lub tylko wideo (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.2",
+            "name": "1.2.2 Napisy rozszerzone (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.3",
+            "name": "1.2.3 Audiodeskrypcja lub alternatywa tekstowa dla mediów (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.4",
+            "name": "1.2.4 Napisy rozszerzone (na żywo)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.5",
+            "name": "1.2.5 Audiodeskrypcja (nagranie)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.1",
+            "name": "1.3.1 Informacje i relacje",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.2",
+            "name": "1.3.2 Zrozumiała kolejność",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.4",
+            "name": "1.3.4 Orientacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.5",
+            "name": "1.3.5 Określenie pożądanej wartości",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "1.4.2",
+            "name": "1.4.2 Kontrola odtwarzania dźwięku",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.3",
+            "name": "1.4.3 Kontrast (minimum)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.4",
+            "name": "1.4.4 Zmiana rozmiaru tekstu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.11",
+            "name": "1.4.11 Kontrast elementów nietekstowych",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.12",
+            "name": "1.4.12 Odstępy w tekście",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.13",
+            "name": "1.4.13 Treść spod kursora lub fokusu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.1",
+            "name": "2.1.1 Klawiatura",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.2",
+            "name": "2.1.2 Bez pułapki na klawiaturę",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.4",
+            "name": "2.1.4 Jednoznakowe skróty klawiaturowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.2.1",
+            "name": "2.2.1 Dostosowanie czasu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.2.2",
+            "name": "2.2.2 Pauza, zatrzymanie, ukrycie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.3.1",
+            "name": "2.3.1 Trzy błyski lub wartości poniżej progu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.1",
+            "name": "2.4.1 Możliwość pominięcia bloków",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.2",
+            "name": "2.4.2 Tytuł strony",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.3",
+            "name": "2.4.3 Kolejność fokusu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.4",
+            "name": "2.4.4 Cel łącza (w kontekście)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.5",
+            "name": "2.4.5 Wiele dróg",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.6",
+            "name": "2.4.6 Nagłówki i etykiety",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.7",
+            "name": "2.4.7 Widoczny fokus",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.1",
+            "name": "2.5.1 Gesty dotykowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.2",
+            "name": "2.5.2 Rezygnacja ze wskazania",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.3",
+            "name": "2.5.3 Etykieta w nazwie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.4",
+            "name": "2.5.4 Aktywowanie ruchem",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.1.1",
+            "name": "3.1.1 Język strony",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.1.2",
+            "name": "3.1.2 Język części",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.1",
+            "name": "3.2.1 Po otrzymaniu fokusu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.2",
+            "name": "3.2.2 Podczas wprowadzania danych",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.3",
+            "name": "3.2.3 Spójna nawigacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.4",
+            "name": "3.2.4 Spójna identyfikacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.1",
+            "name": "3.3.1 Identyfikacja błędu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.2",
+            "name": "3.3.2 Etykiety lub instrukcje",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.3",
+            "name": "3.3.3 Sugestie korekty błędów",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.4",
+            "name": "3.3.4 Zapobieganie błędom (prawnym, finansowym, w danych)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.1",
+            "name": "4.1.1 Poprawność kodu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.2",
+            "name": "4.1.2 Nazwa, rola, wartość",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.3",
+            "name": "4.1.3 Komunikaty o stanie",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  },
   "findings": [],
   "manualChecks": [
     {

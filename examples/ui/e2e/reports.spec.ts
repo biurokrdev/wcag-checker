@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   EXCEL_FILE_BAD,
   EXCEL_FILE_OK,
+  SCORE_DISCLAIMER,
   WORD_FILE_BAD,
   WORD_FILE_OK,
   WORD_STANDARDS,
@@ -10,17 +11,20 @@ import {
   expectedExcelCodes,
   expectedWordCodes,
   expectedWordIssues,
+  findingButtons,
   hasHierarchyRef,
   manifest,
   problemsLabel,
+  panel,
   profile,
   sorted,
   tab,
   uploadSample,
 } from './helpers';
 
-// Raport dla czterech plików przykładowych: zakładka „Podsumowanie” domyślnie, „Wyniki walidacji (N)” z kodami równymi
-// manifestowi (*.expected.json) i „Hierarchia dokumentu” z drzewem i licznikiem problemów.
+// Raport dla czterech plików przykładowych: zakładka „Podsumowanie” domyślnie (z blokiem wskaźnika automatycznego
+// i zastrzeżeniem), „Wyniki walidacji (N)” z kodami równymi manifestowi (*.expected.json) i odznakami krytyczności oraz
+// „Hierarchia dokumentu” z drzewem i licznikiem problemów.
 
 interface Case {
   file: string;
@@ -52,6 +56,44 @@ for (const c of cases) {
       await expect(page.locator('[data-testid="xlsx-summary"] .standard-bar').nth(1)).toHaveText(`Kryteria WCAG ${c.wcagVersion}`);
     }
 
+    // 1a. Wskaźnik automatyczny: pierwszy blok „Podsumowania”, liczba tekstem i paskiem (role="meter"), zastrzeżenie
+    // bezpośrednio pod nią, liczniki krytyczności. Wartości jak w odpowiedzi API; nigdy „X%” ani „zgodność z WCAG”.
+    const score = api.score;
+    const block = page.getByTestId('score-block');
+    await expect(block).toBeVisible();
+    expect(await panel(page, 'summary').locator(':scope > *').first().evaluate((e) => e.tagName.toLowerCase())).toBe('app-score-block');
+    await expect(page.getByTestId('score-label')).toHaveText(isWord ? 'Wskaźnik zgodności z wybranymi standardami (automatyczny)' : 'Wskaźnik automatyczny');
+    expect(score.value, 'plik przykładowy ma kontrole automatyczne').toBeDefined();
+    await expect(page.getByTestId('score-value')).toHaveText(`${score.value} na 100`);
+    const meter = page.getByRole('meter', { name: score.label });
+    await expect(meter).toHaveAttribute('aria-valuenow', String(score.value));
+    await expect(meter).toHaveAttribute('aria-valuetext', `${score.value} na 100`);
+    await expect(page.getByTestId('score-disclaimer')).toHaveText(SCORE_DISCLAIMER);
+    await expect(block).not.toContainText('%');
+    const levels = ['critical', 'high', 'medium', 'low'] as const;
+    for (const level of levels) {
+      await expect(page.locator(`[data-testid="criticality-counts"] li[data-criticality="${level}"] .count`)).toHaveText(String(api.criticality[level]));
+    }
+    if (isWord) {
+      await expect(page.locator('[data-testid="score-parts"] tbody tr')).toHaveCount(WORD_STANDARDS.length);
+      expect(score.parts.map((p) => p.key)).toEqual([...WORD_STANDARDS]);
+    } else {
+      // Excel: jeden profil – bez tabeli standardów; tekst bloku nie sugeruje zgodności.
+      await expect(page.getByTestId('score-parts')).toHaveCount(0);
+      expect((await block.innerText()).replaceAll('nie potwierdza zgodności', '')).not.toMatch(/\bzgodn[yae]\b|\bspełnia\b|brak błędów/i);
+    }
+    if (c.compliant) {
+      expect(score.value).toBe(100);
+    } else {
+      expect(score.value!).toBeLessThan(100);
+      expect(score.totals.failed).toBeGreaterThan(0);
+      // Przykład z docs/criticality.md: arkusz niezgodny, WCAG 2.2 → 10,5 z 33 → 32.
+      if (!isWord && c.wcagVersion === '2.2') expect(score.value).toBe(32);
+    }
+    await page.getByTestId('score-how').locator('summary').click();
+    await expect(page.getByTestId('score-breakdown')).toContainText(`Policzono ${isWord ? 'kontroli' : 'kryteriów'}: ${score.totals.counted}`);
+    await expect(page.getByTestId('score-breakdown')).toContainText(`pominięto: ${score.totals.excluded}`);
+
     // 2. Wyniki walidacji (N): N = liczba wystąpień, kody ze wszystkich stron listy = manifest.
     const n = api.findings.length;
     await expect(tab(page, 'findings')).toHaveText(new RegExp(`^\\s*Wyniki walidacji \\(${n}\\)\\s*$`));
@@ -62,6 +104,27 @@ for (const c of cases) {
     expect(indices).toEqual([...Array(n).keys()]);
     expect(sorted(new Set(codes))).toEqual(sorted(expected));
     expect(sorted(new Set(api.findings.map((f) => f.code)))).toEqual(sorted(expected));
+
+    // 2a. Odznaka krytyczności przy każdej pozycji listy (tekstem, obok wagi) i w szczegółach; spójna z wagą.
+    const visible = await findingButtons(page).count();
+    await expect(page.locator('[data-testid="findings-list"] [data-testid="finding-criticality"]')).toHaveCount(visible);
+    for (const f of api.findings) {
+      expect(['Critical', 'High', 'Medium', 'Low']).toContain(f.criticality);
+      if (f.severity === 'Error') expect(['Critical', 'High']).toContain(f.criticality);
+      if (f.severity === 'Warning') expect(f.criticality).toBe('Medium');
+      if (f.severity === 'Info' || f.severity === 'NeedsReview') expect(f.criticality).toBe('Low');
+    }
+    if (n > 0) {
+      const first = api.findings[0];
+      await expect(page.getByTestId('finding-0').getByTestId('finding-criticality')).toHaveText(`krytyczność: ${first.criticalityLabel}`);
+      await page.getByTestId('finding-0').click();
+      await expect(page.getByTestId('finding-detail-criticality')).toHaveText(`krytyczność: ${first.criticalityLabel}`);
+    }
+    if (!c.compliant) {
+      // Plik niezgodny ma zgłoszenia krytyczne (np. obraz bez tekstu alternatywnego) i wysokie.
+      expect(api.criticality.critical).toBeGreaterThan(0);
+      expect(api.criticality.high).toBeGreaterThan(0);
+    }
 
     if (c.compliant) {
       // Zgodny: 0 błędów i 0 ostrzeżeń; Word może mieć tylko informację MANUAL_CHECK_SUGGESTED.

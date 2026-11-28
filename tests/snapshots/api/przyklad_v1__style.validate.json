@@ -36,7 +36,8 @@
       "standard": "style/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie."
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "criticality": "High"
     },
     {
       "code": "STY-FAKE-HEADING",
@@ -47,7 +48,8 @@
       "standard": "style/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie."
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "criticality": "High"
     },
     {
       "code": "STY-DUPLICATE",
@@ -58,7 +60,8 @@
       "standard": "style/1.0",
       "fixable": false,
       "status": "Recommended",
-      "fix": "Zaznacz tekst w stylu „Header1” (okienko Style, Alt+Ctrl+Shift+S → menu stylu → Zaznacz wszystkie wystąpienia) → wybierz z Galerii stylów styl „Nagłówki” → usuń zbędny styl „Header1” (menu stylu → Usuń)."
+      "fix": "Zaznacz tekst w stylu „Header1” (okienko Style, Alt+Ctrl+Shift+S → menu stylu → Zaznacz wszystkie wystąpienia) → wybierz z Galerii stylów styl „Nagłówki” → usuń zbędny styl „Header1” (menu stylu → Usuń).",
+      "criticality": "Medium"
     }
   ],
   "outline": [],
@@ -101,14 +104,18 @@
               "label": "Akapit udaje nagłówek",
               "message": "Akapit „Jebać TEKOM” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 28 pt), ale ma styl „Header1” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 1.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "STY-FAKE-HEADING",
               "label": "Akapit udaje nagłówek",
               "message": "Akapit „Kutas boko też jest spoko” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 28 pt), ale ma styl „Header1” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 1.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -130,7 +137,9 @@
               "label": "Kopia stylu",
               "message": "Styl akapitowy „Header1” ma takie samo formatowanie jak styl „Nagłówki” – wygląda na jego kopię (np. po wklejeniu treści z innego dokumentu); użyty w 2 akapitach.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -162,6 +171,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
       "scope": "Paragraph",
       "details": [
@@ -211,6 +222,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
       "scope": "Paragraph",
       "details": [
@@ -260,6 +273,8 @@
       "occurrenceCount": 1,
       "status": "Recommended",
       "statusLabel": "REKOMENDOWANE",
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "Zaznacz tekst w stylu „Header1” (okienko Style, Alt+Ctrl+Shift+S → menu stylu → Zaznacz wszystkie wystąpienia) → wybierz z Galerii stylów styl „Nagłówki” → usuń zbędny styl „Header1” (menu stylu → Usuń).",
       "scope": "Styles",
       "details": [
@@ -414,5 +429,105 @@
       "level": 1,
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 67,
+    "valueText": "67 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 5,
+      "passed": 3,
+      "warned": 1,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 8
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 67,
+        "valueText": "67 na 100",
+        "totals": {
+          "counted": 5,
+          "passed": 3,
+          "warned": 1,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 8
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
 }

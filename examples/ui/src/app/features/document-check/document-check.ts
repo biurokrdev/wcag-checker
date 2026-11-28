@@ -33,6 +33,9 @@ import {
 } from '../../core/models';
 import { RESULT_SEVERITY_CLASS, ResultFinding, ResultSeverity, ResultsViewModel, hierarchyIssueCountLabel } from '../../core/results-view-model';
 import { HierarchyPanel } from '../results/hierarchy-panel';
+import { CriticalityBadge } from '../score/criticality-badge';
+import { ScoreBlock } from '../score/score-block';
+import { resultCriticality } from '../../core/results-score';
 import { wordResultsViewModel } from '../results/word-results.adapter';
 import { XLSX_RESULT_SEVERITY, xlsxResultsViewModel } from '../results/xlsx-results.adapter';
 
@@ -57,7 +60,7 @@ export const REPORT_TABS: readonly ReportTab[] = ['summary', 'findings', 'hierar
 // „Pokaż w wynikach walidacji” (z drzewa) → showFindingFromHierarchy, „Pokaż w hierarchii” (ze szczegółów) → showInHierarchy.
 @Component({
   selector: 'app-document-check',
-  imports: [HierarchyPanel, CommentExportButton, FileTypePicker, XlsxCriteria, XlsxChecklist],
+  imports: [HierarchyPanel, CommentExportButton, FileTypePicker, XlsxCriteria, XlsxChecklist, ScoreBlock, CriticalityBadge],
   templateUrl: './document-check.html',
   styleUrl: './document-check.scss',
 })
@@ -73,6 +76,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly coverageLabel = CRITERION_COVERAGE_LABEL;
   protected readonly checkStatusLabel = CHECK_STATUS_LABEL;
   protected readonly issueLabel = issueLabel;
+  protected readonly resultCriticality = resultCriticality;
   protected readonly comingSoonLabel = COMING_SOON_LABEL;
   protected readonly xlsxDisclaimer = XLSX_DISCLAIMER;
   // Kolory sekcji Excela w „Podsumowaniu” (macierz kryteriów, checklista, komunikaty, zastrzeżenie) jako zmienne --xr-*.

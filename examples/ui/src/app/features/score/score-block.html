@@ -1,0 +1,100 @@
+@if (score(); as s) {
+  <section class="score-block" [style]="cssVars" [attr.aria-labelledby]="headingId" data-testid="score-block">
+    <h3 class="score-title" [id]="headingId" data-testid="score-label">{{ s.label }}</h3>
+
+    <div class="score-main">
+      @if (s.value !== null) {
+        <p class="score-value" data-testid="score-value"><span class="number">{{ s.value }}</span>&ngsp;<span class="of">na 100</span></p>
+        <div
+          class="meter"
+          role="meter"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-valuenow]="s.value"
+          [attr.aria-valuetext]="s.valueText"
+          [attr.aria-labelledby]="headingId"
+          data-testid="score-meter"
+        >
+          <div class="fill" [style.width.%]="s.value"></div>
+        </div>
+      } @else {
+        <p class="score-value" data-testid="score-value"><span class="no-data">brak danych</span></p>
+        <p class="no-data-note" data-testid="score-no-data">
+          Żadna kontrola automatyczna nie miała w tym pliku czego ocenić, więc wskaźnika nie policzono.
+        </p>
+      }
+    </div>
+
+    <p class="score-disclaimer" data-testid="score-disclaimer">{{ s.disclaimer }}</p>
+
+    @if (counts(); as c) {
+      <div class="crit-counts" data-testid="criticality-counts">
+        <span class="crit-counts-label" [id]="headingId + '-crit'">Zgłoszenia według krytyczności:</span>&ngsp;
+        <ul [attr.aria-labelledby]="headingId + '-crit'">
+          @for (level of levels; track level) {
+            <li [attr.data-criticality]="level"><app-criticality-badge [level]="level" />&ngsp;<span class="count">{{ c[level] }}</span></li>
+          }
+        </ul>
+      </div>
+    }
+
+    @if (s.parts.length > 1) {
+      <table class="score-parts" data-testid="score-parts">
+        <caption>Wskaźnik według standardów</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ s.partHeader }}</th>
+            <th scope="col">Wskaźnik</th>
+            <th scope="col">Policzone</th>
+            <th scope="col">Pominięte</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (part of s.parts; track part.key) {
+            <tr [attr.data-part]="part.key">
+              <th scope="row">{{ part.name }}</th>
+              <td>{{ part.valueText }}</td>
+              <td>{{ part.totals.counted }}</td>
+              <td>{{ part.totals.excluded }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+
+    <details class="score-how" data-testid="score-how">
+      <summary>Jak to policzono</summary>
+      <p data-testid="score-formula">{{ s.formula }}</p>
+      <p data-testid="score-breakdown">{{ s.breakdown }}</p>
+      @for (part of s.parts; track part.key) {
+        @if (part.items.length > 0) {
+          <table class="score-items" [attr.data-part]="part.key">
+            <caption>
+              {{ part.name }}: {{ part.valueText }} (suma wag {{ formatWeight(part.totals.weightEarned) }} z {{ part.totals.weightTotal }})
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ s.itemHeader }}</th>
+                <th scope="col">{{ s.basisHeader }}</th>
+                <th scope="col">Waga</th>
+                <th scope="col">Wynik</th>
+                <th scope="col">Punkty</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of part.items; track item.id) {
+                <tr [attr.data-outcome]="item.outcome">
+                  <th scope="row">{{ item.name }}</th>
+                  <td>{{ item.basis }}</td>
+                  <td>{{ item.weight }}</td>
+                  <td>{{ item.outcomeLabel }}</td>
+                  <td>{{ points(item.weight, item.credit) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      }
+    </details>
+  </section>
+}

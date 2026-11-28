@@ -186,6 +186,7 @@
     {
       "code": "STY-FAKE-HEADING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "style/1.0",
       "message": "Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 14 pt), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 3.",
@@ -221,6 +222,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (tak, w stylu: nie), kursywa (tak, w stylu: nie).",
@@ -252,6 +254,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: kolor czcionki (#0000FF wpisany ręcznie – użyj koloru motywu „Akcent 2”; w stylu: #000000).",
@@ -277,6 +280,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wyrównanie (do środka, w stylu: do lewej), odstęp przed akapitem (12 pt, w stylu: 0 pt), odstęp po akapicie (12 pt, w stylu: 6 pt), wcięcie z lewej (28,35 pt, w stylu: 0 pt), wcięcie pierwszego wiersza (14,2 pt, w stylu: 0 pt).",
@@ -326,6 +330,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: rozmiar czcionki (12 pt, w stylu: 10 pt), kerning (28).",
@@ -356,6 +361,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (nie, w stylu: tak).",
@@ -381,6 +387,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wcięcie z lewej (56,7 pt, w stylu: 18 pt).",
@@ -406,6 +413,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wcięcie z lewej (56,7 pt, w stylu: 18 pt).",
@@ -431,6 +439,7 @@
     {
       "code": "STY-DIRECT-REDUNDANT",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Nagłówek 1” ma formatowanie nadane ręcznie, takie samo jak w stylu: pogrubienie (tak), kolor czcionki (#FF6200 wpisany ręcznie – użyj koloru motywu „Akcent 1”).",
@@ -462,6 +471,7 @@
     {
       "code": "STY-DIRECT-REDUNDANT",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: rozmiar czcionki (10 pt), czcionka (SUN Me).",
@@ -493,6 +503,7 @@
     {
       "code": "STY-DIRECT-REDUNDANT",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: wysunięcie (18 pt).",
@@ -518,6 +529,7 @@
     {
       "code": "STY-DIRECT-REDUNDANT",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: wysunięcie (18 pt).",
@@ -543,6 +555,7 @@
     {
       "code": "STY-DUPLICATE",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Structure",
       "standard": "style/1.0",
       "message": "Styl akapitowy „Normalny1” to kopia stylu „Normalny” (Word dopisuje cyfrę do nazwy stylu wklejonego z innego dokumentu); użyty w 1 akapicie.",
@@ -567,6 +580,7 @@
     {
       "code": "STY-NOT-IN-GALLERY",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Structure",
       "standard": "style/1.0",
       "message": "Styl akapitowy „Mój styl” jest stylem niestandardowym, którego nie ma w Galerii stylów; użyty w 1 akapicie.",
@@ -588,5 +602,79 @@
         }
       ]
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 8,
+    "medium": 6,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 25,
+    "totals": {
+      "counted": 5,
+      "passed": 0,
+      "warned": 3,
+      "failed": 2,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 3,
+      "value": 25
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 25,
+        "totals": {
+          "counted": 5,
+          "passed": 0,
+          "warned": 3,
+          "failed": 2,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 3,
+          "value": 25
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
 }
