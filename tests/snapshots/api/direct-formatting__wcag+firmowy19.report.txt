@@ -7,6 +7,16 @@ Raport walidacji dokumentu „direct-formatting.docx”
 Wynik: niepoprawny. 1 błąd, 2 ostrzeżenia, 1 informacja.
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word); Standard pism firmowych 1.9.
 Dokument: tytuł „Formatowanie bezpośrednie. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 22 akapitów, 4 nagłówków, 1 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 94 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 1, średni: 2, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 98 na 100 | 24 | 23 | 1 | 0 | 8 | 64 z 65 |
+| Standard pism firmowych 1.9 | 40 na 100 | 2 | 1 | 0 | 1 | 0 | 2 z 5 |
+| Łącznie | 94 na 100 | 26 | 24 | 1 | 1 | 8 | 66 z 70 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 26 (bez wykrytych problemów: 24, z ostrzeżeniem: 1, z błędem: 1); pominięto: 8 (weryfikacja ręczna). Suma wag: 66 z 70.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
@@ -22,7 +32,7 @@ Sekcja „Dokument”
 Sekcja „Struktura”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | Hierarchia nagłówków | – |
-| Ostrzeżenie | Nagłówki jako style, nie formatowanie | Nagłówek zrobiony formatowaniem: 1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Warunki dodatkowe”. |
+| Ostrzeżenie | Nagłówki jako style, nie formatowanie | Nagłówek zrobiony formatowaniem (poziom średni): 1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Warunki dodatkowe”. |
 | Zatwierdzono | Kolejność odczytu (elementy pływające, pola tekstowe) | – |
 | Zatwierdzono | Treść strukturalna | – |
 | Zatwierdzono | Układ bez tabulatorów i pustych znaków | – |
@@ -59,11 +69,11 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Standard pism firmowych 1.9
 Sekcja „Standard pism firmowych 1.9”
 | Status | Kontrola | Szczegóły |
-| Błąd | Fraza „SUN Example Company S. A.” w tytule i autorze | Tytuł bez wymaganej nazwy instytucji: Tytuł „Formatowanie bezpośrednie. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. ⏎ Autor bez wymaganej nazwy instytucji: Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. |
+| Błąd | Fraza „SUN Example Company S. A.” w tytule i autorze | Tytuł bez wymaganej nazwy instytucji (poziom wysoki): Tytuł „Formatowanie bezpośrednie. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. ⏎ Autor bez wymaganej nazwy instytucji (poziom średni): Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. |
 | Zatwierdzono | Marginesy 36 pt | – |
 Kryteria WCAG 2.1
 3 kryteria spełnione, 0 niespełnionych, 15 do przeglądu ręcznego.
@@ -90,10 +100,10 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 4 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Tytuł bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Tytuł „Formatowanie bezpośrednie. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
-| 2 | ostrzeżenie | Nagłówek zrobiony formatowaniem | WCAG 2.1 AA (dokument Word) | akapit: „Warunki dodatkowe” | 1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Warunki dodatkowe”. | nie |
-| 3 | ostrzeżenie | Autor bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
-| 4 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Tytuł bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Tytuł „Formatowanie bezpośrednie. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
+| 2 | ostrzeżenie | średni | Nagłówek zrobiony formatowaniem | WCAG 2.1 AA (dokument Word) | akapit: „Warunki dodatkowe” | 1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Warunki dodatkowe”. | nie |
+| 3 | ostrzeżenie | średni | Autor bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
+| 4 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
-PDF: %PDF-, strony: 6
+PDF: %PDF-, strony: 7

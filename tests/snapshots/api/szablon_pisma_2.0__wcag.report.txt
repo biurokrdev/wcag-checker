@@ -7,6 +7,14 @@ Raport walidacji dokumentu „szablon_pisma_2.0.docx”
 Wynik: poprawny. Dokument spełnia wszystkie automatycznie sprawdzane wymagania (1 informacja).
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word).
 Dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 30 akapitów, 7 nagłówków, 1 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 0, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 100 na 100 | 24 | 24 | 0 | 0 | 8 | 65 z 65 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 24 (bez wykrytych problemów: 24, z ostrzeżeniem: 0, z błędem: 0); pominięto: 8 (weryfikacja ręczna). Suma wag: 65 z 65.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
@@ -59,7 +67,7 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Kryteria WCAG 2.1
 3 kryteria spełnione, 0 niespełnionych, 15 do przeglądu ręcznego.
 Tabela stanu kryteriów WCAG 2.1
@@ -85,7 +93,7 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 1 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
-PDF: %PDF-, strony: 5
+PDF: %PDF-, strony: 6

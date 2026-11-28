@@ -42,7 +42,8 @@
       "category": "Images",
       "message": "Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego.",
       "standard": "wcag/2.1",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Critical"
     },
     {
       "code": "EMPTY_HEADING",
@@ -51,7 +52,8 @@
       "category": "Headings",
       "message": "Nagłówek poziomu 1 w akapicie 15 jest pusty.",
       "standard": "wcag/2.1",
-      "fixable": true
+      "fixable": true,
+      "criticality": "High"
     },
     {
       "code": "TABLE_ALIGNMENT_MISMATCH",
@@ -62,7 +64,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
+      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku).",
+      "criticality": "High"
     },
     {
       "code": "TABLE_BORDER_MISMATCH",
@@ -73,7 +76,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK."
+      "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK.",
+      "criticality": "High"
     },
     {
       "code": "TABLE_EMPTY_CELL",
@@ -84,7 +88,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
+      "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki.",
+      "criticality": "High"
     },
     {
       "code": "TABLE_MISSING_HEADERS",
@@ -93,7 +98,8 @@
       "category": "Tables",
       "message": "Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka).",
       "standard": "wcag/2.1",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Critical"
     },
     {
       "code": "TABLE_ROW_CAN_SPLIT",
@@ -104,7 +110,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK."
+      "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_HYPERLINK",
@@ -113,7 +120,8 @@
       "category": "Hyperlinks",
       "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "High"
     },
     {
       "code": "LINK_STYLE_MISMATCH",
@@ -123,7 +131,8 @@
       "message": "1 fragment łącza nie ma stylu łącza: kolor #7724FF z podkreśleniem.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Zaznacz łącze. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo wybierz Narzędzia główne → Style → „Hiperłącze”. 3. Styl „Hiperłącze” ma mieć kolor 7724FF i podkreślenie pojedyncze (prawy przycisk myszy na stylu → Modyfikuj)."
+      "fix": "1. Zaznacz łącze. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo wybierz Narzędzia główne → Style → „Hiperłącze”. 3. Styl „Hiperłącze” ma mieć kolor 7724FF i podkreślenie pojedyncze (prawy przycisk myszy na stylu → Modyfikuj).",
+      "criticality": "High"
     },
     {
       "code": "HIDDEN_TEXT_LOW_CONTRAST",
@@ -132,7 +141,8 @@
       "category": "Text",
       "message": "3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Critical"
     },
     {
       "code": "TEXT_LOW_CONTRAST",
@@ -141,7 +151,8 @@
       "category": "Text",
       "message": "4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "High"
     },
     {
       "code": "FOOTER_TITLE_MISSING",
@@ -152,7 +163,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc."
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc.",
+      "criticality": "High"
     },
     {
       "code": "AUTHOR_NOT_INSTITUTION",
@@ -162,7 +174,8 @@
       "message": "Autor „Krzysztof Rybka” ma być zastąpiony nazwą banku „Example Company S. A.”.",
       "standard": "firmowy/2.0",
       "fixable": true,
-      "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”."
+      "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”.",
+      "criticality": "High"
     },
     {
       "code": "TITLE_MISSING",
@@ -171,7 +184,8 @@
       "category": "Metadata",
       "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
       "standard": "wcag/2.1",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Critical"
     },
     {
       "code": "BODY_TEXT_SIZE_MISMATCH",
@@ -181,7 +195,8 @@
       "message": "4 fragmenty tekstu podstawowego mają rozmiar spoza standardu; wymagane 10 pt (dopuszczalnie 12 albo 14 pt).",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
+      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa.",
+      "criticality": "High"
     },
     {
       "code": "FONT_FAMILY_MISMATCH",
@@ -192,7 +207,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
+      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK.",
+      "criticality": "High"
     },
     {
       "code": "FOOTER_STYLE_MISMATCH",
@@ -202,7 +218,8 @@
       "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj).",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -213,7 +230,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -224,7 +242,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -235,7 +254,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "INVALID_MARGINS",
@@ -246,7 +266,8 @@
       "standard": "firmowy/2.0",
       "fixable": true,
       "status": "Required",
-      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
     },
     {
       "code": "LINE_SPACING_MISMATCH",
@@ -257,7 +278,8 @@
       "standard": "firmowy/2.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
+      "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit.",
+      "criticality": "High"
     },
     {
       "code": "BRAND_IMAGE_MISMATCH",
@@ -267,7 +289,8 @@
       "message": "1 logo lub symbol graficzny jest niezgodny z rozdz. 5 guidebooka (tekst alternatywny, wymiary).",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Prawy przycisk myszy na grafice → Wyświetl tekst alternatywny. 2. Wpisz „Example Company S. A. logo” (logo poziome) albo „Symbol graficzny Example Company S. A.” (identyfikator graficzny). 3. Formatowanie obrazu → Rozmiar: logo 4,4 cm × 1 cm, symbol 2,2 cm × 2,2 cm."
+      "fix": "1. Prawy przycisk myszy na grafice → Wyświetl tekst alternatywny. 2. Wpisz „Example Company S. A. logo” (logo poziome) albo „Symbol graficzny Example Company S. A.” (identyfikator graficzny). 3. Formatowanie obrazu → Rozmiar: logo 4,4 cm × 1 cm, symbol 2,2 cm × 2,2 cm.",
+      "criticality": "Medium"
     },
     {
       "code": "CONTENT_BEFORE_HEADING",
@@ -276,7 +299,8 @@
       "category": "Headings",
       "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Medium"
     },
     {
       "code": "FAKE_HEADING",
@@ -285,7 +309,8 @@
       "category": "Headings",
       "message": "2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Medium"
     },
     {
       "code": "TABLE_TITLE_MISSING",
@@ -295,7 +320,8 @@
       "message": "Tabela 1 nie ma tytułu w tekście alternatywnym (Właściwości tabeli → Tekst alternatywny → Tytuł); decyzja biznesowa.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Tytuł wpisz krótką nazwę tabeli → OK."
+      "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Tytuł wpisz krótką nazwę tabeli → OK.",
+      "criticality": "Medium"
     },
     {
       "code": "REPEATED_BLANKS",
@@ -304,7 +330,8 @@
       "category": "Text",
       "message": "Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Medium"
     },
     {
       "code": "UNCLEAR_READING_ORDER",
@@ -313,7 +340,8 @@
       "category": "Structure",
       "message": "Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Medium"
     },
     {
       "code": "BODY_TEXT_SIZE_MISMATCH",
@@ -323,7 +351,8 @@
       "message": "14 fragmentów tekstu jest powiększonych do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
+      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa.",
+      "criticality": "Medium"
     },
     {
       "code": "TEXT_COLOR_NOT_ALLOWED",
@@ -333,7 +362,8 @@
       "message": "8 fragmentów tekstu ma kolor spoza dozwolonej palety (#ED7D31, #FFFFFF, #0563C1); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
+      "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl.",
+      "criticality": "Medium"
     },
     {
       "code": "MANUAL_CHECK_SUGGESTED",
@@ -342,7 +372,8 @@
       "category": "Document",
       "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Low"
     },
     {
       "code": "TABLE_DESCRIPTION_MISSING",
@@ -352,7 +383,8 @@
       "message": "Tabela 1 nie ma opisu w tekście alternatywnym (dłuższego od tytułu); guidebook go rekomenduje.",
       "standard": "firmowy/2.0",
       "fixable": false,
-      "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Opis napisz, co tabela przedstawia (dłużej niż w tytule) → OK."
+      "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Opis napisz, co tabela przedstawia (dłużej niż w tytule) → OK.",
+      "criticality": "Low"
     }
   ],
   "outline": [],
@@ -383,7 +415,8 @@
             "category": "Images",
             "message": "Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego.",
             "standard": "wcag/2.1",
-            "fixable": true
+            "fixable": true,
+            "criticality": "Critical"
           }
         ]
       },
@@ -422,7 +455,8 @@
             "category": "Headings",
             "message": "Nagłówek poziomu 1 w akapicie 15 jest pusty.",
             "standard": "wcag/2.1",
-            "fixable": true
+            "fixable": true,
+            "criticality": "High"
           },
           {
             "code": "TABLE_MISSING_HEADERS",
@@ -431,7 +465,8 @@
             "category": "Tables",
             "message": "Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka).",
             "standard": "wcag/2.1",
-            "fixable": true
+            "fixable": true,
+            "criticality": "Critical"
           },
           {
             "code": "CONTENT_BEFORE_HEADING",
@@ -440,7 +475,8 @@
             "category": "Headings",
             "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "Medium"
           },
           {
             "code": "FAKE_HEADING",
@@ -449,7 +485,8 @@
             "category": "Headings",
             "message": "2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "Medium"
           },
           {
             "code": "REPEATED_BLANKS",
@@ -458,7 +495,8 @@
             "category": "Text",
             "message": "Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "Medium"
           }
         ]
       },
@@ -481,7 +519,8 @@
             "category": "Structure",
             "message": "Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "Medium"
           }
         ]
       },
@@ -524,7 +563,8 @@
             "category": "Text",
             "message": "3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "Critical"
           },
           {
             "code": "TEXT_LOW_CONTRAST",
@@ -533,7 +573,8 @@
             "category": "Text",
             "message": "4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "High"
           }
         ]
       },
@@ -588,7 +629,8 @@
             "category": "Metadata",
             "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
             "standard": "wcag/2.1",
-            "fixable": true
+            "fixable": true,
+            "criticality": "Critical"
           }
         ]
       },
@@ -611,7 +653,8 @@
             "category": "Hyperlinks",
             "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "High"
           }
         ]
       },
@@ -649,7 +692,8 @@
             "category": "Headings",
             "message": "Nagłówek poziomu 1 w akapicie 15 jest pusty.",
             "standard": "wcag/2.1",
-            "fixable": true
+            "fixable": true,
+            "criticality": "High"
           }
         ]
       },
@@ -738,7 +782,9 @@
               "label": "Brak tytułu dokumentu",
               "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -802,21 +848,27 @@
               "label": "Pusty nagłówek",
               "message": "Nagłówek poziomu 1 w akapicie 15 jest pusty.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "CONTENT_BEFORE_HEADING",
               "label": "Treść przed pierwszym nagłówkiem",
               "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             },
             {
               "code": "UNCLEAR_READING_ORDER",
               "label": "Brak nagłówków w dokumencie",
               "message": "Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -831,7 +883,9 @@
               "label": "Nagłówek zrobiony formatowaniem",
               "message": "2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”.",
               "occurrences": 2,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -860,7 +914,9 @@
               "label": "Odstępy zrobione pustymi znakami",
               "message": "Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -889,14 +945,18 @@
               "label": "Biały tekst bez tła",
               "message": "3 fragmenty tekstu mają białą czcionkę bez widocznego tła; pierwszy: „Lubię jak mi żona ssie”.",
               "occurrences": 3,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             },
             {
               "code": "TEXT_LOW_CONTRAST",
               "label": "Za mały kontrast tekstu",
               "message": "4 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”.",
               "occurrences": 4,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -932,7 +992,9 @@
               "label": "Obraz bez tekstu alternatywnego",
               "message": "Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -954,7 +1016,9 @@
               "label": "Tabela bez wiersza nagłówkowego",
               "message": "Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -997,7 +1061,9 @@
               "label": "Nieopisowe lub zepsute łącze",
               "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1096,7 +1162,9 @@
               "label": "Zalecane sprawdzenie ręczne",
               "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
               "occurrences": 1,
-              "severity": "Info"
+              "severity": "Info",
+              "criticality": "Low",
+              "criticalityLabel": "niski"
             }
           ],
           "note": null
@@ -1118,28 +1186,36 @@
               "label": "Marginesy inne niż wymagane",
               "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "INVALID_MARGINS",
               "label": "Marginesy inne niż wymagane",
               "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1161,7 +1237,9 @@
               "label": "Niedozwolona rodzina czcionki",
               "message": "18 fragmentów tekstu ma czcionkę spoza standardu (Calibri Light, Arial, Calibri); tekst: SUN Me, H1: SUN Display.",
               "occurrences": 18,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1176,7 +1254,9 @@
               "label": "Interlinia inna niż 1,2",
               "message": "14 akapitów ma interlinię inną niż wymagane 1,2 (wielokrotna, w:line=288).",
               "occurrences": 14,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1198,7 +1278,9 @@
               "label": "Kolor tekstu spoza palety",
               "message": "8 fragmentów tekstu ma kolor spoza dozwolonej palety (#ED7D31, #FFFFFF, #0563C1); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.",
               "occurrences": 8,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -1227,14 +1309,18 @@
               "label": "Rozmiar tekstu podstawowego spoza standardu",
               "message": "4 fragmenty tekstu podstawowego mają rozmiar spoza standardu; wymagane 10 pt (dopuszczalnie 12 albo 14 pt).",
               "occurrences": 4,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "BODY_TEXT_SIZE_MISMATCH",
               "label": "Rozmiar tekstu podstawowego spoza standardu",
               "message": "14 fragmentów tekstu jest powiększonych do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.",
               "occurrences": 14,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -1249,7 +1335,9 @@
               "label": "Łącze w niewłaściwym stylu",
               "message": "1 fragment łącza nie ma stylu łącza: kolor #7724FF z podkreśleniem.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1313,14 +1401,18 @@
               "label": "Pusta komórka tabeli",
               "message": "Tabela 1: 4 puste komórki; wpisz „Brak danych”, „0” albo inną wartość słowną.",
               "occurrences": 4,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "TABLE_ROW_CAN_SPLIT",
               "label": "Wiersz tabeli może dzielić się między strony",
               "message": "Tabela 1: 2 wiersze mogą dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1335,14 +1427,18 @@
               "label": "Wyrównanie w tabeli niezgodne ze standardem",
               "message": "Tabela 1: 4 komórki nie są wyrównane do lewej i do środka w pionie.",
               "occurrences": 4,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "TABLE_BORDER_MISMATCH",
               "label": "Krawędzie tabeli inne niż 1 pt czarne",
               "message": "Tabela 1 nie ma wszystkich krawędzi 1 pt w kolorze #000000.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1357,14 +1453,18 @@
               "label": "Tabela bez tytułu w tekście alternatywnym",
               "message": "Tabela 1 nie ma tytułu w tekście alternatywnym (Właściwości tabeli → Tekst alternatywny → Tytuł); decyzja biznesowa.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             },
             {
               "code": "TABLE_DESCRIPTION_MISSING",
               "label": "Tabela bez opisu w tekście alternatywnym",
               "message": "Tabela 1 nie ma opisu w tekście alternatywnym (dłuższego od tytułu); guidebook go rekomenduje.",
               "occurrences": 1,
-              "severity": "Info"
+              "severity": "Info",
+              "criticality": "Low",
+              "criticalityLabel": "niski"
             }
           ],
           "note": null
@@ -1386,7 +1486,9 @@
               "label": "Logo lub symbol niezgodny z guidebookiem",
               "message": "1 logo lub symbol graficzny jest niezgodny z rozdz. 5 guidebooka (tekst alternatywny, wymiary).",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -1408,14 +1510,18 @@
               "label": "Stopka bez tytułu dokumentu",
               "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "FOOTER_STYLE_MISMATCH",
               "label": "Stopka niezgodna ze stylem",
               "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
               "occurrences": 2,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1437,7 +1543,9 @@
               "label": "Autor inny niż nazwa banku",
               "message": "Autor „Krzysztof Rybka” ma być zastąpiony nazwą banku „Example Company S. A.”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -1545,7 +1653,9 @@
         "snippet": "obraz „Obraz 1”"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 1,
@@ -1570,7 +1680,9 @@
         "snippet": ""
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 2,
@@ -1595,6 +1707,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
     },
     {
@@ -1620,6 +1734,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
     },
     {
@@ -1645,6 +1761,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
     },
     {
@@ -1670,6 +1788,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
     },
     {
@@ -1695,6 +1815,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK."
     },
     {
@@ -1720,6 +1842,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
     },
     {
@@ -1745,6 +1869,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
     },
     {
@@ -1770,6 +1896,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
     },
     {
@@ -1795,6 +1923,8 @@
       "occurrenceCount": 4,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
     },
     {
@@ -1819,7 +1949,9 @@
         "snippet": "tabela 1"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 12,
@@ -1844,6 +1976,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK."
     },
     {
@@ -1868,7 +2002,9 @@
         "snippet": "www.dupeczki.pl"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 14,
@@ -1891,6 +2027,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz łącze. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo wybierz Narzędzia główne → Style → „Hiperłącze”. 3. Styl „Hiperłącze” ma mieć kolor 7724FF i podkreślenie pojedyncze (prawy przycisk myszy na stylu → Modyfikuj)."
     },
     {
@@ -1915,7 +2053,9 @@
         "snippet": "Lubię jak mi żona ssie"
       },
       "occurrence": 1,
-      "occurrenceCount": 3
+      "occurrenceCount": 3,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 16,
@@ -1939,7 +2079,9 @@
         "snippet": "kutango"
       },
       "occurrence": 2,
-      "occurrenceCount": 3
+      "occurrenceCount": 3,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 17,
@@ -1963,7 +2105,9 @@
         "snippet": "."
       },
       "occurrence": 3,
-      "occurrenceCount": 3
+      "occurrenceCount": 3,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 18,
@@ -1987,7 +2131,9 @@
         "snippet": "Jebać TEKOM (2,8:1)"
       },
       "occurrence": 1,
-      "occurrenceCount": 4
+      "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 19,
@@ -2011,7 +2157,9 @@
         "snippet": "Kutas (2,8:1)"
       },
       "occurrence": 2,
-      "occurrenceCount": 4
+      "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 20,
@@ -2035,7 +2183,9 @@
         "snippet": "boko (2,8:1)"
       },
       "occurrence": 3,
-      "occurrenceCount": 4
+      "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 21,
@@ -2059,7 +2209,9 @@
         "snippet": "też jest spoko (2,8:1)"
       },
       "occurrence": 4,
-      "occurrenceCount": 4
+      "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 22,
@@ -2084,6 +2236,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc."
     },
     {
@@ -2107,6 +2261,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”."
     },
     {
@@ -2131,7 +2287,9 @@
         "snippet": "(metadane dokumentu)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 25,
@@ -2154,6 +2312,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -2177,6 +2337,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -2200,6 +2362,8 @@
       },
       "occurrence": 3,
       "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -2223,6 +2387,8 @@
       },
       "occurrence": 4,
       "occurrenceCount": 4,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -2248,6 +2414,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2273,6 +2441,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2298,6 +2468,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2323,6 +2495,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2348,6 +2522,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2373,6 +2549,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2398,6 +2576,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2423,6 +2603,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2448,6 +2630,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2473,6 +2657,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2498,6 +2684,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2523,6 +2711,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2548,6 +2738,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2573,6 +2765,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2598,6 +2792,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2623,6 +2819,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2648,6 +2846,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2673,6 +2873,8 @@
       "occurrenceCount": 18,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl. 3. Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK."
     },
     {
@@ -2696,6 +2898,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
     },
     {
@@ -2719,6 +2923,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
     },
     {
@@ -2744,6 +2950,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -2769,6 +2977,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -2794,6 +3004,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -2819,6 +3031,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
     },
     {
@@ -2844,6 +3058,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -2869,6 +3085,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -2894,6 +3112,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -2919,6 +3139,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -2944,6 +3166,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -2969,6 +3193,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -2994,6 +3220,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3019,6 +3247,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3044,6 +3274,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3069,6 +3301,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3094,6 +3328,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3119,6 +3355,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3144,6 +3382,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3169,6 +3409,8 @@
       "occurrenceCount": 14,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "1. Zaznacz akapit. 2. Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK. 3. Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit."
     },
     {
@@ -3192,6 +3434,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Prawy przycisk myszy na grafice → Wyświetl tekst alternatywny. 2. Wpisz „Example Company S. A. logo” (logo poziome) albo „Symbol graficzny Example Company S. A.” (identyfikator graficzny). 3. Formatowanie obrazu → Rozmiar: logo 4,4 cm × 1 cm, symbol 2,2 cm × 2,2 cm."
     },
     {
@@ -3216,7 +3460,9 @@
         "snippet": "Jebać TEKOM"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 69,
@@ -3240,7 +3486,9 @@
         "snippet": "Jebać TEKOM"
       },
       "occurrence": 1,
-      "occurrenceCount": 2
+      "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 70,
@@ -3264,7 +3512,9 @@
         "snippet": "Kutas boko też jest spoko"
       },
       "occurrence": 2,
-      "occurrenceCount": 2
+      "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 71,
@@ -3287,6 +3537,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Tytuł wpisz krótką nazwę tabeli → OK."
     },
     {
@@ -3311,7 +3563,9 @@
         "snippet": "(puste akapity)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 73,
@@ -3335,7 +3589,9 @@
         "snippet": ""
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 74,
@@ -3358,6 +3614,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3381,6 +3639,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3404,6 +3664,8 @@
       },
       "occurrence": 3,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3427,6 +3689,8 @@
       },
       "occurrence": 4,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3450,6 +3714,8 @@
       },
       "occurrence": 5,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3473,6 +3739,8 @@
       },
       "occurrence": 6,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3496,6 +3764,8 @@
       },
       "occurrence": 7,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3519,6 +3789,8 @@
       },
       "occurrence": 8,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3542,6 +3814,8 @@
       },
       "occurrence": 9,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3565,6 +3839,8 @@
       },
       "occurrence": 10,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3588,6 +3864,8 @@
       },
       "occurrence": 11,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3611,6 +3889,8 @@
       },
       "occurrence": 12,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3634,6 +3914,8 @@
       },
       "occurrence": 13,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3657,6 +3939,8 @@
       },
       "occurrence": 14,
       "occurrenceCount": 14,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
     },
     {
@@ -3680,6 +3964,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3703,6 +3989,8 @@
       },
       "occurrence": 2,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3726,6 +4014,8 @@
       },
       "occurrence": 3,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3749,6 +4039,8 @@
       },
       "occurrence": 4,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3772,6 +4064,8 @@
       },
       "occurrence": 5,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3795,6 +4089,8 @@
       },
       "occurrence": 6,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3818,6 +4114,8 @@
       },
       "occurrence": 7,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3841,6 +4139,8 @@
       },
       "occurrence": 8,
       "occurrenceCount": 8,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
     },
     {
@@ -3863,7 +4163,9 @@
         "snippet": ""
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Low",
+      "criticalityLabel": "niski"
     },
     {
       "index": 97,
@@ -3886,6 +4188,8 @@
       },
       "occurrence": 1,
       "occurrenceCount": 1,
+      "criticality": "Low",
+      "criticalityLabel": "niski",
       "fix": "1. Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny. 2. W polu Opis napisz, co tabela przedstawia (dłużej niż w tytule) → OK."
     }
   ],
@@ -4030,5 +4334,654 @@
       "level": 1,
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 4,
+    "high": 18,
+    "medium": 8,
+    "low": 2
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 58,
+    "valueText": "58 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 47,
+      "passed": 27,
+      "warned": 5,
+      "failed": 15,
+      "excluded": 14,
+      "weightTotal": 133,
+      "weightEarned": 77
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 63,
+        "valueText": "63 na 100",
+        "totals": {
+          "counted": 24,
+          "passed": 16,
+          "warned": 2,
+          "failed": 6,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 41
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      },
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 53,
+        "valueText": "53 na 100",
+        "totals": {
+          "counted": 23,
+          "passed": 11,
+          "warned": 3,
+          "failed": 9,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 36
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g04",
+            "name": "G-04 Wyrównanie do lewej, bez justowania",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g02",
+            "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g03",
+            "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g05",
+            "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g06",
+            "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g07",
+            "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g08",
+            "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g09",
+            "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g10",
+            "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g11",
+            "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g12",
+            "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g13",
+            "name": "G-13 Język dokumentu ustawiony",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g14",
+            "name": "G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g16",
+            "name": "G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "manual-g07",
+            "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g10",
+            "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g13",
+            "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g15",
+            "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      }
+    ]
+  }
 }

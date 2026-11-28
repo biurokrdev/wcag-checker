@@ -7,15 +7,23 @@ Raport walidacji dokumentu „direct-formatting.docx”
 Wynik: niepoprawny. 1 błąd.
 Data sprawdzenia: <data>. Standardy: Hierarchia treści.
 Dokument: tytuł „Formatowanie bezpośrednie. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 22 akapitów, 4 nagłówków, 1 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 81 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 1, średni: 0, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Hierarchia treści | 81 na 100 | 6 | 5 | 0 | 1 | 0 | 13 z 16 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 6 (bez wykrytych problemów: 5, z ostrzeżeniem: 0, z błędem: 1); pominięto: 0 (weryfikacja ręczna). Suma wag: 13 z 16.
 Podsumowanie kontroli
 Hierarchia treści
 Sekcja „Hierarchia treści”
 | Status | Kontrola | Szczegóły |
-| Błąd | Fałszywy nagłówek | Fałszywy nagłówek: Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Normalny”, więc nie należy do struktury dokumentu. |
+| Błąd | Fałszywy nagłówek | Fałszywy nagłówek (poziom wysoki): Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Normalny”, więc nie należy do struktury dokumentu. |
 Wyniki walidacji
 1 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Fałszywy nagłówek | Hierarchia treści | akapit: „Warunki dodatkowe” | Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Normalny”, więc nie należy do struktury dokumentu. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Fałszywy nagłówek | Hierarchia treści | akapit: „Warunki dodatkowe” | Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Normalny”, więc nie należy do struktury dokumentu. | nie |
 
-PDF: %PDF-, strony: 1
+PDF: %PDF-, strony: 2

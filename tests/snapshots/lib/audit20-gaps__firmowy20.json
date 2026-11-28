@@ -376,6 +376,7 @@
     {
       "code": "HEADING_LEVEL_SKIPPED",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "firmowy/2.0",
       "message": "Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.",
@@ -391,6 +392,7 @@
     {
       "code": "TABLE_ALIGNMENT_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.",
@@ -410,6 +412,7 @@
     {
       "code": "TABLE_BORDER_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli).",
@@ -425,6 +428,7 @@
     {
       "code": "TABLE_EMPTY_CELL",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną.",
@@ -440,6 +444,7 @@
     {
       "code": "TABLE_HEADER_NOT_BOLD",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 2: 1 komórka nagłówka nie jest pogrubiona.",
@@ -455,6 +460,7 @@
     {
       "code": "TABLE_ROW_CAN_SPLIT",
       "severity": "Error",
+      "criticality": "High",
       "category": "Tables",
       "standard": "firmowy/2.0",
       "message": "Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
@@ -470,6 +476,7 @@
     {
       "code": "LIST_BULLET_COLOR_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Lists",
       "standard": "firmowy/2.0",
       "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
@@ -488,6 +495,7 @@
     {
       "code": "VARIANT_SLASH_ALTERNATIVE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "firmowy/2.0",
       "message": "2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.",
@@ -515,6 +523,7 @@
     {
       "code": "F20-FOOTER-MISSING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Structure",
       "standard": "firmowy/2.0",
       "message": "Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”).",
@@ -532,6 +541,7 @@
     {
       "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Structure",
       "standard": "firmowy/2.0",
       "message": "Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.",
@@ -549,6 +559,7 @@
     {
       "code": "FOOTER_TITLE_MISSING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Structure",
       "standard": "firmowy/2.0",
       "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
@@ -564,6 +575,7 @@
     {
       "code": "AUTHOR_MISSING",
       "severity": "Error",
+      "criticality": "High",
       "category": "Metadata",
       "standard": "firmowy/2.0",
       "message": "Dokument nie ma autora w metadanych.",
@@ -579,6 +591,7 @@
     {
       "code": "TITLE_MISSING",
       "severity": "Error",
+      "criticality": "Critical",
       "category": "Metadata",
       "standard": "firmowy/2.0",
       "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
@@ -594,6 +607,7 @@
     {
       "code": "F20-REGISTRATION-DATA-FORMAT",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
@@ -625,6 +639,7 @@
     {
       "code": "F20-REGISTRATION-DATA-FORMAT",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
@@ -662,6 +677,7 @@
     {
       "code": "FOOTER_STYLE_MISMATCH",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
@@ -680,6 +696,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -695,6 +712,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -710,6 +728,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -725,6 +744,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -740,6 +760,7 @@
     {
       "code": "PAGE_FORMAT_NOT_A4",
       "severity": "Error",
+      "criticality": "High",
       "category": "Quality",
       "standard": "firmowy/2.0",
       "message": "Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm).",
@@ -755,6 +776,7 @@
     {
       "code": "LIST_NUMBER_NOT_BOLD",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Lists",
       "standard": "firmowy/2.0",
       "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
@@ -773,6 +795,7 @@
     {
       "code": "F20-FOOTER-FORMAT",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Structure",
       "standard": "firmowy/2.0",
       "message": "Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
@@ -787,5 +810,241 @@
       "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
       "scope": "HeaderFooter"
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 1,
+    "high": 20,
+    "medium": 2,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 56,
+    "totals": {
+      "counted": 23,
+      "passed": 14,
+      "warned": 0,
+      "failed": 9,
+      "excluded": 6,
+      "weightTotal": 68,
+      "weightEarned": 38,
+      "value": 56
+    },
+    "parts": [
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 56,
+        "totals": {
+          "counted": 23,
+          "passed": 14,
+          "warned": 0,
+          "failed": 9,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 38,
+          "value": 56
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g04",
+            "name": "G-04 Wyrównanie do lewej, bez justowania",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g02",
+            "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g03",
+            "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g05",
+            "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g06",
+            "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g07",
+            "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g08",
+            "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g09",
+            "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g10",
+            "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g11",
+            "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g12",
+            "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g13",
+            "name": "G-13 Język dokumentu ustawiony",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g14",
+            "name": "G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "g16",
+            "name": "G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-g07",
+            "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g10",
+            "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g13",
+            "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g15",
+            "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  }
 }

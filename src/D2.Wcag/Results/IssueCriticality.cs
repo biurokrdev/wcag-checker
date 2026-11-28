@@ -216,7 +216,9 @@ public static class IssueCriticalities
     {
         ArgumentNullException.ThrowIfNull(standard);
         ArgumentNullException.ThrowIfNull(code);
-        if (standard.Descriptors.FirstOrDefault(d => string.Equals(d.Code, code, StringComparison.Ordinal)) is { } descriptor)
+        var descriptor = standard.Descriptors.FirstOrDefault(d => string.Equals(d.Code, code, StringComparison.Ordinal))
+            ?? OptionalDescriptors.FirstOrDefault(d => string.Equals(d.Code, code, StringComparison.Ordinal));
+        if (descriptor is not null)
         {
             return (descriptor.Severity, descriptor.Status);
         }
@@ -228,6 +230,17 @@ public static class IssueCriticalities
 
         return (RuleSeverities.TryGetValue(code, out var severity) ? severity : IssueSeverity.Error, null);
     }
+
+    /// <summary>
+    /// Deskryptory reguł wbudowanych, które standard włącza dopiero parametrem (układ dokumentu w standardzie 2.0): ich kody
+    /// są w kontrolach standardu także wtedy, gdy reguła nie działa, więc status musi być znany bez niej.
+    /// </summary>
+    public static IReadOnlyList<Rules.RuleDescriptor> OptionalDescriptors { get; } =
+    [
+        Rules.Layout20Rules.HeadingSizeDescriptor,
+        Rules.Layout20Rules.EffectiveDateDescriptor,
+        Rules.Layout20Rules.RegistrationPlacementDescriptor,
+    ];
 
     /// <summary>Wagi nadawane przez reguły wbudowane kodom bez statusu specyfikacji (najwyższa, gdy reguła ma warianty).</summary>
     public static IReadOnlyDictionary<string, IssueSeverity> BuiltInSeverities => RuleSeverities;

@@ -7,6 +7,14 @@ Raport walidacji dokumentu „edge.docx”
 Wynik: niepoprawny. 1 błąd, 3 ostrzeżenia.
 Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
 Dokument: tytuł „Przypadki brzegowe. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 21 akapitów, 3 nagłówków, 1 tabel, 1 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 94 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 1, średni: 3, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Standard pism firmowych 2.0 | 94 na 100 | 23 | 21 | 1 | 1 | 6 | 64 z 68 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 23 (bez wykrytych problemów: 21, z ostrzeżeniem: 1, z błędem: 1); pominięto: 6 (weryfikacja ręczna). Suma wag: 64 z 68.
 Podsumowanie kontroli
 Standard pism firmowych 2.0
 Sekcja „Format strony i ustawienia bazowe”
@@ -17,7 +25,7 @@ Sekcja „Format strony i ustawienia bazowe”
 | Zatwierdzono | Interlinia 1,2 | – |
 Sekcja „Paleta kolorów”
 | Status | Kontrola | Szczegóły |
-| Ostrzeżenie | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | Kolor tekstu spoza palety: 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. (2 wystąpień) |
+| Ostrzeżenie | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | Kolor tekstu spoza palety (poziom średni): 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. (2 wystąpień) |
 Sekcja „Typografia”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | G-03 Style H1–H5 zgodne z tabelą typografii | – |
@@ -40,7 +48,7 @@ Sekcja „Grafika”
 | Zatwierdzono | G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | – |
 Sekcja „Stopka i metadane”
 | Status | Kontrola | Szczegóły |
-| Błąd | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | Brak pola numeru strony w stopce: Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł”: Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł”: Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. |
+| Błąd | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | Brak pola numeru strony w stopce (poziom wysoki): Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł” (poziom średni): Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł” (poziom średni): Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. |
 | Zatwierdzono | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | – |
 | Zatwierdzono | G-12 Title „[Tytuł]. Bank”, Author = bank | – |
 | Zatwierdzono | G-13 Język dokumentu ustawiony | – |
@@ -59,11 +67,11 @@ Sekcja „Weryfikacja ręczna”
 Wyniki walidacji
 5 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Brak pola numeru strony w stopce | Standard pism firmowych 2.0 | akapit: „Stopka pierwszej strony” | Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. | nie |
-| 2 | ostrzeżenie | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „Stopka stron parzystych: 2” | Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
-| 3 | ostrzeżenie | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „Sekcja 2. Strona: 3. Przypadki brzegowe” | Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
-| 4 | ostrzeżenie | Kolor tekstu spoza palety | Standard pism firmowych 2.0 | fragment tekstu: „rozjaśniony akcent (#8EAADB)” (1/2) | 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. | nie |
-| 5 | ostrzeżenie | Kolor tekstu spoza palety | Standard pism firmowych 2.0 | fragment tekstu: „przyciemniony akcent (#2F5496)” (2/2) | 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Brak pola numeru strony w stopce | Standard pism firmowych 2.0 | akapit: „Stopka pierwszej strony” | Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. | nie |
+| 2 | ostrzeżenie | średni | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „Stopka stron parzystych: 2” | Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
+| 3 | ostrzeżenie | średni | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „Sekcja 2. Strona: 3. Przypadki brzegowe” | Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
+| 4 | ostrzeżenie | średni | Kolor tekstu spoza palety | Standard pism firmowych 2.0 | fragment tekstu: „rozjaśniony akcent (#8EAADB)” (1/2) | 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. | nie |
+| 5 | ostrzeżenie | średni | Kolor tekstu spoza palety | Standard pism firmowych 2.0 | fragment tekstu: „przyciemniony akcent (#2F5496)” (2/2) | 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. | nie |
 
 PDF: %PDF-, strony: 5

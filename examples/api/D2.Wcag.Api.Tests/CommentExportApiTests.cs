@@ -247,10 +247,10 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
         var comments = Comments(exported.Content);
         Assert.Equal(2, comments.Count);
         Assert.Equal(
-            "Uwagi bez wskazanego miejsca w treści (1 uwaga)\nStyle\n[STY-STYLES] Tytuł STY-STYLES  ·  REKOMENDOWANE → ostrzeżenie\nProblem: Komunikat STY-STYLES",
+            "Uwagi bez wskazanego miejsca w treści (1 uwaga)\nStyle\n[STY-STYLES] Tytuł STY-STYLES  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni\nProblem: Komunikat STY-STYLES",
             comments[0].Text);
         Assert.Equal(
-            "[STY-RANGE] Tytuł STY-RANGE  ·  WYMAGANE → błąd\nProblem: Komunikat STY-RANGE\nJak naprawić: Zastosuj styl „Normalny”.",
+            "[STY-RANGE] Tytuł STY-RANGE  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny\nProblem: Komunikat STY-RANGE\nJak naprawić: Zastosuj styl „Normalny”.",
             comments[1].Text);
 
         using var package = WordprocessingDocument.Open(new MemoryStream(exported.Content), false);

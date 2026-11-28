@@ -420,6 +420,7 @@
     {
       "code": "HIER-EMPTY",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Nagłówek poziomu 3 w akapicie 7 jest pusty (styl „Nagłówek 3”).",
@@ -437,6 +438,7 @@
     {
       "code": "HIER-FAKE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Akapit „Postanowienia ogólne” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Normalny”, więc nie należy do struktury dokumentu.",
@@ -455,6 +457,7 @@
     {
       "code": "HIER-NO-PARENT",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Ten akapit stoi przed pierwszym nagłówkiem dokumentu.”.",
@@ -472,6 +475,7 @@
     {
       "code": "HIER-NO-PARENT",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Nagłówek „Zakres dokumentu” ma poziom 2, ale nie ma nad nim nagłówka wyższego rzędu; struktura powinna zaczynać się od nagłówka poziomu 1.",
@@ -489,6 +493,7 @@
     {
       "code": "HIER-SKIP",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po nagłówku poziomu 2; pominięto poziom 3.",
@@ -506,6 +511,7 @@
     {
       "code": "HIER-NUM-MISMATCH",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Nagłówek „Numer z niewłaściwego poziomu” ma poziom 2, ale jego numer pochodzi z poziomu 3 listy wielopoziomowej; pozostałe nagłówki poziomu 2 numeruje poziom 2.",
@@ -523,6 +529,7 @@
     {
       "code": "HIER-LIST-SKIP",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Lists",
       "standard": "hierarchia/1.0",
       "message": "Pozycja listy „pozycja od razu na poziomie trzecim.” jest na poziomie 3 zaraz po pozycji poziomu 1; pominięto poziom 2.",
@@ -537,5 +544,86 @@
       "fix": "W Wordzie ustaw kursor w tej pozycji i zmień poziom listy na 2: Shift+Tab albo Narzędzia główne → Punktory / Numerowanie → Zmień poziom listy. Pozycja może być najwyżej o jeden poziom głębiej niż poprzednia.",
       "scope": "Paragraph"
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 5,
+    "medium": 2,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 13,
+    "totals": {
+      "counted": 6,
+      "passed": 0,
+      "warned": 2,
+      "failed": 4,
+      "excluded": 0,
+      "weightTotal": 16,
+      "weightEarned": 2,
+      "value": 13
+    },
+    "parts": [
+      {
+        "key": "hierarchia/1.0",
+        "name": "Hierarchia treści",
+        "value": 13,
+        "totals": {
+          "counted": 6,
+          "passed": 0,
+          "warned": 2,
+          "failed": 4,
+          "excluded": 0,
+          "weightTotal": 16,
+          "weightEarned": 2,
+          "value": 13
+        },
+        "items": [
+          {
+            "id": "HIER-SKIP",
+            "name": "Przeskok poziomu nagłówka",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "HIER-NO-PARENT",
+            "name": "Treść albo nagłówek bez nagłówka nadrzędnego",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "HIER-EMPTY",
+            "name": "Pusty nagłówek",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "HIER-FAKE",
+            "name": "Fałszywy nagłówek",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "HIER-LIST-SKIP",
+            "name": "Skok poziomu listy",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "HIER-NUM-MISMATCH",
+            "name": "Numer nagłówka niezgodny z poziomem",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
 }

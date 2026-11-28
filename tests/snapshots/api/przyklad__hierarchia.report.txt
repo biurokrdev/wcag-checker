@@ -7,20 +7,28 @@ Raport walidacji dokumentu „przyklad.docx”
 Wynik: niepoprawny. 4 błędy.
 Data sprawdzenia: <data>. Standardy: Hierarchia treści.
 Dokument: tytuł „brak”, autor „Krzysztof Rybka”, język pl-PL, 13 akapitów, 0 nagłówków, 1 tabel, 2 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 44 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 4, średni: 0, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Hierarchia treści | 44 na 100 | 6 | 3 | 0 | 3 | 0 | 7 z 16 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 6 (bez wykrytych problemów: 3, z ostrzeżeniem: 0, z błędem: 3); pominięto: 0 (weryfikacja ręczna). Suma wag: 7 z 16.
 Podsumowanie kontroli
 Hierarchia treści
 Sekcja „Hierarchia treści”
 | Status | Kontrola | Szczegóły |
-| Błąd | Pusty nagłówek | Pusty nagłówek: Nagłówek poziomu 1 w akapicie 15 jest pusty (styl „Nagłówek 1”). |
-| Błąd | Fałszywy nagłówek | Fałszywy nagłówek: Akapit „Jebać TEKOM” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. ⏎ Fałszywy nagłówek: Akapit „Kutas boko też jest spoko” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. |
-| Błąd | Treść albo nagłówek bez nagłówka nadrzędnego | Treść albo nagłówek bez nagłówka nadrzędnego: Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. |
+| Błąd | Pusty nagłówek | Pusty nagłówek (poziom wysoki): Nagłówek poziomu 1 w akapicie 15 jest pusty (styl „Nagłówek 1”). |
+| Błąd | Fałszywy nagłówek | Fałszywy nagłówek (poziom wysoki): Akapit „Jebać TEKOM” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. ⏎ Fałszywy nagłówek (poziom wysoki): Akapit „Kutas boko też jest spoko” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. |
+| Błąd | Treść albo nagłówek bez nagłówka nadrzędnego | Treść albo nagłówek bez nagłówka nadrzędnego (poziom wysoki): Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. |
 Wyniki walidacji
 4 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Pusty nagłówek | Hierarchia treści | akapit: „” | Nagłówek poziomu 1 w akapicie 15 jest pusty (styl „Nagłówek 1”). | nie |
-| 2 | błąd | Fałszywy nagłówek | Hierarchia treści | akapit: „Jebać TEKOM” | Akapit „Jebać TEKOM” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. | nie |
-| 3 | błąd | Fałszywy nagłówek | Hierarchia treści | akapit: „Kutas boko też jest spoko” | Akapit „Kutas boko też jest spoko” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. | nie |
-| 4 | błąd | Treść albo nagłówek bez nagłówka nadrzędnego | Hierarchia treści | akapit: „Jebać TEKOM” | Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Pusty nagłówek | Hierarchia treści | akapit: „” | Nagłówek poziomu 1 w akapicie 15 jest pusty (styl „Nagłówek 1”). | nie |
+| 2 | błąd | wysoki | Fałszywy nagłówek | Hierarchia treści | akapit: „Jebać TEKOM” | Akapit „Jebać TEKOM” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. | nie |
+| 3 | błąd | wysoki | Fałszywy nagłówek | Hierarchia treści | akapit: „Kutas boko też jest spoko” | Akapit „Kutas boko też jest spoko” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Header1”, więc nie należy do struktury dokumentu. | nie |
+| 4 | błąd | wysoki | Treść albo nagłówek bez nagłówka nadrzędnego | Hierarchia treści | akapit: „Jebać TEKOM” | Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”. | nie |
 
 PDF: %PDF-, strony: 2

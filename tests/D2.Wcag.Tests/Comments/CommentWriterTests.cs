@@ -42,7 +42,7 @@ public class CommentWriterTests
 
         Assert.Equal(
             [
-                "[STY-DIRECT-REDUNDANT] Zbędne formatowanie bezpośrednie  ·  WYMAGANE → błąd",
+                "[STY-DIRECT-REDUNDANT] Zbędne formatowanie bezpośrednie  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny",
                 "Problem: Interlinia 1,0; oczekiwano 1,5.",
                 "Jak naprawić: Zaznacz akapit i naciśnij Ctrl+Q.",
             ],
@@ -53,10 +53,10 @@ public class CommentWriterTests
     }
 
     [Theory]
-    [InlineData(SpecStatus.Required, IssueSeverity.Error, "WYMAGANE → błąd")]
-    [InlineData(SpecStatus.Recommended, IssueSeverity.Warning, "REKOMENDOWANE → ostrzeżenie")]
-    [InlineData(SpecStatus.Conditional, IssueSeverity.Info, "WARUNKOWE → informacja")]
-    [InlineData(SpecStatus.ToVerify, IssueSeverity.Info, "DO WERYFIKACJI → informacja")]
+    [InlineData(SpecStatus.Required, IssueSeverity.Error, "WYMAGANE → błąd  ·  poziom krytyczności: krytyczny")]
+    [InlineData(SpecStatus.Recommended, IssueSeverity.Warning, "REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni")]
+    [InlineData(SpecStatus.Conditional, IssueSeverity.Info, "WARUNKOWE → informacja  ·  poziom krytyczności: niski")]
+    [InlineData(SpecStatus.ToVerify, IssueSeverity.Info, "DO WERYFIKACJI → informacja  ·  poziom krytyczności: niski")]
     public void Comment_ShowsSpecStatusWithSeverity(SpecStatus status, IssueSeverity severity, string expected)
     {
         var issue = Issue("X-1", severity, "Opis.", BodyParagraph(Edge, "Ostatni akapit dokumentu")) with { Status = status, Title = "Tytuł" };
@@ -74,7 +74,7 @@ public class CommentWriterTests
         var comment = Assert.Single(Annotate(Edge, issue));
 
         Assert.Equal(
-            [$"[JUSTIFIED_TEXT] {IssueLabels.Of(IssueCodes.JustifiedText)}  ·  ostrzeżenie", "Problem: Akapit jest wyjustowany; wyrównaj do lewej."],
+            [$"[JUSTIFIED_TEXT] {IssueLabels.Of(IssueCodes.JustifiedText)}  ·  ostrzeżenie  ·  poziom krytyczności: średni", "Problem: Akapit jest wyjustowany; wyrównaj do lewej."],
             comment.Lines);
     }
 
@@ -92,7 +92,7 @@ public class CommentWriterTests
 
         Assert.Equal(
             [
-                "[X-2] A < B & C  ·  informacja",
+                "[X-2] A < B & C  ·  informacja  ·  poziom krytyczności: niski",
                 "Problem: Tekst <b>&amp; \"cudzysłów\"   koniec",
                 "Jak naprawić: 1. Otwórz okno Style.",
                 "2. Wybierz „Normalny”.",
@@ -297,22 +297,22 @@ public class CommentWriterTests
             [
                 "Uwagi bez wskazanego miejsca w treści (6 uwag)",
                 "Dokument i metadane",
-                $"[TITLE_MISSING] {IssueLabels.Of(IssueCodes.TitleMissing)}  ·  błąd",
+                $"[TITLE_MISSING] {IssueLabels.Of(IssueCodes.TitleMissing)}  ·  błąd  ·  poziom krytyczności: krytyczny",
                 "Problem: Brak tytułu w metadanych.",
-                $"[AUTHOR_MISSING] {IssueLabels.Of(IssueCodes.AuthorMissing)}  ·  ostrzeżenie",
+                $"[AUTHOR_MISSING] {IssueLabels.Of(IssueCodes.AuthorMissing)}  ·  ostrzeżenie  ·  poziom krytyczności: średni",
                 "Problem: Brak autora.",
                 "Style",
-                "[STY-BROKEN] Zły styl  ·  WYMAGANE → błąd",
+                "[STY-BROKEN] Zły styl  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny",
                 "Problem: Styl „Zły” ma złą czcionkę.",
-                "[STY-UNUSED] Nieużywany styl  ·  ostrzeżenie",
+                "[STY-UNUSED] Nieużywany styl  ·  ostrzeżenie  ·  poziom krytyczności: średni",
                 "Problem: Styl „Stary” nie jest używany.",
                 "Jak naprawić: Usuń styl.",
                 "Nagłówki i stopki",
-                $"[F-ORPHAN] {IssueLabels.Of("F-ORPHAN")}  ·  informacja",
+                $"[F-ORPHAN] {IssueLabels.Of("F-ORPHAN")}  ·  informacja  ·  poziom krytyczności: niski",
                 "Problem: Stopka bez sekcji.",
                 "Dotyczy stopki (nieużywanej w żadnej sekcji): osierocona",
                 "Miejsca, których nie udało się wskazać w treści",
-                $"[P-GONE] {IssueLabels.Of("P-GONE")}  ·  informacja",
+                $"[P-GONE] {IssueLabels.Of("P-GONE")}  ·  informacja  ·  poziom krytyczności: niski",
                 "Problem: Akapit, którego nie ma.",
                 "Miejsce: zniknął",
             ],

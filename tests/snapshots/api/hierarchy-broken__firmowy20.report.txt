@@ -7,6 +7,14 @@ Raport walidacji dokumentu „hierarchy-broken.docx”
 Wynik: niepoprawny. 3 błędy.
 Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
 Dokument: tytuł „Hierarchia treści. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 44 akapitów, 11 nagłówków, 1 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 91 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 3, średni: 0, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Standard pism firmowych 2.0 | 91 na 100 | 23 | 21 | 0 | 2 | 6 | 62 z 68 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 23 (bez wykrytych problemów: 21, z ostrzeżeniem: 0, z błędem: 2); pominięto: 6 (weryfikacja ręczna). Suma wag: 62 z 68.
 Podsumowanie kontroli
 Standard pism firmowych 2.0
 Sekcja „Format strony i ustawienia bazowe”
@@ -20,11 +28,11 @@ Sekcja „Paleta kolorów”
 | Zatwierdzono | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | – |
 Sekcja „Typografia”
 | Status | Kontrola | Szczegóły |
-| Błąd | G-03 Style H1–H5 zgodne z tabelą typografii | Nagłówek niezgodny z typografią standardu: Nagłówek H3 „Nagłówek z poziomu konspektu”: rozmiar 10 pt zamiast 14 pt; brak pogrubienia. |
+| Błąd | G-03 Style H1–H5 zgodne z tabelą typografii | Nagłówek niezgodny z typografią standardu (poziom wysoki): Nagłówek H3 „Nagłówek z poziomu konspektu”: rozmiar 10 pt zamiast 14 pt; brak pogrubienia. |
 | Zatwierdzono | Tekst podstawowy 10 pt (12/14 pt warunkowo) | – |
 | Zatwierdzono | Łącza #7724FF z podkreśleniem | – |
 | Zatwierdzono | G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | – |
-| Błąd | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | Pominięty poziom nagłówka: Pierwszy nagłówek „Zakres dokumentu” ma poziom 2; dokument powinien zaczynać się od nagłówka poziomu 1. ⏎ Pominięty poziom nagłówka: Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3. |
+| Błąd | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | Pominięty poziom nagłówka (poziom wysoki): Pierwszy nagłówek „Zakres dokumentu” ma poziom 2; dokument powinien zaczynać się od nagłówka poziomu 1. ⏎ Pominięty poziom nagłówka (poziom wysoki): Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3. |
 Sekcja „Spis treści i listy”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | G-06 Automatyczny spis treści powyżej 9 stron | – |
@@ -59,9 +67,9 @@ Sekcja „Weryfikacja ręczna”
 Wyniki walidacji
 3 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Pominięty poziom nagłówka | Standard pism firmowych 2.0 | akapit: „Zakres dokumentu” | Pierwszy nagłówek „Zakres dokumentu” ma poziom 2; dokument powinien zaczynać się od nagłówka poziomu 1. | nie |
-| 2 | błąd | Pominięty poziom nagłówka | Standard pism firmowych 2.0 | akapit: „Szczegóły zakresu” | Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3. | nie |
-| 3 | błąd | Nagłówek niezgodny z typografią standardu | Standard pism firmowych 2.0 | akapit: „Nagłówek z poziomu konspektu” | Nagłówek H3 „Nagłówek z poziomu konspektu”: rozmiar 10 pt zamiast 14 pt; brak pogrubienia. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Pominięty poziom nagłówka | Standard pism firmowych 2.0 | akapit: „Zakres dokumentu” | Pierwszy nagłówek „Zakres dokumentu” ma poziom 2; dokument powinien zaczynać się od nagłówka poziomu 1. | nie |
+| 2 | błąd | wysoki | Pominięty poziom nagłówka | Standard pism firmowych 2.0 | akapit: „Szczegóły zakresu” | Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3. | nie |
+| 3 | błąd | wysoki | Nagłówek niezgodny z typografią standardu | Standard pism firmowych 2.0 | akapit: „Nagłówek z poziomu konspektu” | Nagłówek H3 „Nagłówek z poziomu konspektu”: rozmiar 10 pt zamiast 14 pt; brak pogrubienia. | nie |
 
 PDF: %PDF-, strony: 4

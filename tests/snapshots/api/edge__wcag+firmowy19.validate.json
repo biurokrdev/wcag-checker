@@ -42,7 +42,8 @@
       "category": "Images",
       "message": "Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego.",
       "standard": "wcag/2.1",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Critical"
     },
     {
       "code": "TEXT_LOW_CONTRAST",
@@ -51,7 +52,8 @@
       "category": "Text",
       "message": "1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "High"
     },
     {
       "code": "TITLE_PHRASE_MISSING",
@@ -60,7 +62,8 @@
       "category": "Metadata",
       "message": "Tytuł „Przypadki brzegowe. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "High"
     },
     {
       "code": "COMMENTS_PRESENT",
@@ -69,7 +72,8 @@
       "category": "Document",
       "message": "Dokument zawiera 1 komentarz; usuń je przed publikacją.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Medium"
     },
     {
       "code": "FLOATING_ELEMENTS_PRESENT",
@@ -78,7 +82,8 @@
       "category": "Structure",
       "message": "Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Medium"
     },
     {
       "code": "AUTHOR_PHRASE_MISSING",
@@ -87,7 +92,8 @@
       "category": "Metadata",
       "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Medium"
     },
     {
       "code": "MANUAL_CHECK_SUGGESTED",
@@ -96,7 +102,8 @@
       "category": "Document",
       "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Low"
     }
   ],
   "outline": [
@@ -140,7 +147,8 @@
             "category": "Images",
             "message": "Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego.",
             "standard": "wcag/2.1",
-            "fixable": true
+            "fixable": true,
+            "criticality": "Critical"
           }
         ]
       },
@@ -192,7 +200,8 @@
             "category": "Structure",
             "message": "Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "Medium"
           }
         ]
       },
@@ -235,7 +244,8 @@
             "category": "Text",
             "message": "1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”.",
             "standard": "wcag/2.1",
-            "fixable": false
+            "fixable": false,
+            "criticality": "High"
           }
         ]
       },
@@ -431,7 +441,9 @@
               "label": "Komentarze w dokumencie",
               "message": "Dokument zawiera 1 komentarz; usuń je przed publikacją.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -488,7 +500,9 @@
               "label": "Elementy pływające poza kolejnością odczytu",
               "message": "Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.",
               "occurrences": 2,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -531,7 +545,9 @@
               "label": "Za mały kontrast tekstu",
               "message": "1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -567,7 +583,9 @@
               "label": "Obraz bez tekstu alternatywnego",
               "message": "Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -715,7 +733,9 @@
               "label": "Zalecane sprawdzenie ręczne",
               "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
               "occurrences": 1,
-              "severity": "Info"
+              "severity": "Info",
+              "criticality": "Low",
+              "criticalityLabel": "niski"
             }
           ],
           "note": null
@@ -737,14 +757,18 @@
               "label": "Tytuł bez wymaganej nazwy instytucji",
               "message": "Tytuł „Przypadki brzegowe. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "AUTHOR_PHRASE_MISSING",
               "label": "Autor bez wymaganej nazwy instytucji",
               "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -782,7 +806,9 @@
         "snippet": "(obiekt VML)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny"
     },
     {
       "index": 1,
@@ -806,7 +832,9 @@
         "snippet": "rozjaśniony akcent (2,4:1)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 2,
@@ -828,7 +856,9 @@
         "snippet": "(metadane dokumentu)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 3,
@@ -850,7 +880,9 @@
         "snippet": "(komentarz)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 4,
@@ -874,7 +906,9 @@
         "snippet": "(element pływający)"
       },
       "occurrence": 1,
-      "occurrenceCount": 2
+      "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 5,
@@ -898,7 +932,9 @@
         "snippet": "(pole tekstowe)"
       },
       "occurrence": 2,
-      "occurrenceCount": 2
+      "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 6,
@@ -920,7 +956,9 @@
         "snippet": "(metadane dokumentu)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 7,
@@ -942,7 +980,9 @@
         "snippet": ""
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Low",
+      "criticalityLabel": "niski"
     }
   ],
   "structure": [
@@ -1026,5 +1066,396 @@
       "level": 1,
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 1,
+    "high": 2,
+    "medium": 3,
+    "low": 1
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 81,
+    "valueText": "81 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 26,
+      "passed": 21,
+      "warned": 2,
+      "failed": 3,
+      "excluded": 8,
+      "weightTotal": 70,
+      "weightEarned": 57
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 85,
+        "valueText": "85 na 100",
+        "totals": {
+          "counted": 24,
+          "passed": 20,
+          "warned": 2,
+          "failed": 2,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 55
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      },
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 40,
+        "valueText": "40 na 100",
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
 }

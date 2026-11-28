@@ -375,6 +375,7 @@
     {
       "code": "STY-DIRECT-OVERRIDE",
       "severity": "Error",
+      "criticality": "High",
       "category": "Text",
       "standard": "style/1.0",
       "message": "Akapit w stylu „Dane rejestrowe” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (tak, w stylu: nie), rozmiar czcionki (9 pt, w stylu: 8 pt).",
@@ -403,5 +404,79 @@
         }
       ]
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 75,
+    "totals": {
+      "counted": 5,
+      "passed": 4,
+      "warned": 0,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 9,
+      "value": 75
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 75,
+        "totals": {
+          "counted": 5,
+          "passed": 4,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 9,
+          "value": 75
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -375,6 +375,7 @@
     {
       "code": "HIER-SKIP",
       "severity": "Error",
+      "criticality": "High",
       "category": "Headings",
       "standard": "hierarchia/1.0",
       "message": "Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po nagłówku poziomu 1; pominięto poziom 2.",
@@ -389,5 +390,86 @@
       "fix": "W Wordzie ustaw kursor w tym nagłówku i na karcie Narzędzia główne w galerii Style wybierz „Nagłówek 2” albo dodaj przed nim brakujący nagłówek poziomu 2. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
       "scope": "Paragraph"
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 81,
+    "totals": {
+      "counted": 6,
+      "passed": 5,
+      "warned": 0,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 16,
+      "weightEarned": 13,
+      "value": 81
+    },
+    "parts": [
+      {
+        "key": "hierarchia/1.0",
+        "name": "Hierarchia treści",
+        "value": 81,
+        "totals": {
+          "counted": 6,
+          "passed": 5,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 16,
+          "weightEarned": 13,
+          "value": 81
+        },
+        "items": [
+          {
+            "id": "HIER-SKIP",
+            "name": "Przeskok poziomu nagłówka",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "HIER-NO-PARENT",
+            "name": "Treść albo nagłówek bez nagłówka nadrzędnego",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "HIER-EMPTY",
+            "name": "Pusty nagłówek",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "HIER-FAKE",
+            "name": "Fałszywy nagłówek",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "HIER-LIST-SKIP",
+            "name": "Skok poziomu listy",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "HIER-NUM-MISMATCH",
+            "name": "Numer nagłówka niezgodny z poziomem",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          }
+        ]
+      }
+    ]
+  }
 }

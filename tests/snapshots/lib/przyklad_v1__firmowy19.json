@@ -165,6 +165,7 @@
     {
       "code": "AUTHOR_PHRASE_MISSING",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Metadata",
       "standard": "firmowy/1.9",
       "message": "Autor „Krzysztof Rybka” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
@@ -178,6 +179,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -191,6 +193,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
@@ -204,6 +207,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -217,6 +221,7 @@
     {
       "code": "INVALID_MARGINS",
       "severity": "Warning",
+      "criticality": "Medium",
       "category": "Quality",
       "standard": "firmowy/1.9",
       "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
@@ -227,5 +232,58 @@
         }
       ]
     }
-  ]
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 5,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 50,
+    "totals": {
+      "counted": 2,
+      "passed": 0,
+      "warned": 2,
+      "failed": 0,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 2.5,
+      "value": 50
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 50,
+        "totals": {
+          "counted": 2,
+          "passed": 0,
+          "warned": 2,
+          "failed": 0,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2.5,
+          "value": 50
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Warned"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
 }

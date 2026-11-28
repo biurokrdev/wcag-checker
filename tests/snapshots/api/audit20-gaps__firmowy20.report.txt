@@ -7,11 +7,19 @@ Raport walidacji dokumentu „audit20-gaps.docx”
 Wynik: niepoprawny. 21 błędów, 2 ostrzeżenia.
 Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
 Dokument: tytuł „brak”, autor „brak”, język pl-PL, 54 akapitów, 7 nagłówków, 3 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 56 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 1, wysoki: 20, średni: 2, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Standard pism firmowych 2.0 | 56 na 100 | 23 | 14 | 0 | 9 | 6 | 38 z 68 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 23 (bez wykrytych problemów: 14, z ostrzeżeniem: 0, z błędem: 9); pominięto: 6 (weryfikacja ręczna). Suma wag: 38 z 68.
 Podsumowanie kontroli
 Standard pism firmowych 2.0
 Sekcja „Format strony i ustawienia bazowe”
 | Status | Kontrola | Szczegóły |
-| Błąd | G-01 A4 210 × 297 mm, marginesy 12,7 mm | Marginesy inne niż wymagane: Margines górny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane: Margines dolny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane: Margines lewy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane: Margines prawy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Strona inna niż A4: Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm). |
+| Błąd | G-01 A4 210 × 297 mm, marginesy 12,7 mm | Marginesy inne niż wymagane (poziom wysoki): Margines górny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom wysoki): Margines dolny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom wysoki): Margines lewy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom wysoki): Margines prawy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Strona inna niż A4 (poziom wysoki): Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm). |
 | Zatwierdzono | G-04 Wyrównanie do lewej, bez justowania | – |
 | Zatwierdzono | Czcionka SUN Me (H1: SUN Display), grubość osobno | – |
 | Zatwierdzono | Interlinia 1,2 | – |
@@ -24,29 +32,29 @@ Sekcja „Typografia”
 | Zatwierdzono | Tekst podstawowy 10 pt (12/14 pt warunkowo) | – |
 | Zatwierdzono | Łącza #7724FF z podkreśleniem | – |
 | Zatwierdzono | G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | – |
-| Błąd | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | Pominięty poziom nagłówka: Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. |
+| Błąd | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | Pominięty poziom nagłówka (poziom wysoki): Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. |
 Sekcja „Spis treści i listy”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | G-06 Automatyczny spis treści powyżej 9 stron | – |
 | Zatwierdzono | Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt | – |
-| Błąd | Punktory #FF6200/#000000, numery pogrubione | Punktor w niedozwolonym kolorze: 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000. (2 wystąpień) ⏎ Numer listy bez pogrubienia: 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”. (2 wystąpień) |
+| Błąd | Punktory #FF6200/#000000, numery pogrubione | Punktor w niedozwolonym kolorze (poziom wysoki): 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000. (2 wystąpień) ⏎ Numer listy bez pogrubienia (poziom średni): 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”. (2 wystąpień) |
 Sekcja „Tabele”
 | Status | Kontrola | Szczegóły |
-| Błąd | G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | Pusta komórka tabeli: Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną. ⏎ Wiersz tabeli może dzielić się między strony: Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”). |
-| Błąd | G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | Wyrównanie w tabeli niezgodne ze standardem: Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie. (2 wystąpień) ⏎ Krawędzie tabeli inne niż 1 pt czarne: Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli). ⏎ Nagłówek tabeli bez pogrubienia: Tabela 2: 1 komórka nagłówka nie jest pogrubiona. |
+| Błąd | G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | Pusta komórka tabeli (poziom wysoki): Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną. ⏎ Wiersz tabeli może dzielić się między strony (poziom wysoki): Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”). |
+| Błąd | G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | Wyrównanie w tabeli niezgodne ze standardem (poziom wysoki): Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie. (2 wystąpień) ⏎ Krawędzie tabeli inne niż 1 pt czarne (poziom wysoki): Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli). ⏎ Nagłówek tabeli bez pogrubienia (poziom wysoki): Tabela 2: 1 komórka nagłówka nie jest pogrubiona. |
 | Zatwierdzono | Tytuł i opis tabeli w tekście alternatywnym | – |
 Sekcja „Grafika”
 | Status | Kontrola | Szczegóły |
 | Zatwierdzono | G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | – |
 Sekcja „Stopka i metadane”
 | Status | Kontrola | Szczegóły |
-| Błąd | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | Brak stopki: Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”). ⏎ Brak pola numeru strony w stopce: Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. ⏎ Stopka bez tytułu dokumentu: Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”. ⏎ Stopka niezgodna ze stylem: 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969. (2 wystąpień) ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł”: Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. |
-| Błąd | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | Dane rejestrowe w niewłaściwym formacie: Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. ⏎ Dane rejestrowe w niewłaściwym formacie: Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. |
-| Błąd | G-12 Title „[Tytuł]. Bank”, Author = bank | Brak autora dokumentu: Dokument nie ma autora w metadanych. ⏎ Brak tytułu dokumentu: Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). |
+| Błąd | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | Brak stopki (poziom wysoki): Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”). ⏎ Brak pola numeru strony w stopce (poziom wysoki): Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. ⏎ Stopka bez tytułu dokumentu (poziom wysoki): Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”. ⏎ Stopka niezgodna ze stylem (poziom wysoki): 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969. (2 wystąpień) ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł” (poziom średni): Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. |
+| Błąd | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | Dane rejestrowe w niewłaściwym formacie (poziom wysoki): Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. ⏎ Dane rejestrowe w niewłaściwym formacie (poziom wysoki): Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. |
+| Błąd | G-12 Title „[Tytuł]. Bank”, Author = bank | Brak autora dokumentu (poziom wysoki): Dokument nie ma autora w metadanych. ⏎ Brak tytułu dokumentu (poziom krytyczny): Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). |
 | Zatwierdzono | G-13 Język dokumentu ustawiony | – |
 Sekcja „Warianty i oznaczenia”
 | Status | Kontrola | Szczegóły |
-| Błąd | G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika | Alternatywa z ukośnikiem zamiast [lub]: 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066. (2 wystąpień) |
+| Błąd | G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika | Alternatywa z ukośnikiem zamiast [lub] (poziom wysoki): 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066. (2 wystąpień) |
 | Zatwierdzono | G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt | – |
 Sekcja „Weryfikacja ręczna”
 | Status | Kontrola | Szczegóły |
@@ -59,34 +67,34 @@ Sekcja „Weryfikacja ręczna”
 Wyniki walidacji
 28 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Pominięty poziom nagłówka | Standard pism firmowych 2.0 | akapit: „Listy z nadpisaniami” | Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. | nie |
-| 2 | błąd | Wyrównanie w tabeli niezgodne ze standardem | Standard pism firmowych 2.0 | komórka tabeli: „1,5%” (1/2) | Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie. | nie |
-| 3 | błąd | Wyrównanie w tabeli niezgodne ze standardem | Standard pism firmowych 2.0 | komórka tabeli: „0,5%” (2/2) | Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie. | nie |
-| 4 | błąd | Krawędzie tabeli inne niż 1 pt czarne | Standard pism firmowych 2.0 | komórka tabeli: „0 zł (krawędzie: górna 0,5 pt #FF0000, lewa 0,5 pt #FF0000, dolna 0,5 pt #FF0000, prawa 0,5 pt #FF0000)” | Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli). | nie |
-| 5 | błąd | Pusta komórka tabeli | Standard pism firmowych 2.0 | komórka tabeli: „(pusta komórka)” | Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną. | nie |
-| 6 | błąd | Nagłówek tabeli bez pogrubienia | Standard pism firmowych 2.0 | komórka tabeli: „Stawka” | Tabela 2: 1 komórka nagłówka nie jest pogrubiona. | nie |
-| 7 | błąd | Wiersz tabeli może dzielić się między strony | Standard pism firmowych 2.0 | tabela: „tabela 1” | Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”). | nie |
-| 8 | błąd | Punktor w niedozwolonym kolorze | Standard pism firmowych 2.0 | akapit: „pozycja z zielonym punktorem, (punktor #00AA00)” (1/2) | 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000. | nie |
-| 9 | błąd | Punktor w niedozwolonym kolorze | Standard pism firmowych 2.0 | akapit: „druga pozycja z zielonym punktorem. (punktor #00AA00)” (2/2) | 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000. | nie |
-| 10 | błąd | Alternatywa z ukośnikiem zamiast [lub] | Standard pism firmowych 2.0 | akapit: „Pani/Pan” (1/2) | 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066. | nie |
-| 11 | błąd | Alternatywa z ukośnikiem zamiast [lub] | Standard pism firmowych 2.0 | akapit: „PLN / EUR” (2/2) | 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066. | nie |
-| 12 | błąd | Brak stopki | Standard pism firmowych 2.0 | akapit: „Luki audytu 2.0” | Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”). | nie |
-| 13 | błąd | Brak pola numeru strony w stopce | Standard pism firmowych 2.0 | akapit: „Dokument wewnętrzny” | Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. | nie |
-| 14 | błąd | Stopka bez tytułu dokumentu | Standard pism firmowych 2.0 | akapit: „(stopka)” | Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”. | nie |
-| 15 | błąd | Brak autora dokumentu | Standard pism firmowych 2.0 | dokument: „(metadane dokumentu)” | Dokument nie ma autora w metadanych. | nie |
-| 16 | błąd | Brak tytułu dokumentu | Standard pism firmowych 2.0 | dokument: „(metadane dokumentu)” | Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). | nie |
-| 17 | błąd | Dane rejestrowe w niewłaściwym formacie | Standard pism firmowych 2.0 | akapit: „Example Company S. A., oddział w Krakowi…” | Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. | nie |
-| 18 | błąd | Dane rejestrowe w niewłaściwym formacie | Standard pism firmowych 2.0 | akapit: „Example Company S. A., Sąd Rejonowy dla…” | Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. | nie |
-| 19 | błąd | Stopka niezgodna ze stylem | Standard pism firmowych 2.0 | fragment tekstu: „Strona: (Arial, pogrubienie)” (1/2) | 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969. | nie |
-| 20 | błąd | Stopka niezgodna ze stylem | Standard pism firmowych 2.0 | fragment tekstu: „3 (Arial, pogrubienie)” (2/2) | 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969. | nie |
-| 21 | błąd | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines górny ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 22 | błąd | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines dolny ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 23 | błąd | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines lewy ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 24 | błąd | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines prawy ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 25 | błąd | Strona inna niż A4 | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm). | nie |
-| 26 | ostrzeżenie | Numer listy bez pogrubienia | Standard pism firmowych 2.0 | akapit: „Pierwszy krok z numerem bez pogrubienia.” (1/2) | 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”. | nie |
-| 27 | ostrzeżenie | Numer listy bez pogrubienia | Standard pism firmowych 2.0 | akapit: „Drugi krok z numerem bez pogrubienia.” (2/2) | 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”. | nie |
-| 28 | ostrzeżenie | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „PAGE 4 / 5 – Luki audytu 2.0” | Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Pominięty poziom nagłówka | Standard pism firmowych 2.0 | akapit: „Listy z nadpisaniami” | Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2. | nie |
+| 2 | błąd | wysoki | Wyrównanie w tabeli niezgodne ze standardem | Standard pism firmowych 2.0 | komórka tabeli: „1,5%” (1/2) | Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie. | nie |
+| 3 | błąd | wysoki | Wyrównanie w tabeli niezgodne ze standardem | Standard pism firmowych 2.0 | komórka tabeli: „0,5%” (2/2) | Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie. | nie |
+| 4 | błąd | wysoki | Krawędzie tabeli inne niż 1 pt czarne | Standard pism firmowych 2.0 | komórka tabeli: „0 zł (krawędzie: górna 0,5 pt #FF0000, lewa 0,5 pt #FF0000, dolna 0,5 pt #FF0000, prawa 0,5 pt #FF0000)” | Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli). | nie |
+| 5 | błąd | wysoki | Pusta komórka tabeli | Standard pism firmowych 2.0 | komórka tabeli: „(pusta komórka)” | Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną. | nie |
+| 6 | błąd | wysoki | Nagłówek tabeli bez pogrubienia | Standard pism firmowych 2.0 | komórka tabeli: „Stawka” | Tabela 2: 1 komórka nagłówka nie jest pogrubiona. | nie |
+| 7 | błąd | wysoki | Wiersz tabeli może dzielić się między strony | Standard pism firmowych 2.0 | tabela: „tabela 1” | Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”). | nie |
+| 8 | błąd | wysoki | Punktor w niedozwolonym kolorze | Standard pism firmowych 2.0 | akapit: „pozycja z zielonym punktorem, (punktor #00AA00)” (1/2) | 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000. | nie |
+| 9 | błąd | wysoki | Punktor w niedozwolonym kolorze | Standard pism firmowych 2.0 | akapit: „druga pozycja z zielonym punktorem. (punktor #00AA00)” (2/2) | 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000. | nie |
+| 10 | błąd | wysoki | Alternatywa z ukośnikiem zamiast [lub] | Standard pism firmowych 2.0 | akapit: „Pani/Pan” (1/2) | 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066. | nie |
+| 11 | błąd | wysoki | Alternatywa z ukośnikiem zamiast [lub] | Standard pism firmowych 2.0 | akapit: „PLN / EUR” (2/2) | 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066. | nie |
+| 12 | błąd | wysoki | Brak stopki | Standard pism firmowych 2.0 | akapit: „Luki audytu 2.0” | Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”). | nie |
+| 13 | błąd | wysoki | Brak pola numeru strony w stopce | Standard pism firmowych 2.0 | akapit: „Dokument wewnętrzny” | Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. | nie |
+| 14 | błąd | wysoki | Stopka bez tytułu dokumentu | Standard pism firmowych 2.0 | akapit: „(stopka)” | Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”. | nie |
+| 15 | błąd | wysoki | Brak autora dokumentu | Standard pism firmowych 2.0 | dokument: „(metadane dokumentu)” | Dokument nie ma autora w metadanych. | nie |
+| 16 | błąd | krytyczny | Brak tytułu dokumentu | Standard pism firmowych 2.0 | dokument: „(metadane dokumentu)” | Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł). | nie |
+| 17 | błąd | wysoki | Dane rejestrowe w niewłaściwym formacie | Standard pism firmowych 2.0 | akapit: „Example Company S. A., oddział w Krakowi…” | Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. | nie |
+| 18 | błąd | wysoki | Dane rejestrowe w niewłaściwym formacie | Standard pism firmowych 2.0 | akapit: „Example Company S. A., Sąd Rejonowy dla…” | Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5. | nie |
+| 19 | błąd | wysoki | Stopka niezgodna ze stylem | Standard pism firmowych 2.0 | fragment tekstu: „Strona: (Arial, pogrubienie)” (1/2) | 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969. | nie |
+| 20 | błąd | wysoki | Stopka niezgodna ze stylem | Standard pism firmowych 2.0 | fragment tekstu: „3 (Arial, pogrubienie)” (2/2) | 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969. | nie |
+| 21 | błąd | wysoki | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines górny ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 22 | błąd | wysoki | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines dolny ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 23 | błąd | wysoki | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines lewy ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 24 | błąd | wysoki | Marginesy inne niż wymagane | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Margines prawy ma 70,9 pt, a wymagane jest 36 pt. | nie |
+| 25 | błąd | wysoki | Strona inna niż A4 | Standard pism firmowych 2.0 | dokument: „(ustawienia strony)” | Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm). | nie |
+| 26 | ostrzeżenie | średni | Numer listy bez pogrubienia | Standard pism firmowych 2.0 | akapit: „Pierwszy krok z numerem bez pogrubienia.” (1/2) | 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”. | nie |
+| 27 | ostrzeżenie | średni | Numer listy bez pogrubienia | Standard pism firmowych 2.0 | akapit: „Drugi krok z numerem bez pogrubienia.” (2/2) | 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”. | nie |
+| 28 | ostrzeżenie | średni | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „PAGE 4 / 5 – Luki audytu 2.0” | Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
 
-PDF: %PDF-, strony: 8
+PDF: %PDF-, strony: 10

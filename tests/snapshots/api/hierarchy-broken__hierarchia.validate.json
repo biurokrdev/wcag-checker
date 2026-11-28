@@ -36,7 +36,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "W Wordzie wpisz w tym akapicie tytuł sekcji albo usuń pusty akapit. Jeśli ma zostać jako odstęp, zmień jego styl na „Normalny” (Narzędzia główne → Style), a odstęp ustaw w stylu sąsiedniego akapitu (Akapit → Odstępy)."
+      "fix": "W Wordzie wpisz w tym akapicie tytuł sekcji albo usuń pusty akapit. Jeśli ma zostać jako odstęp, zmień jego styl na „Normalny” (Narzędzia główne → Style), a odstęp ustaw w stylu sąsiedniego akapitu (Akapit → Odstępy).",
+      "criticality": "High"
     },
     {
       "code": "HIER-FAKE",
@@ -47,7 +48,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "W Wordzie zaznacz ten akapit i nadaj mu styl nagłówka właściwego poziomu (Narzędzia główne → Style → „Nagłówek 2”, „Nagłówek 3”…), a ręczne pogrubienie i powiększenie czcionki usuń (Ctrl+Spacja). Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki)."
+      "fix": "W Wordzie zaznacz ten akapit i nadaj mu styl nagłówka właściwego poziomu (Narzędzia główne → Style → „Nagłówek 2”, „Nagłówek 3”…), a ręczne pogrubienie i powiększenie czcionki usuń (Ctrl+Spacja). Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
+      "criticality": "High"
     },
     {
       "code": "HIER-NO-PARENT",
@@ -58,7 +60,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "W Wordzie dodaj przed tym miejscem nagłówek nadrzędny: wpisz tytuł sekcji i nadaj mu styl „Nagłówek 1” (Narzędzia główne → Style) albo zmień styl tego akapitu na nagłówek właściwego poziomu. Dokument powinien zaczynać się od nagłówka poziomu 1. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki)."
+      "fix": "W Wordzie dodaj przed tym miejscem nagłówek nadrzędny: wpisz tytuł sekcji i nadaj mu styl „Nagłówek 1” (Narzędzia główne → Style) albo zmień styl tego akapitu na nagłówek właściwego poziomu. Dokument powinien zaczynać się od nagłówka poziomu 1. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
+      "criticality": "High"
     },
     {
       "code": "HIER-NO-PARENT",
@@ -69,7 +72,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "W Wordzie dodaj przed tym miejscem nagłówek nadrzędny: wpisz tytuł sekcji i nadaj mu styl „Nagłówek 1” (Narzędzia główne → Style) albo zmień styl tego akapitu na nagłówek właściwego poziomu. Dokument powinien zaczynać się od nagłówka poziomu 1. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki)."
+      "fix": "W Wordzie dodaj przed tym miejscem nagłówek nadrzędny: wpisz tytuł sekcji i nadaj mu styl „Nagłówek 1” (Narzędzia główne → Style) albo zmień styl tego akapitu na nagłówek właściwego poziomu. Dokument powinien zaczynać się od nagłówka poziomu 1. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
+      "criticality": "High"
     },
     {
       "code": "HIER-SKIP",
@@ -80,7 +84,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "W Wordzie ustaw kursor w tym nagłówku i na karcie Narzędzia główne w galerii Style wybierz „Nagłówek 3” albo dodaj przed nim brakujący nagłówek poziomu 3. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki)."
+      "fix": "W Wordzie ustaw kursor w tym nagłówku i na karcie Narzędzia główne w galerii Style wybierz „Nagłówek 3” albo dodaj przed nim brakujący nagłówek poziomu 3. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
+      "criticality": "High"
     },
     {
       "code": "HIER-NUM-MISMATCH",
@@ -91,7 +96,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Recommended",
-      "fix": "W Wordzie ustaw kursor w tym nagłówku i wybierz Narzędzia główne → Lista wielopoziomowa → Zmień poziom listy → poziom 2. Najtrwalej jest połączyć poziomy listy ze stylami nagłówków: Lista wielopoziomowa → Zdefiniuj nową listę wielopoziomową → Więcej → „Połącz poziom ze stylem”."
+      "fix": "W Wordzie ustaw kursor w tym nagłówku i wybierz Narzędzia główne → Lista wielopoziomowa → Zmień poziom listy → poziom 2. Najtrwalej jest połączyć poziomy listy ze stylami nagłówków: Lista wielopoziomowa → Zdefiniuj nową listę wielopoziomową → Więcej → „Połącz poziom ze stylem”.",
+      "criticality": "Medium"
     },
     {
       "code": "HIER-LIST-SKIP",
@@ -102,7 +108,8 @@
       "standard": "hierarchia/1.0",
       "fixable": false,
       "status": "Recommended",
-      "fix": "W Wordzie ustaw kursor w tej pozycji i zmień poziom listy na 2: Shift+Tab albo Narzędzia główne → Punktory / Numerowanie → Zmień poziom listy. Pozycja może być najwyżej o jeden poziom głębiej niż poprzednia."
+      "fix": "W Wordzie ustaw kursor w tej pozycji i zmień poziom listy na 2: Shift+Tab albo Narzędzia główne → Punktory / Numerowanie → Zmień poziom listy. Pozycja może być najwyżej o jeden poziom głębiej niż poprzednia.",
+      "criticality": "Medium"
     }
   ],
   "outline": [
@@ -169,7 +176,9 @@
               "label": "Pusty nagłówek",
               "message": "Nagłówek poziomu 3 w akapicie 7 jest pusty (styl „Nagłówek 3”).",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -184,7 +193,9 @@
               "label": "Fałszywy nagłówek",
               "message": "Akapit „Postanowienia ogólne” wygląda jak nagłówek (krótki, pogrubiony albo dużą czcionką), ale ma styl „Normalny”, więc nie należy do struktury dokumentu.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -199,14 +210,18 @@
               "label": "Treść albo nagłówek bez nagłówka nadrzędnego",
               "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Ten akapit stoi przed pierwszym nagłówkiem dokumentu.”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "HIER-NO-PARENT",
               "label": "Treść albo nagłówek bez nagłówka nadrzędnego",
               "message": "Nagłówek „Zakres dokumentu” ma poziom 2, ale nie ma nad nim nagłówka wyższego rzędu; struktura powinna zaczynać się od nagłówka poziomu 1.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -221,7 +236,9 @@
               "label": "Przeskok poziomu nagłówka",
               "message": "Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po nagłówku poziomu 2; pominięto poziom 3.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             }
           ],
           "note": null
@@ -236,7 +253,9 @@
               "label": "Numer nagłówka niezgodny z poziomem",
               "message": "Nagłówek „Numer z niewłaściwego poziomu” ma poziom 2, ale jego numer pochodzi z poziomu 3 listy wielopoziomowej; pozostałe nagłówki poziomu 2 numeruje poziom 2.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -251,7 +270,9 @@
               "label": "Skok poziomu listy",
               "message": "Pozycja listy „pozycja od razu na poziomie trzecim.” jest na poziomie 3 zaraz po pozycji poziomu 1; pominięto poziom 2.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -283,6 +304,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "W Wordzie wpisz w tym akapicie tytuł sekcji albo usuń pusty akapit. Jeśli ma zostać jako odstęp, zmień jego styl na „Normalny” (Narzędzia główne → Style), a odstęp ustaw w stylu sąsiedniego akapitu (Akapit → Odstępy).",
       "scope": "Paragraph"
     },
@@ -309,6 +332,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "W Wordzie zaznacz ten akapit i nadaj mu styl nagłówka właściwego poziomu (Narzędzia główne → Style → „Nagłówek 2”, „Nagłówek 3”…), a ręczne pogrubienie i powiększenie czcionki usuń (Ctrl+Spacja). Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
       "scope": "Paragraph"
     },
@@ -335,6 +360,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "W Wordzie dodaj przed tym miejscem nagłówek nadrzędny: wpisz tytuł sekcji i nadaj mu styl „Nagłówek 1” (Narzędzia główne → Style) albo zmień styl tego akapitu na nagłówek właściwego poziomu. Dokument powinien zaczynać się od nagłówka poziomu 1. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
       "scope": "Paragraph"
     },
@@ -361,6 +388,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "W Wordzie dodaj przed tym miejscem nagłówek nadrzędny: wpisz tytuł sekcji i nadaj mu styl „Nagłówek 1” (Narzędzia główne → Style) albo zmień styl tego akapitu na nagłówek właściwego poziomu. Dokument powinien zaczynać się od nagłówka poziomu 1. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
       "scope": "Paragraph"
     },
@@ -387,6 +416,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
       "fix": "W Wordzie ustaw kursor w tym nagłówku i na karcie Narzędzia główne w galerii Style wybierz „Nagłówek 3” albo dodaj przed nim brakujący nagłówek poziomu 3. Strukturę sprawdzisz w okienku nawigacji (Widok → Okienko nawigacji → Nagłówki).",
       "scope": "Paragraph"
     },
@@ -413,6 +444,8 @@
       "occurrenceCount": 1,
       "status": "Recommended",
       "statusLabel": "REKOMENDOWANE",
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "W Wordzie ustaw kursor w tym nagłówku i wybierz Narzędzia główne → Lista wielopoziomowa → Zmień poziom listy → poziom 2. Najtrwalej jest połączyć poziomy listy ze stylami nagłówków: Lista wielopoziomowa → Zdefiniuj nową listę wielopoziomową → Więcej → „Połącz poziom ze stylem”.",
       "scope": "Paragraph"
     },
@@ -439,6 +472,8 @@
       "occurrenceCount": 1,
       "status": "Recommended",
       "statusLabel": "REKOMENDOWANE",
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
       "fix": "W Wordzie ustaw kursor w tej pozycji i zmień poziom listy na 2: Shift+Tab albo Narzędzia główne → Punktory / Numerowanie → Zmień poziom listy. Pozycja może być najwyżej o jeden poziom głębiej niż poprzednia.",
       "scope": "Paragraph"
     }
@@ -793,5 +828,115 @@
       "label": "1.",
       "styleName": "Nagłówek 1"
     }
-  ]
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 5,
+    "medium": 2,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 13,
+    "valueText": "13 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 6,
+      "passed": 0,
+      "warned": 2,
+      "failed": 4,
+      "excluded": 0,
+      "weightTotal": 16,
+      "weightEarned": 2
+    },
+    "parts": [
+      {
+        "key": "hierarchia/1.0",
+        "name": "Hierarchia treści",
+        "value": 13,
+        "valueText": "13 na 100",
+        "totals": {
+          "counted": 6,
+          "passed": 0,
+          "warned": 2,
+          "failed": 4,
+          "excluded": 0,
+          "weightTotal": 16,
+          "weightEarned": 2
+        },
+        "items": [
+          {
+            "id": "HIER-SKIP",
+            "name": "Przeskok poziomu nagłówka",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "HIER-NO-PARENT",
+            "name": "Treść albo nagłówek bez nagłówka nadrzędnego",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "HIER-EMPTY",
+            "name": "Pusty nagłówek",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "HIER-FAKE",
+            "name": "Fałszywy nagłówek",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "HIER-LIST-SKIP",
+            "name": "Skok poziomu listy",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "HIER-NUM-MISMATCH",
+            "name": "Numer nagłówka niezgodny z poziomem",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
 }

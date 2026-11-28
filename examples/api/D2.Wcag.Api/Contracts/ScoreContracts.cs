@@ -47,20 +47,26 @@ public sealed record ScoreItemDto(string Id, string Name, int Weight, ScoreOutco
     };
 }
 
-/// <summary>Część wskaźnika: standard (Word) albo profil WCAG (Excel). „value” = null oznacza „brak danych”.</summary>
-public sealed record ScorePartDto(string Key, string Name, int? Value, string ValueText, ScoreTotalsDto Totals, IReadOnlyList<ScoreItemDto> Items)
+/// <summary>Część wskaźnika: standard (Word) albo profil WCAG (Excel). Brak pola „value” oznacza „brak danych” („valueText” jest zawsze).</summary>
+public sealed record ScorePartDto(
+    string Key,
+    string Name,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Value,
+    string ValueText,
+    ScoreTotalsDto Totals,
+    IReadOnlyList<ScoreItemDto> Items)
 {
     public static ScorePartDto From(ScorePart part) => new(
         part.Key, part.Name, part.Value, AutomaticScore.ValueText(part.Value), ScoreTotalsDto.From(part.Totals), part.Items.Select(ScoreItemDto.From).ToList());
 }
 
 /// <summary>
-/// Wskaźnik automatyczny 0–100 („value” = null: brak danych). NIE jest stopniem zgodności z WCAG; zawsze z „disclaimer”.
+/// Wskaźnik automatyczny 0–100 (brak pola „value”: brak danych). NIE jest stopniem zgodności z WCAG; zawsze z „disclaimer”.
 /// „formula” opisuje słowami, jak policzono wartość; „totals” i „parts[].items” pozwalają ją odtworzyć.
 /// </summary>
 public sealed record ScoreDto(
     string Label,
-    int? Value,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] int? Value,
     string ValueText,
     string Disclaimer,
     string Formula,
