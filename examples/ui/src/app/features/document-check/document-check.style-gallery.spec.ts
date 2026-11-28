@@ -95,8 +95,12 @@ describe('DocumentCheck – prepare document', () => {
       fixture.detectChanges();
     };
     const headings = () => Array.from(el.querySelectorAll('form.setup > h2.field-label')).map((h) => h.textContent);
+    // Ustawienia są schowane pod przyciskiem – testy pól najpierw je otwierają.
+    const openSettings = () => {
+      if (!q('settings')) click('settings-toggle');
+    };
     const fields = (form: FormData) => Object.fromEntries(Array.from(form.entries()).filter(([key]) => key !== 'file'));
-    return { fixture, el, q, click, type, selectFile, headings, fields };
+    return { fixture, el, q, click, type, selectFile, headings, fields, openSettings };
   }
 
   const file = (name = 'pismo.docx') => new File(['PK'], name, { type: 'application/octet-stream' });
@@ -113,20 +117,58 @@ describe('DocumentCheck – prepare document', () => {
 
     click('file-type-xlsx');
     expect(q('word-actions')).toBeNull();
-    expect(q('settings')).toBeNull();
+    expect(q('settings-toggle')).toBeNull();
     expect(headings()).toEqual(['Standardy', 'Plik arkusza (*.xlsx)']);
   });
 
-  it('shows the company name in both modes and the preparation settings only in the prepare mode', () => {
+  it('keeps the settings hidden behind a button next to the section heading', () => {
     const { q, click, headings } = render();
 
-    expect(headings()).toEqual(['Co zrobić z plikiem', 'Ustawienia', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Co zrobić z plikiem', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    const toggle = q<HTMLButtonElement>('settings-toggle')!;
+    expect(toggle.textContent!.trim()).toBe('Ustawienia…');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-controls')).toBe('settings-panel');
+    expect(q('settings')).toBeNull();
+    // Przycisk stoi zaraz po nagłówku sekcji (w tym samym wierszu, po prawej) i nie ma przy nim opisu.
+    expect(toggle.previousElementSibling!.textContent).toBe('Co zrobić z plikiem');
+    expect(q('settings-summary')).toBeNull();
+
+    click('settings-toggle');
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(toggle.textContent!.trim()).toBe('Ukryj ustawienia');
+    expect(q('settings')!.id).toBe('settings-panel');
+    expect(q<HTMLButtonElement>('settings-reset')!.disabled).toBe(true);
+
+    click('settings-toggle');
+    expect(q('settings')).toBeNull();
+  });
+
+  it('restores the default settings', () => {
+    const { q, click, type, openSettings } = render();
+    click('word-action-gallery');
+    openSettings();
+    type('setting-institution', 'SUN Leasing Sp. z o.o.');
+    click('setting-safeFixes');
+    expect(q<HTMLButtonElement>('settings-reset')!.disabled).toBe(false);
+
+    click('settings-reset');
+    expect(q<HTMLInputElement>('setting-institution')!.value).toBe('');
+    expect(q<HTMLInputElement>('setting-safeFixes')!.checked).toBe(false);
+    expect(q<HTMLButtonElement>('settings-reset')!.disabled).toBe(true);
+    expect(loadPrepareSettings()).toEqual(DEFAULT_PREPARE_SETTINGS);
+  });
+
+  it('shows the company name in both modes and the preparation settings only in the prepare mode', () => {
+    const { q, click, headings, openSettings } = render();
+    openSettings();
+
     expect(q('setting-institution')).not.toBeNull();
     expect(q('setting-title')).toBeNull();
     expect(q('setting-options')).toBeNull();
 
     click('word-action-gallery');
-    expect(headings()).toEqual(['Co zrobić z plikiem', 'Ustawienia', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Co zrobić z plikiem', 'Plik szablonu (*.docx)']);
     expect(q('document-kinds')).toBeNull();
     expect(q('setting-title')).not.toBeNull();
     expect(q('setting-footer-text')).not.toBeNull();
@@ -144,8 +186,9 @@ describe('DocumentCheck – prepare document', () => {
   });
 
   it('sends the file with the settings to the prepare service and shows the download button with the changes', () => {
-    const { q, click, type, selectFile, el, fields } = render();
+    const { q, click, type, selectFile, el, fields, openSettings } = render();
     click('word-action-gallery');
+    openSettings();
     type('setting-institution', ' SUN Leasing Sp. z o.o. ');
     type('setting-title', 'Regulamin promocji');
     type('setting-footer-text', 'SUN Leasing, Warszawa');
@@ -182,8 +225,9 @@ describe('DocumentCheck – prepare document', () => {
   });
 
   it('sends only the file when nothing is filled in and everything is unchecked, and says when nothing changed', () => {
-    const { q, click, selectFile, fields } = render();
+    const { q, click, selectFile, fields, openSettings } = render();
     click('word-action-gallery');
+    openSettings();
     click('setting-metadata');
     click('setting-footer');
 
@@ -201,6 +245,7 @@ describe('DocumentCheck – prepare document', () => {
   it('remembers the settings in the browser, except the title', () => {
     const first = render();
     first.click('word-action-gallery');
+    first.openSettings();
     first.type('setting-institution', 'SUN Leasing Sp. z o.o.');
     first.type('setting-title', 'Regulamin promocji');
     first.click('setting-margins');
@@ -209,13 +254,15 @@ describe('DocumentCheck – prepare document', () => {
 
     const second = render();
     second.click('word-action-gallery');
+    second.openSettings();
     expect(second.q<HTMLInputElement>('setting-institution')!.value).toBe('SUN Leasing Sp. z o.o.');
     expect(second.q<HTMLInputElement>('setting-title')!.value).toBe('');
     expect(second.q<HTMLInputElement>('setting-margins')!.checked).toBe(true);
   });
 
   it('uses the company name from the settings when checking a document', () => {
-    const { type, selectFile } = render();
+    const { type, selectFile, openSettings } = render();
+    openSettings();
     type('setting-institution', 'SUN Leasing Sp. z o.o.');
 
     selectFile(file());
@@ -225,8 +272,9 @@ describe('DocumentCheck – prepare document', () => {
   });
 
   it('checks the prepared file with the same company name and shows the usual report', () => {
-    const { q, click, type, selectFile } = render();
+    const { q, click, type, selectFile, openSettings } = render();
     click('word-action-gallery');
+    openSettings();
     type('setting-institution', 'SUN Leasing Sp. z o.o.');
     selectFile(file());
     http.expectOne(PREPARE).flush(prepared());
@@ -298,11 +346,12 @@ describe('DocumentCheck – prepare document', () => {
   });
 
   it('has no axe violations in the settings and on the result panel', async () => {
-    const { el, q, click, selectFile } = render();
+    const { el, q, click, selectFile, openSettings } = render();
     click('word-action-gallery');
+    openSettings();
     // Same nowe sekcje: pole pliku ścieżki Word (bez etykiety) jest częścią DOM chronionego bramką regresji.
     expect(await axeViolations(q('word-actions')!.parentElement!)).toEqual([]);
-    expect(await axeViolations(q('settings')!)).toEqual([]);
+    expect(await axeViolations(q('settings')!.parentElement!)).toEqual([]);
 
     selectFile(file());
     http.expectOne(PREPARE).flush(prepared());

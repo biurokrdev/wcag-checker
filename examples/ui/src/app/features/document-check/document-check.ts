@@ -5,6 +5,7 @@ import { saveBlob } from '../../core/download';
 import { COMING_SOON_LABEL, DEFAULT_FILE_TYPE, FileTypeConfig, FileTypeId, WcagVersion, checkFile, fileTypeConfig } from '../../core/file-types';
 import { LoadedFile, LocalFileReadError, LocalFileReader, isOfficeLockFileName } from '../../core/local-file-reader';
 import {
+  DEFAULT_PREPARE_SETTINGS,
   DEFAULT_WORD_ACTION,
   PREPARE_OPTIONS,
   PrepareOptionId,
@@ -183,6 +184,12 @@ export class DocumentCheck implements OnInit, OnDestroy {
   // Ustawienia (Word): nazwa firmy – także dla sprawdzania – oraz zakres przygotowania dokumentu. Pamiętane w przeglądarce.
   protected readonly settings = signal<PrepareSettings>(loadPrepareSettings());
   protected readonly prepareOptions = PREPARE_OPTIONS;
+  // Ustawienia to odstępstwa od domyślnych: panel jest zwinięty i otwiera go przycisk przy nagłówku sekcji.
+  protected readonly settingsOpen = signal(false);
+  protected readonly settingsChanged = computed(() => {
+    const s = this.settings();
+    return (Object.keys(DEFAULT_PREPARE_SETTINGS) as (keyof PrepareSettings)[]).some((key) => s[key] !== DEFAULT_PREPARE_SETTINGS[key]);
+  });
   protected readonly galleryKindLabel = STYLE_GALLERY_KIND_LABEL;
   protected readonly galleryActionLabel = STYLE_GALLERY_ACTION_LABEL;
 
@@ -642,6 +649,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   protected setSetting(key: 'institution' | 'title' | 'footerText', value: string): void {
     this.settings.update((s) => ({ ...s, [key]: value }));
+    savePrepareSettings(this.settings());
+  }
+
+  protected resetSettings(): void {
+    this.settings.set({ ...DEFAULT_PREPARE_SETTINGS });
     savePrepareSettings(this.settings());
   }
 

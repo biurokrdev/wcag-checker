@@ -16,6 +16,9 @@ test('Word: przygotowanie dokumentu – ustawienia, przycisk „Pobierz plik”,
   // Standardy i rodzaj dokumentu nie biorą udziału – znikają z formularza; dochodzą ustawienia przygotowania.
   await expect(page.locator('ul.standards')).toHaveCount(0);
   await expect(page.getByTestId('document-kinds')).toHaveCount(0);
+  // Ustawienia są schowane pod przyciskiem przy nagłówku sekcji.
+  await expect(page.getByTestId('settings')).toHaveCount(0);
+  await page.getByTestId('settings-toggle').click();
   await expect(page.getByTestId('setting-metadata')).toBeChecked();
   await expect(page.getByTestId('setting-footer')).toBeChecked();
   await expect(page.getByTestId('setting-margins')).not.toBeChecked();
@@ -62,6 +65,7 @@ test('Word: przygotowanie dokumentu – ustawienia, przycisk „Pobierz plik”,
 test('Word: po „Zakończ” wraca formularz z tym samym trybem i zapamiętanymi ustawieniami', async ({ page }) => {
   await page.goto('/');
   await page.getByTestId('word-action-gallery').check();
+  await page.getByTestId('settings-toggle').click();
   await page.getByTestId('setting-institution').fill(COMPANY);
   await page.getByTestId('file-input').setInputFiles(resolve(SAMPLES_DIR, WORD_FILE_BAD));
   await expect(page.getByTestId('gallery-download')).toBeVisible();
@@ -69,10 +73,10 @@ test('Word: po „Zakończ” wraca formularz z tym samym trybem i zapamiętanym
   await page.getByTestId('next-button').click();
   await expect(page.getByTestId('pick-button')).toBeFocused();
   await expect(page.getByTestId('word-action-gallery')).toBeChecked();
-  await expect(page.getByTestId('setting-institution')).toHaveValue(COMPANY);
 
   // Po odświeżeniu strony nazwa firmy zostaje (pamięć przeglądarki).
   await page.reload();
+  await page.getByTestId('settings-toggle').click();
   await expect(page.getByTestId('setting-institution')).toHaveValue(COMPANY);
 });
 
@@ -81,7 +85,7 @@ test('Excel: wyboru „Co zrobić z plikiem” ani ustawień nie ma', async ({ p
   await expect(page.getByTestId('word-actions')).toBeVisible();
   await page.getByTestId('file-type-tile-xlsx').locator('label').click();
   await expect(page.getByTestId('word-actions')).toHaveCount(0);
-  await expect(page.getByTestId('settings')).toHaveCount(0);
+  await expect(page.getByTestId('settings-toggle')).toHaveCount(0);
 });
 
 test('Word: lista standardów to WCAG 2.1 i standard pism 2.0, oba zaznaczone; Galeria stylów i Hierarchia treści dochodzą same', async ({ page }) => {

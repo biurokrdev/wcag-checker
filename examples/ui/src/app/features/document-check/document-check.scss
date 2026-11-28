@@ -51,21 +51,31 @@
     flex-direction: column;
   }
 
-  // Word: nad obiema kolumnami stoją jeszcze sekcje „Co zrobić z plikiem” i „Ustawienia”, więc kolumny zaczynają się
-  // cztery wiersze niżej.
+  // Word: nad obiema kolumnami stoi jeszcze sekcja „Co zrobić z plikiem” (nagłówek z przyciskiem ustawień po prawej
+  // w jednym wierszu, pod nim blok z wyborem i – po otwarciu – ustawieniami), więc kolumny zaczynają się dwa wiersze niżej.
   > .action-label,
-  > .action-panel,
-  > .settings-label,
-  > .settings-panel {
+  > .settings-toggle {
     grid-column: 1 / -1;
+    grid-row: 2;
   }
 
-  &:has(> .action-panel) > .field-label:last-of-type {
-    grid-row: 6;
+  > .settings-toggle {
+    justify-self: end;
+    align-self: center;
+    margin-bottom: 0.55rem;
   }
 
-  &:has(> .action-panel) > .panel-soft:last-child {
-    grid-row: 7 / span 3;
+  > .action-block {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  &:has(> .action-block) > .field-label:last-of-type {
+    grid-row: 4;
+  }
+
+  &:has(> .action-block) > .panel-soft:last-child {
+    grid-row: 5 / span 3;
   }
 
   // Tryb „Galeria stylów”: bez standardów i rodzaju dokumentu – strefa pliku zajmuje całą szerokość.
@@ -824,7 +834,26 @@
   color: #555;
 }
 
-// ---- Ustawienia (Word): pola tekstowe w kolumnach i lista opcji przygotowania dokumentu.
+// ---- Ustawienia (Word): odstępstwa od domyślnych schowane pod przyciskiem przy nagłówku „Co zrobić z plikiem”.
+.action-block {
+  margin: 0 0 1.5rem;
+
+  .action-panel {
+    margin-bottom: 0;
+  }
+
+  .settings-panel {
+    margin: 0.75rem 0 0;
+  }
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+// Pola tekstowe w kolumnach i lista opcji przygotowania dokumentu.
 .setting-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));

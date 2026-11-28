@@ -11,6 +11,12 @@
     <!-- Co zrobić z plikiem (tylko Word): sprawdzić albo przygotować kopię z Galerią stylów Standardu pism 2.0.
          Osobna sekcja przed „Standardy” – bramka regresji Word porównuje tylko „Standardy” i „Plik szablonu”. -->
     <h2 class="field-label action-label">Co zrobić z plikiem</h2>
+    <!-- Ustawienia (tylko Word) to odstępstwa od domyślnych, więc są schowane pod przyciskiem po prawej stronie
+         nagłówka sekcji. Nazwa firmy bierze udział także w sprawdzaniu; reszta dotyczy przygotowania dokumentu. -->
+    <button type="button" class="secondary small settings-toggle" [attr.aria-expanded]="settingsOpen()" aria-controls="settings-panel" (click)="settingsOpen.set(!settingsOpen())" data-testid="settings-toggle">
+      {{ settingsOpen() ? 'Ukryj ustawienia' : 'Ustawienia…' }}
+    </button>
+    <div class="action-block">
     <div class="panel-soft action-panel">
       <fieldset class="document-kinds" aria-describedby="word-action-hint" data-testid="word-actions">
         <legend class="visually-hidden">Co zrobić z plikiem</legend>
@@ -24,9 +30,8 @@
       <p class="document-kind-hint" id="word-action-hint" data-testid="word-action-hint">{{ wordActionHint() }}</p>
     </div>
 
-    <!-- Ustawienia (tylko Word): nazwa firmy bierze udział także w sprawdzaniu; reszta dotyczy przygotowania dokumentu. -->
-    <h2 class="field-label settings-label">Ustawienia</h2>
-    <div class="panel-soft settings-panel" data-testid="settings">
+    @if (settingsOpen()) {
+    <div class="panel-soft settings-panel" id="settings-panel" data-testid="settings">
       <div class="setting-fields">
         <label class="setting-field">
           <span class="setting-name">Nazwa firmy</span>
@@ -59,6 +64,11 @@
           }
         </fieldset>
       }
+      <div class="settings-actions">
+        <button type="button" class="link" (click)="resetSettings()" [disabled]="!settingsChanged()" data-testid="settings-reset">Przywróć domyślne</button>
+      </div>
+    </div>
+    }
     </div>
     }
 
