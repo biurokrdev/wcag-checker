@@ -10,8 +10,8 @@ using static D2.Wcag.Api.Tests.ApiTestHost;
 
 namespace D2.Wcag.Api.Tests;
 
-// „Przygotuj dokument”: POST prepare – Galeria stylów zawsze, reszta według ustawień z żądania (nazwa firmy, tytuł,
-// tekst stopki, metadane, stopka, marginesy, bezpieczne poprawki).
+// „Przygotuj dokument”: POST prepare – każda zmiana według ustawień z żądania (Galeria stylów, nazwa firmy, tytuł,
+// tekst stopki, metadane, stopka, marginesy, pojedyncze poprawki); bez zaznaczenia nic się nie dzieje.
 public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
 {
     private const string Base = "/api/wcag-documents";
@@ -46,11 +46,26 @@ public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
         string.Join("|", package.MainDocumentPart!.FooterParts.Select(f => string.Join("/", f.Footer.Elements<Paragraph>().Select(p => p.InnerText))));
 
     [Fact]
-    public async Task WithoutOptions_OnlyTheStyleGalleryIsAdded()
+    public async Task WithoutOptions_NothingIsChanged()
     {
         var original = Untidy();
 
         var prepared = await Prepare(original);
+
+        Assert.Equal("regulamin_przygotowany.docx", prepared.FileName);
+        Assert.Equal(original, Convert.FromBase64String(prepared.DocumentBase64));
+        Assert.Empty(prepared.Changes);
+        Assert.Empty(prepared.Styles);
+        Assert.Equal(0, prepared.Added);
+        Assert.Equal(0, prepared.Existing);
+    }
+
+    [Fact]
+    public async Task Gallery_AddsOnlyTheStyles()
+    {
+        var original = Untidy();
+
+        var prepared = await Prepare(original, ("gallery", "true"));
 
         Assert.Equal("regulamin_przygotowany.docx", prepared.FileName);
         Assert.Equal(WcagStyleGalleryWriter.StyleNames.Count, prepared.Added);
@@ -82,7 +97,7 @@ public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
     [Fact]
     public async Task Footer_GetsThePageNumberAndTheTextFromTheSettings_Once()
     {
-        var prepared = await Prepare(Untidy(), ("footer", "true"), ("footerText", "SUN Leasing Sp. z o.o., ul. Przykładowa 1, Warszawa"));
+        var prepared = await Prepare(Untidy(), ("gallery", "true"), ("footer", "true"), ("footerText", "SUN Leasing Sp. z o.o., ul. Przykładowa 1, Warszawa"));
 
         var footer = Read(prepared, FooterText);
         Assert.StartsWith("SUN Leasing Sp. z o.o., ul. Przykładowa 1, Warszawa/", footer);
@@ -90,16 +105,31 @@ public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains("Do stopki dopisano „SUN Leasing Sp. z o.o., ul. Przykładowa 1, Warszawa”.", prepared.Changes);
 
         // Ponowne przygotowanie tego samego pliku niczego nie dubluje.
-        var again = await Prepare(Convert.FromBase64String(prepared.DocumentBase64), ("footer", "true"), ("footerText", "SUN Leasing Sp. z o.o., ul. Przykładowa 1, Warszawa"));
+        var again = await Prepare(Convert.FromBase64String(prepared.DocumentBase64), ("gallery", "true"), ("footer", "true"), ("footerText", "SUN Leasing Sp. z o.o., ul. Przykładowa 1, Warszawa"));
         Assert.Equal(footer, Read(again, FooterText));
         Assert.Empty(again.Changes);
         Assert.Equal(0, again.Added);
+        Assert.Equal(WcagStyleGalleryWriter.StyleNames.Count, again.Existing);
+    }
+
+    // Bez Galerii tekst stopki też trafia do dokumentu – zwykłym akapitem, bez stylów standardu w pliku.
+    [Fact]
+    public async Task Footer_WithoutTheGallery_AddsTheTextAndNoStandardStyles()
+    {
+        var prepared = await Prepare(Untidy(), ("footer", "true"), ("footerText", "SUN Leasing, Warszawa"));
+
+        Assert.StartsWith("SUN Leasing, Warszawa/", Read(prepared, FooterText));
+        Assert.Empty(prepared.Styles);
+        Assert.DoesNotContain(prepared.Changes, c => c.Contains("Galerii"));
+        Assert.DoesNotContain(
+            Read(prepared, p => p.MainDocumentPart!.StyleDefinitionsPart?.Styles?.Elements<Style>().Select(s => s.StyleName?.Val?.Value ?? "").ToList() ?? []),
+            name => name.StartsWith(WcagStyleGalleryWriter.Prefix + " ", StringComparison.Ordinal));
     }
 
     [Fact]
-    public async Task MarginsAndSafeFixes_AreAppliedOnlyWhenChosen()
+    public async Task MarginsAndJustification_AreAppliedOnlyWhenChosen()
     {
-        var prepared = await Prepare(Untidy(), ("margins", "true"), ("safeFixes", "true"));
+        var prepared = await Prepare(Untidy(), ("margins", "true"), ("justification", "true"));
 
         var xml = Read(prepared, p => p.MainDocumentPart!.Document.OuterXml);
         Assert.DoesNotContain("w:val=\"both\"", xml);
@@ -110,7 +140,7 @@ public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
     [Fact]
     public async Task PreparedDocument_PassesTheChecksCoveredByTheOptions_WithTheSameCompanyName()
     {
-        var prepared = await Prepare(Untidy(), ("metadata", "true"), ("footer", "true"), ("margins", "true"), ("safeFixes", "true"), ("institution", "SUN Leasing Sp. z o.o."));
+        var prepared = await Prepare(Untidy(), ("gallery", "true"), ("metadata", "true"), ("footer", "true"), ("margins", "true"), ("justification", "true"), ("institution", "SUN Leasing Sp. z o.o."));
 
         var response = await _client.PostAsync($"{Base}/validate", Form(Convert.FromBase64String(prepared.DocumentBase64), prepared.FileName,
             ("standards", "wcag/2.1"), ("standards", "firmowy/2.0"), ("institution", "SUN Leasing Sp. z o.o.")));
@@ -158,6 +188,44 @@ public class PrepareDocumentApiTests : IClassFixture<DefaultApiTestHost>
         var prepared = await Prepare(Untidy(), [.. settings, ("metadata", "true"), ("footer", "true")]);
         Assert.DoesNotContain(await Check(Convert.FromBase64String(prepared.DocumentBase64), settings),
             f => f.Code is IssueCodes.TitleNotExpected or IssueCodes.FooterTextMissing);
+    }
+
+    // Poprawki są osobnymi decyzjami: każde pole usuwa tylko swoje zgłoszenie.
+    [Theory]
+    [InlineData("justification", IssueCodes.JustificationForbidden)]
+    [InlineData("tableHeaders", IssueCodes.TableMissingHeaders)]
+    [InlineData("tableRows", IssueCodes.TableRowCanSplit)]
+    [InlineData("emptyHeadings", IssueCodes.EmptyHeading)]
+    [InlineData("lists", IssueCodes.ListMissingSemantic)]
+    [InlineData("altText", IssueCodes.ImageMissingAltText)]
+    public async Task SingleFix_RemovesOnlyItsOwnFinding(string field, string code)
+    {
+        string[] all =
+        [
+            IssueCodes.JustificationForbidden, IssueCodes.TableMissingHeaders, IssueCodes.TableRowCanSplit,
+            IssueCodes.EmptyHeading, IssueCodes.ListMissingSemantic, IssueCodes.ImageMissingAltText,
+        ];
+        var document = new DocxBuilder()
+            .Heading(1, "Regulamin")
+            .Heading(2, "")
+            .Add(new Paragraph(new ParagraphProperties(new Justification { Val = JustificationValues.Both }), new Run(new Text("Akapit wyjustowany."))))
+            .ManualList("- pierwszy punkt", "- drugi punkt", "- trzeci punkt")
+            .Table(false, ["Lp.", "Nazwa"], ["1", "Usługa"])
+            .Image(null)
+            .Build();
+
+        async Task<List<string>> Codes(byte[] bytes)
+        {
+            var response = await _client.PostAsync($"{Base}/validate", Form(bytes, "regulamin.docx", ("standards", "wcag/2.1"), ("standards", "firmowy/2.0")));
+            Assert.True(response.IsSuccessStatusCode, await response.Content.ReadAsStringAsync());
+            return (await Body<ValidationResponse>(response)).Findings.Select(f => f.Code).Where(all.Contains).Distinct().Order().ToList();
+        }
+
+        Assert.Equal(all.Order(), await Codes(document));
+
+        var prepared = await Prepare(document, (field, "true"));
+
+        Assert.Equal(all.Where(c => c != code).Order(), await Codes(Convert.FromBase64String(prepared.DocumentBase64)));
     }
 
     [Fact]

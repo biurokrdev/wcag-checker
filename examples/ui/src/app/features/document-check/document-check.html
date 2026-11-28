@@ -53,7 +53,6 @@
       @if (galleryMode()) {
         <fieldset class="setting-options" data-testid="setting-options">
           <legend>Co zrobić w dokumencie</legend>
-          <p class="setting-always">Style standardu w Galerii stylów są dokładane zawsze.</p>
           @for (o of prepareOptions; track o.id) {
             <label class="setting-option">
               <input type="checkbox" [checked]="settings()[o.id]" (change)="toggleOption(o.id, $any($event.target).checked)" [attr.aria-describedby]="'setting-' + o.id + '-hint'" [attr.data-testid]="'setting-' + o.id" />
@@ -227,7 +226,7 @@
 }
 
 @if (galleryResult(); as g) {
-  <!-- Kopia dokumentu z Galerią stylów: plik czeka w pamięci przeglądarki, „Pobierz plik” go zapisuje. -->
+  <!-- Przygotowana kopia dokumentu (tabela stylów tylko wtedy, gdy zaznaczono Galerię): plik czeka w pamięci przeglądarki, „Pobierz plik” go zapisuje. -->
   <section class="gallery-result" aria-labelledby="gallery-title" data-testid="gallery-result">
     <div class="report-head">
       <div class="title-row">
@@ -241,7 +240,9 @@
       <p class="verdict status-ok" data-testid="gallery-summary">{{ gallerySummary() }}</p>
       <dl class="facts">
         <dt>Plik</dt><dd data-testid="gallery-file">{{ g.fileName }}</dd>
-        <dt>Style</dt><dd>{{ g.standard }}</dd>
+        @if (g.styles.length > 0) {
+          <dt>Style</dt><dd>{{ g.standard }}</dd>
+        }
         <dt>Nazwa firmy</dt><dd data-testid="gallery-institution">{{ g.institution }}</dd>
       </dl>
       @if (g.changes.length > 0) {
@@ -256,6 +257,7 @@
       }
       <p class="muted">Style z pliku zostały bez zmian. „Sprawdź przygotowany plik” pokaże, co zostało do poprawienia ręcznie.</p>
     </div>
+    @if (g.styles.length > 0) {
     <section class="standard-block">
       <h3 class="standard-bar">Style standardu w Galerii</h3>
       <div class="standard-body">
@@ -276,6 +278,7 @@
         </table>
       </div>
     </section>
+    }
   </section>
 }
 

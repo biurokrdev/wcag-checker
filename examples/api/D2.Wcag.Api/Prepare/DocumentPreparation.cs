@@ -11,8 +11,10 @@ using Microsoft.Extensions.Options;
 namespace D2.Wcag.Api.Prepare;
 
 // „Przygotuj dokument” (tylko Word .docx): kopia wczytanego dokumentu z tym, czego wymaga każdy plik, a czego nie warto
-// powtarzać ręcznie – Galeria stylów Standardu pism firmowych 2.0 (zawsze) oraz, według ustawień z żądania: tytuł, autor
-// i język, stopka z numerem strony i tekstem, marginesy, bezpieczne poprawki. Bez raportu w pamięci.
+// powtarzać ręcznie. Każda zmiana jest osobną decyzją z żądania (nic nie dzieje się bez zaznaczenia): Galeria stylów
+// Standardu pism firmowych 2.0, tytuł, autor i język, stopka z numerem strony i tekstem, marginesy oraz pojedyncze
+// poprawki (wyjustowanie, wiersz nagłówkowy tabel, niepodzielne wiersze, puste nagłówki, listy, tekst alternatywny).
+// Bez raportu w pamięci.
 
 // multipart/form-data: plik i ustawienia z ekranu.
 public sealed class PrepareDocumentRequest
@@ -32,6 +34,9 @@ public sealed class PrepareDocumentRequest
     [MaxLength(1000)]
     public string? FooterText { get; set; }
 
+    // Style Standardu pism firmowych 2.0 dołożone do Galerii stylów (style z pliku zostają bez zmian).
+    public bool Gallery { get; set; }
+
     // Tytuł z dopiskiem firmy, autor = firma, język dokumentu.
     public bool Metadata { get; set; }
 
@@ -41,12 +46,26 @@ public sealed class PrepareDocumentRequest
     // Marginesy ze standardu.
     public bool Margins { get; set; }
 
-    // Poprawki, które nie wymagają decyzji człowieka: wyrównanie do lewej zamiast wyjustowania, wiersz nagłówkowy
-    // i niepodzielne wiersze tabel, puste nagłówki, listy robione ręcznie, tymczasowy tekst alternatywny obrazów.
-    public bool SafeFixes { get; set; }
+    // Wyrównanie do lewej zamiast wyjustowania.
+    public bool Justification { get; set; }
+
+    // Pierwszy wiersz tabeli oznaczony jako nagłówkowy (powtarzany na kolejnych stronach).
+    public bool TableHeaders { get; set; }
+
+    // Wiersze tabel niedzielone między strony.
+    public bool TableRows { get; set; }
+
+    // Styl nagłówka zdjęty z pustych akapitów.
+    public bool EmptyHeadings { get; set; }
+
+    // Akapity z ręcznym wypunktowaniem zamienione na listę.
+    public bool Lists { get; set; }
+
+    // Tymczasowy tekst alternatywny („Obraz N”) dla obrazów bez opisu.
+    public bool AltText { get; set; }
 }
 
-// Wynik: plik w Base64, style Galerii (jak w style-gallery) i lista zmian jednym zdaniem każda.
+// Wynik: plik w Base64, style Galerii (jak w style-gallery; bez opcji Gallery – pusto) i lista zmian jednym zdaniem każda.
 public sealed record PrepareDocumentResponse(
     string FileName,
     string Standard,
@@ -119,33 +138,33 @@ public sealed class DocumentPreparationService(IWcagStyleGalleryWriter gallery, 
 
     private static readonly string[] MarginCodes = [IssueCodes.MarginsMissing, IssueCodes.InvalidMargins];
 
-    private static readonly string[] SafeFixCodes =
-    [
-        IssueCodes.JustificationForbidden, IssueCodes.TableMissingHeaders, IssueCodes.TableRowCanSplit,
-        IssueCodes.EmptyHeading, IssueCodes.ListMissingSemantic, IssueCodes.ImageMissingAltText,
-    ];
-
     // Naprawy pochodzą z tych dwóch standardów, niezależnie od tego, co jest zaznaczone do sprawdzania.
     private static readonly string[] Standards = ["wcag/2.1", "firmowy/2.0"];
 
     public PrepareDocumentResponse Prepare(WordDocument document, PrepareDocumentRequest settings)
     {
-        StyleGalleryDocument styled;
-        try
-        {
-            styled = gallery.Apply(document.Content);
-        }
-        catch (StyleGalleryException ex)
-        {
-            throw new StyleGalleryRejectedException(ex.Message);
-        }
-
         var (_, fixer, _, institution) = tools.For(settings.Institution);
-        var content = styled.Content;
+        var content = document.Content;
         var changes = new List<string>();
-        if (styled.Added > 0)
+
+        // Galeria tylko wtedy, gdy ją wybrano; bez niej plik nie dostaje żadnych stylów standardu.
+        StyleGalleryDocument? styled = null;
+        if (settings.Gallery)
         {
-            changes.Add($"Dodano style standardu do Galerii stylów ({styled.Added}).");
+            try
+            {
+                styled = gallery.Apply(content);
+            }
+            catch (StyleGalleryException ex)
+            {
+                throw new StyleGalleryRejectedException(ex.Message);
+            }
+
+            content = styled.Content;
+            if (styled.Added > 0)
+            {
+                changes.Add($"Dodano style standardu do Galerii stylów ({styled.Added}).");
+            }
         }
 
         var title = settings.Title?.Trim();
@@ -182,10 +201,17 @@ public sealed class DocumentPreparationService(IWcagStyleGalleryWriter gallery, 
             codes.UnionWith(MarginCodes);
         }
 
-        if (settings.SafeFixes)
-        {
-            codes.UnionWith(SafeFixCodes);
-        }
+        // Pojedyncze poprawki: każda jest osobną decyzją.
+        (bool Chosen, string Code)[] single =
+        [
+            (settings.Justification, IssueCodes.JustificationForbidden),
+            (settings.TableHeaders, IssueCodes.TableMissingHeaders),
+            (settings.TableRows, IssueCodes.TableRowCanSplit),
+            (settings.EmptyHeadings, IssueCodes.EmptyHeading),
+            (settings.Lists, IssueCodes.ListMissingSemantic),
+            (settings.AltText, IssueCodes.ImageMissingAltText),
+        ];
+        codes.UnionWith(single.Where(s => s.Chosen).Select(s => s.Code));
 
         if (codes.Count > 0)
         {
@@ -219,9 +245,9 @@ public sealed class DocumentPreparationService(IWcagStyleGalleryWriter gallery, 
             Path.GetFileNameWithoutExtension(document.FileName) + FileNameSuffix + ".docx",
             WcagStyleGalleryWriter.StandardName,
             institution,
-            styled.Added,
-            styled.Existing,
-            styled.Styles.Select(s => new StyleGalleryStyleDto(s.DisplayName, s.Kind, s.InGallery, s.Action)).ToList(),
+            styled?.Added ?? 0,
+            styled?.Existing ?? 0,
+            styled?.Styles.Select(s => new StyleGalleryStyleDto(s.DisplayName, s.Kind, s.InGallery, s.Action)).ToList() ?? [],
             changes,
             Convert.ToBase64String(content));
     }
@@ -240,7 +266,7 @@ public sealed class DocumentPreparationService(IWcagStyleGalleryWriter gallery, 
         return changed ? stream.ToArray() : content;
     }
 
-    // Tekst trafia na początek stopki domyślnej ostatniej sekcji, w stylu „SUN Stopka” z Galerii; nic nie robi, gdy
+    // Tekst trafia na początek stopki domyślnej ostatniej sekcji, w stylu „SUN Stopka” (gdy plik go ma); nic nie robi, gdy
     // dokument nie ma stopki albo stopka już ten tekst zawiera.
     private static bool AddFooterText(WordprocessingDocument package, string text)
     {

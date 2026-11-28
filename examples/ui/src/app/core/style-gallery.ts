@@ -1,6 +1,6 @@
-// „Przygotuj dokument” (tylko Word .docx): kopia wczytanego dokumentu z tym, czego wymaga każdy plik – style Standardu
-// pism firmowych 2.0 w Galerii stylów (zawsze; style z pliku zostają bez zmian) oraz, według ustawień z ekranu, tytuł,
-// autor i język, stopka z numerem strony i tekstem, marginesy, bezpieczne poprawki.
+// „Przygotuj dokument” (tylko Word .docx): kopia wczytanego dokumentu z tym, czego wymaga każdy plik. Każda zmiana jest
+// osobną decyzją w ustawieniach: style Standardu pism firmowych 2.0 w Galerii stylów (style z pliku zostają bez zmian),
+// tytuł, autor i język, stopka z numerem strony i tekstem, marginesy oraz pojedyncze poprawki.
 // Usługa: POST api/wcag-documents/prepare (plik w polu „file” i ustawienia), bez walidacji i bez raportu.
 
 // Co ekran robi z plikiem Word: sprawdza go (domyślnie) albo przygotowuje kopię (Galeria stylów i ustawienia).
@@ -24,7 +24,7 @@ export const WORD_ACTION_OPTIONS: readonly WordActionOption[] = [
   {
     id: 'gallery',
     label: 'Przygotuj dokument',
-    hint: 'Otrzymasz kopię dokumentu z dołożonymi stylami Standardu pism firmowych 2.0 (nazwy zaczynają się od „SUN”) w Galerii stylów i z tym, co zaznaczysz w ustawieniach. Style, które są w pliku, zostają bez zmian – wytycznych nie trzeba przepisywać w każdym dokumencie.',
+    hint: 'Otrzymasz kopię dokumentu z tym, co jest zaznaczone w ustawieniach – domyślnie ze stylami Standardu pism firmowych 2.0 (nazwy zaczynają się od „SUN”) w Galerii stylów, tytułem, autorem i stopką. Style, które są w pliku, zostają bez zmian – wytycznych nie trzeba przepisywać w każdym dokumencie.',
   },
 ];
 
@@ -54,27 +54,39 @@ export interface StyleGalleryResult {
 
 // Ustawienia przygotowania dokumentu. Nazwa firmy bierze też udział w sprawdzaniu (standard pism 2.0 porównuje z nią
 // tytuł i autora); przy wielu spółkach różni się między dokumentami.
-export type PrepareOptionId = 'metadata' | 'footer' | 'margins' | 'safeFixes';
+export const PREPARE_OPTION_IDS = [
+  'gallery',
+  'metadata',
+  'footer',
+  'margins',
+  'justification',
+  'tableHeaders',
+  'tableRows',
+  'emptyHeadings',
+  'lists',
+  'altText',
+] as const;
 
-export interface PrepareSettings {
-  institution: string;
-  title: string;
-  footerText: string;
-  metadata: boolean;
-  footer: boolean;
-  margins: boolean;
-  safeFixes: boolean;
-}
+export type PrepareOptionId = (typeof PREPARE_OPTION_IDS)[number];
 
-// Domyślnie: dokładane jest to, czego w pliku brakuje (metadane, stopka); zmiany wyglądu i treści – po zaznaczeniu.
+export type PrepareSettings = { institution: string; title: string; footerText: string } & Record<PrepareOptionId, boolean>;
+
+// Domyślnie: dokładane jest to, czego w pliku brakuje (style standardu, metadane, stopka); zmiany wyglądu i treści –
+// po zaznaczeniu, każda osobno.
 export const DEFAULT_PREPARE_SETTINGS: PrepareSettings = {
   institution: '',
   title: '',
   footerText: '',
+  gallery: true,
   metadata: true,
   footer: true,
   margins: false,
-  safeFixes: false,
+  justification: false,
+  tableHeaders: false,
+  tableRows: false,
+  emptyHeadings: false,
+  lists: false,
+  altText: false,
 };
 
 export interface PrepareOption {
@@ -83,15 +95,22 @@ export interface PrepareOption {
   hint: string;
 }
 
+// Kolejność = kolejność pól wyboru w ustawieniach; każda pozycja to osobna decyzja (i osobne pole żądania).
 export const PREPARE_OPTIONS: readonly PrepareOption[] = [
+  {
+    id: 'gallery',
+    label: 'Style standardu w Galerii stylów',
+    hint: 'Dokłada style Standardu pism firmowych 2.0 (nazwy od „SUN”). Style, które są w pliku, zostają bez zmian.',
+  },
   { id: 'metadata', label: 'Tytuł, autor i język dokumentu', hint: 'Tytuł z dopiskiem nazwy firmy, autor = nazwa firmy, język polski, gdy go brakuje.' },
   { id: 'footer', label: 'Stopka z numerem strony', hint: 'Dodaje stopkę albo numer strony, gdy ich brakuje, oraz tekst stopki z pola powyżej.' },
   { id: 'margins', label: 'Marginesy ze standardu', hint: 'Ustawia marginesy strony – tekst może się inaczej przełamać.' },
-  {
-    id: 'safeFixes',
-    label: 'Bezpieczne poprawki',
-    hint: 'Wyrównanie do lewej zamiast wyjustowania, wiersz nagłówkowy i niepodzielne wiersze tabel, puste nagłówki, listy robione ręcznie, tymczasowy tekst alternatywny obrazów.',
-  },
+  { id: 'justification', label: 'Wyrównanie do lewej zamiast wyjustowania', hint: 'Wyjustowane akapity dostają wyrównanie do lewej.' },
+  { id: 'tableHeaders', label: 'Wiersz nagłówkowy tabel', hint: 'Pierwszy wiersz tabeli bez nagłówka zostaje oznaczony jako nagłówkowy.' },
+  { id: 'tableRows', label: 'Niepodzielne wiersze tabel', hint: 'Wiersze tabel nie będą dzielone między strony.' },
+  { id: 'emptyHeadings', label: 'Puste nagłówki', hint: 'Puste akapity tracą styl nagłówka.' },
+  { id: 'lists', label: 'Listy robione ręcznie', hint: 'Akapity z ręcznie wpisanymi znakami wypunktowania albo numerami stają się listą; znaki znikają z tekstu.' },
+  { id: 'altText', label: 'Tymczasowy tekst alternatywny obrazów', hint: 'Obrazy bez opisu dostają tekst „Obraz N” – właściwy opis trzeba potem wpisać ręcznie.' },
 ];
 
 const SETTINGS_KEY = 'wcag.prepare-settings';
@@ -100,15 +119,15 @@ const SETTINGS_KEY = 'wcag.prepare-settings';
 export function loadPrepareSettings(): PrepareSettings {
   try {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) ?? '{}') as Partial<PrepareSettings>;
-    return {
+    const settings: PrepareSettings = {
       ...DEFAULT_PREPARE_SETTINGS,
       institution: typeof saved.institution === 'string' ? saved.institution : '',
       footerText: typeof saved.footerText === 'string' ? saved.footerText : '',
-      metadata: typeof saved.metadata === 'boolean' ? saved.metadata : DEFAULT_PREPARE_SETTINGS.metadata,
-      footer: typeof saved.footer === 'boolean' ? saved.footer : DEFAULT_PREPARE_SETTINGS.footer,
-      margins: typeof saved.margins === 'boolean' ? saved.margins : DEFAULT_PREPARE_SETTINGS.margins,
-      safeFixes: typeof saved.safeFixes === 'boolean' ? saved.safeFixes : DEFAULT_PREPARE_SETTINGS.safeFixes,
     };
+    for (const id of PREPARE_OPTION_IDS) {
+      if (typeof saved[id] === 'boolean') settings[id] = saved[id];
+    }
+    return settings;
   } catch {
     return { ...DEFAULT_PREPARE_SETTINGS };
   }
@@ -141,8 +160,10 @@ function styles(count: number): string {
   return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? `${count} style` : `${count} stylów`;
 }
 
-// Galeria: „Dodano 18 stylów do Galerii.”, „Dodano 3 style do Galerii; 15 było już w pliku.”, „Style standardu były już w pliku.”
+// Galeria: „Dodano 18 stylów do Galerii.”, „Dodano 3 style do Galerii; 15 było już w pliku.”, „Style standardu były już w pliku.”;
+// gdy Galerii nie zaznaczono w ustawieniach (odpowiedź bez stylów): „Stylów standardu nie dokładano…”.
 export function styleGallerySummary(result: Pick<StyleGalleryResult, 'added' | 'existing'>): string {
+  if (result.added === 0 && result.existing === 0) return 'Stylów standardu nie dokładano – nie były zaznaczone w ustawieniach.';
   if (result.added === 0) return 'Style standardu były już w pliku.';
   const added = `Dodano ${styles(result.added)} do Galerii`;
   return result.existing > 0 ? `${added}; ${result.existing} było już w pliku.` : `${added}.`;

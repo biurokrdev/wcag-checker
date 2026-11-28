@@ -19,13 +19,16 @@ test('Word: przygotowanie dokumentu – ustawienia, przycisk „Pobierz plik”,
   // Ustawienia są schowane pod przyciskiem przy nagłówku sekcji.
   await expect(page.getByTestId('settings')).toHaveCount(0);
   await page.getByTestId('settings-toggle').click();
+  await expect(page.getByTestId('setting-gallery')).toBeChecked();
   await expect(page.getByTestId('setting-metadata')).toBeChecked();
   await expect(page.getByTestId('setting-footer')).toBeChecked();
   await expect(page.getByTestId('setting-margins')).not.toBeChecked();
-  await expect(page.getByTestId('setting-safeFixes')).not.toBeChecked();
+  for (const id of ['justification', 'tableHeaders', 'tableRows', 'emptyHeadings', 'lists', 'altText']) {
+    await expect(page.getByTestId(`setting-${id}`)).not.toBeChecked();
+  }
   await page.getByTestId('setting-institution').fill(COMPANY);
   await page.getByTestId('setting-footer-text').fill(`${COMPANY}, ul. Przykładowa 1, Warszawa`);
-  await page.getByTestId('setting-safeFixes').check();
+  await page.getByTestId('setting-justification').check();
 
   const validate = { called: false };
   page.on('request', (r) => {

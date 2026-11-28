@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DEFAULT_DOCUMENT_KIND, DocumentKind } from './document-kind';
 import { ExportRequest, FindingPreview, FixRequest, FixResult, ReportFormat, StandardsCatalog, ValidationResult } from './models';
-import { PrepareSettings, StyleGalleryResult } from './style-gallery';
+import { PREPARE_OPTION_IDS, PrepareSettings, StyleGalleryResult } from './style-gallery';
 import { MessageOperation, errorMessage, messageText } from './user-messages';
 
 // Klient REST dla api/wcag-documents. Wywołania idą przez proxy (/api).
@@ -58,7 +58,7 @@ export class WcagDocumentsService {
     if (settings.institution.trim()) form.append('institution', settings.institution.trim());
     if (settings.title.trim()) form.append('title', settings.title.trim());
     if (settings.footerText.trim()) form.append('footerText', settings.footerText.trim());
-    for (const option of ['metadata', 'footer', 'margins', 'safeFixes'] as const) {
+    for (const option of PREPARE_OPTION_IDS) {
       if (settings[option]) form.append(option, 'true');
     }
     return this.http.post<StyleGalleryResult>(`${WcagDocumentsService.BASE}/prepare`, form);

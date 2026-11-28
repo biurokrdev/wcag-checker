@@ -121,7 +121,7 @@ curl -F "file=@samples/przyklad.docx" -F "title=Regulamin" -o poprawiony.docx -D
 
 ### `POST /api/wcag-documents/prepare` (`multipart/form-data`)
 
-„Przygotuj dokument”: kopia dokumentu Word `.docx` z tym, czego wymaga każdy plik, żeby nie powtarzać tego ręcznie. Style Standardu pism firmowych 2.0 w Galerii stylów są dokładane zawsze (jak w `style-gallery`); reszta zależy od pól żądania:
+„Przygotuj dokument”: kopia dokumentu Word `.docx` z tym, czego wymaga każdy plik, żeby nie powtarzać tego ręcznie. Każda zmiana jest osobną decyzją – polem żądania; bez pól wyboru plik wraca bez zmian:
 
 | Pole | Znaczenie |
 |---|---|
@@ -129,12 +129,18 @@ curl -F "file=@samples/przyklad.docx" -F "title=Regulamin" -o poprawiony.docx -D
 | `institution` | nazwa firmy (spółki): autor dokumentu i dopisek w tytule; puste = `Wcag:Corporate20:Institution` |
 | `title` | tytuł dokumentu wpisywany do właściwości pliku (z `metadata`); pusty = tytuł z pliku albo z jego nazwy |
 | `footerText` | tekst dopisywany na początku stopki strony (z `footer`), np. nazwa spółki i adres |
+| `gallery` | `true`: style Standardu pism firmowych 2.0 dołożone do Galerii stylów (jak w `style-gallery`; style z pliku zostają bez zmian) |
 | `metadata` | `true`: tytuł z dopiskiem firmy, autor = firma, język dokumentu |
 | `footer` | `true`: stopka z numerem strony, gdy jej brakuje, i tekst z `footerText` |
 | `margins` | `true`: marginesy ze standardu |
-| `safeFixes` | `true`: wyrównanie do lewej zamiast wyjustowania, wiersz nagłówkowy i niepodzielne wiersze tabel, puste nagłówki, listy robione ręcznie, tymczasowy tekst alternatywny obrazów |
+| `justification` | `true`: wyrównanie do lewej zamiast wyjustowania |
+| `tableHeaders` | `true`: pierwszy wiersz tabeli bez nagłówka oznaczony jako nagłówkowy |
+| `tableRows` | `true`: wiersze tabel niedzielone między strony |
+| `emptyHeadings` | `true`: styl nagłówka zdjęty z pustych akapitów |
+| `lists` | `true`: akapity z ręcznym wypunktowaniem zamienione na listę |
+| `altText` | `true`: tymczasowy tekst alternatywny („Obraz N”) dla obrazów bez opisu |
 
-Odpowiedź: `fileName` (`<nazwa>_przygotowany.docx`), `standard`, `institution` (nazwa faktycznie użyta), `added`, `existing`, `styles[]`, `changes[]` (jedno zdanie na zmianę; pusto, gdy plik miał już wszystko) i `documentBase64`. Dokument nie jest sprawdzany i nic nie zostaje w pamięci API; ponowne przygotowanie tego samego pliku niczego nie dubluje. Błędy jak w `style-gallery`.
+Odpowiedź: `fileName` (`<nazwa>_przygotowany.docx`), `standard`, `institution` (nazwa faktycznie użyta), `added`, `existing`, `styles[]` (bez `gallery`: zera i pusta lista), `changes[]` (jedno zdanie na zmianę; pusto, gdy plik miał już wszystko) i `documentBase64`. Dokument nie jest sprawdzany i nic nie zostaje w pamięci API; ponowne przygotowanie tego samego pliku niczego nie dubluje. Błędy jak w `style-gallery`.
 
 ### `POST /api/wcag-documents/style-gallery` (`multipart/form-data`)
 
@@ -217,7 +223,7 @@ Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etyki
    - **Podsumowanie**: dla każdego standardu blok z pomarańczowym paskiem (jak „Standard WCAG”), a w nim zwijane sekcje z szarym paskiem tytułu i liczbą błędów/ostrzeżeń/kontroli ręcznych (WCAG: Dokument, Struktura, Tekst, Obrazy, Tabele, Łącza, Formularze, Weryfikacja ręczna; standard firmowy: jedna sekcja). Każda sekcja to tabela „Status | Kontrola | Szczegóły”: status jako kolorowe słowo `Zatwierdzono` / `Błąd` / `Ostrzeżenie` / `Informacja` / `Ręczna weryfikacja`, szczegóły jako „Kod X – komunikat (n wystąpień)”. Osobny blok „Kryteria WCAG 2.1” ze zwiniętą tabelą kryteriów i strukturą nagłówków.
    - **Wyniki walidacji**: po lewej lista wystąpień (numer, waga, kod, numer wystąpienia, fragment tekstu), po 30 na stronę ze stronicowaniem; kliknięcie zaznacza wiersz. Po prawej opis: komunikat, standard, kryteria WCAG, kategoria, miejsce (rodzaj elementu, historia, fragment, numer wystąpienia), stan weryfikacji z małym przyciskiem „Oznacz jako zweryfikowane” / „Cofnij weryfikację”, a pod nim podgląd dociągany z API: powiększony wycinek i cała strona schematu z łososiową ramką dokładnie wokół elementu. Zweryfikowane pozycje mają zielony znacznik na liście i licznik w zakładce; stan jest pamiętany w przeglądarce per raport i trafia do raportu DOCX.
 
-**Przygotuj dokument** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Przygotuj dokument” chowa standardy i rodzaj dokumentu. Ustawienia są schowane pod przyciskiem „Ustawienia…” przy nagłówku sekcji (to odstępstwa od domyślnych) i mają w obu trybach te same trzy pola – nazwę firmy, tytuł dokumentu i tekst stopki: przygotowanie wpisuje je do dokumentu, sprawdzanie porównuje z dokumentem (pola `institution`, `title`, `footerText` żądania `validate`). W trybie przygotowania dochodzą pola wyboru zakresu (metadane, stopka, marginesy, bezpieczne poprawki); ustawienia poza tytułem są pamiętane w przeglądarce. Wczytany plik idzie do `prepare`, a po chwili pojawia się panel „Dokument jest przygotowany” z przyciskami „Pobierz plik” i „Sprawdź przygotowany plik” (zwykły raport dla kopii – co zostało do poprawienia ręcznie), listą zmian i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
+**Przygotuj dokument** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Przygotuj dokument” chowa standardy i rodzaj dokumentu. Ustawienia są schowane pod przyciskiem „Ustawienia…” przy nagłówku sekcji (to odstępstwa od domyślnych) i mają w obu trybach te same trzy pola – nazwę firmy, tytuł dokumentu i tekst stopki: przygotowanie wpisuje je do dokumentu, sprawdzanie porównuje z dokumentem (pola `institution`, `title`, `footerText` żądania `validate`). W trybie przygotowania dochodzą pola wyboru – każda zmiana osobno, nic nie jest robione bez zaznaczenia: Galeria stylów, metadane i stopka (domyślnie zaznaczone) oraz marginesy, wyrównanie do lewej, wiersz nagłówkowy tabel, niepodzielne wiersze, puste nagłówki, listy i tymczasowy tekst alternatywny (domyślnie odznaczone); ustawienia poza tytułem są pamiętane w przeglądarce. Wczytany plik idzie do `prepare`, a po chwili pojawia się panel „Dokument jest przygotowany” z przyciskami „Pobierz plik” i „Sprawdź przygotowany plik” (zwykły raport dla kopii – co zostało do poprawienia ręcznie), listą zmian i tabelą stylów (gdy zaznaczono Galerię). Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
 
 Automatyczna naprawa i raport PDF są dostępne w API (`fix`, `export?format=pdf`), ale ekran ich nie pokazuje.
 

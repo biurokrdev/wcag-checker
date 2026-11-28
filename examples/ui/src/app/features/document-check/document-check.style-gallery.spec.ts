@@ -2,7 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { StandardsCatalog, ValidationResult } from '../../core/models';
-import { DEFAULT_PREPARE_SETTINGS, StyleGalleryResult, WORD_ACTION_OPTIONS, loadPrepareSettings, styleGalleryBlob, styleGallerySummary } from '../../core/style-gallery';
+import { DEFAULT_PREPARE_SETTINGS, PREPARE_OPTION_IDS, StyleGalleryResult, WORD_ACTION_OPTIONS, loadPrepareSettings, styleGalleryBlob, styleGallerySummary } from '../../core/style-gallery';
 import { axeViolations } from '../../testing/a11y';
 import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
@@ -149,12 +149,14 @@ describe('DocumentCheck – prepare document', () => {
     click('word-action-gallery');
     openSettings();
     type('setting-institution', 'SUN Leasing Sp. z o.o.');
-    click('setting-safeFixes');
+    click('setting-lists');
+    click('setting-gallery');
     expect(q<HTMLButtonElement>('settings-reset')!.disabled).toBe(false);
 
     click('settings-reset');
     expect(q<HTMLInputElement>('setting-institution')!.value).toBe('');
-    expect(q<HTMLInputElement>('setting-safeFixes')!.checked).toBe(false);
+    expect(q<HTMLInputElement>('setting-lists')!.checked).toBe(false);
+    expect(q<HTMLInputElement>('setting-gallery')!.checked).toBe(true);
     expect(q<HTMLButtonElement>('settings-reset')!.disabled).toBe(true);
     expect(loadPrepareSettings()).toEqual(DEFAULT_PREPARE_SETTINGS);
   });
@@ -180,13 +182,21 @@ describe('DocumentCheck – prepare document', () => {
     const options = q('setting-options')!;
     expect(options.querySelector('legend')!.textContent).toBe('Co zrobić w dokumencie');
     expect(Array.from(options.querySelectorAll('.setting-option .setting-name')).map((n) => n.textContent)).toEqual([
+      'Style standardu w Galerii stylów',
       'Tytuł, autor i język dokumentu',
       'Stopka z numerem strony',
       'Marginesy ze standardu',
-      'Bezpieczne poprawki',
+      'Wyrównanie do lewej zamiast wyjustowania',
+      'Wiersz nagłówkowy tabel',
+      'Niepodzielne wiersze tabel',
+      'Puste nagłówki',
+      'Listy robione ręcznie',
+      'Tymczasowy tekst alternatywny obrazów',
     ]);
-    // Domyślnie dokładane jest to, czego brakuje; zmiany wyglądu i treści – po zaznaczeniu.
-    expect(['metadata', 'footer', 'margins', 'safeFixes'].map((id) => q<HTMLInputElement>(`setting-${id}`)!.checked)).toEqual([true, true, false, false]);
+    // Nic nie jest robione na siłę: Galeria też jest polem wyboru, a w panelu nie ma zdania „zawsze”.
+    expect(options.textContent).not.toContain('zawsze');
+    // Domyślnie dokładane jest to, czego brakuje; zmiany wyglądu i treści – po zaznaczeniu, każda osobno.
+    expect(PREPARE_OPTION_IDS.map((id) => q<HTMLInputElement>(`setting-${id}`)!.checked)).toEqual([true, true, true, false, false, false, false, false, false, false]);
     expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(false);
   });
 
@@ -198,7 +208,8 @@ describe('DocumentCheck – prepare document', () => {
     type('setting-title', 'Regulamin promocji');
     type('setting-footer-text', 'SUN Leasing, Warszawa');
     click('setting-footer');
-    click('setting-safeFixes');
+    click('setting-justification');
+    click('setting-altText');
 
     selectFile(file());
     expect(q('stage')!.textContent).toBe('Przygotowanie dokumentu…');
@@ -208,7 +219,7 @@ describe('DocumentCheck – prepare document', () => {
     expect(request.request.method).toBe('POST');
     const form = request.request.body as FormData;
     expect((form.get('file') as File).name).toBe('pismo.docx');
-    expect(fields(form)).toEqual({ institution: 'SUN Leasing Sp. z o.o.', title: 'Regulamin promocji', footerText: 'SUN Leasing, Warszawa', metadata: 'true', safeFixes: 'true' });
+    expect(fields(form)).toEqual({ institution: 'SUN Leasing Sp. z o.o.', title: 'Regulamin promocji', footerText: 'SUN Leasing, Warszawa', gallery: 'true', metadata: 'true', justification: 'true', altText: 'true' });
     http.expectNone(VALIDATE);
     request.flush(prepared());
     TestBed.tick();
@@ -238,13 +249,32 @@ describe('DocumentCheck – prepare document', () => {
 
     selectFile(file());
     const request = http.expectOne(PREPARE);
-    expect(fields(request.request.body as FormData)).toEqual({});
+    expect(fields(request.request.body as FormData)).toEqual({ gallery: 'true' });
     request.flush(prepared({ added: 0, existing: 3, changes: [] }));
     TestBed.tick();
 
     expect(q('gallery-summary')!.textContent!.trim()).toBe('Style standardu były już w pliku.');
     expect(q('gallery-changes')).toBeNull();
     expect(q('gallery-no-changes')).not.toBeNull();
+  });
+
+  it('leaves the style gallery out when it is unchecked: no field in the request and no style table in the result', () => {
+    const { q, click, selectFile, fields, openSettings } = render();
+    click('word-action-gallery');
+    openSettings();
+    click('setting-gallery');
+    click('setting-footer');
+
+    selectFile(file());
+    const request = http.expectOne(PREPARE);
+    expect(fields(request.request.body as FormData)).toEqual({ metadata: 'true' });
+    request.flush(prepared({ added: 0, existing: 0, styles: [], changes: ['Autorem ustawiono „Example Company S. A.”.'] }));
+    TestBed.tick();
+
+    expect(q('gallery-summary')!.textContent!.trim()).toBe('Stylów standardu nie dokładano – nie były zaznaczone w ustawieniach.');
+    expect(q('gallery-styles')).toBeNull();
+    expect(q('gallery-result')!.querySelector('.facts')!.textContent).not.toContain('Style');
+    expect(q('gallery-download')).not.toBeNull();
   });
 
   it('remembers the settings in the browser, except the title', () => {
@@ -388,6 +418,7 @@ describe('style gallery helpers', () => {
     expect(styleGallerySummary({ added: 18, existing: 0 })).toBe('Dodano 18 stylów do Galerii.');
     expect(styleGallerySummary({ added: 22, existing: 0 })).toBe('Dodano 22 style do Galerii.');
     expect(styleGallerySummary({ added: 0, existing: 18 })).toBe('Style standardu były już w pliku.');
+    expect(styleGallerySummary({ added: 0, existing: 0 })).toBe('Stylów standardu nie dokładano – nie były zaznaczone w ustawieniach.');
   });
 
   it('turns the Base64 document into a docx blob', () => {
