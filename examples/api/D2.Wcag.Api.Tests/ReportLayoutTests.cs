@@ -402,6 +402,34 @@ public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>
             p => Assert.StartsWith("Schematyczny wycinek strony", p.Description?.Value));
     }
 
+    // PDF raportu (schemat stron w trybie raportu): nic nie wychodzi poza obszar tekstu – w starym układzie wysoki wiersz
+    // tabeli wypadał poza stronę – a raport bez wycinków mieści się w rozsądnej liczbie stron.
+    [Theory]
+    [InlineData("word", "przyklad_pismo_niezgodne", 35)]
+    [InlineData("word", "przyklad_pismo_zgodne", 10)]
+    [InlineData("excel", "przyklad_arkusz_niezgodny", 32)]
+    [InlineData("excel", "przyklad_arkusz_zgodny", 16)]
+    public async Task ReportPdfLayout_KeepsContentInsideThePage_AndStaysShort(string kind, string name, int maxPages)
+    {
+        var docx = kind == "word"
+            ? (await ExportWord(name, new ExportReportRequest { IncludePreviews = false })).Docx
+            : (await ExportWorkbook(name)).Docx;
+
+        using var renderer = new D2.Wcag.Api.Rendering.SchematicDocxRenderer(docx, showContentFrame: false, reportMode: true);
+
+        const float marginPx = 720 * 96f / 1440f;
+        Assert.InRange(renderer.PageCount, 2, maxPages);
+        // Prostokąty tabel i komórek (akapity w komórkach mają też ślad po próbnym układzie wiersza przed przeniesieniem na nową stronę).
+        var cells = renderer.PlacementKeys.Where(k => k.StartsWith("body:Table", StringComparison.Ordinal)).SelectMany(renderer.PlacementsOf).ToList();
+        Assert.NotEmpty(cells);
+        Assert.All(cells, p =>
+        {
+            Assert.InRange(p.Rect.Top, marginPx - 2, renderer.PageHeightPx - marginPx + 2);
+            Assert.InRange(p.Rect.Bottom, marginPx - 2, renderer.PageHeightPx - marginPx + 2);
+            Assert.True(p.Rect.Right <= renderer.PageWidthPx - marginPx + 2, "tekst wychodzi poza prawy margines");
+        });
+    }
+
     [GeneratedRegex(@"^Nr ([\d–, ]+)\. ")]
     private static partial Regex CardHeading();
 

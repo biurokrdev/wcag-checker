@@ -296,6 +296,12 @@ public sealed class SchematicDocxRenderer : IDisposable
 
         foreach (var run in runs)
         {
+            if (_report)
+            {
+                // Po zawinięciu wiersza kolejny fragment tekstu ma trafić do bieżącej linii, a nie zaczynać nowej.
+                line = flow.CurrentLine ?? line;
+            }
+
             var runFormat = _document.ResolveRun(run);
             var font = FontFor(runFormat.Bold, runFormat.SizePt);
             var inLink = run.Ancestors<Hyperlink>().FirstOrDefault();
@@ -727,6 +733,8 @@ public sealed class SchematicDocxRenderer : IDisposable
         public List<Action<SKCanvas>> Buffered { get; } = [];
 
         public bool IsBuffered => buffered;
+
+        public Line? CurrentLine => _line;
 
         public void NewPage(int? existing = null)
         {
