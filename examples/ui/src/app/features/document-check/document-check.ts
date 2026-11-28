@@ -208,6 +208,8 @@ export class DocumentCheck implements OnInit, OnDestroy {
   private readonly hierarchyPanel = viewChild(HierarchyPanel);
   private readonly reportTitle = viewChild<ElementRef<HTMLElement>>('reportTitle');
   private readonly galleryTitle = viewChild<ElementRef<HTMLElement>>('galleryTitle');
+  private readonly settingsTitle = viewChild<ElementRef<HTMLElement>>('settingsTitle');
+  private readonly settingsToggle = viewChild<ElementRef<HTMLButtonElement>>('settingsToggle');
 
   protected readonly busy = signal(false);
   protected readonly stage = signal('');
@@ -650,6 +652,17 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected setSetting(key: 'institution' | 'title' | 'footerText', value: string): void {
     this.settings.update((s) => ({ ...s, [key]: value }));
     savePrepareSettings(this.settings());
+  }
+
+  // Przycisk „Ustawienia…” znika po otwarciu, więc fokus idzie na nagłówek panelu, a po „Ukryj” wraca na przycisk.
+  protected openSettings(): void {
+    this.settingsOpen.set(true);
+    afterNextRender(() => this.settingsTitle()?.nativeElement.focus(), { injector: this.injector });
+  }
+
+  protected closeSettings(): void {
+    this.settingsOpen.set(false);
+    afterNextRender(() => this.settingsToggle()?.nativeElement.focus(), { injector: this.injector });
   }
 
   protected resetSettings(): void {

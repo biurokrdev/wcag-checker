@@ -128,20 +128,31 @@ describe('DocumentCheck – prepare document', () => {
     const toggle = q<HTMLButtonElement>('settings-toggle')!;
     expect(toggle.textContent!.trim()).toBe('Ustawienia…');
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(toggle.getAttribute('aria-controls')).toBe('settings-panel');
     expect(q('settings')).toBeNull();
     // Przycisk stoi zaraz po nagłówku sekcji (w tym samym wierszu, po prawej) i nie ma przy nim opisu.
     expect(toggle.previousElementSibling!.textContent).toBe('Co zrobić z plikiem');
     expect(q('settings-summary')).toBeNull();
 
     click('settings-toggle');
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(toggle.textContent!.trim()).toBe('Ukryj ustawienia');
-    expect(q('settings')!.id).toBe('settings-panel');
+    TestBed.tick();
+    // Otwarty panel ma nagłówek „Ustawienia” i przycisk „Ukryj” po prawej; przycisk przy nagłówku sekcji znika.
+    expect(q('settings-toggle')).toBeNull();
+    const panel = q('settings')!;
+    expect(panel.id).toBe('settings-panel');
+    const head = panel.firstElementChild!;
+    expect(head.querySelector('h3')!.textContent).toBe('Ustawienia');
+    expect(document.activeElement).toBe(head.querySelector('h3'));
+    const hide = q<HTMLButtonElement>('settings-hide')!;
+    expect(hide.textContent!.trim()).toBe('Ukryj');
+    expect(hide.getAttribute('aria-expanded')).toBe('true');
+    expect(hide.getAttribute('aria-controls')).toBe('settings-panel');
+    expect(head.lastElementChild).toBe(hide);
     expect(q<HTMLButtonElement>('settings-reset')!.disabled).toBe(true);
 
-    click('settings-toggle');
+    click('settings-hide');
+    TestBed.tick();
     expect(q('settings')).toBeNull();
+    expect(document.activeElement).toBe(q('settings-toggle'));
   });
 
   it('restores the default settings', () => {

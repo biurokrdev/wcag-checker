@@ -19,6 +19,9 @@ test('Word: przygotowanie dokumentu – ustawienia, przycisk „Pobierz plik”,
   // Ustawienia są schowane pod przyciskiem przy nagłówku sekcji.
   await expect(page.getByTestId('settings')).toHaveCount(0);
   await page.getByTestId('settings-toggle').click();
+  await expect(page.getByRole('heading', { name: 'Ustawienia', exact: true })).toBeFocused();
+  await expect(page.getByTestId('settings-hide')).toHaveText('Ukryj');
+  await expect(page.getByTestId('settings-toggle')).toHaveCount(0);
   await expect(page.getByTestId('setting-gallery')).toBeChecked();
   await expect(page.getByTestId('setting-metadata')).toBeChecked();
   await expect(page.getByTestId('setting-footer')).toBeChecked();

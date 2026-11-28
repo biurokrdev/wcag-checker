@@ -12,10 +12,11 @@
          Osobna sekcja przed „Standardy” – bramka regresji Word porównuje tylko „Standardy” i „Plik szablonu”. -->
     <h2 class="field-label action-label">Co zrobić z plikiem</h2>
     <!-- Ustawienia (tylko Word) to odstępstwa od domyślnych, więc są schowane pod przyciskiem po prawej stronie
-         nagłówka sekcji. Nazwa firmy bierze udział także w sprawdzaniu; reszta dotyczy przygotowania dokumentu. -->
-    <button type="button" class="secondary small settings-toggle" [attr.aria-expanded]="settingsOpen()" aria-controls="settings-panel" (click)="settingsOpen.set(!settingsOpen())" data-testid="settings-toggle">
-      {{ settingsOpen() ? 'Ukryj ustawienia' : 'Ustawienia…' }}
-    </button>
+         nagłówka sekcji. Otwarty panel ma własny nagłówek „Ustawienia” z przyciskiem „Ukryj” po prawej, a przycisk
+         przy nagłówku sekcji wtedy znika. -->
+    @if (!settingsOpen()) {
+      <button type="button" class="secondary small settings-toggle" #settingsToggle aria-expanded="false" (click)="openSettings()" data-testid="settings-toggle">Ustawienia…</button>
+    }
     <div class="action-block">
     <div class="panel-soft action-panel">
       <fieldset class="document-kinds" aria-describedby="word-action-hint" data-testid="word-actions">
@@ -31,7 +32,11 @@
     </div>
 
     @if (settingsOpen()) {
-    <div class="panel-soft settings-panel" id="settings-panel" data-testid="settings">
+    <div class="panel-soft settings-panel" id="settings-panel" role="group" aria-labelledby="settings-title" data-testid="settings">
+      <div class="settings-head">
+        <h3 class="settings-title" id="settings-title" #settingsTitle tabindex="-1">Ustawienia</h3>
+        <button type="button" class="secondary small" aria-expanded="true" aria-controls="settings-panel" (click)="closeSettings()" data-testid="settings-hide">Ukryj</button>
+      </div>
       <div class="setting-fields">
         <label class="setting-field">
           <span class="setting-name">Nazwa firmy</span>
