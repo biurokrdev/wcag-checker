@@ -74,6 +74,9 @@ public sealed class SchematicDocxRenderer : IDisposable
     public IReadOnlyList<Placement> PlacementsOf(string locationKey) =>
         _placements.TryGetValue(locationKey, out var list) ? list : [];
 
+    /// <summary>Klucze wszystkich elementów, które dostały prostokąt na stronach (do testów geometrii).</summary>
+    public IReadOnlyCollection<string> PlacementKeys => _placements.Keys;
+
     /// <summary>Strona (0-based) jako bitmapa; wywołujący zwalnia.</summary>
     public SKBitmap RenderPage(int page)
     {
