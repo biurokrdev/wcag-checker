@@ -14,6 +14,10 @@ public sealed class CheckDocumentRequest
     // Rodzaj dokumentu: template (szablon, domyślnie) albo final (dokument finalny – pozostałości szablonu są błędami).
     // Inna wartość = 400 „Nieznany rodzaj dokumentu.” (DocumentKindField.Parse).
     public string? DocumentKind { get; set; }
+
+    // Nazwa firmy (spółki), z którą standard pism firmowych 2.0 porównuje tytuł i autora; pusta = nazwa z konfiguracji API.
+    [MaxLength(200)]
+    public string? Institution { get; set; }
 }
 
 // Wartość pola documentKind spoza listy: 400 „Nieznany rodzaj dokumentu.” (ProblemDetails, jak nieznany standard).

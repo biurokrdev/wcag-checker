@@ -297,7 +297,9 @@ Console.WriteLine($"dodano {copy.Added}, było już w pliku {copy.Existing}");
 - Nagłówki standardu są nagłówkami przez poziom konspektu (`w:outlineLvl`): walidator i panel nawigacji Worda traktują je jak nagłówki.
 - Tylko zwykły dokument `.docx`: szablon, plik z makrami, Strict Open XML, plik pusty albo uszkodzony = `StyleGalleryException` z komunikatem po polsku.
 
-Przykładowa aplikacja: `POST /api/wcag-documents/style-gallery` (`multipart/form-data`, pole `file`) zwraca JSON z plikiem w Base64 i listą stylów, `POST /api/wcag-documents/style-gallery/file` – od razu plik `<nazwa>_galeria_stylow.docx` (liczniki w nagłówkach `X-Styles-Added`, `X-Styles-Existing`). Na ekranie: sekcja „Co zrobić z plikiem” (tylko Word) → „Dodaj Galerię stylów” → wczytanie pliku → przycisk „Pobierz plik”.
+Naprawę można zawęzić do wybranych kodów zgłoszeń (`WcagFixOptions.Codes`, np. same metadane albo sama stopka) – przykładowa aplikacja łączy tak Galerię stylów z wybranymi naprawami w jednym kroku „Przygotuj dokument” (`POST /api/wcag-documents/prepare`, ustawienia: nazwa firmy, tytuł, tekst stopki, zakres).
+
+Przykładowa aplikacja: `POST /api/wcag-documents/style-gallery` (`multipart/form-data`, pole `file`) zwraca JSON z plikiem w Base64 i listą stylów, `POST /api/wcag-documents/style-gallery/file` – od razu plik `<nazwa>_galeria_stylow.docx` (liczniki w nagłówkach `X-Styles-Added`, `X-Styles-Existing`). Na ekranie: sekcja „Co zrobić z plikiem” (tylko Word) → „Przygotuj dokument” → ustawienia → wczytanie pliku → przycisk „Pobierz plik”.
 
 ## Wynik
 

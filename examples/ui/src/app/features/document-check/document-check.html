@@ -23,6 +23,43 @@
       </fieldset>
       <p class="document-kind-hint" id="word-action-hint" data-testid="word-action-hint">{{ wordActionHint() }}</p>
     </div>
+
+    <!-- Ustawienia (tylko Word): nazwa firmy bierze udział także w sprawdzaniu; reszta dotyczy przygotowania dokumentu. -->
+    <h2 class="field-label settings-label">Ustawienia</h2>
+    <div class="panel-soft settings-panel" data-testid="settings">
+      <div class="setting-fields">
+        <label class="setting-field">
+          <span class="setting-name">Nazwa firmy</span>
+          <input type="text" maxlength="200" [value]="settings().institution" (input)="setSetting('institution', $any($event.target).value)" aria-describedby="setting-institution-hint" data-testid="setting-institution" />
+          <span class="setting-hint" id="setting-institution-hint">Autor dokumentu i dopisek w tytule według standardu pism 2.0. Puste pole = nazwa domyślna usługi.</span>
+        </label>
+        @if (galleryMode()) {
+          <label class="setting-field">
+            <span class="setting-name">Tytuł dokumentu</span>
+            <input type="text" maxlength="500" [value]="settings().title" (input)="setSetting('title', $any($event.target).value)" aria-describedby="setting-title-hint" data-testid="setting-title" />
+            <span class="setting-hint" id="setting-title-hint">Puste pole = tytuł z pliku, a gdy go nie ma – z nazwy pliku.</span>
+          </label>
+          <label class="setting-field">
+            <span class="setting-name">Tekst stopki</span>
+            <input type="text" maxlength="1000" [value]="settings().footerText" (input)="setSetting('footerText', $any($event.target).value)" aria-describedby="setting-footer-hint" data-testid="setting-footer-text" />
+            <span class="setting-hint" id="setting-footer-hint">Np. nazwa spółki i adres. Puste pole = sama stopka z numerem strony.</span>
+          </label>
+        }
+      </div>
+      @if (galleryMode()) {
+        <fieldset class="setting-options" data-testid="setting-options">
+          <legend>Co zrobić w dokumencie</legend>
+          <p class="setting-always">Style standardu w Galerii stylów są dokładane zawsze.</p>
+          @for (o of prepareOptions; track o.id) {
+            <label class="setting-option">
+              <input type="checkbox" [checked]="settings()[o.id]" (change)="toggleOption(o.id, $any($event.target).checked)" [attr.aria-describedby]="'setting-' + o.id + '-hint'" [attr.data-testid]="'setting-' + o.id" />
+              <span class="setting-name">{{ o.label }}</span>
+              <span class="setting-hint" [id]="'setting-' + o.id + '-hint'">{{ o.hint }}</span>
+            </label>
+          }
+        </fieldset>
+      }
+    </div>
     }
 
     @if (!galleryMode()) {
@@ -185,9 +222,10 @@
   <section class="gallery-result" aria-labelledby="gallery-title" data-testid="gallery-result">
     <div class="report-head">
       <div class="title-row">
-        <h2 class="report-title" id="gallery-title" #galleryTitle tabindex="-1">Plik z Galerią stylów jest gotowy</h2>
+        <h2 class="report-title" id="gallery-title" #galleryTitle tabindex="-1">Dokument jest przygotowany</h2>
         <div class="title-actions">
           <button type="button" (click)="downloadGallery()" data-testid="gallery-download">Pobierz plik</button>
+          <button type="button" class="secondary" (click)="checkPrepared()" data-testid="gallery-check">Sprawdź przygotowany plik</button>
           <button type="button" class="secondary" (click)="next()" data-testid="next-button">Zakończ</button>
         </div>
       </div>
@@ -195,8 +233,19 @@
       <dl class="facts">
         <dt>Plik</dt><dd data-testid="gallery-file">{{ g.fileName }}</dd>
         <dt>Style</dt><dd>{{ g.standard }}</dd>
+        <dt>Nazwa firmy</dt><dd data-testid="gallery-institution">{{ g.institution }}</dd>
       </dl>
-      <p class="muted">Style zostały tylko dołożone. Style, które były w pliku, treść dokumentu i formatowanie zostały bez zmian.</p>
+      @if (g.changes.length > 0) {
+        <h3 class="changes-title">Co zmieniono</h3>
+        <ul class="plain" data-testid="gallery-changes">
+          @for (change of g.changes; track $index) {
+            <li>{{ change }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="muted" data-testid="gallery-no-changes">Plik miał już wszystko, co obejmują ustawienia – nic nie zmieniono.</p>
+      }
+      <p class="muted">Style z pliku zostały bez zmian. „Sprawdź przygotowany plik” pokaże, co zostało do poprawienia ręcznie.</p>
     </div>
     <section class="standard-block">
       <h3 class="standard-bar">Style standardu w Galerii</h3>

@@ -6,11 +6,16 @@ import { COMING_SOON_LABEL, DEFAULT_FILE_TYPE, FileTypeConfig, FileTypeId, WcagV
 import { LoadedFile, LocalFileReadError, LocalFileReader, isOfficeLockFileName } from '../../core/local-file-reader';
 import {
   DEFAULT_WORD_ACTION,
+  PREPARE_OPTIONS,
+  PrepareOptionId,
+  PrepareSettings,
   STYLE_GALLERY_ACTION_LABEL,
   STYLE_GALLERY_KIND_LABEL,
   StyleGalleryResult,
   WORD_ACTION_OPTIONS,
   WordAction,
+  loadPrepareSettings,
+  savePrepareSettings,
   styleGalleryBlob,
   styleGallerySummary,
 } from '../../core/style-gallery';
@@ -175,6 +180,9 @@ export class DocumentCheck implements OnInit, OnDestroy {
     const g = this.galleryResult();
     return g ? styleGallerySummary(g) : '';
   });
+  // Ustawienia (Word): nazwa firmy – także dla sprawdzania – oraz zakres przygotowania dokumentu. Pamiętane w przeglądarce.
+  protected readonly settings = signal<PrepareSettings>(loadPrepareSettings());
+  protected readonly prepareOptions = PREPARE_OPTIONS;
   protected readonly galleryKindLabel = STYLE_GALLERY_KIND_LABEL;
   protected readonly galleryActionLabel = STYLE_GALLERY_ACTION_LABEL;
 
@@ -632,7 +640,26 @@ export class DocumentCheck implements OnInit, OnDestroy {
     }
   }
 
-  // „Pobierz plik”: kopia z Galerią stylów jest już w pamięci przeglądarki – zapis nie wymaga kolejnego żądania.
+  protected setSetting(key: 'institution' | 'title' | 'footerText', value: string): void {
+    this.settings.update((s) => ({ ...s, [key]: value }));
+    savePrepareSettings(this.settings());
+  }
+
+  protected toggleOption(id: PrepareOptionId, checked: boolean): void {
+    this.settings.update((s) => ({ ...s, [id]: checked }));
+    savePrepareSettings(this.settings());
+  }
+
+  // „Sprawdź przygotowany plik”: kopia z pamięci przeglądarki idzie do zwykłego sprawdzania (wybrane standardy, ta sama
+  // nazwa firmy) – raport pokazuje, co zostało do zrobienia ręcznie.
+  protected checkPrepared(): void {
+    const g = this.galleryResult();
+    if (!g) return;
+    const file = new File([styleGalleryBlob(g)], g.fileName, { type: styleGalleryBlob(g).type });
+    this.analyse({ source: file, copy: file, type: fileTypeConfig('docx'), attempts: 0, action: 'check' });
+  }
+
+  // „Pobierz plik”: przygotowana kopia jest już w pamięci przeglądarki – zapis nie wymaga kolejnego żądania.
   protected downloadGallery(): void {
     const g = this.galleryResult();
     if (g) saveBlob(styleGalleryBlob(g), g.fileName);
@@ -737,7 +764,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.fileError.set(null);
     this.pending = upload;
     this.busy.set(true);
-    this.stage.set(gallery ? 'Przygotowanie pliku z Galerią stylów…' : xlsx ? 'Analiza skoroszytu…' : 'Analiza dokumentu…');
+    this.stage.set(gallery ? 'Przygotowanie dokumentu…' : xlsx ? 'Analiza skoroszytu…' : 'Analiza dokumentu…');
     if (xlsx) this.liveMessage.set(`Analiza skoroszytu ${upload.source.name}…`);
 
     const content: Observable<File> = upload.copy ? of(upload.copy) : this.reader.read(upload.source).pipe(map((loaded) => DocumentCheck.inspect(loaded, ctx)));
@@ -745,7 +772,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
       .pipe(
         tap((copy) => (upload.copy = copy)),
         switchMap((file): Observable<XlsxValidationResult | ValidationResult | StyleGalleryResult> =>
-          gallery ? this.api.styleGallery(file) : xlsx ? this.workbooks.validate(file, this.wcagVersion()) : this.api.validate(file, this.selected(), this.documentKind()),
+          gallery
+            ? this.api.prepare(file, this.settings())
+            : xlsx
+              ? this.workbooks.validate(file, this.wcagVersion())
+              : this.api.validate(file, this.selected(), this.documentKind(), this.settings().institution),
         ),
         finalize(() => this.busy.set(false)),
       )

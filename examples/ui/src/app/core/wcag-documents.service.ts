@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DEFAULT_DOCUMENT_KIND, DocumentKind } from './document-kind';
 import { ExportRequest, FindingPreview, FixRequest, FixResult, ReportFormat, StandardsCatalog, ValidationResult } from './models';
-import { StyleGalleryResult } from './style-gallery';
+import { PrepareSettings, StyleGalleryResult } from './style-gallery';
 import { MessageOperation, errorMessage, messageText } from './user-messages';
 
 // Klient REST dla api/wcag-documents. Wywołania idą przez proxy (/api).
@@ -20,11 +20,13 @@ export class WcagDocumentsService {
   // standards: klucze „id/wersja”; pusta lista = domyślne z konfiguracji API.
   // documentKind: pole documentKind idzie w żądaniu tylko dla wartości innej niż domyślna (szablon) – żądanie
   // szablonu ma dokładnie te same pola co przed wprowadzeniem rodzaju dokumentu.
-  validate(file: File, standards: string[], documentKind: DocumentKind = DEFAULT_DOCUMENT_KIND): Observable<ValidationResult> {
+  // institution: nazwa firmy dla standardu pism 2.0 (tytuł, autor); pole idzie tylko wtedy, gdy ją podano.
+  validate(file: File, standards: string[], documentKind: DocumentKind = DEFAULT_DOCUMENT_KIND, institution = ''): Observable<ValidationResult> {
     const form = new FormData();
     form.append('file', file, file.name);
     for (const key of standards) form.append('standards', key);
     if (documentKind !== DEFAULT_DOCUMENT_KIND) form.append('documentKind', documentKind);
+    if (institution.trim()) form.append('institution', institution.trim());
     return this.http.post<ValidationResult>(`${WcagDocumentsService.BASE}/validate`, form);
   }
 
@@ -39,11 +41,18 @@ export class WcagDocumentsService {
     return this.http.post<FixResult>(`${WcagDocumentsService.BASE}/fix`, form);
   }
 
-  // Kopia dokumentu .docx ze stylami Standardu pism firmowych 2.0 w Galerii stylów (plik w Base64 i lista stylów).
-  styleGallery(file: File): Observable<StyleGalleryResult> {
+  // Kopia dokumentu .docx przygotowana według ustawień: Galeria stylów zawsze, reszta według pól (plik w Base64,
+  // lista stylów i lista zmian). Puste teksty i niezaznaczone opcje nie idą w żądaniu.
+  prepare(file: File, settings: PrepareSettings): Observable<StyleGalleryResult> {
     const form = new FormData();
     form.append('file', file, file.name);
-    return this.http.post<StyleGalleryResult>(`${WcagDocumentsService.BASE}/style-gallery`, form);
+    if (settings.institution.trim()) form.append('institution', settings.institution.trim());
+    if (settings.title.trim()) form.append('title', settings.title.trim());
+    if (settings.footerText.trim()) form.append('footerText', settings.footerText.trim());
+    for (const option of ['metadata', 'footer', 'margins', 'safeFixes'] as const) {
+      if (settings[option]) form.append(option, 'true');
+    }
+    return this.http.post<StyleGalleryResult>(`${WcagDocumentsService.BASE}/prepare`, form);
   }
 
   // Podgląd jednego wystąpienia z raportu trzymanego w pamięci API (obrazy jako data URI).

@@ -136,7 +136,7 @@ describe('DocumentCheck – document kind (template / final)', () => {
   it('shows the "Rodzaj dokumentu" section between the standards and the file, with the template selected', () => {
     const { q, radio, headings } = render();
 
-    expect(headings()).toEqual(['Co zrobić z plikiem', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Co zrobić z plikiem', 'Ustawienia', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
     expect(radio('template').checked).toBe(true);
     expect(radio('final').checked).toBe(false);
     expect(radio('template').closest('label')!.textContent!.trim()).toBe('Szablon (może zawierać warianty i zmienne)');
@@ -221,7 +221,7 @@ describe('DocumentCheck – document kind (template / final)', () => {
     fixture.detectChanges();
 
     expect(q('upload-notice')).toBeTruthy();
-    expect(headings()).toEqual(['Co zrobić z plikiem', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Co zrobić z plikiem', 'Ustawienia', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
     expect(radio('final').checked).toBe(true);
 
     q('notice-action-retry')!.click();

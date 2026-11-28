@@ -16,4 +16,10 @@ public sealed class WcagFixOptions
 
     /// <summary>Język (np. <c>pl-PL</c>) zamiast domyślnego z profilu.</summary>
     public string? Language { get; init; }
+
+    /// <summary>
+    /// Ograniczenie zakresu naprawy: uruchamiane są tylko naprawy, które obsługują któryś z podanych kodów zgłoszeń
+    /// (np. same metadane albo sama stopka). <c>null</c> = wszystkie naprawy wybranych standardów.
+    /// </summary>
+    public IReadOnlySet<string>? Codes { get; init; }
 }

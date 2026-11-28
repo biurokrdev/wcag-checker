@@ -51,18 +51,21 @@
     flex-direction: column;
   }
 
-  // Word: nad obiema kolumnami stoi jeszcze sekcja „Co zrobić z plikiem”, więc kolumny zaczynają się dwa wiersze niżej.
+  // Word: nad obiema kolumnami stoją jeszcze sekcje „Co zrobić z plikiem” i „Ustawienia”, więc kolumny zaczynają się
+  // cztery wiersze niżej.
   > .action-label,
-  > .action-panel {
+  > .action-panel,
+  > .settings-label,
+  > .settings-panel {
     grid-column: 1 / -1;
   }
 
   &:has(> .action-panel) > .field-label:last-of-type {
-    grid-row: 4;
+    grid-row: 6;
   }
 
   &:has(> .action-panel) > .panel-soft:last-child {
-    grid-row: 5 / span 3;
+    grid-row: 7 / span 3;
   }
 
   // Tryb „Galeria stylów”: bez standardów i rodzaju dokumentu – strefa pliku zajmuje całą szerokość.
@@ -819,6 +822,86 @@
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
   color: #555;
+}
+
+// ---- Ustawienia (Word): pola tekstowe w kolumnach i lista opcji przygotowania dokumentu.
+.setting-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  input {
+    width: 100%;
+  }
+}
+
+.setting-name {
+  font-weight: 600;
+}
+
+.setting-hint {
+  font-size: 0.88rem;
+  color: #555;
+}
+
+.setting-options {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1rem 0 0;
+  padding: 0.9rem 0 0;
+  min-width: 0;
+
+  legend {
+    padding: 0 0.5rem 0 0;
+    font-weight: 600;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.setting-always {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.setting-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: #f7f7fb;
+  }
+
+  input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: var(--indigo);
+  }
+
+  .setting-hint {
+    grid-column: 2;
+  }
+}
+
+.changes-title {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.25rem;
 }
 
 .required-note {

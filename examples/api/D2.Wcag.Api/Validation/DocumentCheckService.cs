@@ -18,7 +18,8 @@ public sealed class DocumentCheckService(
     IReportStore reports,
     IOptions<WcagValidationProfile> defaultProfile,
     IOptions<CorporateStandard20Options>? corporate = null,
-    IOptions<StandardSelectionOptions>? selection = null) : IDocumentCheckService
+    IOptions<StandardSelectionOptions>? selection = null,
+    D2.Wcag.Api.Prepare.InstitutionTools? institutions = null) : IDocumentCheckService
 {
     private readonly StandardSelectionOptions _selection = selection?.Value ?? new StandardSelectionOptions { Enabled = false };
 
@@ -28,16 +29,20 @@ public sealed class DocumentCheckService(
         catalog.Infos.Where(i => !_selection.IsHidden(i.Key)).Select(StandardDto.From).ToList(),
         [.. defaultProfile.Value.EffectiveStandards.Where(key => !_selection.IsHidden(key))]);
 
-    public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null)
+    public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null)
     {
         var profile = Profile(standards, documentKind);
-        var result = validator.Validate(document.Content, profile);
+        // Nazwa firmy z żądania: standard pism firmowych 2.0 sprawdza tytuł i autora z tą nazwą zamiast nazwy z konfiguracji.
+        var (ownValidator, ownFixer, ownCatalog) = institutions?.For(institution) is { } own
+            ? (own.Validator, own.Fixer, own.Catalog)
+            : (validator, fixer, catalog);
+        var result = ownValidator.Validate(document.Content, profile);
         if (!result.IsDocumentReadable)
         {
             throw new UnreadableDocumentException(result.Summary);
         }
 
-        var response = ValidationResponse.From(result, document.FileName, fixer.FixableCodes(profile), catalog, documentKind);
+        var response = ValidationResponse.From(result, document.FileName, ownFixer.FixableCodes(profile), ownCatalog, documentKind);
         return reports.Save(document.FileName, document.Content, response).Response;
     }
 

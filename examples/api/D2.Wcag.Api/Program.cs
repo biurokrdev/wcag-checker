@@ -38,7 +38,9 @@ builder.Services.AddD2Wcag();
 builder.Services.AddCommentExport();
 builder.Services.Configure<ReportStoreOptions>(builder.Configuration.GetSection(ReportStoreOptions.Section));
 builder.Services.AddSingleton<IReportStore, ReportStore>();
+builder.Services.AddSingleton<D2.Wcag.Api.Prepare.InstitutionTools>();
 builder.Services.AddScoped<IDocumentCheckService, DocumentCheckService>();
+builder.Services.AddScoped<D2.Wcag.Api.Prepare.IDocumentPreparationService, D2.Wcag.Api.Prepare.DocumentPreparationService>();
 
 // Audyt skoroszytów Excel (api/wcag-workbooks): osobny audytor, serwis i magazyn raportów; konfiguracja "Reports" wspólna.
 builder.Services.AddD2WcagXlsx();

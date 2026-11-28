@@ -346,7 +346,7 @@ const REJECTED_TITLE: Record<MessageOperation, string> = {
   export: 'Nie można przygotować raportu',
   comments: 'Nie można przygotować kopii z komentarzami',
   catalog: 'Nie udało się pobrać listy standardów',
-  gallery: 'Nie można przygotować pliku z Galerią stylów',
+  gallery: 'Nie można przygotować dokumentu',
 };
 
 // Odpowiedź usługi (albo jej brak) → komunikat. Rozpoznanie po kodzie HTTP, a dla odrzuceń pliku (400, 422) także po

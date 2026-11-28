@@ -80,6 +80,8 @@ Macierz pokrycia kryteriów WCAG 2.1 (`id`, `name`, `level`, `coverage`: `Automa
 curl -F "file=@samples/przyklad.docx" -F standards=wcag/2.1 -F standards=firmowy/2.0 http://localhost:5100/api/wcag-documents/validate
 ```
 
+Pole `institution` (opcjonalne) żądania `validate`: nazwa firmy, z którą standard pism firmowych 2.0 porównuje tytuł i autora dokumentu, zamiast nazwy z konfiguracji – przy wielu spółkach nazwa różni się między dokumentami.
+
 ### `GET /api/wcag-documents/reports/{reportId}/findings/{index}/preview`
 
 Podgląd jednego wystąpienia (`findings[index]` z wyniku walidacji) z raportu trzymanego w pamięci API: `page`, `pageCount`, `widthPx`, `heightPx`, `pageDataUri` (strona schematu JPEG z łososiową ramką wokół każdego prostokąta elementu, jako data URI), `zoomDataUri` (powiększony wycinek wokół pierwszej ramki; `null` dla zgłoszeń dotyczących całego dokumentu), `frames[]` (ramki w px) i `note`. `404` „Raport wygasł.” po upływie `Reports:LifetimeMinutes` od ostatniego użycia raportu, `400` dla pozycji spoza listy.
@@ -110,6 +112,23 @@ Te same pola co `fix`; odpowiedzią jest sam poprawiony plik (`application/vnd.o
 ```
 curl -F "file=@samples/przyklad.docx" -F "title=Regulamin" -o poprawiony.docx -D - http://localhost:5100/api/wcag-documents/fix/file
 ```
+
+### `POST /api/wcag-documents/prepare` (`multipart/form-data`)
+
+„Przygotuj dokument”: kopia dokumentu Word `.docx` z tym, czego wymaga każdy plik, żeby nie powtarzać tego ręcznie. Style Standardu pism firmowych 2.0 w Galerii stylów są dokładane zawsze (jak w `style-gallery`); reszta zależy od pól żądania:
+
+| Pole | Znaczenie |
+|---|---|
+| `file` | dokument `.docx` |
+| `institution` | nazwa firmy (spółki): autor dokumentu i dopisek w tytule; puste = `Wcag:Corporate20:Institution` |
+| `title` | tytuł dokumentu wpisywany do właściwości pliku (z `metadata`); pusty = tytuł z pliku albo z jego nazwy |
+| `footerText` | tekst dopisywany na początku stopki strony (z `footer`), np. nazwa spółki i adres |
+| `metadata` | `true`: tytuł z dopiskiem firmy, autor = firma, język dokumentu |
+| `footer` | `true`: stopka z numerem strony, gdy jej brakuje, i tekst z `footerText` |
+| `margins` | `true`: marginesy ze standardu |
+| `safeFixes` | `true`: wyrównanie do lewej zamiast wyjustowania, wiersz nagłówkowy i niepodzielne wiersze tabel, puste nagłówki, listy robione ręcznie, tymczasowy tekst alternatywny obrazów |
+
+Odpowiedź: `fileName` (`<nazwa>_przygotowany.docx`), `standard`, `institution` (nazwa faktycznie użyta), `added`, `existing`, `styles[]`, `changes[]` (jedno zdanie na zmianę; pusto, gdy plik miał już wszystko) i `documentBase64`. Dokument nie jest sprawdzany i nic nie zostaje w pamięci API; ponowne przygotowanie tego samego pliku niczego nie dubluje. Błędy jak w `style-gallery`.
 
 ### `POST /api/wcag-documents/style-gallery` (`multipart/form-data`)
 
@@ -192,7 +211,7 @@ Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etyki
    - **Podsumowanie**: dla każdego standardu blok z pomarańczowym paskiem (jak „Standard WCAG”), a w nim zwijane sekcje z szarym paskiem tytułu i liczbą błędów/ostrzeżeń/kontroli ręcznych (WCAG: Dokument, Struktura, Tekst, Obrazy, Tabele, Łącza, Formularze, Weryfikacja ręczna; standard firmowy: jedna sekcja). Każda sekcja to tabela „Status | Kontrola | Szczegóły”: status jako kolorowe słowo `Zatwierdzono` / `Błąd` / `Ostrzeżenie` / `Informacja` / `Ręczna weryfikacja`, szczegóły jako „Kod X – komunikat (n wystąpień)”. Osobny blok „Kryteria WCAG 2.1” ze zwiniętą tabelą kryteriów i strukturą nagłówków.
    - **Wyniki walidacji**: po lewej lista wystąpień (numer, waga, kod, numer wystąpienia, fragment tekstu), po 30 na stronę ze stronicowaniem; kliknięcie zaznacza wiersz. Po prawej opis: komunikat, standard, kryteria WCAG, kategoria, miejsce (rodzaj elementu, historia, fragment, numer wystąpienia), stan weryfikacji z małym przyciskiem „Oznacz jako zweryfikowane” / „Cofnij weryfikację”, a pod nim podgląd dociągany z API: powiększony wycinek i cała strona schematu z łososiową ramką dokładnie wokół elementu. Zweryfikowane pozycje mają zielony znacznik na liście i licznik w zakładce; stan jest pamiętany w przeglądarce per raport i trafia do raportu DOCX.
 
-**Plik z Galerią stylów** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Dodaj Galerię stylów” chowa standardy i rodzaj dokumentu; wczytany plik idzie do `style-gallery`, a po chwili pojawia się panel „Plik z Galerią stylów jest gotowy” z przyciskiem „Pobierz plik”, podsumowaniem (ile stylów dodano, ile już było w pliku) i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
+**Przygotuj dokument** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Przygotuj dokument” chowa standardy i rodzaj dokumentu. Sekcja „Ustawienia” ma nazwę firmy (bierze udział także w sprawdzaniu – pole `institution` żądania `validate`), a w tym trybie także tytuł dokumentu, tekst stopki i pola wyboru zakresu (metadane, stopka, marginesy, bezpieczne poprawki); ustawienia poza tytułem są pamiętane w przeglądarce. Wczytany plik idzie do `prepare`, a po chwili pojawia się panel „Dokument jest przygotowany” z przyciskami „Pobierz plik” i „Sprawdź przygotowany plik” (zwykły raport dla kopii – co zostało do poprawienia ręcznie), listą zmian i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
 
 Automatyczna naprawa i raport PDF są dostępne w API (`fix`, `export?format=pdf`), ale ekran ich nie pokazuje.
 

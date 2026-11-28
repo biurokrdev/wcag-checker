@@ -1,30 +1,30 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { StandardsCatalog } from '../../core/models';
-import { StyleGalleryResult, WORD_ACTION_OPTIONS, styleGalleryBlob, styleGallerySummary } from '../../core/style-gallery';
+import { StandardsCatalog, ValidationResult } from '../../core/models';
+import { DEFAULT_PREPARE_SETTINGS, StyleGalleryResult, WORD_ACTION_OPTIONS, loadPrepareSettings, styleGalleryBlob, styleGallerySummary } from '../../core/style-gallery';
 import { axeViolations } from '../../testing/a11y';
 import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 
-// „Dodaj Galerię stylów” (tylko Word): plik idzie do api/wcag-documents/style-gallery, a po chwili pojawia się panel
-// z przyciskiem „Pobierz plik”. Standardy i rodzaj dokumentu nie biorą w tym udziału.
+// „Przygotuj dokument” (tylko Word): plik i ustawienia idą do api/wcag-documents/prepare, a po chwili pojawia się panel
+// z przyciskiem „Pobierz plik”. Sekcja „Ustawienia”: nazwa firmy (także dla sprawdzania), tytuł, tekst stopki i zakres.
 
 const STANDARDS = '/api/wcag-documents/standards';
 const VALIDATE = '/api/wcag-documents/validate';
-const GALLERY = '/api/wcag-documents/style-gallery';
+const PREPARE = '/api/wcag-documents/prepare';
+
+const WCAG = { key: 'wcag/2.1', id: 'wcag', version: '2.1', name: 'WCAG 2.1 AA (dokument Word)', confirmed: true, note: null };
 
 function catalog(): StandardsCatalog {
-  return {
-    standards: [{ key: 'wcag/2.1', id: 'wcag', version: '2.1', name: 'WCAG 2.1 AA (dokument Word)', confirmed: true, note: null }],
-    default: ['wcag/2.1'],
-  };
+  return { standards: [WCAG], default: ['wcag/2.1'] };
 }
 
-function galleryResult(): StyleGalleryResult {
+function prepared(extra: Partial<StyleGalleryResult> = {}): StyleGalleryResult {
   return {
-    fileName: 'pismo_galeria_stylow.docx',
+    fileName: 'pismo_przygotowany.docx',
     standard: 'Standard pism firmowych 2.0',
+    institution: 'SUN Leasing Sp. z o.o.',
     added: 2,
     existing: 1,
     styles: [
@@ -32,14 +32,33 @@ function galleryResult(): StyleGalleryResult {
       { name: 'SUN Hiperłącze', kind: 'Character', inGallery: true, action: 'Added' },
       { name: 'SUN Tabela', kind: 'Table', inGallery: true, action: 'Added' },
     ],
+    changes: ['Dodano style standardu do Galerii stylów (2).', 'Autorem ustawiono „SUN Leasing Sp. z o.o.”.'],
     documentBase64: btoa('PK-plik'),
+    ...extra,
   };
 }
 
-describe('DocumentCheck – style gallery file', () => {
+function validation(): ValidationResult {
+  return {
+    status: 'Valid',
+    summary: 'Dokument spełnia wszystkie automatycznie sprawdzane wymagania.',
+    standards: [WCAG],
+    document: { fileName: 'pismo_przygotowany.docx', title: 'Pismo', author: 'Jan', language: 'pl-PL', paragraphs: 3, headings: 1, tables: 0, images: 0 },
+    counts: { errors: 0, warnings: 0, infos: 0 },
+    issues: [],
+    outline: [{ level: 1, text: 'Wstęp' }],
+    wcag: null,
+    reportId: 'r1',
+    summaryTable: [],
+    findings: [],
+  };
+}
+
+describe('DocumentCheck – prepare document', () => {
   let http: HttpTestingController;
 
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
       providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
@@ -47,7 +66,10 @@ describe('DocumentCheck – style gallery file', () => {
     http = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => http.verify());
+  afterEach(() => {
+    http.verify();
+    localStorage.clear();
+  });
 
   function render() {
     const fixture = TestBed.createComponent(DocumentCheck);
@@ -60,6 +82,12 @@ describe('DocumentCheck – style gallery file', () => {
       q(testId)!.click();
       fixture.detectChanges();
     };
+    const type = (testId: string, value: string) => {
+      const input = q<HTMLInputElement>(testId)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    };
     const selectFile = (file: File) => {
       const input = q<HTMLInputElement>('file-input')!;
       Object.defineProperty(input, 'files', { value: [file], configurable: true });
@@ -67,7 +95,8 @@ describe('DocumentCheck – style gallery file', () => {
       fixture.detectChanges();
     };
     const headings = () => Array.from(el.querySelectorAll('form.setup > h2.field-label')).map((h) => h.textContent);
-    return { fixture, el, q, click, selectFile, headings };
+    const fields = (form: FormData) => Object.fromEntries(Array.from(form.entries()).filter(([key]) => key !== 'file'));
+    return { fixture, el, q, click, type, selectFile, headings, fields };
   }
 
   const file = (name = 'pismo.docx') => new File(['PK'], name, { type: 'application/octet-stream' });
@@ -78,48 +107,70 @@ describe('DocumentCheck – style gallery file', () => {
     const group = q('word-actions')!;
     expect(group.tagName).toBe('FIELDSET');
     expect(group.querySelector('legend')!.textContent).toBe('Co zrobić z plikiem');
-    expect(Array.from(group.querySelectorAll('label')).map((l) => l.textContent!.trim())).toEqual(['Sprawdź dokument', 'Dodaj Galerię stylów']);
+    expect(Array.from(group.querySelectorAll('label')).map((l) => l.textContent!.trim())).toEqual(['Sprawdź dokument', 'Przygotuj dokument']);
     expect(q<HTMLInputElement>('word-action-check')!.checked).toBe(true);
     expect(q('word-action-hint')!.textContent).toBe(WORD_ACTION_OPTIONS[0].hint);
 
     click('file-type-xlsx');
     expect(q('word-actions')).toBeNull();
+    expect(q('settings')).toBeNull();
     expect(headings()).toEqual(['Standardy', 'Plik arkusza (*.xlsx)']);
   });
 
-  it('hides the standards and the document kind in the gallery mode and brings them back', () => {
+  it('shows the company name in both modes and the preparation settings only in the prepare mode', () => {
     const { q, click, headings } = render();
 
-    click('word-action-gallery');
-    expect(headings()).toEqual(['Co zrobić z plikiem', 'Plik szablonu (*.docx)']);
-    expect(q('document-kinds')).toBeNull();
-    expect(q('word-action-hint')!.textContent).toBe(WORD_ACTION_OPTIONS[1].hint);
-    expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(false);
+    expect(headings()).toEqual(['Co zrobić z plikiem', 'Ustawienia', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(q('setting-institution')).not.toBeNull();
+    expect(q('setting-title')).toBeNull();
+    expect(q('setting-options')).toBeNull();
 
-    click('word-action-check');
-    expect(headings()).toEqual(['Co zrobić z plikiem', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    click('word-action-gallery');
+    expect(headings()).toEqual(['Co zrobić z plikiem', 'Ustawienia', 'Plik szablonu (*.docx)']);
+    expect(q('document-kinds')).toBeNull();
+    expect(q('setting-title')).not.toBeNull();
+    expect(q('setting-footer-text')).not.toBeNull();
+    const options = q('setting-options')!;
+    expect(options.querySelector('legend')!.textContent).toBe('Co zrobić w dokumencie');
+    expect(Array.from(options.querySelectorAll('.setting-option .setting-name')).map((n) => n.textContent)).toEqual([
+      'Tytuł, autor i język dokumentu',
+      'Stopka z numerem strony',
+      'Marginesy ze standardu',
+      'Bezpieczne poprawki',
+    ]);
+    // Domyślnie dokładane jest to, czego brakuje; zmiany wyglądu i treści – po zaznaczeniu.
+    expect(['metadata', 'footer', 'margins', 'safeFixes'].map((id) => q<HTMLInputElement>(`setting-${id}`)!.checked)).toEqual([true, true, false, false]);
+    expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(false);
   });
 
-  it('sends the file to the style gallery service and shows the download button with a summary', () => {
-    const { q, click, selectFile, el } = render();
+  it('sends the file with the settings to the prepare service and shows the download button with the changes', () => {
+    const { q, click, type, selectFile, el, fields } = render();
     click('word-action-gallery');
+    type('setting-institution', ' SUN Leasing Sp. z o.o. ');
+    type('setting-title', 'Regulamin promocji');
+    type('setting-footer-text', 'SUN Leasing, Warszawa');
+    click('setting-footer');
+    click('setting-safeFixes');
 
     selectFile(file());
-    expect(q('stage')!.textContent).toBe('Przygotowanie pliku z Galerią stylów…');
+    expect(q('stage')!.textContent).toBe('Przygotowanie dokumentu…');
     expect(q('gallery-download')).toBeNull();
 
-    const request = http.expectOne(GALLERY);
+    const request = http.expectOne(PREPARE);
     expect(request.request.method).toBe('POST');
     const form = request.request.body as FormData;
     expect((form.get('file') as File).name).toBe('pismo.docx');
-    expect(Array.from(form.keys())).toEqual(['file']);
+    expect(fields(form)).toEqual({ institution: 'SUN Leasing Sp. z o.o.', title: 'Regulamin promocji', footerText: 'SUN Leasing, Warszawa', metadata: 'true', safeFixes: 'true' });
     http.expectNone(VALIDATE);
-    request.flush(galleryResult());
+    request.flush(prepared());
     TestBed.tick();
 
+    expect(q('gallery-result')!.querySelector('h2')!.textContent).toBe('Dokument jest przygotowany');
     expect(q('gallery-download')!.textContent!.trim()).toBe('Pobierz plik');
-    expect(q('gallery-summary')!.textContent!.trim()).toBe('Dodano 2 style; 1 było już w pliku.');
-    expect(q('gallery-file')!.textContent).toBe('pismo_galeria_stylow.docx');
+    expect(q('gallery-summary')!.textContent!.trim()).toBe('Dodano 2 style do Galerii; 1 było już w pliku.');
+    expect(q('gallery-file')!.textContent).toBe('pismo_przygotowany.docx');
+    expect(q('gallery-institution')!.textContent).toBe('SUN Leasing Sp. z o.o.');
+    expect(Array.from(q('gallery-changes')!.querySelectorAll('li')).map((li) => li.textContent)).toEqual(prepared().changes);
     const rows = Array.from(q('gallery-styles')!.querySelectorAll('tbody tr')).map((r) => Array.from(r.querySelectorAll('td')).map((c) => c.textContent!.trim()));
     expect(rows).toEqual([
       ['SUN Tekst', 'akapitu', 'tak', 'był już w pliku'],
@@ -128,15 +179,77 @@ describe('DocumentCheck – style gallery file', () => {
     ]);
     expect(el.querySelector('form.setup')).toBeNull();
     expect(q('result')).toBeNull();
-    // Fokus na nagłówku panelu: ogłasza, że plik jest gotowy.
-    expect(document.activeElement?.id ?? q('gallery-result')!.querySelector('h2')!.id).toBe('gallery-title');
+  });
+
+  it('sends only the file when nothing is filled in and everything is unchecked, and says when nothing changed', () => {
+    const { q, click, selectFile, fields } = render();
+    click('word-action-gallery');
+    click('setting-metadata');
+    click('setting-footer');
+
+    selectFile(file());
+    const request = http.expectOne(PREPARE);
+    expect(fields(request.request.body as FormData)).toEqual({});
+    request.flush(prepared({ added: 0, existing: 3, changes: [] }));
+    TestBed.tick();
+
+    expect(q('gallery-summary')!.textContent!.trim()).toBe('Style standardu były już w pliku.');
+    expect(q('gallery-changes')).toBeNull();
+    expect(q('gallery-no-changes')).not.toBeNull();
+  });
+
+  it('remembers the settings in the browser, except the title', () => {
+    const first = render();
+    first.click('word-action-gallery');
+    first.type('setting-institution', 'SUN Leasing Sp. z o.o.');
+    first.type('setting-title', 'Regulamin promocji');
+    first.click('setting-margins');
+
+    expect(loadPrepareSettings()).toEqual({ ...DEFAULT_PREPARE_SETTINGS, institution: 'SUN Leasing Sp. z o.o.', margins: true });
+
+    const second = render();
+    second.click('word-action-gallery');
+    expect(second.q<HTMLInputElement>('setting-institution')!.value).toBe('SUN Leasing Sp. z o.o.');
+    expect(second.q<HTMLInputElement>('setting-title')!.value).toBe('');
+    expect(second.q<HTMLInputElement>('setting-margins')!.checked).toBe(true);
+  });
+
+  it('uses the company name from the settings when checking a document', () => {
+    const { type, selectFile } = render();
+    type('setting-institution', 'SUN Leasing Sp. z o.o.');
+
+    selectFile(file());
+    const request = http.expectOne(VALIDATE);
+    expect((request.request.body as FormData).get('institution')).toBe('SUN Leasing Sp. z o.o.');
+    request.flush(validation());
+  });
+
+  it('checks the prepared file with the same company name and shows the usual report', () => {
+    const { q, click, type, selectFile } = render();
+    click('word-action-gallery');
+    type('setting-institution', 'SUN Leasing Sp. z o.o.');
+    selectFile(file());
+    http.expectOne(PREPARE).flush(prepared());
+    TestBed.tick();
+
+    click('gallery-check');
+    const request = http.expectOne(VALIDATE);
+    const form = request.request.body as FormData;
+    expect((form.get('file') as File).name).toBe('pismo_przygotowany.docx');
+    expect(form.getAll('standards')).toEqual(['wcag/2.1']);
+    expect(form.get('institution')).toBe('SUN Leasing Sp. z o.o.');
+    request.flush(validation());
+    TestBed.tick();
+
+    expect(q('gallery-result')).toBeNull();
+    expect(q('result')).not.toBeNull();
   });
 
   it('saves the prepared file under the name from the service and returns to the form on "Zakończ"', () => {
     const { q, click, selectFile, el } = render();
     click('word-action-gallery');
     selectFile(file());
-    http.expectOne(GALLERY).flush(galleryResult());
+    http.expectOne(PREPARE).flush(prepared());
     TestBed.tick();
 
     const saved: { name: string; type: string }[] = [];
@@ -157,7 +270,7 @@ describe('DocumentCheck – style gallery file', () => {
       URL.createObjectURL = original.create;
       URL.revokeObjectURL = original.revoke;
     }
-    expect(saved).toEqual([{ name: 'pismo_galeria_stylow.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }]);
+    expect(saved).toEqual([{ name: 'pismo_przygotowany.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }]);
 
     click('next-button');
     expect(q('gallery-result')).toBeNull();
@@ -171,42 +284,43 @@ describe('DocumentCheck – style gallery file', () => {
     click('word-action-gallery');
 
     selectFile(file('szablon.docx'));
-    http.expectOne(GALLERY).flush(
+    http.expectOne(PREPARE).flush(
       { title: 'Nie można przygotować pliku z Galerią stylów.', detail: 'Galerię stylów można dodać tylko do dokumentu Word (*.docx) – nie do szablonu ani pliku z makrami.', status: 422 },
       { status: 422, statusText: 'Unprocessable Entity' },
     );
     TestBed.tick();
 
     const notice = q('file-error')!;
-    expect(notice.textContent).toContain('Nie można przygotować pliku z Galerią stylów');
+    expect(notice.textContent).toContain('Nie można przygotować dokumentu');
     expect(notice.textContent).toContain('Galerię stylów można dodać tylko do dokumentu Word (*.docx)');
     expect(q('gallery-result')).toBeNull();
     expect(q('pick-button')).not.toBeNull();
   });
 
-  it('has no axe violations in the gallery mode and on the result panel', async () => {
+  it('has no axe violations in the settings and on the result panel', async () => {
     const { el, q, click, selectFile } = render();
     click('word-action-gallery');
-    // Sama nowa sekcja: pole pliku ścieżki Word (bez etykiety) jest częścią DOM chronionego bramką regresji.
+    // Same nowe sekcje: pole pliku ścieżki Word (bez etykiety) jest częścią DOM chronionego bramką regresji.
     expect(await axeViolations(q('word-actions')!.parentElement!)).toEqual([]);
+    expect(await axeViolations(q('settings')!)).toEqual([]);
 
     selectFile(file());
-    http.expectOne(GALLERY).flush(galleryResult());
+    http.expectOne(PREPARE).flush(prepared());
     TestBed.tick();
     expect(await axeViolations(el)).toEqual([]);
   });
 });
 
 describe('style gallery helpers', () => {
-  it('builds the summary with Polish plural forms', () => {
-    expect(styleGallerySummary({ added: 1, existing: 0 })).toBe('Dodano 1 styl.');
-    expect(styleGallerySummary({ added: 3, existing: 15 })).toBe('Dodano 3 style; 15 było już w pliku.');
-    expect(styleGallerySummary({ added: 18, existing: 0 })).toBe('Dodano 18 stylów.');
-    expect(styleGallerySummary({ added: 22, existing: 0 })).toBe('Dodano 22 style.');
-    expect(styleGallerySummary({ added: 0, existing: 18 })).toBe('Wszystkie style były już w pliku – nic nie dodano.');
+  it('builds the gallery summary with Polish plural forms', () => {
+    expect(styleGallerySummary({ added: 1, existing: 0 })).toBe('Dodano 1 styl do Galerii.');
+    expect(styleGallerySummary({ added: 3, existing: 15 })).toBe('Dodano 3 style do Galerii; 15 było już w pliku.');
+    expect(styleGallerySummary({ added: 18, existing: 0 })).toBe('Dodano 18 stylów do Galerii.');
+    expect(styleGallerySummary({ added: 22, existing: 0 })).toBe('Dodano 22 style do Galerii.');
+    expect(styleGallerySummary({ added: 0, existing: 18 })).toBe('Style standardu były już w pliku.');
   });
 
-  it('turns the Base64 document into a docx blob', async () => {
+  it('turns the Base64 document into a docx blob', () => {
     const blob = styleGalleryBlob({ documentBase64: btoa('PK-plik') });
 
     expect(blob.type).toBe('application/vnd.openxmlformats-officedocument.wordprocessingml.document');

@@ -9,7 +9,8 @@ public interface IDocumentCheckService
     StandardsResponse Standards();
 
     /// <param name="documentKind">Rodzaj dokumentu z żądania; <c>null</c> = pole pominięte (szablon).</param>
-    ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null);
+    /// <param name="institution">Nazwa firmy dla standardu pism firmowych 2.0; <c>null</c> albo pusta = z konfiguracji.</param>
+    ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null);
 
     FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language, WcagDocumentKind? documentKind = null);
 
