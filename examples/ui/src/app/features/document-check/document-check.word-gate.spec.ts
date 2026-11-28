@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { MAX_FILE_SIZE_BYTES, StandardsCatalog } from '../../core/models';
+import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 import { WORD_DOM_GOLDEN } from './document-check.word-gate.golden';
 
@@ -47,7 +48,9 @@ describe('DocumentCheck – Word path regression gate', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      // Plik jest wczytywany do pamięci przed wysyłką (LocalFileReader, asynchronicznie); zamiennik oddaje go od razu,
+      // więc bramka dalej sprawdza żądanie zaraz po wyborze pliku.
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
   });

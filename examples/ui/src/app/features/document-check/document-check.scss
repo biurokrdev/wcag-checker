@@ -679,6 +679,8 @@
 
 .file-error {
   margin: 0.8rem 0 0;
+  // Komunikat nie rozciąga się na całą szerokość panelu – czyta się jak dymek przy przycisku „Wybierz plik”.
+  max-width: 46rem;
 }
 
 // Strefa pliku poza ścieżką Word (klasa .upload-accessible i zmienne --dc-* tylko w tym stanie; kolory i test kontrastu:

@@ -7,6 +7,7 @@ import { axeViolations } from '../../testing/a11y';
 import { emptyWorkbookResult, macroWorkbookResult, manyFindingsResult, noFindingsResult, workbookResult } from '../../testing/xlsx-results';
 import { XLSX_RESULTS_COLORS, xlsxResultsCssName } from '../xlsx-results/xlsx-results.colors';
 import { XLSX_STRUCTURE, xlsxStructureFindings } from '../results/hierarchy-test-data';
+import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 
 const STANDARDS = '/api/wcag-documents/standards';
@@ -35,7 +36,7 @@ describe('DocumentCheck – Excel audit', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     saved = [];
@@ -187,7 +188,13 @@ describe('DocumentCheck – Excel audit', () => {
     fixture.detectChanges();
 
     const error = q('file-error')!;
-    expect(text(error)).toBe(WORD_REJECTION);
+    expect(Array.from(error.querySelectorAll('p')).map((p) => text(p))).toEqual([
+      'Błąd: Plik nie pasuje do wybranego typu',
+      'Plik „pismo.xlsx” ma rozszerzenie .xlsx, ale jego zawartość to dokument Word.',
+      'Dodaj plik .xlsx albo zmień typ pliku na Word i wczytaj ten plik z rozszerzeniem .docx.',
+    ]);
+    // Surowa odpowiedź usługi jest tylko w szczegółach technicznych.
+    expect(text(q('notice-details'))).toContain(WORD_REJECTION);
     expect(error.getAttribute('role')).toBe('alert');
     expect(error.closest('.panel-soft')).toBe(q('file-input')!.closest('.panel-soft'));
     expect(q('file-input')!.getAttribute('aria-invalid')).toBe('true');
@@ -208,7 +215,10 @@ describe('DocumentCheck – Excel audit', () => {
       .expectOne(WORKBOOKS_VALIDATE)
       .flush({ title: 'Skoroszytu nie da się odczytać.', detail: 'Plik jest zaszyfrowany hasłem i nie można go przeanalizować.' }, { status: 422, statusText: 'Unprocessable Entity' });
     fixture.detectChanges();
-    expect(text(q('file-error'))).toBe('Plik jest zaszyfrowany hasłem i nie można go przeanalizować.');
+    expect(q('upload-notice')!.getAttribute('data-code')).toBe('encrypted');
+    expect(text(q('file-error'))).toContain('Plik jest zabezpieczony hasłem');
+    expect(text(q('file-error'))).toContain('Plik „tajny.xlsx” jest zaszyfrowany hasłem do otwarcia');
+    expect(text(q('file-error'))).toContain('Plik → Informacje → Chroń skoroszyt → Szyfruj przy użyciu hasła');
   });
 
   it('"Zakończ" brings the Excel form back with the same WCAG version and the focus on the pick button', () => {
@@ -442,7 +452,9 @@ describe('DocumentCheck – Excel audit', () => {
     http.expectOne((r) => r.url === EXPORT('rep-1')).flush(new Blob(['{}']), { status: 404, statusText: 'Not Found' });
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(text(q('export-error'))).toBe('Nie udało się pobrać raportu. Raport wygasł. Wczytaj skoroszyt ponownie.');
+      expect(text(q('export-error'))).toBe(
+        'Nie udało się pobrać raportu. Raport wygasł. Wynik sprawdzania jest przechowywany tylko przez pewien czas i nie jest już dostępny. Wczytaj skoroszyt ponownie, żeby pobrać plik.',
+      );
     });
     expect(q('export-error')!.getAttribute('role')).toBe('alert');
     expect(q<HTMLButtonElement>('export-pdf')!.disabled).toBe(false);

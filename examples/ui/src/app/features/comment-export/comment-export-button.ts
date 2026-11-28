@@ -2,6 +2,7 @@ import { Component, effect, inject, input, signal } from '@angular/core';
 import { finalize } from 'rxjs';
 import { CommentExportService } from '../../core/comment-export.service';
 import { saveBlob } from '../../core/download';
+import { messageText, unexpectedMessage } from '../../core/user-messages';
 
 // Przycisk „Pobierz z komentarzami” w nagłówku raportu, obok „Pobierz raport (docx)”: pobiera kopię sprawdzonego
 // dokumentu z komentarzami Worda w miejscach uwag. Ekran raportu podaje identyfikator raportu i nazwę pliku.
@@ -41,7 +42,7 @@ export class CommentExportButton {
       .pipe(finalize(() => this.busy.set(false)))
       .subscribe({
         next: (file) => saveBlob(file.blob, file.fileName),
-        error: (e: unknown) => this.error.set(e instanceof Error ? e.message : 'Nieoczekiwany błąd.'),
+        error: (e: unknown) => this.error.set(e instanceof Error ? e.message : messageText(unexpectedMessage())),
       });
   }
 }

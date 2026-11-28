@@ -5,6 +5,7 @@ import { By } from '@angular/platform-browser';
 import { ContentTree } from '../content-tree/content-tree';
 import { Finding, FindingPreview, Issue, Standard, StandardsCatalog, StructureNode, ValidationResult } from '../../core/models';
 import { axeViolations } from '../../testing/a11y';
+import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 
 const STANDARDS = '/api/wcag-documents/standards';
@@ -186,7 +187,7 @@ describe('DocumentCheck', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     // jsdom nie ma createObjectURL; link do pobrania powstaje z atrapy.
@@ -254,8 +255,21 @@ describe('DocumentCheck', () => {
     http.expectOne(STANDARDS).flush({ title: 'Błąd serwera.' }, { status: 500, statusText: 'Server Error' });
     fixture.detectChanges();
 
-    expect(q('catalog-error')!.textContent).toContain('Błąd serwera.');
+    const notice = q('catalog-error')!;
+    expect(notice.querySelector('[role="alert"]')!.textContent).toContain('Nie udało się pobrać listy standardów');
+    expect(notice.querySelector('[role="alert"]')!.textContent).not.toMatch(/API|HTTP|500/);
+    expect(q('notice-details')!.textContent).toContain('Kod odpowiedzi HTTP 500');
+    expect(q('notice-close')).toBeNull();
     expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(true);
+
+    // „Spróbuj ponownie” pobiera listę jeszcze raz – bez odświeżania strony.
+    q('notice-action-retry')!.click();
+    fixture.detectChanges();
+    expect(q('catalog-error')).toBeNull();
+    http.expectOne(STANDARDS).flush(catalog());
+    fixture.detectChanges();
+    expect(q<HTMLInputElement>('standard-wcag/2.1')!.checked).toBe(true);
+    expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(false);
   });
 
   it('sends the selected standards and opens the report on the summary tab', () => {
@@ -432,15 +446,22 @@ describe('DocumentCheck', () => {
     http.expectNone((r) => r.url.includes('/preview'));
   });
 
-  it('shows the export error when the report has expired', () => {
+  it('shows the export error when the report has expired', async () => {
     const { fixture, q, click, validated } = render();
     validated();
 
     click('export-docx');
     http.expectOne((r) => r.url === '/api/wcag-documents/reports/r1/export?format=docx').flush(new Blob(['x']), { status: 404, statusText: 'Not Found' });
-    fixture.detectChanges();
+    // Treść błędu przychodzi jako Blob – komunikat pojawia się po jej odczytaniu.
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(q('export-error')).not.toBeNull();
+    });
 
-    expect(q('export-error')!.textContent).toContain('Błąd HTTP 404');
+    expect(q('export-error')!.textContent).toBe(
+      'Nie udało się pobrać raportu. Raport wygasł. Wynik sprawdzania jest przechowywany tylko przez pewien czas i nie jest już dostępny. Wczytaj dokument ponownie, żeby pobrać plik.',
+    );
+    expect(q('export-error')!.getAttribute('role')).toBe('alert');
   });
 
   it('shows the image from the document for an image finding', () => {
@@ -497,18 +518,32 @@ describe('DocumentCheck', () => {
     http.expectNone(VALIDATE);
   });
 
-  it('shows a technical error and goes back to the form', () => {
+  it('explains a document the service cannot open next to the file field and keeps the form', () => {
     const { fixture, q, selectFile } = render();
     selectFile(docx());
     http.expectOne(VALIDATE).flush({ title: 'Dokumentu nie da się odczytać.', detail: 'Uszkodzony plik.' }, { status: 422, statusText: 'Unprocessable' });
     fixture.detectChanges();
 
-    expect(q('error')!.textContent).toContain('Dokumentu nie da się odczytać. Uszkodzony plik.');
-    q('back-button')!.click();
-    fixture.detectChanges();
+    // Formularz zostaje (bez ekranu „Nie udało się przetworzyć dokumentu.” i przycisku „Wróć”), wybór standardów też.
     expect(q('error')).toBeNull();
+    expect(q('back-button')).toBeNull();
+    expect(q('upload-notice')!.getAttribute('data-code')).toBe('corrupted');
+    expect(q('file-error')!.getAttribute('role')).toBe('alert');
+    expect(q('file-error')!.textContent).toContain('Nie udało się otworzyć dokumentu');
+    expect(q('file-error')!.textContent).not.toMatch(/API|HTTP|422/);
+    // Treść odpowiedzi usługi i kod – tylko w zwijanych szczegółach technicznych.
+    expect(q<HTMLDetailsElement>('notice-details')!.open).toBe(false);
+    expect(q('notice-details')!.textContent).toContain('Kod odpowiedzi HTTP 422');
+    expect(q('notice-details')!.textContent).toContain('Uszkodzony plik.');
+    expect(q('pick-button')!.getAttribute('aria-describedby')).toBe('file-error');
     expect(q('file-input')).toBeTruthy();
     expect(q<HTMLInputElement>('standard-firmowy/1.9')!.checked).toBe(true);
+
+    // Zamknięcie komunikatu zostawia formularz.
+    q('notice-close')!.click();
+    fixture.detectChanges();
+    expect(q('upload-notice')).toBeNull();
+    expect(q('pick-button')!.hasAttribute('aria-describedby')).toBe(false);
   });
 
   it('shows the document structure also when the WCAG standard was not selected', () => {

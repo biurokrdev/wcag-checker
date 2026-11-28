@@ -6,6 +6,9 @@ import { CommentExportButton } from './comment-export-button';
 
 const url = (reportId: string) => `/api/wcag-documents/reports/${reportId}/commented-document`;
 
+// Wygasły raport: komunikat z katalogu (core/user-messages.ts), bez surowej treści odpowiedzi.
+const EXPIRED = 'Raport wygasł. Wynik sprawdzania jest przechowywany tylko przez pewien czas i nie jest już dostępny. Wczytaj dokument ponownie, żeby pobrać plik.';
+
 describe('CommentExportButton', () => {
   let http: HttpTestingController;
   let createObjectURL: ReturnType<typeof vi.fn>;
@@ -126,7 +129,7 @@ describe('CommentExportButton', () => {
       fixture.detectChanges();
       expect(error()).not.toBeNull();
     });
-    expect(error()!.textContent).toBe('Raport wygasł. Raport „r1” nie istnieje albo wygasł; wczytaj dokument ponownie.');
+    expect(error()!.textContent).toBe(EXPIRED);
     expect(error()!.getAttribute('role')).toBe('alert');
     expect(button().disabled).toBe(false);
     expect(button().textContent!.trim()).toBe('Pobierz z komentarzami');
@@ -143,7 +146,7 @@ describe('CommentExportButton', () => {
       fixture.detectChanges();
       expect(error()).not.toBeNull();
     });
-    expect(error()!.textContent).toBe('Dokumentu nie da się odczytać. Plik jest dokumentem z makrami (.docm).');
+    expect(error()!.textContent).toBe('Nie można przygotować kopii z komentarzami. Plik jest dokumentem z makrami (.docm).');
 
     click();
     expect(error()).toBeNull();
@@ -161,7 +164,7 @@ describe('CommentExportButton', () => {
       fixture.detectChanges();
       expect(error()).not.toBeNull();
     });
-    expect(error()!.textContent).toBe('Raport wygasł. Wczytaj dokument ponownie.');
+    expect(error()!.textContent).toBe(EXPIRED);
 
     fixture.componentRef.setInput('reportId', 'r2');
     fixture.detectChanges();
@@ -192,8 +195,12 @@ describe('CommentExportService', () => {
   it('maps connection and unknown failures to Polish messages', async () => {
     const { HttpErrorResponse } = await import('@angular/common/http');
 
-    expect(await CommentExportService.errorMessage(new HttpErrorResponse({ status: 0 }))).toBe('Brak połączenia z API.');
-    expect(await CommentExportService.errorMessage(new HttpErrorResponse({ status: 500, error: new Blob(['<html>']) }))).toBe('Błąd HTTP 500.');
-    expect(await CommentExportService.errorMessage(new Error('x'))).toBe('Nieoczekiwany błąd.');
+    const offline = await CommentExportService.errorMessage(new HttpErrorResponse({ status: 0 }));
+    expect(offline).toContain('Nie udało się połączyć z usługą sprawdzania.');
+    expect(offline).not.toMatch(/API|HTTP/);
+    const failed = await CommentExportService.errorMessage(new HttpErrorResponse({ status: 500, error: new Blob(['<html>']) }));
+    expect(failed).toContain('Usługa sprawdzania napotkała błąd.');
+    expect(failed).not.toMatch(/API|HTTP|500/);
+    expect(await CommentExportService.errorMessage(new Error('x'))).toContain('Coś poszło nie tak.');
   });
 });

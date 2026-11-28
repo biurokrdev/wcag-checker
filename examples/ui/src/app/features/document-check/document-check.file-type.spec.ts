@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { fileTypeConfig } from '../../core/file-types';
 import { MAX_FILE_SIZE_BYTES, StandardsCatalog } from '../../core/models';
 import { axeViolations } from '../../testing/a11y';
+import { provideImmediateFileReader } from '../../testing/immediate-file-reader';
 import { DocumentCheck } from './document-check';
 
 const STANDARDS = '/api/wcag-documents/standards';
@@ -29,7 +30,7 @@ describe('DocumentCheck – file type', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DocumentCheck],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideImmediateFileReader()],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
   });
@@ -70,7 +71,9 @@ describe('DocumentCheck – file type', () => {
     };
     const headings = () => Array.from(el.querySelectorAll('form.setup h2')).map((h) => h.textContent);
     const live = () => q('live-region')!.textContent;
-    return { fixture, el, q, chooseType, selectFile, dropFile, check, headings, live };
+    // Akapity komunikatu przy polu pliku: tytuł (ze słowem wagi dla czytnika), przyczyna, następny krok.
+    const lines = (node: Element | null) => Array.from(node?.querySelectorAll('p') ?? []).map((p) => (p.textContent ?? '').replace(/\s+/g, ' ').trim());
+    return { fixture, el, q, chooseType, selectFile, dropFile, check, headings, live, lines };
   }
 
   const file = (name: string, content: BlobPart[] = ['PK']) => new File(content, name, { type: 'application/octet-stream' });
@@ -283,13 +286,13 @@ describe('DocumentCheck – file type', () => {
   // ------------------------------------------------------------ plik niezgodny z typem
 
   it('does not send a Word document picked for Excel and explains it next to the field', () => {
-    const { el, q, chooseType, selectFile } = render();
+    const { el, q, lines, chooseType, selectFile } = render();
     chooseType('xlsx');
     selectFile(file('raport.docx'));
 
     http.expectNone(VALIDATE);
     const error = q('file-error')!;
-    expect(error.textContent).toBe('Wybrano typ pliku Excel, a dodany plik to dokument Word (.docx). Dodaj plik .xlsx albo zmień typ pliku na Word.');
+    expect(lines(error)).toEqual(['Błąd: Plik nie pasuje do wybranego typu', 'Wybrano typ pliku Excel, a dodany plik to dokument Word (.docx).', 'Dodaj plik .xlsx albo zmień typ pliku na Word.']);
     expect(error.getAttribute('role')).toBe('alert');
     expect(error.closest('.panel-soft')).toBe(q('file-input')!.closest('.panel-soft'));
 
@@ -316,19 +319,20 @@ describe('DocumentCheck – file type', () => {
   });
 
   it('rejects a PDF, an unknown, an empty and an oversized file for Excel without calling the API', () => {
-    const { q, chooseType, selectFile } = render();
+    const { q, lines, chooseType, selectFile } = render();
     chooseType('xlsx');
 
     selectFile(file('skan.pdf'));
-    expect(q('file-error')!.textContent).toBe('Wybrano typ pliku Excel, a dodany plik to dokument PDF (.pdf). Dodaj plik .xlsx.');
+    expect(lines(q('file-error'))).toEqual(['Błąd: Plik nie pasuje do wybranego typu', 'Wybrano typ pliku Excel, a dodany plik to dokument PDF (.pdf).', 'Dodaj plik .xlsx.']);
     selectFile(file('dane.csv'));
-    expect(q('file-error')!.textContent).toBe('„dane.csv” nie jest plikiem XLSX.');
+    expect(lines(q('file-error'))).toEqual(['Błąd: Nieobsługiwany format pliku', '„dane.csv” nie jest plikiem XLSX.', 'Dodaj plik z rozszerzeniem .xlsx.']);
     selectFile(file('pusty.xlsx', []));
-    expect(q('file-error')!.textContent).toBe('Plik jest pusty.');
+    expect(lines(q('file-error')).slice(0, 2)).toEqual(['Błąd: Plik jest pusty', 'Plik „pusty.xlsx” ma 0 bajtów, więc nie ma w nim nic do sprawdzenia.']);
     const big = file('duzy.xlsx');
     Object.defineProperty(big, 'size', { value: MAX_FILE_SIZE_BYTES + 1 });
     selectFile(big);
-    expect(q('file-error')!.textContent).toBe('Plik jest za duży. Dopuszczalny rozmiar to 20 MB.');
+    expect(lines(q('file-error')).slice(0, 2)).toEqual(['Błąd: Plik jest za duży', 'Plik „duzy.xlsx” ma 20 MB. Dopuszczalny rozmiar to 20 MB.']);
+    expect(q('upload-notice')!.getAttribute('data-code')).toBe('too-large');
     http.expectNone(VALIDATE);
   });
 
@@ -379,7 +383,8 @@ describe('DocumentCheck – file type', () => {
     expect(q('file-error')).toBeNull();
     http.expectOne(WORKBOOKS_VALIDATE).flush({ title: 'Nie można przyjąć pliku.', detail: 'Plik jest pusty.' }, { status: 400, statusText: 'Bad Request' });
     fixture.detectChanges();
-    expect(q('file-error')!.textContent).toBe('Plik jest pusty.');
+    expect(q('file-error')!.textContent).toContain('Plik jest pusty');
+    expect(q('upload-notice')!.getAttribute('data-code')).toBe('empty');
 
     selectFile(file('raport.docx'));
     expect(q('file-error')!.textContent).toContain('a dodany plik to dokument Word (.docx)');
@@ -402,7 +407,7 @@ describe('DocumentCheck – file type', () => {
     expect(q('file-error')).toBeNull();
   });
 
-  it('hides the tiles together with the form while a Word document is analysed and on the Word error screen', () => {
+  it('hides the tiles together with the form while a Word document is analysed and brings them back with the message after a failure', () => {
     const { fixture, q, selectFile } = render();
     selectFile(file('pismo.docx'));
     expect(q('stage')).toBeTruthy();
@@ -410,6 +415,15 @@ describe('DocumentCheck – file type', () => {
 
     http.expectOne(VALIDATE).flush(null, { status: 500, statusText: 'Server Error' });
     fixture.detectChanges();
+    // Błąd usługi nie zabiera formularza: komunikat stoi przy polu pliku, kafelki i wybór typu zostają.
+    expect(q('error')).toBeNull();
+    expect(q('file-error')).toBeTruthy();
+    expect(q<HTMLInputElement>('file-type-docx')!.checked).toBe(true);
+  });
+
+  it('hides the tiles on the Word rejection screen (file that is not a DOCX)', () => {
+    const { fixture, q, selectFile } = render();
+    selectFile(file('notatka.txt'));
     expect(q('error')).toBeTruthy();
     expect(q('file-type')).toBeNull();
 
