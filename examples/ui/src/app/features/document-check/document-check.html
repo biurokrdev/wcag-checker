@@ -4,9 +4,28 @@
 <p class="visually-hidden" role="status" aria-live="polite" data-testid="live-region">{{ liveMessage() }}</p>
 
 @if (formVisible()) {
-  <form class="setup" (submit)="$event.preventDefault()">
+  <form class="setup" [class.gallery]="galleryMode()" (submit)="$event.preventDefault()">
     <app-file-type-picker [selected]="fileType()" (selectedChange)="onFileTypeChange($event)" />
 
+    @if (isWord()) {
+    <!-- Co zrobić z plikiem (tylko Word): sprawdzić albo przygotować kopię z Galerią stylów Standardu pism 2.0.
+         Osobna sekcja przed „Standardy” – bramka regresji Word porównuje tylko „Standardy” i „Plik szablonu”. -->
+    <h2 class="field-label action-label">Co zrobić z plikiem</h2>
+    <div class="panel-soft action-panel">
+      <fieldset class="document-kinds" aria-describedby="word-action-hint" data-testid="word-actions">
+        <legend class="visually-hidden">Co zrobić z plikiem</legend>
+        @for (a of wordActions; track a.id) {
+          <label class="document-kind">
+            <input type="radio" name="word-action" [value]="a.id" [checked]="a.id === wordAction()" (change)="wordAction.set(a.id)" [attr.data-testid]="'word-action-' + a.id" />
+            <span>{{ a.label }}</span>
+          </label>
+        }
+      </fieldset>
+      <p class="document-kind-hint" id="word-action-hint" data-testid="word-action-hint">{{ wordActionHint() }}</p>
+    </div>
+    }
+
+    @if (!galleryMode()) {
     <h2 class="field-label">Standardy</h2>
     @if (usesCatalog()) {
     <!-- Word: blok bez zmian (bramka regresji document-check.word-gate.spec.ts); inny jest tylko stan nieudanego pobrania listy. -->
@@ -70,7 +89,9 @@
     </div>
     }
 
-    @if (isWord()) {
+    }
+
+    @if (isWord() && !galleryMode()) {
     <!-- Rodzaj dokumentu (tylko Word; Excel nie ma wariantów ani zmiennych). Osobna sekcja między „Standardy”
          a „Plik szablonu”: bramka regresji Word porównuje tamte dwie sekcje (nagłówek + następny element). -->
     <h2 class="field-label">Rodzaj dokumentu</h2>
@@ -157,6 +178,47 @@
       </div>
     }
   </div>
+}
+
+@if (galleryResult(); as g) {
+  <!-- Kopia dokumentu z Galerią stylów: plik czeka w pamięci przeglądarki, „Pobierz plik” go zapisuje. -->
+  <section class="gallery-result" aria-labelledby="gallery-title" data-testid="gallery-result">
+    <div class="report-head">
+      <div class="title-row">
+        <h2 class="report-title" id="gallery-title" #galleryTitle tabindex="-1">Plik z Galerią stylów jest gotowy</h2>
+        <div class="title-actions">
+          <button type="button" (click)="downloadGallery()" data-testid="gallery-download">Pobierz plik</button>
+          <button type="button" class="secondary" (click)="next()" data-testid="next-button">Zakończ</button>
+        </div>
+      </div>
+      <p class="verdict status-ok" data-testid="gallery-summary">{{ gallerySummary() }}</p>
+      <dl class="facts">
+        <dt>Plik</dt><dd data-testid="gallery-file">{{ g.fileName }}</dd>
+        <dt>Style</dt><dd>{{ g.standard }}</dd>
+      </dl>
+      <p class="muted">Zmieniły się tylko definicje stylów. Treść dokumentu i formatowanie nadane ręcznie zostały bez zmian.</p>
+    </div>
+    <section class="standard-block">
+      <h3 class="standard-bar">Style w pliku</h3>
+      <div class="standard-body">
+        <table class="gallery-styles" data-testid="gallery-styles">
+          <thead>
+            <tr><th>Styl</th><th>Rodzaj</th><th>W Galerii stylów</th><th>Zmiana</th></tr>
+          </thead>
+          <tbody>
+            @for (style of g.styles; track style.name) {
+              <tr [attr.data-action]="style.action">
+                <td><b>{{ style.name }}</b></td>
+                <td>{{ galleryKindLabel[style.kind] }}</td>
+                <td>{{ style.inGallery ? 'tak' : 'nie' }}</td>
+                <td>{{ galleryActionLabel[style.action] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
 }
 
 @if (vm(); as vm) {

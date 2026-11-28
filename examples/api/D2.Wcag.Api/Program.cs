@@ -51,7 +51,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 
 var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
-builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("Content-Disposition")));
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("Content-Disposition", "X-Styles-Added", "X-Styles-Updated")));
 
 var app = builder.Build();
 
@@ -66,6 +66,7 @@ app.UseExceptionHandler(handler => handler.Run(async ctx =>
         D2.Wcag.Api.Contracts.UnknownDocumentKindException => (StatusCodes.Status400BadRequest, "Nieznany rodzaj dokumentu."),
         UnreadableDocumentException => (StatusCodes.Status422UnprocessableEntity, "Dokumentu nie da się odczytać."),
         CommentExportRejectedException => (StatusCodes.Status422UnprocessableEntity, "Nie można przygotować kopii z komentarzami."),
+        D2.Wcag.Api.Gallery.StyleGalleryRejectedException => (StatusCodes.Status422UnprocessableEntity, "Nie można przygotować pliku z Galerią stylów."),
         InvalidLocationException => (StatusCodes.Status400BadRequest, "Nieprawidłowe miejsce w dokumencie."),
         ReportNotFoundException => (StatusCodes.Status404NotFound, "Raport wygasł."),
         UnknownWcagVersionException => (StatusCodes.Status400BadRequest, "Nieznana wersja WCAG."),

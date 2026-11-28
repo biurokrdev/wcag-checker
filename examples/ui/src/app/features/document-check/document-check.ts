@@ -5,6 +5,16 @@ import { saveBlob } from '../../core/download';
 import { COMING_SOON_LABEL, DEFAULT_FILE_TYPE, FileTypeConfig, FileTypeId, WcagVersion, checkFile, fileTypeConfig } from '../../core/file-types';
 import { LoadedFile, LocalFileReadError, LocalFileReader, isOfficeLockFileName } from '../../core/local-file-reader';
 import {
+  DEFAULT_WORD_ACTION,
+  STYLE_GALLERY_ACTION_LABEL,
+  STYLE_GALLERY_KIND_LABEL,
+  StyleGalleryResult,
+  WORD_ACTION_OPTIONS,
+  WordAction,
+  styleGalleryBlob,
+  styleGallerySummary,
+} from '../../core/style-gallery';
+import {
   MessageActionId,
   MessageContext,
   UserMessage,
@@ -63,6 +73,8 @@ interface PendingUpload {
   copy: File | null;
   type: FileTypeConfig;
   attempts: number;
+  // Word: plik idzie do sprawdzenia albo po kopię z Galerią stylów (wybór z chwili wczytania pliku).
+  action: WordAction;
 }
 
 // Problem z zawartością pliku rozpoznany w przeglądarce, niesiony strumieniem jak błąd odczytu albo usługi.
@@ -150,6 +162,22 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly documentKinds = DOCUMENT_KIND_OPTIONS;
   protected readonly documentKindHint = DOCUMENT_KIND_HINT;
 
+  // Co zrobić z plikiem Word: sprawdzić (domyślnie) albo przygotować kopię z Galerią stylów Standardu pism 2.0.
+  // Jak rodzaj dokumentu: wybór zostaje po zmianie typu pliku i po zakończeniu – reset() go nie rusza.
+  protected readonly wordAction = signal<WordAction>(DEFAULT_WORD_ACTION);
+  protected readonly wordActions = WORD_ACTION_OPTIONS;
+  protected readonly wordActionHint = computed(() => WORD_ACTION_OPTIONS.find((a) => a.id === this.wordAction())!.hint);
+  // Tryb „Galeria stylów”: tylko Word; standardy i rodzaj dokumentu nie mają wtedy znaczenia i znikają z formularza.
+  protected readonly galleryMode = computed(() => this.isWord() && this.wordAction() === 'gallery');
+  // Gotowa kopia z Galerią stylów (plik w pamięci przeglądarki do pobrania przyciskiem „Pobierz plik”).
+  protected readonly galleryResult = signal<StyleGalleryResult | null>(null);
+  protected readonly gallerySummary = computed(() => {
+    const g = this.galleryResult();
+    return g ? styleGallerySummary(g) : '';
+  });
+  protected readonly galleryKindLabel = STYLE_GALLERY_KIND_LABEL;
+  protected readonly galleryActionLabel = STYLE_GALLERY_ACTION_LABEL;
+
   // Komunikat przy polu pliku (formularz zostaje widoczny): problem z plikiem albo z usługą sprawdzania, Word i Excel.
   protected readonly fileError = signal<UserMessage | null>(null);
   // Tekst stałego regionu aria-live (zmiana listy standardów, przebieg audytu Excel).
@@ -164,6 +192,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
   private readonly pickButton = viewChild<ElementRef<HTMLButtonElement>>('pickButton');
   private readonly hierarchyPanel = viewChild(HierarchyPanel);
   private readonly reportTitle = viewChild<ElementRef<HTMLElement>>('reportTitle');
+  private readonly galleryTitle = viewChild<ElementRef<HTMLElement>>('galleryTitle');
 
   protected readonly busy = signal(false);
   protected readonly stage = signal('');
@@ -195,10 +224,13 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly exporting = signal<XlsxReportFormat | null>(null);
   protected readonly exportError = signal<string | null>(null);
 
-  protected readonly formVisible = computed(() => !this.busy() && this.error() === null && this.result() === null && this.xlsxResult() === null);
+  protected readonly formVisible = computed(
+    () => !this.busy() && this.error() === null && this.result() === null && this.xlsxResult() === null && this.galleryResult() === null,
+  );
 
   // Word wymaga co najmniej jednego standardu z katalogu; typ ze stałą listą ma standard zaznaczony na stałe.
-  protected readonly canSelectFile = computed(() => !this.usesCatalog() || this.selected().length > 0);
+  // Tryb „Galeria stylów” nie korzysta ze standardów, więc ich brak nie blokuje pola pliku.
+  protected readonly canSelectFile = computed(() => !this.usesCatalog() || this.galleryMode() || this.selected().length > 0);
 
   // Wspólny model widoku raportu: Word – adapter wordResultsViewModel, Excel – xlsxResultsViewModel.
   protected readonly vm = computed<ResultsViewModel | null>(() => {
@@ -591,12 +623,19 @@ export class DocumentCheck implements OnInit, OnDestroy {
   // „Zakończ”: wynik od nowa, wybór standardów zostaje. Excel: formularz wraca z tym samym typem i wersją WCAG,
   // a fokus – na „Wybierz plik” (przycisk „Zakończ” znika razem z raportem, fokus nie może spaść na body).
   protected next(): void {
-    const workbook = this.xlsxResult() !== null;
+    // Po pliku z Galerią stylów fokus wraca na „Wybierz plik”, jak po raporcie Excel (przycisk znika razem z panelem).
+    const workbook = this.xlsxResult() !== null || this.galleryResult() !== null;
     this.reset();
     if (workbook) {
       this.liveMessage.set('');
       this.focusPickButton();
     }
+  }
+
+  // „Pobierz plik”: kopia z Galerią stylów jest już w pamięci przeglądarki – zapis nie wymaga kolejnego żądania.
+  protected downloadGallery(): void {
+    const g = this.galleryResult();
+    if (g) saveBlob(styleGalleryBlob(g), g.fileName);
   }
 
   // „Wróć” z panelu odrzucenia pliku Word: znika komunikat, wraca formularz.
@@ -677,7 +716,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
       if (check.reason === 'empty') this.explainEmptyFile(file, type);
       return;
     }
-    this.analyse({ source: file, copy: null, type, attempts: 0 });
+    this.analyse({ source: file, copy: null, type, attempts: 0, action: type.id === 'docx' ? this.wordAction() : DEFAULT_WORD_ACTION });
   }
 
   // Wczytanie pliku do pamięci i wysłanie kopii do usługi. „Spróbuj ponownie” wraca tu z tym samym plikiem: po nieudanym
@@ -691,26 +730,30 @@ export class DocumentCheck implements OnInit, OnDestroy {
   private analyse(upload: PendingUpload): void {
     const { type } = upload;
     const xlsx = type.id === 'xlsx';
-    const ctx: MessageContext = { kind: type.id, fileName: upload.source.name, operation: 'validate' };
+    const gallery = upload.action === 'gallery';
+    const ctx: MessageContext = { kind: type.id, fileName: upload.source.name, operation: gallery ? 'gallery' : 'validate' };
     upload.attempts++;
     this.reset();
     this.fileError.set(null);
     this.pending = upload;
     this.busy.set(true);
-    this.stage.set(xlsx ? 'Analiza skoroszytu…' : 'Analiza dokumentu…');
+    this.stage.set(gallery ? 'Przygotowanie pliku z Galerią stylów…' : xlsx ? 'Analiza skoroszytu…' : 'Analiza dokumentu…');
     if (xlsx) this.liveMessage.set(`Analiza skoroszytu ${upload.source.name}…`);
 
     const content: Observable<File> = upload.copy ? of(upload.copy) : this.reader.read(upload.source).pipe(map((loaded) => DocumentCheck.inspect(loaded, ctx)));
     this.request = content
       .pipe(
         tap((copy) => (upload.copy = copy)),
-        switchMap((file) => (xlsx ? this.workbooks.validate(file, this.wcagVersion()) : this.api.validate(file, this.selected(), this.documentKind()))),
+        switchMap((file): Observable<XlsxValidationResult | ValidationResult | StyleGalleryResult> =>
+          gallery ? this.api.styleGallery(file) : xlsx ? this.workbooks.validate(file, this.wcagVersion()) : this.api.validate(file, this.selected(), this.documentKind()),
+        ),
         finalize(() => this.busy.set(false)),
       )
       .subscribe({
         next: (r) => {
           this.pending = null;
-          if (xlsx) this.showWorkbookResult(r as XlsxValidationResult);
+          if (gallery) this.showGalleryResult(r as StyleGalleryResult);
+          else if (xlsx) this.showWorkbookResult(r as XlsxValidationResult);
           else this.showDocumentResult(r as ValidationResult);
         },
         error: (e: unknown) => this.showFileProblem(this.uploadProblem(e, ctx, upload)),
@@ -720,6 +763,12 @@ export class DocumentCheck implements OnInit, OnDestroy {
   private showDocumentResult(r: ValidationResult): void {
     this.result.set(r);
     this.verified.set(this.restoreVerified(r.reportId));
+  }
+
+  // Formularz z przyciskiem „Wybierz plik” znika – fokus idzie na nagłówek panelu, który ogłasza, że plik jest gotowy.
+  private showGalleryResult(r: StyleGalleryResult): void {
+    this.galleryResult.set(r);
+    afterNextRender(() => this.galleryTitle()?.nativeElement.focus(), { injector: this.injector });
   }
 
   private showWorkbookResult(r: XlsxValidationResult): void {
@@ -762,7 +811,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
         if (!stillShown || this.busy()) return;
         const name = (e as { name?: string } | null)?.name || 'Error';
         const failure = new LocalFileReadError(name === 'NotFoundError' ? 'missing' : 'unreadable', file.name, name);
-        this.pending = { source: file, copy: null, type, attempts: 1 };
+        this.pending = { source: file, copy: null, type, attempts: 1, action: type.id === 'docx' ? this.wordAction() : DEFAULT_WORD_ACTION };
         this.showFileProblem(fileReadMessage(failure, { kind: type.id, fileName: file.name }));
       },
     );
@@ -812,6 +861,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.error.set(null);
     this.result.set(null);
     this.xlsxResult.set(null);
+    this.galleryResult.set(null);
     this.tab.set('summary');
     this.page.set(1);
     this.selectedFinding.set(null);

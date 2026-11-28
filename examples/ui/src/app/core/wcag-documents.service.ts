@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DEFAULT_DOCUMENT_KIND, DocumentKind } from './document-kind';
 import { ExportRequest, FindingPreview, FixRequest, FixResult, ReportFormat, StandardsCatalog, ValidationResult } from './models';
+import { StyleGalleryResult } from './style-gallery';
 import { MessageOperation, errorMessage, messageText } from './user-messages';
 
 // Klient REST dla api/wcag-documents. Wywołania idą przez proxy (/api).
@@ -36,6 +37,13 @@ export class WcagDocumentsService {
     if (request.author) form.append('author', request.author);
     if (request.language) form.append('language', request.language);
     return this.http.post<FixResult>(`${WcagDocumentsService.BASE}/fix`, form);
+  }
+
+  // Kopia dokumentu .docx ze stylami Standardu pism firmowych 2.0 w Galerii stylów (plik w Base64 i lista stylów).
+  styleGallery(file: File): Observable<StyleGalleryResult> {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return this.http.post<StyleGalleryResult>(`${WcagDocumentsService.BASE}/style-gallery`, form);
   }
 
   // Podgląd jednego wystąpienia z raportu trzymanego w pamięci API (obrazy jako data URI).

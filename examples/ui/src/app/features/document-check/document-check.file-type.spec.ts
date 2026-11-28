@@ -82,7 +82,7 @@ describe('DocumentCheck – file type', () => {
 
   it('shows the file type tiles above the standards with Word selected', () => {
     const { q, headings } = render();
-    expect(headings()).toEqual(['Typ pliku', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Typ pliku', 'Co zrobić z plikiem', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
     expect(q<HTMLInputElement>('file-type-docx')!.checked).toBe(true);
     expect(q<HTMLInputElement>('file-type-xlsx')!.checked).toBe(false);
     expect(q<HTMLInputElement>('file-type-pdf')!.disabled).toBe(true);
@@ -95,7 +95,7 @@ describe('DocumentCheck – file type', () => {
     q<HTMLInputElement>('file-type-pdf')!.closest('label')!.click();
 
     expect(q<HTMLInputElement>('file-type-docx')!.checked).toBe(true);
-    expect(headings()).toEqual(['Typ pliku', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
+    expect(headings()).toEqual(['Typ pliku', 'Co zrobić z plikiem', 'Standardy', 'Rodzaj dokumentu', 'Plik szablonu (*.docx)']);
     expect(live()).toBe('');
   });
 

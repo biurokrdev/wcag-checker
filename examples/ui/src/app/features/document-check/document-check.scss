@@ -51,6 +51,26 @@
     flex-direction: column;
   }
 
+  // Word: nad obiema kolumnami stoi jeszcze sekcja „Co zrobić z plikiem”, więc kolumny zaczynają się dwa wiersze niżej.
+  > .action-label,
+  > .action-panel {
+    grid-column: 1 / -1;
+  }
+
+  &:has(> .action-panel) > .field-label:last-of-type {
+    grid-row: 4;
+  }
+
+  &:has(> .action-panel) > .panel-soft:last-child {
+    grid-row: 5 / span 3;
+  }
+
+  // Tryb „Galeria stylów”: bez standardów i rodzaju dokumentu – strefa pliku zajmuje całą szerokość.
+  &.gallery > .field-label:last-of-type,
+  &.gallery > .panel-soft:last-child {
+    grid-column: 1 / -1;
+  }
+
   @media (max-width: 860px) {
     display: block;
   }

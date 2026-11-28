@@ -260,6 +260,25 @@ Ograniczenia:
 - format Strict Open XML, plik zaszyfrowany i dokument bez akapitu, w którym Word przyjmuje komentarz, dają `CommentExportException` z wyjaśnieniem po polsku (w API odpowiedź 422);
 - kopia z komentarzami, sprawdzona ponownie z `wcag/2.1`, dostaje ostrzeżenie `COMMENTS_PRESENT` – reguła celowo nie odróżnia komentarzy audytora od innych; pozostałe zgłoszenia są takie same jak dla oryginału.
 
+## Plik z Galerią stylów
+
+`IWcagStyleGalleryWriter` (rejestrowany przez `AddD2Wcag`) przygotowuje kopię dokumentu Word z Galerią stylów Standardu pism firmowych 2.0:
+
+```csharp
+var writer = new WcagStyleGalleryWriter();
+StyleGalleryDocument copy = writer.Apply(File.ReadAllBytes("pismo.docx"));
+File.WriteAllBytes("pismo_galeria_stylow.docx", copy.Content);
+Console.WriteLine($"dodano {copy.Added}, zaktualizowano {copy.Updated}");
+```
+
+- Zmieniają się wyłącznie definicje stylów (`word/styles.xml`). Treść dokumentu i formatowanie nadane ręcznie zostają bez zmian.
+- Zestaw: Normalny (SUN Me 10 pt, interlinia 1,2, do lewej), Nagłówek 1 (SUN Display 24 pt, pogrubiony, #FF6200, odstępy 42,5 / 34 pt), Nagłówek 2–5 (SUN Me 16 / 14 / 12 / 10 pt, pogrubione, czarne), Akapit z listą, Hiperłącze (#7724FF, podkreślone), Dane rejestrowe (8 pt, #696969, interlinia 1,5), Stopka (8 pt, #696969; poza Galerią, jak w Wordzie) i styl tabeli „Tabela standardowa” (krawędzie 1 pt czarne).
+- Styl o tej samej nazwie i rodzaju dostaje definicję ze standardu i zachowuje identyfikator – tekst, który go używa, zmienia wygląd (formatowanie ręczne nadal ma pierwszeństwo). Brakujący styl jest dodawany. `StyleGalleryDocument.Styles` mówi, co stało się z każdym stylem (`Added` / `Updated`).
+- Style wbudowane, których dokument nie definiuje (Tytuł, Cytat, Bez odstępów…), znikają z Galerii; style zdefiniowane w dokumencie zostają w niej tak, jak były.
+- Tylko zwykły dokument `.docx`: szablon, plik z makrami, Strict Open XML, plik pusty albo uszkodzony = `StyleGalleryException` z komunikatem po polsku.
+
+Przykładowa aplikacja: `POST /api/wcag-documents/style-gallery` (`multipart/form-data`, pole `file`) zwraca JSON z plikiem w Base64 i listą stylów, `POST /api/wcag-documents/style-gallery/file` – od razu plik `<nazwa>_galeria_stylow.docx` (liczniki w nagłówkach `X-Styles-Added`, `X-Styles-Updated`). Na ekranie: sekcja „Co zrobić z plikiem” (tylko Word) → „Dodaj Galerię stylów” → wczytanie pliku → przycisk „Pobierz plik”.
+
 ## Wynik
 
 `WcagValidationResult`:

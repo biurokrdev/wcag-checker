@@ -68,7 +68,7 @@ const PICK_OTHER: MessageAction = { id: 'pick', label: 'Wybierz inny plik' };
 const PICK_AGAIN: MessageAction = { id: 'pick', label: 'Wybierz plik ponownie' };
 
 // Czego dotyczy komunikat: typ pliku (nazwy programu i dokumentu) i operacja, przy której wystąpił błąd.
-export type MessageOperation = 'validate' | 'preview' | 'export' | 'comments' | 'catalog';
+export type MessageOperation = 'validate' | 'preview' | 'export' | 'comments' | 'catalog' | 'gallery';
 
 export interface MessageContext {
   kind: FileTypeId;
@@ -337,6 +337,7 @@ const AGAIN: Record<MessageOperation, string> = {
   export: 'Spróbuj pobrać raport ponownie za chwilę.',
   comments: 'Spróbuj pobrać plik ponownie za chwilę.',
   catalog: 'Spróbuj ponownie za chwilę albo odśwież stronę.',
+  gallery: 'Spróbuj ponownie za chwilę.',
 };
 
 const REJECTED_TITLE: Record<MessageOperation, string> = {
@@ -345,6 +346,7 @@ const REJECTED_TITLE: Record<MessageOperation, string> = {
   export: 'Nie można przygotować raportu',
   comments: 'Nie można przygotować kopii z komentarzami',
   catalog: 'Nie udało się pobrać listy standardów',
+  gallery: 'Nie można przygotować pliku z Galerią stylów',
 };
 
 // Odpowiedź usługi (albo jej brak) → komunikat. Rozpoznanie po kodzie HTTP, a dla odrzuceń pliku (400, 422) także po
@@ -355,8 +357,9 @@ export function httpFailureMessage(failure: HttpFailure, ctx: MessageContext): U
   const details = technicalDetails(failure);
   const text = problemText(failure.problem);
   const status = failure.status;
-  const retry = operation === 'validate' || operation === 'catalog' ? [RETRY] : [];
-  const fileActions = operation === 'validate' ? [PICK_OTHER] : [];
+  // „gallery” (plik z Galerią stylów) wysyła plik tak jak sprawdzanie: można ponowić próbę albo wybrać inny plik.
+  const retry = operation === 'validate' || operation === 'catalog' || operation === 'gallery' ? [RETRY] : [];
+  const fileActions = operation === 'validate' || operation === 'gallery' ? [PICK_OTHER] : [];
 
   // 502 i 503 odsyła serwer pośredniczący (także serwer deweloperski Angulara), gdy usługa nie działa.
   if (status === 0 || status === 502 || status === 503) {
@@ -379,7 +382,7 @@ export function httpFailureMessage(failure: HttpFailure, ctx: MessageContext): U
       details,
     );
   }
-  if (status === 404 && operation !== 'validate' && operation !== 'catalog') {
+  if (status === 404 && operation !== 'validate' && operation !== 'catalog' && operation !== 'gallery') {
     return message(
       'report-expired',
       'Raport wygasł',

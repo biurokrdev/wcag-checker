@@ -111,6 +111,14 @@ Te same pola co `fix`; odpowiedzią jest sam poprawiony plik (`application/vnd.o
 curl -F "file=@samples/przyklad.docx" -F "title=Regulamin" -o poprawiony.docx -D - http://localhost:5100/api/wcag-documents/fix/file
 ```
 
+### `POST /api/wcag-documents/style-gallery` (`multipart/form-data`)
+
+Pole `file` – dokument Word `.docx`. Zwraca kopię dokumentu ze stylami Standardu pism firmowych 2.0 w Galerii stylów; dokument nie jest sprawdzany i nic nie zostaje w pamięci API. Odpowiedź: `fileName` (`<nazwa>_galeria_stylow.docx`), `standard`, `added`, `updated`, `styles[]` (`name` – nazwa jak w polskim Wordzie, `kind`: `Paragraph` / `Character` / `Table`, `inGallery`, `action`: `Added` / `Updated`) i `documentBase64`. `400` „Nie można przyjąć pliku.” (pusty, za duży, nie DOCX), `422` „Nie można przygotować pliku z Galerią stylów.” (szablon, plik z makrami, Strict Open XML, plik uszkodzony).
+
+### `POST /api/wcag-documents/style-gallery/file`
+
+To samo żądanie, w odpowiedzi od razu plik `.docx`; liczba stylów dodanych i zaktualizowanych w nagłówkach `X-Styles-Added` i `X-Styles-Updated`.
+
 ### Odpowiedzi
 
 | Kod | Kiedy |
@@ -175,7 +183,7 @@ curl -F "file=@tests/fixtures/xlsx/structure.xlsx" -F wcagVersion=2.2 http://loc
 
 ## Frontend
 
-Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etykiety, szare panele), w trzech krokach.
+Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etykiety, białe karty sekcji), w trzech krokach.
 
 1. **Wczytanie**: lista standardów z katalogu API (domyślne zaznaczone, wersje robocze oznaczone; bez zaznaczenia nie da się wybrać pliku) i plik DOCX: strefa „Przeciągnij i upuść tutaj” albo „⊕ Wybierz plik”. Analiza startuje od razu. Nad standardami jest sekcja „Typ pliku” z kafelkami Word (domyślny) / Excel / PDF („Dostępne niebawem”, niewybieralny); konfiguracja typów w `src/app/core/file-types.ts`. Word działa jak opisano wyżej. Excel pokazuje zamiast standardów Word jedną wymaganą pozycję „WCAG (arkusz Excel)” z wyborem wersji (2.2 AA domyślnie / 2.1 AA) i pole „Plik arkusza (*.xlsx)”; plik niezgodny z typem nie jest wysyłany (komunikat przy polu), a poprawny `.xlsx` idzie do `api/wcag-workbooks/validate` z wybraną wersją („Analiza skoroszytu…”). Odrzucenie z serwera (np. dokument Word zapisany jako `.xlsx`, plik zaszyfrowany) pojawia się przy polu pliku, formularz zostaje, fokus wraca na „Wybierz plik”.
    **Raport Excel** (`src/app/features/xlsx-results/`, `app-xlsx-report`): nagłówek „Raport: {plik}” (dostaje fokus) z profilem, liczbami błędów / ostrzeżeń / do weryfikacji / informacji i zdaniem z API; „Pobierz raport (docx)”, „(pdf)” i „Sprawdź kolejny”; zgłoszenia z miejscem w notacji Excela, wagą (znak + tekst), typem kontroli, kryterium z łączem do Understanding WCAG (nowa karta), dowodem, instrukcją naprawy i „+N kolejnych”, grupowane po arkuszu (najpierw „Skoroszyt”) albo po kryterium, dobre praktyki osobno z etykietą „dobra praktyka, nie wymóg WCAG”, po 20 z „Pokaż kolejne”; macierz kryteriów z czterema statusami (znak + tekst; „Brak wykrytych problemów” neutralnie szary, nie zielony) i oznaczeniem zależnych od oprogramowania; checklista oceny ręcznej z licznikiem „Odhaczono X z N” (nie zmienia statusów, trafia do eksportu); stała stopka „Wynik automatyczny nie potwierdza zgodności z WCAG”. Kolory widoku są w `xlsx-report.colors.ts` z testem kontrastu.
@@ -183,6 +191,8 @@ Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etyki
 3. **Raport** z werdyktem jednym zdaniem, faktami (standardy, dokument), przyciskami „Pobierz raport (docx)” i „Sprawdź kolejny” obok siebie oraz dwiema zakładkami:
    - **Podsumowanie**: dla każdego standardu blok z pomarańczowym paskiem (jak „Standard WCAG”), a w nim zwijane sekcje z szarym paskiem tytułu i liczbą błędów/ostrzeżeń/kontroli ręcznych (WCAG: Dokument, Struktura, Tekst, Obrazy, Tabele, Łącza, Formularze, Weryfikacja ręczna; standard firmowy: jedna sekcja). Każda sekcja to tabela „Status | Kontrola | Szczegóły”: status jako kolorowe słowo `Zatwierdzono` / `Błąd` / `Ostrzeżenie` / `Informacja` / `Ręczna weryfikacja`, szczegóły jako „Kod X – komunikat (n wystąpień)”. Osobny blok „Kryteria WCAG 2.1” ze zwiniętą tabelą kryteriów i strukturą nagłówków.
    - **Wyniki walidacji**: po lewej lista wystąpień (numer, waga, kod, numer wystąpienia, fragment tekstu), po 30 na stronę ze stronicowaniem; kliknięcie zaznacza wiersz. Po prawej opis: komunikat, standard, kryteria WCAG, kategoria, miejsce (rodzaj elementu, historia, fragment, numer wystąpienia), stan weryfikacji z małym przyciskiem „Oznacz jako zweryfikowane” / „Cofnij weryfikację”, a pod nim podgląd dociągany z API: powiększony wycinek i cała strona schematu z łososiową ramką dokładnie wokół elementu. Zweryfikowane pozycje mają zielony znacznik na liście i licznik w zakładce; stan jest pamiętany w przeglądarce per raport i trafia do raportu DOCX.
+
+**Plik z Galerią stylów** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Dodaj Galerię stylów” chowa standardy i rodzaj dokumentu; wczytany plik idzie do `style-gallery`, a po chwili pojawia się panel „Plik z Galerią stylów jest gotowy” z przyciskiem „Pobierz plik”, podsumowaniem (ile stylów dodano i zaktualizowano) i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
 
 Automatyczna naprawa i raport PDF są dostępne w API (`fix`, `export?format=pdf`), ale ekran ich nie pokazuje.
 
