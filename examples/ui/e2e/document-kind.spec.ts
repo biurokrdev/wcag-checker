@@ -82,10 +82,10 @@ test('Szablon pisma 2.0: jako szablon poprawny, jako dokument finalny – błęd
 });
 
 test('Dokument finalny bez standardu 2.0: dołączany zestaw „Dokument finalny: pozostałości szablonu”', async ({ page }) => {
-  const standards = ['wcag/2.1', 'firmowy/1.9'];
-  const api = await uploadSample(page, { file: TEMPLATE_FILE, standards, documentKind: 'final' });
+  // Sam WCAG: „Hierarchia treści” dochodzi sama, a zestaw dokumentu finalnego – na końcu.
+  const api = await uploadSample(page, { file: TEMPLATE_FILE, standards: ['wcag/2.1'], documentKind: 'final' });
 
-  expect(api.standards!.map((s) => s.key)).toEqual([...standards, 'dokument-finalny/1.0']);
+  expect(api.standards!.map((s) => s.key)).toEqual(['wcag/2.1', 'hierarchia/1.0', 'dokument-finalny/1.0']);
   await expect(page.getByTestId('standards-line')).toContainText('Dokument finalny: pozostałości szablonu');
   expect(sorted(new Set(api.findings.filter((f) => f.code.startsWith('FIN-')).map((f) => f.code)))).toEqual(LEFTOVER_CODES);
   await expect(page.locator('[data-testid="panel-summary"] .standard-block[data-standard="dokument-finalny/1.0"]')).toBeVisible();

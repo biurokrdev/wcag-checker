@@ -31,6 +31,9 @@ foreach (var standard in builder.Configuration.GetSection(WcagProfileSection.Cor
 builder.Services.Configure<StyleGalleryOptions>(builder.Configuration.GetSection(WcagProfileSection.StyleGallery));
 builder.Services.AddSingleton<IDocumentStandard>(sp => new StyleGalleryStandard(sp.GetRequiredService<IOptions<StyleGalleryOptions>>().Value));
 
+// Zasady wyboru standardów w aplikacji: które są ukryte na liście wyboru i które dochodzą same ("Wcag:Selection").
+builder.Services.Configure<StandardSelectionOptions>(builder.Configuration.GetSection(WcagProfileSection.Selection));
+
 builder.Services.AddD2Wcag();
 builder.Services.AddCommentExport();
 builder.Services.Configure<ReportStoreOptions>(builder.Configuration.GetSection(ReportStoreOptions.Section));

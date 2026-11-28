@@ -12,8 +12,10 @@ export const WORD_FILE_BAD = 'przyklad_pismo_niezgodne.docx';
 export const EXCEL_FILE_OK = 'przyklad_arkusz_zgodny.xlsx';
 export const EXCEL_FILE_BAD = 'przyklad_arkusz_niezgodny.xlsx';
 
-// Standardy Word zaznaczane w testach: wszystkie, które da się wybrać razem bez sprzeczności (samples/README.md).
+// Standardy Word stosowane w testach: WCAG i standard pism 2.0 zaznacza się na ekranie, a „Formatowanie z Galerii stylów”
+// i „Hierarchia treści” API dołącza samo (Wcag:Selection w appsettings.json) – ekran nie ma dla nich pól wyboru.
 export const WORD_STANDARDS = ['wcag/2.1', 'firmowy/2.0', 'style/1.0', 'hierarchia/1.0'] as const;
+export const IMPLIED_WORD_STANDARDS: readonly string[] = ['style/1.0', 'hierarchia/1.0'];
 
 export type ReportTab = 'summary' | 'findings' | 'hierarchy';
 export const REPORT_TABS: readonly ReportTab[] = ['summary', 'findings', 'hierarchy'];
@@ -147,7 +149,8 @@ export async function uploadSample(page: Page, opts: UploadOptions): Promise<Api
   await expect(page.getByTestId(`file-type-${type}`)).toBeChecked();
 
   if (isWord) {
-    const wanted = new Set(opts.standards ?? WORD_STANDARDS);
+    const wanted = new Set<string>(opts.standards ?? WORD_STANDARDS);
+    for (const implied of IMPLIED_WORD_STANDARDS) wanted.delete(implied);
     const boxes = page.locator('ul.standards input[type="checkbox"]');
     await expect(boxes.first()).toBeVisible();
     for (const box of await boxes.all()) {

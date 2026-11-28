@@ -17,11 +17,16 @@ public sealed class DocumentCheckService(
     StandardCatalog catalog,
     IReportStore reports,
     IOptions<WcagValidationProfile> defaultProfile,
-    IOptions<CorporateStandard20Options>? corporate = null) : IDocumentCheckService
+    IOptions<CorporateStandard20Options>? corporate = null,
+    IOptions<StandardSelectionOptions>? selection = null) : IDocumentCheckService
 {
+    private readonly StandardSelectionOptions _selection = selection?.Value ?? new StandardSelectionOptions { Enabled = false };
+
+    // Lista wyboru: bez standardów ukrytych (Wcag:Selection:Hidden) – także wśród domyślnych. Standardy dołączane same
+    // (Wcag:Selection:Implied) dochodzą dopiero przy sprawdzaniu.
     public StandardsResponse Standards() => new(
-        catalog.Infos.Select(StandardDto.From).ToList(),
-        [.. defaultProfile.Value.EffectiveStandards]);
+        catalog.Infos.Where(i => !_selection.IsHidden(i.Key)).Select(StandardDto.From).ToList(),
+        [.. defaultProfile.Value.EffectiveStandards.Where(key => !_selection.IsHidden(key))]);
 
     public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null)
     {
@@ -139,9 +144,14 @@ public sealed class DocumentCheckService(
     }
 
     // Profil na jedno wywołanie tylko wtedy, gdy żądanie coś zmienia (standardy albo rodzaj dokumentu); inaczej domyślny.
+    // Wybrane standardy (z żądania albo domyślne) są uzupełniane o dołączane same – np. „Formatowanie z Galerii stylów”
+    // przy standardzie pism firmowych i „Hierarchia treści” przy standardzie firmowym albo WCAG.
     private WcagValidationProfile? Profile(IReadOnlyList<string>? standards, WcagDocumentKind? documentKind)
     {
-        var keys = standards?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
+        var requested = standards?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
+        var selected = requested.Length == 0 ? defaultProfile.Value.EffectiveStandards : requested;
+        var expanded = _selection.Expand(selected);
+        var keys = expanded.Count == selected.Count ? requested : [.. expanded];
         var profile = keys.Length == 0 ? null : defaultProfile.Value.WithStandards(keys);
         return documentKind is { } kind ? (profile ?? defaultProfile.Value).WithDocumentKind(kind) : profile;
     }

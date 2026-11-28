@@ -37,7 +37,8 @@ Sekcja `Wcag` jest bindowana na `D2.Wcag.WcagValidationProfile` (`services.Confi
 
 | Klucz | Znaczenie |
 |---|---|
-| `Standards` | klucze standardów stosowane, gdy żądanie nie wskaże innych; domyślnie `wcag/2.1`, `firmowy/1.9` |
+| `Standards` | klucze standardów stosowane, gdy żądanie nie wskaże innych; w `appsettings.json`: `wcag/2.1`, `firmowy/2.0` |
+| `Selection` | zasady wyboru standardów w aplikacji. `Hidden`: standardy, których lista wyboru (`GET standards`) nie pokazuje – w `appsettings.json` `firmowy/1.9`, `style/1.0`, `hierarchia/1.0`; żądanie nadal może je wskazać wprost. `Implied[]`: standard (`Standard`) dołączany sam, gdy wśród wybranych jest standard o identyfikatorze z `When` – „Formatowanie z Galerii stylów” (`style/1.0`) zawsze przy standardzie pism firmowych, „Hierarchia treści” (`hierarchia/1.0`) zawsze przy standardzie firmowym albo WCAG. `Enabled: false` wyłącza obie zasady |
 | `DefaultLanguage` | język wpisywany przy naprawie, gdy dokument go nie ma (domyślnie `pl-PL`) |
 | `CorporateStandards[]` | kolejne wersje standardu pism firmowych opisane parametrami, bez zmian w kodzie: `Version`, `Name`, `Confirmed`, `Note`, `RequiredMetadataPhrase`, `RequiredMarginPt`, `MarginTolerancePt`, `EnforceA4Format`, `RequiredFontName`, `MinFontSizePt` (`null` wyłącza regułę). Ten sam `Version` co wbudowany (1.9) podmienia wbudowaną definicję. Domyślnie pusta lista; przykład wpisu poniżej |
 | `Corporate20` | parametry standardu `firmowy/2.0` (bindowane na `D2.Wcag.Standards.CorporateStandard20Options`): `Layout` – układ dokumentu (`WithoutRegistrationData`, `WithRegistrationData`, `TitlePage`, `AddressField`; `null` = bez wyboru, dotychczasowe heurystyki), `Institution` – nazwa instytucji w tytule i autorze (`null` = „Example Company S. A.”), `RegistrationDataStyles` – style akapitu z danymi rejestrowymi (`null` = lista domyślna). Brak sekcji = standard wbudowany bez zmian. Układu nie wybiera się na ekranie |
@@ -51,16 +52,15 @@ Parametry WCAG (`CapsTextMinLetters`, `SuggestManualCheck`) zmienia się w kodzi
 
 ### `GET /api/wcag-documents/standards`
 
-Katalog standardów do wyboru i domyślny zestaw API:
+Standardy do wyboru na ekranie i domyślny zestaw API. Standardy ukryte (`Wcag:Selection:Hidden`) nie są zwracane; dołączane same (`Wcag:Selection:Implied`) dochodzą przy sprawdzaniu i są widoczne w wyniku (`standards[]`):
 
 ```json
 {
   "standards": [
-    { "key": "wcag/2.1", "id": "wcag", "version": "2.1", "name": "WCAG 2.1 (dokument Word)", "confirmed": true, "note": null },
-    { "key": "firmowy/1.9", "id": "firmowy", "version": "1.9", "name": "Standard pism firmowych 1.9", "confirmed": true, "note": null },
-    { "key": "firmowy/2.0", "id": "firmowy", "version": "2.0", "name": "Standard pism firmowych 2.0", "confirmed": true, "note": "Według specyfikacji technicznej guidebooka 1.0. …" }
+    { "key": "wcag/2.1", "id": "wcag", "version": "2.1", "name": "WCAG 2.1 AA (dokument Word)", "confirmed": true, "note": null },
+    { "key": "firmowy/2.0", "id": "firmowy", "version": "2.0", "name": "Standard pism firmowych 2.0", "confirmed": true, "note": null }
   ],
-  "default": [ "wcag/2.1", "firmowy/1.9" ]
+  "default": [ "wcag/2.1", "firmowy/2.0" ]
 }
 ```
 

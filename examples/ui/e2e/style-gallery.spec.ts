@@ -46,3 +46,19 @@ test('Excel: wyboru „Co zrobić z plikiem” nie ma', async ({ page }) => {
   await page.getByTestId('file-type-tile-xlsx').locator('label').click();
   await expect(page.getByTestId('word-actions')).toHaveCount(0);
 });
+
+test('Word: lista standardów to WCAG 2.1 i standard pism 2.0, oba zaznaczone; Galeria stylów i Hierarchia treści dochodzą same', async ({ page }) => {
+  await page.goto('/');
+  const boxes = page.locator('ul.standards input[type="checkbox"]');
+  await expect(boxes).toHaveCount(2);
+  await expect(page.locator('ul.standards .name')).toHaveText(['WCAG 2.1 AA (dokument Word)', 'Standard pism firmowych 2.0']);
+  await expect(page.getByTestId('standard-wcag/2.1')).toBeChecked();
+  await expect(page.getByTestId('standard-firmowy/2.0')).toBeChecked();
+
+  const response = page.waitForResponse((r) => r.request().method() === 'POST' && /\/api\/wcag-documents\/validate/.test(r.url()));
+  await page.getByTestId('file-input').setInputFiles(resolve(SAMPLES_DIR, WORD_FILE_BAD));
+  const body = (await (await response).json()) as { standards: { key: string }[] };
+  expect(body.standards.map((s) => s.key)).toEqual(['wcag/2.1', 'firmowy/2.0', 'style/1.0', 'hierarchia/1.0']);
+  await expect(page.getByTestId('standards-line')).toContainText('Formatowanie z Galerii stylów');
+  await expect(page.getByTestId('standards-line')).toContainText('Hierarchia treści');
+});
