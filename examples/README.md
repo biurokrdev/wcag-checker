@@ -113,11 +113,11 @@ curl -F "file=@samples/przyklad.docx" -F "title=Regulamin" -o poprawiony.docx -D
 
 ### `POST /api/wcag-documents/style-gallery` (`multipart/form-data`)
 
-Pole `file` – dokument Word `.docx`. Zwraca kopię dokumentu ze stylami Standardu pism firmowych 2.0 w Galerii stylów; dokument nie jest sprawdzany i nic nie zostaje w pamięci API. Odpowiedź: `fileName` (`<nazwa>_galeria_stylow.docx`), `standard`, `added`, `updated`, `styles[]` (`name` – nazwa jak w polskim Wordzie, `kind`: `Paragraph` / `Character` / `Table`, `inGallery`, `action`: `Added` / `Updated`) i `documentBase64`. `400` „Nie można przyjąć pliku.” (pusty, za duży, nie DOCX), `422` „Nie można przygotować pliku z Galerią stylów.” (szablon, plik z makrami, Strict Open XML, plik uszkodzony).
+Pole `file` – dokument Word `.docx`. Zwraca kopię dokumentu z dołożonymi stylami Standardu pism firmowych 2.0 („SUN …”) w Galerii stylów; style, które są w pliku, treść i formatowanie zostają bez zmian. Dokument nie jest sprawdzany i nic nie zostaje w pamięci API. Odpowiedź: `fileName` (`<nazwa>_galeria_stylow.docx`), `standard`, `added`, `existing`, `styles[]` (`name`, `kind`: `Paragraph` / `Character` / `Table`, `inGallery`, `action`: `Added` – dodany / `Existing` – był już w pliku) i `documentBase64`. `400` „Nie można przyjąć pliku.” (pusty, za duży, nie DOCX), `422` „Nie można przygotować pliku z Galerią stylów.” (szablon, plik z makrami, Strict Open XML, plik uszkodzony).
 
 ### `POST /api/wcag-documents/style-gallery/file`
 
-To samo żądanie, w odpowiedzi od razu plik `.docx`; liczba stylów dodanych i zaktualizowanych w nagłówkach `X-Styles-Added` i `X-Styles-Updated`.
+To samo żądanie, w odpowiedzi od razu plik `.docx`; liczba stylów dodanych i tych, które już były w pliku, w nagłówkach `X-Styles-Added` i `X-Styles-Existing`.
 
 ### Odpowiedzi
 
@@ -192,7 +192,7 @@ Jeden ekran w stylu produkcyjnego walidatora (pomarańczowy tytuł, indygo etyki
    - **Podsumowanie**: dla każdego standardu blok z pomarańczowym paskiem (jak „Standard WCAG”), a w nim zwijane sekcje z szarym paskiem tytułu i liczbą błędów/ostrzeżeń/kontroli ręcznych (WCAG: Dokument, Struktura, Tekst, Obrazy, Tabele, Łącza, Formularze, Weryfikacja ręczna; standard firmowy: jedna sekcja). Każda sekcja to tabela „Status | Kontrola | Szczegóły”: status jako kolorowe słowo `Zatwierdzono` / `Błąd` / `Ostrzeżenie` / `Informacja` / `Ręczna weryfikacja`, szczegóły jako „Kod X – komunikat (n wystąpień)”. Osobny blok „Kryteria WCAG 2.1” ze zwiniętą tabelą kryteriów i strukturą nagłówków.
    - **Wyniki walidacji**: po lewej lista wystąpień (numer, waga, kod, numer wystąpienia, fragment tekstu), po 30 na stronę ze stronicowaniem; kliknięcie zaznacza wiersz. Po prawej opis: komunikat, standard, kryteria WCAG, kategoria, miejsce (rodzaj elementu, historia, fragment, numer wystąpienia), stan weryfikacji z małym przyciskiem „Oznacz jako zweryfikowane” / „Cofnij weryfikację”, a pod nim podgląd dociągany z API: powiększony wycinek i cała strona schematu z łososiową ramką dokładnie wokół elementu. Zweryfikowane pozycje mają zielony znacznik na liście i licznik w zakładce; stan jest pamiętany w przeglądarce per raport i trafia do raportu DOCX.
 
-**Plik z Galerią stylów** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Dodaj Galerię stylów” chowa standardy i rodzaj dokumentu; wczytany plik idzie do `style-gallery`, a po chwili pojawia się panel „Plik z Galerią stylów jest gotowy” z przyciskiem „Pobierz plik”, podsumowaniem (ile stylów dodano i zaktualizowano) i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
+**Plik z Galerią stylów** (tylko Word): w sekcji „Co zrobić z plikiem” wybór „Dodaj Galerię stylów” chowa standardy i rodzaj dokumentu; wczytany plik idzie do `style-gallery`, a po chwili pojawia się panel „Plik z Galerią stylów jest gotowy” z przyciskiem „Pobierz plik”, podsumowaniem (ile stylów dodano, ile już było w pliku) i tabelą stylów. Odmowa (np. szablon `.dotx`) pokazuje się jako komunikat przy polu pliku.
 
 Automatyczna naprawa i raport PDF są dostępne w API (`fix`, `export?format=pdf`), ale ekran ich nie pokazuje.
 

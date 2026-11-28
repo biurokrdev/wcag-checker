@@ -262,43 +262,42 @@ Ograniczenia:
 
 ## Plik z Galerią stylów
 
-`IWcagStyleGalleryWriter` (rejestrowany przez `AddD2Wcag`) przygotowuje kopię dokumentu Word z Galerią stylów Standardu pism firmowych 2.0:
+`IWcagStyleGalleryWriter` (rejestrowany przez `AddD2Wcag`) dokłada do dokumentu Word style Standardu pism firmowych 2.0, żeby wytycznych guidebooka nie trzeba było przepisywać w każdym pliku – dokument poprawia się wyborem stylu z Galerii stylów:
 
 ```csharp
 var writer = new WcagStyleGalleryWriter();
 StyleGalleryDocument copy = writer.Apply(File.ReadAllBytes("pismo.docx"));
 File.WriteAllBytes("pismo_galeria_stylow.docx", copy.Content);
-Console.WriteLine($"dodano {copy.Added}, zaktualizowano {copy.Updated}");
+Console.WriteLine($"dodano {copy.Added}, było już w pliku {copy.Existing}");
 ```
 
-- Zmieniają się wyłącznie definicje stylów (`word/styles.xml`) i definicje list (`word/numbering.xml`). Treść dokumentu i formatowanie nadane ręcznie zostają bez zmian.
-- Cel: dokument w dowolnych stylach dostaje gotową Galerię, więc poprawia się go wyborem stylu, bez definiowania stylów w każdym pliku i bez ręcznego ustawiania czcionek, rozmiarów i kolorów.
+- **Tylko dodaje.** Style, które są w pliku, zostają dokładnie takie, jakie były (definicja, nazwa, miejsce w Galerii). Treść dokumentu, formatowanie i istniejące definicje list też zostają bez zmian – dokument po operacji wygląda tak samo.
+- Style standardu mają własne nazwy z przedrostkiem „SUN” (`WcagStyleGalleryWriter.Prefix`) i pełną definicję: nie opierają się na żadnym stylu dokumentu, więc wyglądają tak samo w każdym pliku. W Galerii stoją na początku.
 - Zestaw ma styl na każdy element, którego formatowanie opisuje guidebook:
 
   | Styl w Galerii | Definicja |
   | --- | --- |
-  | Normalny | SUN Me 10 pt, czarny, interlinia 1,2, do lewej |
-  | Nagłówek 1 | SUN Display 24 pt, pogrubiony, #FF6200, odstępy 42,5 pt nad i 34 pt pod |
-  | Nagłówek 2–5 | SUN Me 16 / 14 / 12 / 10 pt, pogrubione, czarne |
-  | Tytuł dokumentu | strona tytułowa: Nagłówek 1 w rozmiarze 32 pt, #FF6200 (jest nagłówkiem poziomu 1) |
-  | Zwrot grzecznościowy | 14 pt („Szanowni Państwo”) |
-  | Obowiązuje od | 12 pt |
-  | Lista punktowana | punktor „•” w #FF6200 (definicja listy idzie razem ze stylem) |
-  | Lista numerowana | numer „1)” pogrubiony |
-  | Akapit z listą | wcięcie akapitu listy |
-  | Nagłówek tabeli | pogrubiony, do lewej |
-  | Nagłówek spisu treści | SUN Me 10 pt, pogrubiony; nie jest nagłówkiem, więc nie trafia do spisu |
-  | Hiperłącze | #7724FF, podkreślone |
-  | Dane rejestrowe | 8 pt, #696969, interlinia 1,5 |
-  | Napis WZÓR | SUN Me 28 pt, pogrubiony, czarny |
-  | Stopka | 8 pt, #696969 (poza Galerią, jak w Wordzie – nadaje ją sama stopka) |
-  | Tabela standardowa (styl tabeli) | krawędzie 1 pt czarne, komórki wyśrodkowane w pionie |
+  | SUN Tekst | SUN Me 10 pt, czarny, interlinia 1,2, do lewej |
+  | SUN Nagłówek 1 | SUN Display 24 pt, pogrubiony, #FF6200, odstępy 42,5 pt nad i 34 pt pod; poziom konspektu 1 |
+  | SUN Nagłówek 2–5 | SUN Me 16 / 14 / 12 / 10 pt, pogrubione, czarne; poziomy konspektu 2–5 |
+  | SUN Tytuł dokumentu | strona tytułowa: SUN Display 32 pt, #FF6200; poziom konspektu 1 |
+  | SUN Zwrot grzecznościowy | 14 pt („Szanowni Państwo”) |
+  | SUN Obowiązuje od | 12 pt |
+  | SUN Lista punktowana | punktor „•” w #FF6200 (definicja listy idzie razem ze stylem) |
+  | SUN Lista numerowana | numer „1)” pogrubiony |
+  | SUN Nagłówek tabeli | pogrubiony, do lewej |
+  | SUN Nagłówek spisu treści | SUN Me 10 pt, pogrubiony; bez poziomu konspektu, więc nie trafia do spisu |
+  | SUN Hiperłącze (znakowy) | #7724FF, podkreślone |
+  | SUN Dane rejestrowe | 8 pt, #696969, interlinia 1,5 |
+  | SUN Stopka | 8 pt, #696969 |
+  | SUN Napis WZÓR | SUN Me 28 pt, pogrubiony, czarny |
+  | SUN Tabela (styl tabeli) | krawędzie 1 pt czarne, komórki wyśrodkowane w pionie |
 
-- Styl o tej samej nazwie i rodzaju dostaje definicję ze standardu i zachowuje identyfikator – tekst, który go używa, zmienia wygląd (formatowanie ręczne nadal ma pierwszeństwo). Brakujący styl jest dodawany. `StyleGalleryDocument.Styles` mówi, co stało się z każdym stylem (`Added` / `Updated`).
-- Style wbudowane, których dokument nie definiuje (Tytuł, Cytat, Bez odstępów…), znikają z Galerii; style zdefiniowane w dokumencie zostają w niej tak, jak były.
+- Styl o nazwie z zestawu, który już jest w pliku (np. po wcześniejszym użyciu), nie jest ruszany – ponowne użycie niczego nie zmienia. `StyleGalleryDocument.Styles` mówi, co stało się z każdym stylem (`Added` / `Existing`).
+- Nagłówki standardu są nagłówkami przez poziom konspektu (`w:outlineLvl`): walidator i panel nawigacji Worda traktują je jak nagłówki.
 - Tylko zwykły dokument `.docx`: szablon, plik z makrami, Strict Open XML, plik pusty albo uszkodzony = `StyleGalleryException` z komunikatem po polsku.
 
-Przykładowa aplikacja: `POST /api/wcag-documents/style-gallery` (`multipart/form-data`, pole `file`) zwraca JSON z plikiem w Base64 i listą stylów, `POST /api/wcag-documents/style-gallery/file` – od razu plik `<nazwa>_galeria_stylow.docx` (liczniki w nagłówkach `X-Styles-Added`, `X-Styles-Updated`). Na ekranie: sekcja „Co zrobić z plikiem” (tylko Word) → „Dodaj Galerię stylów” → wczytanie pliku → przycisk „Pobierz plik”.
+Przykładowa aplikacja: `POST /api/wcag-documents/style-gallery` (`multipart/form-data`, pole `file`) zwraca JSON z plikiem w Base64 i listą stylów, `POST /api/wcag-documents/style-gallery/file` – od razu plik `<nazwa>_galeria_stylow.docx` (liczniki w nagłówkach `X-Styles-Added`, `X-Styles-Existing`). Na ekranie: sekcja „Co zrobić z plikiem” (tylko Word) → „Dodaj Galerię stylów” → wczytanie pliku → przycisk „Pobierz plik”.
 
 ## Wynik
 

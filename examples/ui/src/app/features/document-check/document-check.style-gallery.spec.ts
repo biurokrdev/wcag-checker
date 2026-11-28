@@ -26,11 +26,11 @@ function galleryResult(): StyleGalleryResult {
     fileName: 'pismo_galeria_stylow.docx',
     standard: 'Standard pism firmowych 2.0',
     added: 2,
-    updated: 1,
+    existing: 1,
     styles: [
-      { name: 'Normalny', kind: 'Paragraph', inGallery: true, action: 'Updated' },
-      { name: 'Dane rejestrowe', kind: 'Paragraph', inGallery: true, action: 'Added' },
-      { name: 'Stopka', kind: 'Paragraph', inGallery: false, action: 'Added' },
+      { name: 'SUN Tekst', kind: 'Paragraph', inGallery: true, action: 'Existing' },
+      { name: 'SUN Hiperłącze', kind: 'Character', inGallery: true, action: 'Added' },
+      { name: 'SUN Tabela', kind: 'Table', inGallery: true, action: 'Added' },
     ],
     documentBase64: btoa('PK-plik'),
   };
@@ -118,13 +118,13 @@ describe('DocumentCheck – style gallery file', () => {
     TestBed.tick();
 
     expect(q('gallery-download')!.textContent!.trim()).toBe('Pobierz plik');
-    expect(q('gallery-summary')!.textContent!.trim()).toBe('Dodano 2 style, zaktualizowano 1 styl.');
+    expect(q('gallery-summary')!.textContent!.trim()).toBe('Dodano 2 style; 1 było już w pliku.');
     expect(q('gallery-file')!.textContent).toBe('pismo_galeria_stylow.docx');
     const rows = Array.from(q('gallery-styles')!.querySelectorAll('tbody tr')).map((r) => Array.from(r.querySelectorAll('td')).map((c) => c.textContent!.trim()));
     expect(rows).toEqual([
-      ['Normalny', 'akapitu', 'tak', 'zaktualizowany'],
-      ['Dane rejestrowe', 'akapitu', 'tak', 'dodany'],
-      ['Stopka', 'akapitu', 'nie', 'dodany'],
+      ['SUN Tekst', 'akapitu', 'tak', 'był już w pliku'],
+      ['SUN Hiperłącze', 'znakowy', 'tak', 'dodany'],
+      ['SUN Tabela', 'tabeli', 'tak', 'dodany'],
     ]);
     expect(el.querySelector('form.setup')).toBeNull();
     expect(q('result')).toBeNull();
@@ -198,12 +198,12 @@ describe('DocumentCheck – style gallery file', () => {
 });
 
 describe('style gallery helpers', () => {
-  it('builds the summary with Polish plural forms and skips empty parts', () => {
-    expect(styleGallerySummary({ added: 1, updated: 0 })).toBe('Dodano 1 styl.');
-    expect(styleGallerySummary({ added: 3, updated: 8 })).toBe('Dodano 3 style, zaktualizowano 8 stylów.');
-    expect(styleGallerySummary({ added: 0, updated: 12 })).toBe('Zaktualizowano 12 stylów.');
-    expect(styleGallerySummary({ added: 22, updated: 0 })).toBe('Dodano 22 style.');
-    expect(styleGallerySummary({ added: 0, updated: 0 })).toBe('Style bez zmian.');
+  it('builds the summary with Polish plural forms', () => {
+    expect(styleGallerySummary({ added: 1, existing: 0 })).toBe('Dodano 1 styl.');
+    expect(styleGallerySummary({ added: 3, existing: 15 })).toBe('Dodano 3 style; 15 było już w pliku.');
+    expect(styleGallerySummary({ added: 18, existing: 0 })).toBe('Dodano 18 stylów.');
+    expect(styleGallerySummary({ added: 22, existing: 0 })).toBe('Dodano 22 style.');
+    expect(styleGallerySummary({ added: 0, existing: 18 })).toBe('Wszystkie style były już w pliku – nic nie dodano.');
   });
 
   it('turns the Base64 document into a docx blob', async () => {

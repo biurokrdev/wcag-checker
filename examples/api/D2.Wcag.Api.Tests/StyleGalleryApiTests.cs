@@ -41,15 +41,22 @@ public class StyleGalleryApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Equal("pismo_galeria_stylow.docx", body.FileName);
         Assert.Equal("Standard pism firmowych 2.0", body.Standard);
         Assert.Equal(WcagStyleGalleryWriter.StyleNames.Count, body.Styles.Count);
-        Assert.Equal(body.Styles.Count, body.Added + body.Updated);
-        Assert.True(body.Added > 0);
-        Assert.True(body.Updated > 0);
-        Assert.Contains(body.Styles, s => s is { Name: "Nagłówek 1", Kind: StyleGalleryKind.Paragraph, InGallery: true });
-        Assert.Contains(body.Styles, s => s is { Name: "Stopka", InGallery: false });
+        Assert.Equal(body.Styles.Count, body.Added);
+        Assert.Equal(0, body.Existing);
+        Assert.Contains(body.Styles, s => s is { Name: "SUN Nagłówek 1", Kind: StyleGalleryKind.Paragraph, InGallery: true, Action: StyleGalleryAction.Added });
+        Assert.Contains(body.Styles, s => s is { Name: "SUN Hiperłącze", Kind: StyleGalleryKind.Character });
+        Assert.Contains(body.Styles, s => s is { Name: "SUN Tabela", Kind: StyleGalleryKind.Table });
 
-        var gallery = GalleryStyles(Convert.FromBase64String(body.DocumentBase64));
-        Assert.All(new[] { "Normal", "heading 1", "heading 2", "heading 3", "heading 4", "heading 5", "List Paragraph", "Dane rejestrowe" },
-            name => Assert.Contains(name, gallery, StringComparer.OrdinalIgnoreCase));
+        // Style, które były w Galerii wczytanego pliku, są w niej nadal; style standardu doszły.
+        var copy = Convert.FromBase64String(body.DocumentBase64);
+        var gallery = GalleryStyles(copy);
+        Assert.All(GalleryStyles(Sample("przyklad_pismo_niezgodne.docx")), name => Assert.Contains(name, gallery));
+        Assert.All(WcagStyleGalleryWriter.StyleNames, name => Assert.Contains(name, gallery));
+
+        // Drugi raz ten sam plik: style już są, nic nie dochodzi.
+        var again = await Body<StyleGalleryResponse>(await _client.PostAsync(Url, Form(copy, "pismo.docx")));
+        Assert.Equal(0, again.Added);
+        Assert.Equal(body.Styles.Count, again.Existing);
     }
 
     [Fact]
@@ -61,9 +68,10 @@ public class StyleGalleryApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Equal("application/vnd.openxmlformats-officedocument.wordprocessingml.document", response.Content.Headers.ContentType!.MediaType);
         Assert.Equal("a_galeria_stylow.docx", response.Content.Headers.ContentDisposition!.FileNameStar ?? response.Content.Headers.ContentDisposition.FileName);
         var added = int.Parse(response.Headers.GetValues("X-Styles-Added").Single());
-        var updated = int.Parse(response.Headers.GetValues("X-Styles-Updated").Single());
-        Assert.Equal(WcagStyleGalleryWriter.StyleNames.Count, added + updated);
-        Assert.Contains("Dane rejestrowe", GalleryStyles(await response.Content.ReadAsByteArrayAsync()));
+        var existing = int.Parse(response.Headers.GetValues("X-Styles-Existing").Single());
+        Assert.Equal(WcagStyleGalleryWriter.StyleNames.Count, added);
+        Assert.Equal(0, existing);
+        Assert.Contains("SUN Dane rejestrowe", GalleryStyles(await response.Content.ReadAsByteArrayAsync()));
     }
 
     [Fact]

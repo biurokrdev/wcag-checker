@@ -49,7 +49,6 @@ public static partial class StyleDisplayNames
         ["Body Text Indent"] = "Tekst podstawowy wcięty",
         ["Table Grid"] = "Tabela - Siatka",
         ["List"] = "Lista",
-        ["Salutation"] = "Zwrot grzecznościowy",
         ["List Bullet"] = "Lista punktowana",
         ["List Number"] = "Lista numerowana",
         ["List Continue"] = "Lista - kontynuacja",

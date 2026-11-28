@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace D2.Wcag.Api.Gallery;
 
-// „Plik z Galerią stylów”: kopia wczytanego dokumentu Word (.docx) z zestawem stylów Standardu pism firmowych 2.0
-// w Galerii stylów. Bez walidacji i bez raportu w pamięci – plik wchodzi i wraca w jednym żądaniu.
+// „Plik z Galerią stylów”: kopia wczytanego dokumentu Word (.docx) z dołożonymi stylami Standardu pism firmowych 2.0
+// w Galerii stylów (style, które są w pliku, zostają bez zmian). Bez walidacji i bez raportu w pamięci – plik wchodzi i wraca w jednym żądaniu.
 // Zły plik (pusty, za duży, nie DOCX) = 400 „Nie można przyjąć pliku.”; szablon, plik z makrami, plik uszkodzony
 // = 422 „Nie można przygotować pliku z Galerią stylów.” (ProblemDetails).
 
@@ -17,8 +17,8 @@ public sealed class StyleGalleryRequest
     public IFormFile? File { get; set; }
 }
 
-// Jeden styl zestawu: nazwa jak w polskim Wordzie, rodzaj (Paragraph, Character, Table), czy widać go w Galerii stylów
-// i co się z nim stało (Added – dodany, Updated – zaktualizowany do definicji ze standardu).
+// Jeden styl zestawu: nazwa, rodzaj (Paragraph, Character, Table), czy widać go w Galerii stylów i co się z nim stało
+// (Added – dodany, Existing – był już w pliku i został bez zmian).
 public sealed record StyleGalleryStyleDto(string Name, StyleGalleryKind Kind, bool InGallery, StyleGalleryAction Action);
 
 // Wynik: nazwa pliku do pobrania, plik w Base64 (jak w naprawie), nazwa standardu, liczniki i lista stylów.
@@ -26,7 +26,7 @@ public sealed record StyleGalleryResponse(
     string FileName,
     string Standard,
     int Added,
-    int Updated,
+    int Existing,
     IReadOnlyList<StyleGalleryStyleDto> Styles,
     string DocumentBase64);
 
@@ -58,12 +58,12 @@ public sealed class StyleGalleryController(IWcagStyleGalleryWriter writer) : Con
             fileName,
             WcagStyleGalleryWriter.StandardName,
             result.Added,
-            result.Updated,
+            result.Existing,
             result.Styles.Select(s => new StyleGalleryStyleDto(s.DisplayName, s.Kind, s.InGallery, s.Action)).ToList(),
             Convert.ToBase64String(result.Content)));
     }
 
-    // Wariant dla integracji: od razu plik, liczniki w nagłówkach X-Styles-Added i X-Styles-Updated.
+    // Wariant dla integracji: od razu plik, liczniki w nagłówkach X-Styles-Added i X-Styles-Existing.
     [HttpPost("style-gallery/file")]
     [Consumes("multipart/form-data")]
     [Produces(DocxContentType)]
@@ -76,7 +76,7 @@ public sealed class StyleGalleryController(IWcagStyleGalleryWriter writer) : Con
     {
         var (fileName, result) = await ApplyAsync(request.File!, ct);
         Response.Headers["X-Styles-Added"] = result.Added.ToString();
-        Response.Headers["X-Styles-Updated"] = result.Updated.ToString();
+        Response.Headers["X-Styles-Existing"] = result.Existing.ToString();
         return File(result.Content, DocxContentType, fileName);
     }
 

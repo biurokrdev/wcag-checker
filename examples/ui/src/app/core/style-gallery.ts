@@ -1,5 +1,5 @@
-// „Plik z Galerią stylów” (tylko Word .docx): kopia wczytanego dokumentu ze stylami Standardu pism firmowych 2.0
-// w Galerii stylów. Usługa: POST api/wcag-documents/style-gallery (plik w polu „file”), bez walidacji i bez raportu.
+// „Plik z Galerią stylów” (tylko Word .docx): kopia wczytanego dokumentu z dołożonymi stylami Standardu pism firmowych 2.0
+// w Galerii stylów (style, które są w pliku, zostają bez zmian). Usługa: POST api/wcag-documents/style-gallery (plik w polu „file”), bez walidacji i bez raportu.
 
 // Co ekran robi z plikiem Word: sprawdza go (domyślnie) albo przygotowuje kopię z Galerią stylów.
 export type WordAction = 'check' | 'gallery';
@@ -22,15 +22,15 @@ export const WORD_ACTION_OPTIONS: readonly WordActionOption[] = [
   {
     id: 'gallery',
     label: 'Dodaj Galerię stylów',
-    hint: 'Otrzymasz kopię dokumentu ze stylami Standardu pism firmowych 2.0 w Galerii stylów. Zmieniają się tylko definicje stylów – treść i formatowanie nadane ręcznie zostają bez zmian.',
+    hint: 'Otrzymasz kopię dokumentu z dołożonymi stylami Standardu pism firmowych 2.0 (nazwy zaczynają się od „SUN”) w Galerii stylów. Style, które są w pliku, treść i formatowanie zostają bez zmian – wytycznych nie trzeba przepisywać w każdym dokumencie.',
   },
 ];
 
 export type StyleGalleryKind = 'Paragraph' | 'Character' | 'Table';
-export type StyleGalleryAction = 'Added' | 'Updated';
+export type StyleGalleryAction = 'Added' | 'Existing';
 
 export interface StyleGalleryStyle {
-  // Nazwa jak w polskim Wordzie („Nagłówek 1”, „Normalny”).
+  // Nazwa stylu w Galerii („SUN Nagłówek 1”, „SUN Tekst”).
   name: string;
   kind: StyleGalleryKind;
   inGallery: boolean;
@@ -41,7 +41,7 @@ export interface StyleGalleryResult {
   fileName: string;
   standard: string;
   added: number;
-  updated: number;
+  existing: number;
   styles: StyleGalleryStyle[];
   documentBase64: string;
 }
@@ -54,7 +54,7 @@ export const STYLE_GALLERY_KIND_LABEL: Record<StyleGalleryKind, string> = {
 
 export const STYLE_GALLERY_ACTION_LABEL: Record<StyleGalleryAction, string> = {
   Added: 'dodany',
-  Updated: 'zaktualizowany',
+  Existing: 'był już w pliku',
 };
 
 function styles(count: number): string {
@@ -64,14 +64,11 @@ function styles(count: number): string {
   return last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14) ? `${count} style` : `${count} stylów`;
 }
 
-// „Dodano 3 style, zaktualizowano 8 stylów.” – części z zerem są pomijane.
-export function styleGallerySummary(result: Pick<StyleGalleryResult, 'added' | 'updated'>): string {
-  const parts = [
-    ...(result.added > 0 ? [`dodano ${styles(result.added)}`] : []),
-    ...(result.updated > 0 ? [`zaktualizowano ${styles(result.updated)}`] : []),
-  ];
-  const text = parts.length > 0 ? parts.join(', ') : 'style bez zmian';
-  return text.charAt(0).toUpperCase() + text.slice(1) + '.';
+// „Dodano 18 stylów.”, „Dodano 3 style; 15 było już w pliku.”, „Wszystkie style były już w pliku – nic nie dodano.”
+export function styleGallerySummary(result: Pick<StyleGalleryResult, 'added' | 'existing'>): string {
+  if (result.added === 0) return 'Wszystkie style były już w pliku – nic nie dodano.';
+  const added = `Dodano ${styles(result.added)}`;
+  return result.existing > 0 ? `${added}; ${result.existing} było już w pliku.` : `${added}.`;
 }
 
 const DOCX_MEDIA_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';

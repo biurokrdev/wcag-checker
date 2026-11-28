@@ -51,7 +51,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 
 var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
-builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("Content-Disposition", "X-Styles-Added", "X-Styles-Updated")));
+builder.Services.AddCors(o => o.AddDefaultPolicy(p => p.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("Content-Disposition", "X-Styles-Added", "X-Styles-Existing")));
 
 var app = builder.Build();
 

@@ -6,7 +6,8 @@ using DocumentFormat.OpenXml.Wordprocessing;
 
 namespace D2.Wcag.Tests.Gallery;
 
-// Kopia dokumentu z Galerią stylów Standardu pism 2.0: zmieniają się tylko definicje stylów, treść zostaje.
+// Kopia dokumentu z Galerią stylów Standardu pism 2.0: style standardu są dokładane, a wszystko, co było w pliku
+// (style, treść, definicje list), zostaje bez zmian.
 public class StyleGalleryWriterTests
 {
     private static readonly WcagStyleGalleryWriter Writer = new();
@@ -25,83 +26,80 @@ public class StyleGalleryWriterTests
     private static Style Named(WordprocessingDocument package, string name) =>
         Styles(package).Single(s => string.Equals(s.StyleName?.Val?.Value, name, StringComparison.OrdinalIgnoreCase));
 
+    // Zestaw ma styl na każdy element opisany w guidebooku – dokument poprawia się wyborem stylu z Galerii.
     [Fact]
-    public void EveryStyleOfTheStandard_IsInTheDocument_AndGalleryStylesAreQuickStyles()
+    public void Set_CoversEveryElementTheGuidebookFormats()
+    {
+        Assert.Equal(
+            [
+                "SUN Tekst", "SUN Nagłówek 1", "SUN Nagłówek 2", "SUN Nagłówek 3", "SUN Nagłówek 4", "SUN Nagłówek 5",
+                "SUN Tytuł dokumentu", "SUN Zwrot grzecznościowy", "SUN Obowiązuje od", "SUN Lista punktowana", "SUN Lista numerowana",
+                "SUN Nagłówek tabeli", "SUN Nagłówek spisu treści", "SUN Hiperłącze", "SUN Dane rejestrowe", "SUN Stopka",
+                "SUN Napis WZÓR", "SUN Tabela",
+            ],
+            WcagStyleGalleryWriter.StyleNames);
+    }
+
+    [Fact]
+    public void EveryStyleOfTheStandard_IsAdded_AsAGalleryStyleWithAFullDefinition()
     {
         var result = Writer.Apply(new DocxBuilder().Heading(1, "Tytuł").Paragraph("Treść.").Build());
 
         Assert.Equal(WcagStyleGalleryWriter.StyleNames, result.Styles.Select(s => s.Name));
+        Assert.All(result.Styles, s => Assert.Equal(StyleGalleryAction.Added, s.Action));
+        Assert.Equal(result.Styles.Count, result.Added);
+        Assert.Equal(0, result.Existing);
         Read(result.Content, package =>
         {
             foreach (var entry in result.Styles)
             {
                 var style = Named(package, entry.Name);
                 Assert.Equal(entry.StyleId, style.StyleId!.Value);
-                Assert.Equal(entry.InGallery, style.PrimaryStyle is not null);
-                Assert.Null(style.SemiHidden);
+                Assert.NotNull(style.PrimaryStyle);
+                Assert.True(style.CustomStyle!.Value);
+                // Pełna definicja: styl nie zależy od żadnego stylu dokumentu.
+                Assert.Null(style.BasedOn);
             }
 
+            var h1 = Named(package, "SUN Nagłówek 1");
+            Assert.Equal(CorporateStandard20.DisplayFont, h1.StyleRunProperties!.RunFonts!.Ascii!.Value);
+            Assert.Equal("48", h1.StyleRunProperties.FontSize!.Val!.Value);
+            Assert.Equal(0, h1.StyleParagraphProperties!.OutlineLevel!.Val!.Value);
+            Assert.Equal(Named(package, "SUN Tekst").StyleId!.Value, h1.NextParagraphStyle!.Val!.Value);
             return 0;
         });
-        Assert.Contains(result.Styles, s => s.Name == "footer" && !s.InGallery);
-        Assert.Equal(["Normalny", "Nagłówek 1", "Nagłówek 2"], result.Styles.Take(3).Select(s => s.DisplayName));
     }
 
-    // Style wbudowane, których dokument nie definiuje (Tytuł, Cytat…), nie trafiają do Galerii „same z siebie”;
-    // style zdefiniowane w dokumencie zostają w niej tak, jak były.
-    [Fact]
-    public void BuiltInStylesTheDocumentDoesNotDefine_AreKeptOutOfTheGallery_DocumentStylesStay()
+    // Najważniejsze wymaganie: nic, co było w pliku, nie znika i się nie zmienia – ani style, ani to, co widać w Galerii.
+    [Theory]
+    [InlineData("przyklad_pismo_niezgodne.docx")]
+    [InlineData("przyklad_pismo_zgodne.docx")]
+    [InlineData("szablon_pisma_2.0.docx")]
+    [InlineData("przyklad.docx")]
+    public void StylesAlreadyInTheFile_StayExactlyAsTheyWere(string sample)
     {
-        var docx = Sample("przyklad_pismo_niezgodne.docx");
-        var before = Read(docx, p => Styles(p).Where(s => s.PrimaryStyle is not null).Select(s => s.StyleId!.Value!).ToList());
+        var docx = Sample(sample);
+        var before = Read(docx, p => Styles(p).Select(s => s.OuterXml).ToList());
+        var latentBefore = Read(docx, p => p.MainDocumentPart!.StyleDefinitionsPart!.Styles!.LatentStyles?.OuterXml);
+        var defaultsBefore = Read(docx, p => p.MainDocumentPart!.StyleDefinitionsPart!.Styles!.DocDefaults?.OuterXml);
 
         var result = Writer.Apply(docx);
 
         Read(result.Content, package =>
         {
-            var latent = package.MainDocumentPart!.StyleDefinitionsPart!.Styles!.LatentStyles!;
-            Assert.False(latent.DefaultPrimaryStyle!.Value);
-            Assert.DoesNotContain(latent.Elements<LatentStyleExceptionInfo>(), e => e.PrimaryStyle is not null);
-            var after = Styles(package).Where(s => s.PrimaryStyle is not null).Select(s => s.StyleId!.Value!).ToList();
-            Assert.All(before, id => Assert.Contains(id, after));
-            return 0;
-        });
-        Assert.DoesNotContain(Writer.Apply(new DocxBuilder().Paragraph("Treść.").Build()).Styles, s => s.Name == "Title");
-    }
-
-    [Fact]
-    public void ExistingStyle_KeepsItsIdAndGetsTheStandardDefinition_MissingStyleIsAdded()
-    {
-        var result = Writer.Apply(new DocxBuilder().Heading(1, "Tytuł").Paragraph("Treść.").Build());
-
-        Assert.Equal(StyleGalleryAction.Updated, result.Styles.Single(s => s.Name == "Normal").Action);
-        Assert.Equal(StyleGalleryAction.Updated, result.Styles.Single(s => s.Name == "heading 1").Action);
-        Assert.Equal(StyleGalleryAction.Added, result.Styles.Single(s => s.Name == "Dane rejestrowe").Action);
-        Assert.Equal(result.Styles.Count, result.Added + result.Updated);
-
-        Read(result.Content, package =>
-        {
-            var normal = Named(package, "Normal");
-            Assert.Equal("Normalny", normal.StyleId!.Value);
-            Assert.True(normal.Default!.Value);
-            Assert.Equal(CorporateStandard20.TextFont, normal.StyleRunProperties!.RunFonts!.Ascii!.Value);
-            Assert.Equal("20", normal.StyleRunProperties.FontSize!.Val!.Value);
-
-            var h1 = Named(package, "heading 1");
-            Assert.Equal("Nagwek1", h1.StyleId!.Value);
-            Assert.Equal("Normalny", h1.BasedOn!.Val!.Value);
-            Assert.Equal(CorporateStandard20.DisplayFont, h1.StyleRunProperties!.RunFonts!.Ascii!.Value);
-            Assert.Equal("48", h1.StyleRunProperties.FontSize!.Val!.Value);
-            Assert.Equal(0, h1.StyleParagraphProperties!.OutlineLevel!.Val!.Value);
-
-            // Jeden styl o danej nazwie – nic się nie zdublowało.
-            Assert.All(WcagStyleGalleryWriter.StyleNames, name => Named(package, name));
+            var styles = package.MainDocumentPart!.StyleDefinitionsPart!.Styles!;
+            var after = Styles(package).Select(s => s.OuterXml).ToList();
+            // Dotychczasowe style stoją na początku, w tej samej kolejności i z tą samą definicją; nowe są dopisane za nimi.
+            Assert.Equal(before, after.Take(before.Count));
+            Assert.Equal(before.Count + result.Added, after.Count);
+            Assert.Equal(latentBefore, styles.LatentStyles?.OuterXml);
+            Assert.Equal(defaultsBefore, styles.DocDefaults?.OuterXml);
             return 0;
         });
     }
 
     [Fact]
-    public void Content_IsNotTouched_OnlyStyleDefinitionsChange()
+    public void Content_AndExistingListDefinitions_AreNotTouched()
     {
         var docx = Sample("przyklad_pismo_niezgodne.docx");
 
@@ -112,102 +110,46 @@ public class StyleGalleryWriterTests
         Assert.Equal(
             Read(docx, p => p.MainDocumentPart!.FooterParts.Select(f => f.Footer.OuterXml).ToList()),
             Read(result.Content, p => p.MainDocumentPart!.FooterParts.Select(f => f.Footer.OuterXml).ToList()));
-        Assert.NotEqual(
-            Read(docx, p => p.MainDocumentPart!.StyleDefinitionsPart!.Styles!.OuterXml),
-            Read(result.Content, p => p.MainDocumentPart!.StyleDefinitionsPart!.Styles!.OuterXml));
+
+        List<string> Lists(byte[] bytes) => Read(bytes, p => p.MainDocumentPart!.NumberingDefinitionsPart!.Numbering.ChildElements.Select(e => e.OuterXml).ToList());
+        var listsBefore = Lists(docx);
+        var listsAfter = Lists(result.Content);
+        Assert.All(listsBefore, xml => Assert.Contains(xml, listsAfter));
+        Assert.Equal(listsBefore.Count + 4, listsAfter.Count);
     }
 
+    // Ponowne użycie: style standardu już są w pliku, więc nic się nie zmienia (także własne poprawki użytkownika w nich).
     [Fact]
-    public void Result_IsAValidPackage_AndApplyingTwiceChangesNothingMore()
+    public void ApplyingTwice_AddsNothingMore()
     {
         var first = Writer.Apply(Sample("przyklad_pismo_niezgodne.docx"));
         var second = Writer.Apply(first.Content);
 
-        Assert.All(second.Styles, s => Assert.Equal(StyleGalleryAction.Updated, s.Action));
+        Assert.All(second.Styles, s => Assert.Equal(StyleGalleryAction.Existing, s.Action));
+        Assert.Equal(0, second.Added);
+        Assert.Equal(first.Styles.Select(s => s.StyleId), second.Styles.Select(s => s.StyleId));
         Assert.Equal(
             Read(first.Content, p => p.MainDocumentPart!.StyleDefinitionsPart!.Styles!.OuterXml),
             Read(second.Content, p => p.MainDocumentPart!.StyleDefinitionsPart!.Styles!.OuterXml));
-
-        var errors = Read(first.Content, p => new OpenXmlValidator().Validate(p.MainDocumentPart!.StyleDefinitionsPart!).Select(e => e.Description).ToList());
-        Assert.Empty(errors);
-    }
-
-    // Nagłówki sformatowane stylem (bez formatowania ręcznego) po podmianie definicji spełniają typografię standardu 2.0.
-    [Fact]
-    public void HeadingsFormattedByStyle_MeetTheStandardTypography_AfterTheGalleryIsApplied()
-    {
-        var docx = new DocxBuilder().Heading(1, "Tytuł pisma").Heading(2, "Rozdział").Heading(3, "Punkt").Paragraph("Treść.").Build();
-        var profile = new WcagValidationProfile().WithStandards("firmowy/2.0");
-        var validator = new WcagDocxValidator();
-        Assert.Contains(validator.Validate(docx, profile).Issues, i => i.Code == IssueCodes.HeadingStyleMismatch);
-
-        var result = Writer.Apply(docx);
-
-        Assert.DoesNotContain(validator.Validate(result.Content, profile).Issues, i => i.Code == IssueCodes.HeadingStyleMismatch);
-    }
-
-    // Zestaw ma styl na każdy element opisany w guidebooku – dokument poprawia się wyborem stylu z Galerii.
-    [Fact]
-    public void Set_CoversEveryElementTheGuidebookFormats()
-    {
         Assert.Equal(
-            [
-                "Normal", "heading 1", "heading 2", "heading 3", "heading 4", "heading 5", "Tytuł dokumentu", "Salutation",
-                "Obowiązuje od", "List Bullet", "List Number", "List Paragraph", "Nagłówek tabeli", "TOC Heading", "Hyperlink",
-                "Dane rejestrowe", "Napis WZÓR", "footer", "Tabela standardowa",
-            ],
-            WcagStyleGalleryWriter.StyleNames);
-    }
-
-    // Akapity, którym nadano style z Galerii (bez formatowania ręcznego), przechodzą reguły typografii standardu 2.0.
-    [Fact]
-    public void ParagraphsFormattedWithGalleryStyles_PassTheStandardRules()
-    {
-        var result = Writer.Apply(new DocxBuilder().Paragraph("Treść.").Build());
-        var ids = result.Styles.ToDictionary(s => s.Name, s => s.StyleId);
-
-        using var stream = new MemoryStream();
-        stream.Write(result.Content);
-        using (var package = WordprocessingDocument.Open(stream, true))
-        {
-            var body = package.MainDocumentPart!.Document.Body!;
-            Paragraph Styled(string style, string text) =>
-                new(new ParagraphProperties(new ParagraphStyleId { Val = ids[style] }), new Run(new Text(text)));
-
-            body.PrependChild(Styled("List Number", "drugi krok,"));
-            body.PrependChild(Styled("List Bullet", "pierwsza pozycja,"));
-            body.PrependChild(Styled("heading 2", "Zakres"));
-            body.PrependChild(Styled("TOC Heading", "Spis treści"));
-            body.PrependChild(Styled("Salutation", "Szanowni Państwo,"));
-            body.PrependChild(Styled("Tytuł dokumentu", "Regulamin promocji"));
-        }
-
-        var issues = new WcagDocxValidator().Validate(stream.ToArray(), new WcagValidationProfile().WithStandards("firmowy/2.0")).Issues;
-
-        Assert.DoesNotContain(issues, i => i.Code is IssueCodes.HeadingStyleMismatch or IssueCodes.BodyTextSizeMismatch
-            or IssueCodes.ListBulletColorMismatch or IssueCodes.ListNumberNotBold or IssueCodes.TocHeadingInToc or IssueCodes.TocHeadingStyleMismatch);
+            Read(first.Content, p => p.MainDocumentPart!.NumberingDefinitionsPart!.Numbering.OuterXml),
+            Read(second.Content, p => p.MainDocumentPart!.NumberingDefinitionsPart!.Numbering.OuterXml));
     }
 
     [Fact]
-    public void ListStyles_CarryTheirListDefinitions_AndApplyingTwiceDoesNotMultiplyThem()
+    public void Result_IsAValidPackage_AndListStylesCarryTheirListDefinitions()
     {
-        var first = Writer.Apply(Sample("przyklad_pismo_niezgodne.docx"));
-        var second = Writer.Apply(first.Content);
+        var result = Writer.Apply(Sample("przyklad_pismo_niezgodne.docx"));
 
-        (int Abstracts, int Instances, List<string> Errors) Numbering(byte[] docx) => Read(docx, p =>
+        Read(result.Content, package =>
         {
-            var part = p.MainDocumentPart!.NumberingDefinitionsPart!;
-            return (part.Numbering.Elements<AbstractNum>().Count(), part.Numbering.Elements<NumberingInstance>().Count(),
-                new OpenXmlValidator().Validate(part).Select(e => e.Description).ToList());
-        });
+            var main = package.MainDocumentPart!;
+            var validator = new OpenXmlValidator();
+            Assert.Empty(validator.Validate(main.StyleDefinitionsPart!).Select(e => e.Description));
+            Assert.Empty(validator.Validate(main.NumberingDefinitionsPart!).Select(e => e.Description));
 
-        Assert.Equal(Numbering(first.Content).Abstracts, Numbering(second.Content).Abstracts);
-        Assert.Equal(Numbering(first.Content).Instances, Numbering(second.Content).Instances);
-        Assert.Empty(Numbering(first.Content).Errors);
-        Read(first.Content, package =>
-        {
-            var numbering = package.MainDocumentPart!.NumberingDefinitionsPart!.Numbering;
-            foreach (var name in new[] { "List Bullet", "List Number" })
+            var numbering = main.NumberingDefinitionsPart!.Numbering;
+            foreach (var name in new[] { "SUN Lista punktowana", "SUN Lista numerowana" })
             {
                 var style = Named(package, name);
                 var numId = style.StyleParagraphProperties!.NumberingProperties!.NumberingId!.Val!.Value;
@@ -220,13 +162,48 @@ public class StyleGalleryWriterTests
         });
     }
 
+    // Akapity, którym nadano style z Galerii (bez formatowania ręcznego), przechodzą reguły typografii standardu 2.0 –
+    // także w dokumencie, którego własne style są niezgodne ze standardem.
     [Fact]
-    public void DocumentWithoutStyles_GetsTheWholeSet_WithNormalAsDefault()
+    public void ParagraphsFormattedWithGalleryStyles_PassTheStandardRules()
+    {
+        var result = Writer.Apply(new DocxBuilder().Build());
+        var ids = result.Styles.ToDictionary(s => s.Name, s => s.StyleId);
+
+        using var stream = new MemoryStream();
+        stream.Write(result.Content);
+        using (var package = WordprocessingDocument.Open(stream, true))
+        {
+            var body = package.MainDocumentPart!.Document.Body!;
+            Paragraph Styled(string style, string text) =>
+                new(new ParagraphProperties(new ParagraphStyleId { Val = ids["SUN " + style] }), new Run(new Text(text)));
+
+            body.PrependChild(Styled("Tekst", "Treść pisma."));
+            body.PrependChild(Styled("Lista numerowana", "drugi krok,"));
+            body.PrependChild(Styled("Lista punktowana", "pierwsza pozycja,"));
+            body.PrependChild(Styled("Nagłówek 3", "Szczegóły"));
+            body.PrependChild(Styled("Nagłówek 2", "Zakres"));
+            body.PrependChild(Styled("Nagłówek spisu treści", "Spis treści"));
+            body.PrependChild(Styled("Zwrot grzecznościowy", "Szanowni Państwo,"));
+            body.PrependChild(Styled("Tytuł dokumentu", "Regulamin promocji"));
+        }
+
+        var checkedDocument = new WcagDocxValidator().Validate(stream.ToArray(), new WcagValidationProfile().WithStandards("firmowy/2.0"));
+
+        Assert.Equal(["Regulamin promocji", "Zakres", "Szczegóły"], checkedDocument.Outline.Select(o => o.Text));
+        Assert.Equal([1, 2, 3], checkedDocument.Outline.Select(o => o.Level));
+        Assert.DoesNotContain(checkedDocument.Issues, i => i.Code is IssueCodes.HeadingStyleMismatch or IssueCodes.BodyTextSizeMismatch
+            or IssueCodes.ListBulletColorMismatch or IssueCodes.ListNumberNotBold or IssueCodes.TocHeadingInToc or IssueCodes.TocHeadingStyleMismatch
+            or IssueCodes.JustificationForbidden);
+    }
+
+    [Fact]
+    public void DocumentWithoutStyles_GetsTheWholeSet()
     {
         var result = Writer.Apply(new DocxBuilder { WithStyles = false }.Paragraph("Treść.").Build());
 
         Assert.All(result.Styles, s => Assert.Equal(StyleGalleryAction.Added, s.Action));
-        Assert.True(Read(result.Content, p => Named(p, "Normal").Default!.Value));
+        Assert.Equal(WcagStyleGalleryWriter.StyleNames.Count, Read(result.Content, p => Styles(p).Count));
     }
 
     [Fact]

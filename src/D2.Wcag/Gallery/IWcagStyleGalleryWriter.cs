@@ -1,8 +1,8 @@
 namespace D2.Wcag.Docx;
 
 /// <summary>
-/// Przygotowuje kopię dokumentu Word z Galerią stylów Standardu pism firmowych 2.0. Zmienia tylko definicje stylów;
-/// treść i formatowanie nadane ręcznie zostają bez zmian.
+/// Przygotowuje kopię dokumentu Word z dołożonymi stylami Standardu pism firmowych 2.0 w Galerii stylów. Tylko dodaje:
+/// style, które są w pliku, treść i formatowanie nadane ręcznie zostają bez zmian.
 /// </summary>
 public interface IWcagStyleGalleryWriter
 {
@@ -11,11 +11,11 @@ public interface IWcagStyleGalleryWriter
     StyleGalleryDocument Apply(byte[] docx);
 }
 
-/// <summary>Co stało się ze stylem: dodany (dokument go nie miał) albo zaktualizowany do definicji ze standardu.</summary>
+/// <summary>Co stało się ze stylem: dodany albo był już w pliku (wtedy zostaje bez zmian).</summary>
 public enum StyleGalleryAction
 {
     Added,
-    Updated,
+    Existing,
 }
 
 /// <summary>Rodzaj stylu: akapitu, znakowy albo tabeli.</summary>
@@ -27,8 +27,8 @@ public enum StyleGalleryKind
 }
 
 /// <summary>
-/// Jeden styl zestawu w kopii dokumentu: identyfikator w pliku, nazwa jak w pliku (<c>w:name</c>), nazwa jak w polskim
-/// Wordzie, rodzaj, czy jest pokazywany w Galerii stylów, oraz co się z nim stało.
+/// Jeden styl zestawu w kopii dokumentu: identyfikator w pliku, nazwa jak w pliku (<c>w:name</c>), nazwa pokazywana
+/// w Wordzie, rodzaj, czy jest pokazywany w Galerii stylów, oraz co się z nim stało.
 /// </summary>
 public sealed record StyleGalleryEntry(string StyleId, string Name, string DisplayName, StyleGalleryKind Kind, bool InGallery, StyleGalleryAction Action);
 
@@ -37,7 +37,7 @@ public sealed record StyleGalleryDocument(byte[] Content, IReadOnlyList<StyleGal
 {
     public int Added => Styles.Count(s => s.Action == StyleGalleryAction.Added);
 
-    public int Updated => Styles.Count(s => s.Action == StyleGalleryAction.Updated);
+    public int Existing => Styles.Count(s => s.Action == StyleGalleryAction.Existing);
 }
 
 /// <summary>
