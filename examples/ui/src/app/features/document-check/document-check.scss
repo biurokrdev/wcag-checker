@@ -1,28 +1,74 @@
-// Ekran wczytania: pomarańczowy cienki tytuł, indygo etykiety pól, szary panel ze strefą upuszczania.
+// Ekran wczytania: pomarańczowy cienki tytuł, indygo etykiety pól, białe karty sekcji. Na szerokim ekranie dwie kolumny:
+// po lewej ustawienia (standardy, rodzaj dokumentu), po prawej duża strefa pliku. Układ robi sam arkusz stylów –
+// struktura strony się nie zmienia (bramka regresji ścieżki Word porównuje DOM sekcji znak po znaku).
 .page-title {
   font-size: 2rem;
   font-weight: 300;
+  letter-spacing: -0.01em;
   color: var(--orange);
-  margin: 0.5rem 0 1.5rem;
+  // Tytuł stoi na białej belce: pomarańcz ma na niej 3:1 (duży tekst), na szarym tle strony tylko 2,7:1.
+  margin: 0 0 1.75rem;
+  padding: 0.9rem 1.25rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--orange);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 
   .version {
     font-size: 0.7rem;
     font-weight: 600;
+    letter-spacing: 0;
+    color: var(--muted);
     vertical-align: super;
     margin-left: 0.2rem;
   }
 }
 
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 1.5rem;
+
+  > * {
+    grid-column: 1;
+  }
+
+  > app-file-type-picker {
+    grid-column: 1 / -1;
+  }
+
+  // Sekcja pliku (ostatni nagłówek i ostatni panel formularza) stoi w prawej kolumnie na wysokość lewej.
+  > .field-label:last-of-type {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  > .panel-soft:last-child {
+    grid-column: 2;
+    grid-row: 3 / span 3;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 860px) {
+    display: block;
+  }
+}
+
 .field-label {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--indigo);
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.55rem;
 }
 
 .panel-soft {
-  background: var(--surface-2);
-  padding: 1.25rem 1.5rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  padding: 1.1rem 1.25rem 1.2rem;
   margin: 0 0 1.5rem;
 }
 
@@ -30,6 +76,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
 }
 
 .standard {
@@ -38,15 +88,20 @@
   grid-template-areas:
     'box name draft'
     'box note note';
-  column-gap: 0.7rem;
+  column-gap: 0.75rem;
   align-items: center;
-  padding: 0.35rem 0;
+  padding: 0.6rem 0.5rem;
+  border-radius: 6px;
   cursor: pointer;
+
+  &:hover {
+    background: #f7f7fb;
+  }
 
   input {
     grid-area: box;
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 1.15rem;
+    height: 1.15rem;
     margin: 0;
     accent-color: var(--indigo);
   }
@@ -66,24 +121,47 @@
   }
 }
 
+// Strefa pliku: ciemny tekst i szare przerywane obramowanie (kontrast ≥ 4,5:1 i ≥ 3:1 na białej karcie), ikona w pomarańczowym
+// kółku jest ozdobą. Te same wartości co w document-check.colors.ts (stan Excel bierze je ze zmiennych --dc-*).
 .dropzone {
+  flex: 1 1 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  min-height: 7.5rem;
-  padding: 1rem;
-  border: 2px dashed var(--orange);
-  color: var(--orange);
-  background: transparent;
+  gap: 0.9rem;
+  min-height: 13rem;
+  padding: 1.5rem 1rem;
+  border: 2px dashed #6b6b6b;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fafafa;
+  text-align: center;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  b {
+    font-size: 1.1rem;
+  }
 
   .drop-icon {
-    font-size: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: #fff1e8;
+    color: var(--orange);
+    font-size: 2rem;
     line-height: 1;
   }
 
   &.active {
-    background: #ffe9da;
+    background: #efeef8;
+    border-color: var(--indigo);
+    border-style: solid;
   }
 
   &.disabled {
@@ -91,9 +169,26 @@
   }
 }
 
+// „Wybierz plik” wygląda jak główny przycisk strony (w szablonie ma klasę łącza), wyśrodkowany pod strefą.
 .pick {
-  margin-top: 0.8rem;
+  align-self: center;
+  margin-top: 1rem;
+  padding: 0.55rem 1.5rem;
+  background: var(--indigo);
+  border: 1px solid var(--indigo);
+  border-radius: 6px;
+  color: #fff;
   font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: var(--indigo-dark);
+    border-color: var(--indigo-dark);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline-color: var(--indigo);
+  }
 }
 
 .visually-hidden {
@@ -117,6 +212,7 @@
 .box {
   padding: 0.6rem 0.8rem;
   margin: 0 0 0.75rem;
+  border-radius: 6px;
 
   &.error {
     background: #fcebe9;
@@ -151,6 +247,11 @@
 // ---- Raport: nagłówek z werdyktem i faktami, zakładki, bloki standardów z pomarańczowym paskiem.
 .report-head {
   margin: 0 0 1rem;
+  padding: 1.1rem 1.25rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 }
 
 .title-row {
@@ -175,9 +276,24 @@
   flex-wrap: wrap;
 }
 
+// Werdykt jako pasek: kolor tekstu ze statusu, do tego tło i krawędź (nie sam kolor).
 .verdict {
   font-size: 1.05rem;
-  margin: 0 0 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-left: 4px solid var(--line-strong);
+  border-radius: 0 6px 6px 0;
+  background: var(--page);
+
+  &.status-bad {
+    background: #fcebe9;
+    border-left-color: var(--bad);
+  }
+
+  &.status-ok {
+    background: #e9f6ee;
+    border-left-color: var(--ok);
+  }
 }
 
 .facts {
@@ -245,16 +361,21 @@
 .standard-block {
   background: var(--surface);
   margin: 0 0 1.25rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  overflow: hidden;
 }
 
+// Pasek standardu: ciemny tekst na białym z pomarańczową krawędzią (biały tekst na pomarańczu miał kontrast 3:1).
 .standard-bar {
   font-size: 1.1rem;
   font-weight: 600;
-  padding: 0.75rem 1.25rem;
-  background: var(--orange);
-  color: #fff;
-  border-radius: 4px 4px 0 0;
+  padding: 0.8rem 1.25rem 0.8rem 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border-left: 5px solid var(--orange);
+  border-bottom: 1px solid var(--line);
 }
 
 .standard-body {
@@ -273,6 +394,7 @@
     padding: 0.55rem 1rem;
     background: var(--surface-2);
     color: var(--ink);
+    border-radius: 6px;
 
     &::-webkit-details-marker {
       display: none;
@@ -328,7 +450,9 @@
   background: var(--surface);
   margin: 0 0 1.25rem;
   padding: 1rem 1.25rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 
   img {
     max-width: 100%;
@@ -343,6 +467,7 @@
   padding: 0.6rem 0.9rem;
   background: var(--surface-2);
   border-left: 4px solid var(--orange);
+  border-radius: 0 6px 6px 0;
 
   h5 {
     margin: 0 0 0.25rem;
@@ -362,6 +487,8 @@
 // ---- Wyniki walidacji: lista jako wiersze (numer, waga, kod, fragment); po prawej szczegóły i podgląd.
 .no-findings {
   background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
   padding: 2rem 1.25rem;
   text-align: center;
 
@@ -387,6 +514,9 @@
 // Kolumna listy przyklejona do okna: stronicowanie na górze i na dole stoi w miejscu, przewija się tylko lista.
 .findings-list {
   background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   padding: 0.5rem 0.75rem;
   position: sticky;
   top: 0.5rem;
@@ -498,8 +628,11 @@
 }
 
 .finding-detail {
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.9rem 1.1rem 1.1rem;
   background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   min-height: 10rem;
 
   h3 {
@@ -533,6 +666,7 @@
     letter-spacing: 0.03em;
     padding: 0.1rem 0.45rem;
     border: 1px solid currentColor;
+    border-radius: 4px;
   }
 
   .finding-meta {
@@ -611,8 +745,11 @@
   }
 }
 
-// Sekcja „Rodzaj dokumentu” (Word): dwa pola wyboru w fieldset i zdanie wyjaśnienia; układ jak wybór wersji WCAG.
+// Sekcja „Rodzaj dokumentu” (Word): dwa pola wyboru w fieldset jako kafelki obok siebie i zdanie wyjaśnienia.
 .document-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
   border: 0;
   margin: 0;
   padding: 0;
@@ -629,19 +766,39 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  // Wiersz z polem ma co najmniej 24 px wysokości (cel dotykowy).
-  min-height: 1.75rem;
-  padding: 0.2rem 0;
+  // Cały kafelek jest celem kliknięcia (dużo ponad 24 × 24 px).
+  min-height: 3.1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
   cursor: pointer;
 
+  &:hover {
+    border-color: var(--indigo);
+  }
+
+  // Wybór pokazuje samo pole (natywne radio), a kafelek dodatkowo tłem i obramowaniem.
+  &:has(input:checked) {
+    border-color: var(--indigo);
+    background: #efeef8;
+    box-shadow: inset 0 0 0 1px var(--indigo);
+    font-weight: 600;
+  }
+
   input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
     margin: 0;
+    accent-color: var(--indigo);
   }
 }
 
 .document-kind-hint {
-  margin: 0.6rem 0 0;
+  margin: 0.75rem 0 0;
   font-size: 0.9rem;
+  color: #555;
 }
 
 .required-note {

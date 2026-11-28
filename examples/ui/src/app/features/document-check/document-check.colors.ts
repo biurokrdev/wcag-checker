@@ -1,19 +1,16 @@
-// Kolory strefy pliku w stanie Excel (i innych typów niż Word). Jedyne miejsce, w którym są zapisane: szablon wystawia je
-// jako zmienne CSS (--dc-*) na panelu pliku tylko poza ścieżką Word, arkusz stylów korzysta z nich w regułach .upload-accessible,
-// a test kontrastu (document-check.colors.spec.ts) liczy współczynniki z tych samych wartości.
-//
-// Ścieżka Word zostaje bez zmian (bramka document-check.word-gate.spec.ts i zasada „Word dokładnie jak dziś”): pomarańczowy
-// tekst i obramowanie strefy (#ff6200 na #ececec, ok. 2,5:1) oraz pomarańczowa obwódka fokusu „Wybierz plik” nie spełniają tam
-// progów 4,5:1 i 3:1. Zmiana ścieżki Word to decyzja do podjęcia osobno.
+// Kolory strefy pliku. Stan Excel (i inne typy niż Word) bierze je ze zmiennych CSS (--dc-*), które szablon wystawia na
+// panelu pliku tylko poza ścieżką Word; ścieżka Word ma te same wartości wpisane w arkuszu stylów (jej DOM zostaje bez
+// zmian – bramka document-check.word-gate.spec.ts), więc oba stany wyglądają tak samo. Test kontrastu
+// (document-check.colors.spec.ts) liczy współczynniki z tych wartości.
 export const DOCUMENT_CHECK_UPLOAD_COLORS = {
-  // Szary panel pod strefą (powtarza globalne --surface-2 ze src/styles.scss).
-  panel: '#ececec',
-  // Tekst i ikona strefy upuszczania (ciemny pomarańcz – akcent strefy, ale z kontrastem tekstu).
-  dropText: '#a63f00',
-  // Przerywane obramowanie strefy (w stanie aktywnym ciągłe).
-  dropBorder: '#a63f00',
+  // Biała karta pod strefą (powtarza globalne --surface ze src/styles.scss).
+  panel: '#ffffff',
+  // Tekst strefy upuszczania (powtarza globalne --ink).
+  dropText: '#333333',
+  // Przerywane obramowanie strefy (w stanie aktywnym ciągłe, w kolorze fokusu).
+  dropBorder: '#6b6b6b',
   // Tło strefy, gdy plik jest nad nią przeciągany.
-  dropActiveBg: '#fff1e8',
+  dropActiveBg: '#efeef8',
   // Obwódka fokusu przycisku „Wybierz plik” (indygo jak akcent sekcji „Typ pliku”).
   focus: '#524fb7',
 } as const;

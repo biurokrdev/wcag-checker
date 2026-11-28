@@ -14,11 +14,11 @@
 // Legenda wygląda jak nagłówki pozostałych sekcji (.field-label) i jest nagłówkiem tego samego poziomu.
 .legend {
   padding: 0;
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.55rem;
 }
 
 .title {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 600;
   color: var(--ftp-accent);
   margin: 0;
@@ -28,21 +28,23 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
+  // Kafelki leżą wprost na tle strony (--ftp-panel = tło strony), bez osobnego szarego panelu.
   background: var(--ftp-panel);
-  padding: 1.25rem 1.5rem 1.4rem;
+  padding: 0;
   margin: 0 0 1.5rem;
 }
 
 .tile {
   position: relative;
   flex: 1 1 11rem;
-  max-width: 18rem;
-  min-height: 4.75rem;
+  min-height: 4.5rem;
   display: flex;
   flex-direction: column;
   border: 2px solid var(--ftp-tile-border);
+  border-radius: 10px;
   background: var(--ftp-tile);
   color: var(--ftp-text);
+  transition: border-color 120ms ease;
 
   &:not(.unavailable):not(.selected):hover {
     border-color: var(--ftp-accent);
@@ -73,9 +75,9 @@
 .choice {
   flex: 1;
   display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  padding: 0.85rem 1rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1.1rem;
   cursor: pointer;
 
   .unavailable & {
@@ -140,8 +142,9 @@ input {
 
 .badge {
   align-self: flex-start;
-  margin: 0 1rem 0.75rem 3.2rem;
-  padding: 0.1rem 0.5rem;
+  margin: 0 1rem 0.75rem 3.4rem;
+  padding: 0.1rem 0.55rem;
+  border-radius: 4px;
   background: var(--ftp-badge);
   color: var(--ftp-on-badge);
   font-size: 0.85rem;

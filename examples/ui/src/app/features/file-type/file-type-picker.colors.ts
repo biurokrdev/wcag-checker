@@ -1,13 +1,13 @@
 // Kolory sekcji „Typ pliku”. Jedyne miejsce, w którym są zapisane: komponent wystawia je jako zmienne CSS
 // (--ftp-*) na swoim elemencie, arkusz stylów korzysta wyłącznie z tych zmiennych, a test kontrastu
 // (file-type-picker.colors.spec.ts) liczy współczynniki z tych samych wartości.
-// Wartości page, panel, text i accent powtarzają globalne --page, --surface-2, --ink i --indigo (src/styles.scss);
+// Wartości page, panel, text i accent powtarzają globalne --page, --page, --ink i --indigo (src/styles.scss);
 // przy zmianie tych tokenów trzeba je tu zaktualizować ręcznie. Globalnych tokenów sekcja nie zmienia.
 export const FILE_TYPE_PICKER_COLORS = {
   // Tło strony, na którym leży legenda.
   page: '#f4f4f4',
-  // Szary panel pod kafelkami.
-  panel: '#ececec',
+  // Tło pod kafelkami: kafelki leżą wprost na tle strony.
+  panel: '#f4f4f4',
   // Tekst kafelków i odznaki (także kafelka niedostępnego – bez przygaszania).
   text: '#333333',
   // Legenda, obramowanie zaznaczonego kafelka, znacznik ✓, wskaźnik fokusu.

@@ -18,13 +18,13 @@ describe('DocumentCheck upload colours (Excel path)', () => {
   it('computes the WCAG contrast ratio correctly for reference pairs', () => {
     expect(contrast('#000000', '#ffffff')).toBeCloseTo(21, 5);
     expect(contrast('#777777', '#ffffff')).toBeCloseTo(4.48, 2);
-    // Pary ścieżki Word (zostają bez zmian – decyzja do podjęcia osobno): dlatego stan Excel ich nie używa.
-    expect(contrast('#ff6200', '#ececec')).toBeLessThan(3);
+    // Pomarańcz akcentu nie nadaje się na tekst (na białej karcie 3:1): strefa pliku ma ciemny tekst, pomarańczowa jest tylko ikona-ozdoba.
+    expect(contrast('#ff6200', '#ffffff')).toBeLessThan(4.5);
   });
 
   it('uses six-digit hex colours only and keeps the panel in line with the global token', () => {
     for (const value of Object.values(DOCUMENT_CHECK_UPLOAD_COLORS)) expect(value).toMatch(/^#[0-9a-f]{6}$/);
-    expect(DOCUMENT_CHECK_UPLOAD_COLORS.panel).toBe('#ececec');
+    expect(DOCUMENT_CHECK_UPLOAD_COLORS.panel).toBe('#ffffff');
   });
 
   it.each(DOCUMENT_CHECK_UPLOAD_CONTRAST_PAIRS.map((pair) => [pair.what, pair] as const))('meets the WCAG threshold: %s', (_what, pair) => {
