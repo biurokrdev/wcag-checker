@@ -33,7 +33,7 @@ public sealed class WorkbookReportStore : IWorkbookReportStore, IDisposable
     {
         var id = Guid.NewGuid().ToString("N");
         var report = new StoredWorkbookReport(id, response.WithReportId(id), DateTimeOffset.UtcNow);
-        _cache.Set(id, report, new MemoryCacheEntryOptions { Size = EstimateSize(response), AbsoluteExpirationRelativeToNow = _lifetime });
+        ReportCache.Store(_cache, id, report, EstimateSize(response), _lifetime);
         return report;
     }
 

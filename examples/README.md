@@ -43,7 +43,7 @@ Sekcja `Wcag` jest bindowana na `D2.Wcag.WcagValidationProfile` (`services.Confi
 | `Corporate20` | parametry standardu `firmowy/2.0` (bindowane na `D2.Wcag.Standards.CorporateStandard20Options`): `Layout` – układ dokumentu (`WithoutRegistrationData`, `WithRegistrationData`, `TitlePage`, `AddressField`; `null` = bez wyboru, dotychczasowe heurystyki), `Institution` – nazwa instytucji w tytule i autorze (`null` = „Example Company S. A.”), `RegistrationDataStyles` – style akapitu z danymi rejestrowymi (`null` = lista domyślna). Brak sekcji = standard wbudowany bez zmian. Układu nie wybiera się na ekranie |
 | `StyleGallery` | parametry standardu `style/1.0` (bindowane na `D2.Wcag.Standards.StyleGalleryOptions`): `IgnoredProperties`, `AllowedStylesOutsideGallery`, `IncludeTables`, `IncludeHeadersAndFooters` i statusy reguł – opis w głównym README |
 | `Cors:Origins` | adresy ekranu (domyślnie `http://localhost:4310`) |
-| `Reports:LifetimeMinutes`, `Reports:MaxTotalMegabytes` | jak długo i ile dokumentów API trzyma w pamięci na potrzeby podglądów wystąpień (domyślnie 30 min, 256 MB); nic nie trafia na dysk ani do GCS |
+| `Reports:LifetimeMinutes`, `Reports:MaxTotalMegabytes` | jak długo od ostatniego użycia (podgląd wystąpienia, pobranie raportu albo kopii z komentarzami odnawiają czas) i ile dokumentów API trzyma w pamięci na potrzeby podglądów wystąpień (domyślnie 480 min, 256 MB; gdy brakuje miejsca, wypadają raporty najdawniej używane); nic nie trafia na dysk ani do GCS |
 
 Parametry WCAG (`CapsTextMinLetters`, `SuggestManualCheck`) zmienia się w kodzie, rejestrując `new WcagStandard(options)` przez `AddDocumentStandard` pod tym samym kluczem `wcag/2.1`.
 
@@ -82,7 +82,7 @@ curl -F "file=@samples/przyklad.docx" -F standards=wcag/2.1 -F standards=firmowy
 
 ### `GET /api/wcag-documents/reports/{reportId}/findings/{index}/preview`
 
-Podgląd jednego wystąpienia (`findings[index]` z wyniku walidacji) z raportu trzymanego w pamięci API: `page`, `pageCount`, `widthPx`, `heightPx`, `pageDataUri` (strona schematu JPEG z łososiową ramką wokół każdego prostokąta elementu, jako data URI), `zoomDataUri` (powiększony wycinek wokół pierwszej ramki; `null` dla zgłoszeń dotyczących całego dokumentu), `frames[]` (ramki w px) i `note`. `404` „Raport wygasł.” po upływie `Reports:LifetimeMinutes`, `400` dla pozycji spoza listy.
+Podgląd jednego wystąpienia (`findings[index]` z wyniku walidacji) z raportu trzymanego w pamięci API: `page`, `pageCount`, `widthPx`, `heightPx`, `pageDataUri` (strona schematu JPEG z łososiową ramką wokół każdego prostokąta elementu, jako data URI), `zoomDataUri` (powiększony wycinek wokół pierwszej ramki; `null` dla zgłoszeń dotyczących całego dokumentu), `frames[]` (ramki w px) i `note`. `404` „Raport wygasł.” po upływie `Reports:LifetimeMinutes` od ostatniego użycia raportu, `400` dla pozycji spoza listy.
 
 Schemat strony liczy aplikacja (akapity łamane w obszarze tekstu A4 z marginesami z sekcji, tabele jako siatka, obrazy jako ramki, nagłówek i stopka, przypisy na osobnej stronie). Nie odwzorowuje wiernie Worda, ale każdy element dostaje prostokąt pod tymi samymi numerami co `IssueLocation`, więc zaznaczenie trafia dokładnie w element, także w pojedynczą spację.
 
