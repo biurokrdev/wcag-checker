@@ -271,8 +271,29 @@ File.WriteAllBytes("pismo_galeria_stylow.docx", copy.Content);
 Console.WriteLine($"dodano {copy.Added}, zaktualizowano {copy.Updated}");
 ```
 
-- Zmieniają się wyłącznie definicje stylów (`word/styles.xml`). Treść dokumentu i formatowanie nadane ręcznie zostają bez zmian.
-- Zestaw: Normalny (SUN Me 10 pt, interlinia 1,2, do lewej), Nagłówek 1 (SUN Display 24 pt, pogrubiony, #FF6200, odstępy 42,5 / 34 pt), Nagłówek 2–5 (SUN Me 16 / 14 / 12 / 10 pt, pogrubione, czarne), Akapit z listą, Hiperłącze (#7724FF, podkreślone), Dane rejestrowe (8 pt, #696969, interlinia 1,5), Stopka (8 pt, #696969; poza Galerią, jak w Wordzie) i styl tabeli „Tabela standardowa” (krawędzie 1 pt czarne).
+- Zmieniają się wyłącznie definicje stylów (`word/styles.xml`) i definicje list (`word/numbering.xml`). Treść dokumentu i formatowanie nadane ręcznie zostają bez zmian.
+- Cel: dokument w dowolnych stylach dostaje gotową Galerię, więc poprawia się go wyborem stylu, bez definiowania stylów w każdym pliku i bez ręcznego ustawiania czcionek, rozmiarów i kolorów.
+- Zestaw ma styl na każdy element, którego formatowanie opisuje guidebook:
+
+  | Styl w Galerii | Definicja |
+  | --- | --- |
+  | Normalny | SUN Me 10 pt, czarny, interlinia 1,2, do lewej |
+  | Nagłówek 1 | SUN Display 24 pt, pogrubiony, #FF6200, odstępy 42,5 pt nad i 34 pt pod |
+  | Nagłówek 2–5 | SUN Me 16 / 14 / 12 / 10 pt, pogrubione, czarne |
+  | Tytuł dokumentu | strona tytułowa: Nagłówek 1 w rozmiarze 32 pt, #FF6200 (jest nagłówkiem poziomu 1) |
+  | Zwrot grzecznościowy | 14 pt („Szanowni Państwo”) |
+  | Obowiązuje od | 12 pt |
+  | Lista punktowana | punktor „•” w #FF6200 (definicja listy idzie razem ze stylem) |
+  | Lista numerowana | numer „1)” pogrubiony |
+  | Akapit z listą | wcięcie akapitu listy |
+  | Nagłówek tabeli | pogrubiony, do lewej |
+  | Nagłówek spisu treści | SUN Me 10 pt, pogrubiony; nie jest nagłówkiem, więc nie trafia do spisu |
+  | Hiperłącze | #7724FF, podkreślone |
+  | Dane rejestrowe | 8 pt, #696969, interlinia 1,5 |
+  | Napis WZÓR | SUN Me 28 pt, pogrubiony, czarny |
+  | Stopka | 8 pt, #696969 (poza Galerią, jak w Wordzie – nadaje ją sama stopka) |
+  | Tabela standardowa (styl tabeli) | krawędzie 1 pt czarne, komórki wyśrodkowane w pionie |
+
 - Styl o tej samej nazwie i rodzaju dostaje definicję ze standardu i zachowuje identyfikator – tekst, który go używa, zmienia wygląd (formatowanie ręczne nadal ma pierwszeństwo). Brakujący styl jest dodawany. `StyleGalleryDocument.Styles` mówi, co stało się z każdym stylem (`Added` / `Updated`).
 - Style wbudowane, których dokument nie definiuje (Tytuł, Cytat, Bez odstępów…), znikają z Galerii; style zdefiniowane w dokumencie zostają w niej tak, jak były.
 - Tylko zwykły dokument `.docx`: szablon, plik z makrami, Strict Open XML, plik pusty albo uszkodzony = `StyleGalleryException` z komunikatem po polsku.

@@ -25,7 +25,7 @@ test('Word: plik z Galerią stylów – wczytanie, przycisk „Pobierz plik” i
   await expect(page.getByTestId('gallery-download')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Plik z Galerią stylów jest gotowy' })).toBeFocused();
   await expect(page.getByTestId('gallery-file')).toHaveText(WORD_FILE_BAD.replace('.docx', '_galeria_stylow.docx'));
-  await expect(page.getByTestId('gallery-styles').locator('tbody tr')).toHaveCount(11);
+  await expect(page.getByTestId('gallery-styles').locator('tbody tr')).toHaveCount(19);
   expect(validate.called).toBe(false);
 
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByTestId('gallery-download').click()]);

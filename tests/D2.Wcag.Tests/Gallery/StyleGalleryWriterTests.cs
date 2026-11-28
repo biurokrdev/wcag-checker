@@ -146,6 +146,80 @@ public class StyleGalleryWriterTests
         Assert.DoesNotContain(validator.Validate(result.Content, profile).Issues, i => i.Code == IssueCodes.HeadingStyleMismatch);
     }
 
+    // Zestaw ma styl na każdy element opisany w guidebooku – dokument poprawia się wyborem stylu z Galerii.
+    [Fact]
+    public void Set_CoversEveryElementTheGuidebookFormats()
+    {
+        Assert.Equal(
+            [
+                "Normal", "heading 1", "heading 2", "heading 3", "heading 4", "heading 5", "Tytuł dokumentu", "Salutation",
+                "Obowiązuje od", "List Bullet", "List Number", "List Paragraph", "Nagłówek tabeli", "TOC Heading", "Hyperlink",
+                "Dane rejestrowe", "Napis WZÓR", "footer", "Tabela standardowa",
+            ],
+            WcagStyleGalleryWriter.StyleNames);
+    }
+
+    // Akapity, którym nadano style z Galerii (bez formatowania ręcznego), przechodzą reguły typografii standardu 2.0.
+    [Fact]
+    public void ParagraphsFormattedWithGalleryStyles_PassTheStandardRules()
+    {
+        var result = Writer.Apply(new DocxBuilder().Paragraph("Treść.").Build());
+        var ids = result.Styles.ToDictionary(s => s.Name, s => s.StyleId);
+
+        using var stream = new MemoryStream();
+        stream.Write(result.Content);
+        using (var package = WordprocessingDocument.Open(stream, true))
+        {
+            var body = package.MainDocumentPart!.Document.Body!;
+            Paragraph Styled(string style, string text) =>
+                new(new ParagraphProperties(new ParagraphStyleId { Val = ids[style] }), new Run(new Text(text)));
+
+            body.PrependChild(Styled("List Number", "drugi krok,"));
+            body.PrependChild(Styled("List Bullet", "pierwsza pozycja,"));
+            body.PrependChild(Styled("heading 2", "Zakres"));
+            body.PrependChild(Styled("TOC Heading", "Spis treści"));
+            body.PrependChild(Styled("Salutation", "Szanowni Państwo,"));
+            body.PrependChild(Styled("Tytuł dokumentu", "Regulamin promocji"));
+        }
+
+        var issues = new WcagDocxValidator().Validate(stream.ToArray(), new WcagValidationProfile().WithStandards("firmowy/2.0")).Issues;
+
+        Assert.DoesNotContain(issues, i => i.Code is IssueCodes.HeadingStyleMismatch or IssueCodes.BodyTextSizeMismatch
+            or IssueCodes.ListBulletColorMismatch or IssueCodes.ListNumberNotBold or IssueCodes.TocHeadingInToc or IssueCodes.TocHeadingStyleMismatch);
+    }
+
+    [Fact]
+    public void ListStyles_CarryTheirListDefinitions_AndApplyingTwiceDoesNotMultiplyThem()
+    {
+        var first = Writer.Apply(Sample("przyklad_pismo_niezgodne.docx"));
+        var second = Writer.Apply(first.Content);
+
+        (int Abstracts, int Instances, List<string> Errors) Numbering(byte[] docx) => Read(docx, p =>
+        {
+            var part = p.MainDocumentPart!.NumberingDefinitionsPart!;
+            return (part.Numbering.Elements<AbstractNum>().Count(), part.Numbering.Elements<NumberingInstance>().Count(),
+                new OpenXmlValidator().Validate(part).Select(e => e.Description).ToList());
+        });
+
+        Assert.Equal(Numbering(first.Content).Abstracts, Numbering(second.Content).Abstracts);
+        Assert.Equal(Numbering(first.Content).Instances, Numbering(second.Content).Instances);
+        Assert.Empty(Numbering(first.Content).Errors);
+        Read(first.Content, package =>
+        {
+            var numbering = package.MainDocumentPart!.NumberingDefinitionsPart!.Numbering;
+            foreach (var name in new[] { "List Bullet", "List Number" })
+            {
+                var style = Named(package, name);
+                var numId = style.StyleParagraphProperties!.NumberingProperties!.NumberingId!.Val!.Value;
+                var instance = numbering.Elements<NumberingInstance>().Single(i => i.NumberID!.Value == numId);
+                var definition = numbering.Elements<AbstractNum>().Single(a => a.AbstractNumberId!.Value == instance.AbstractNumId!.Val!.Value);
+                Assert.Equal(style.StyleId!.Value, definition.Elements<Level>().First().ParagraphStyleIdInLevel!.Val!.Value);
+            }
+
+            return 0;
+        });
+    }
+
     [Fact]
     public void DocumentWithoutStyles_GetsTheWholeSet_WithNormalAsDefault()
     {

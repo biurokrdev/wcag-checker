@@ -6,9 +6,12 @@ using DocumentFormat.OpenXml.Wordprocessing;
 namespace D2.Wcag.Docx;
 
 /// <summary>
-/// Wstawia do dokumentu Galerię stylów Standardu pism firmowych 2.0: tekst podstawowy, nagłówki 1–5, akapit z listą,
-/// hiperłącze, stopkę, dane rejestrowe i styl tabeli. Zmienia wyłącznie definicje stylów (<c>word/styles.xml</c>);
-/// treści i formatowania nadanego ręcznie nie dotyka. Styl o tej samej nazwie i rodzaju dostaje definicję ze standardu
+/// Wstawia do dokumentu Galerię stylów Standardu pism firmowych 2.0 – po jednym stylu na każdy element, którego
+/// formatowanie opisuje guidebook: tekst podstawowy, nagłówki 1–5, tytuł strony tytułowej, zwrot grzecznościowy,
+/// „Obowiązuje od”, lista punktowana i numerowana, nagłówek tabeli, nagłówek spisu treści, hiperłącze, dane rejestrowe,
+/// napis WZÓR, stopka i styl tabeli. Dzięki temu dokument poprawia się wyborem stylu z Galerii, bez ręcznego ustawiania
+/// czcionek, rozmiarów i kolorów. Zmienia wyłącznie definicje stylów (<c>word/styles.xml</c>) i definicje list
+/// (<c>word/numbering.xml</c>); treści i formatowania nadanego ręcznie nie dotyka. Styl o tej samej nazwie i rodzaju dostaje definicję ze standardu
 /// (identyfikator zostaje, więc tekst, który go używa, zmienia wygląd), brakujący jest dodawany. Style wbudowane,
 /// których dokument nie definiuje, znikają z Galerii; style zdefiniowane w dokumencie zostają, jak były.
 /// </summary>
@@ -38,9 +41,59 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
         Heading(3, CorporateStandard20.TextFont, "28", Black, "200", "100"),
         Heading(4, CorporateStandard20.TextFont, "24", Black, "160", "80"),
         Heading(5, CorporateStandard20.TextFont, "20", Black, "120", "60"),
+        // Strona tytułowa: H1 32 pt, zawsze pomarańczowy. Oparty na „Nagłówku 1”, więc jest nagłówkiem poziomu 1.
+        new("Tytuł dokumentu", "Tytudokumentu", StyleValues.Paragraph, Gallery: true, Priority: 10, Custom: true,
+            Paragraph: null,
+            Run: () => new StyleRunProperties(new Color { Val = Orange }, new FontSize { Val = "64" }, new FontSizeComplexScript { Val = "64" }))
+        {
+            BasedOn = "heading 1",
+            NextIsNormal = true,
+        },
+        // Zwrot grzecznościowy („Szanowni Państwo”) w piśmie z polem adresowym: 14 pt. Styl wbudowany Worda („Salutation”,
+        // po polsku „Zwrot grzecznościowy”) – własny styl o tej nazwie Word przemianowałby na „…1”.
+        new("Salutation", "Zwrotgrzecznociowy", StyleValues.Paragraph, Gallery: true, Priority: 20, Custom: false,
+            Paragraph: () => new StyleParagraphProperties(new SpacingBetweenLines { Before = "240", After = "240", Line = Line12, LineRule = LineSpacingRuleValues.Auto }),
+            Run: () => new StyleRunProperties(new FontSize { Val = "28" }, new FontSizeComplexScript { Val = "28" }))
+        {
+            NextIsNormal = true,
+        },
+        // Zapis „Obowiązuje od …” na stronie tytułowej: 12 pt.
+        new("Obowiązuje od", "Obowizujeod", StyleValues.Paragraph, Gallery: true, Priority: 21, Custom: true,
+            Paragraph: null,
+            Run: () => new StyleRunProperties(new FontSize { Val = "24" }, new FontSizeComplexScript { Val = "24" }))
+        {
+            NextIsNormal = true,
+        },
+        // Listy: punktor pomarańczowy, numer „1)” pogrubiony – definicja listy idzie razem ze stylem.
+        new("List Bullet", "Listapunktowana", StyleValues.Paragraph, Gallery: true, Priority: 30, Custom: false,
+            Paragraph: () => new StyleParagraphProperties(new Indentation { Left = "360", Hanging = "360" }, new ContextualSpacing()),
+            Run: null)
+        {
+            List = ListKind.Bullet,
+        },
+        new("List Number", "Listanumerowana", StyleValues.Paragraph, Gallery: true, Priority: 31, Custom: false,
+            Paragraph: () => new StyleParagraphProperties(new Indentation { Left = "360", Hanging = "360" }, new ContextualSpacing()),
+            Run: null)
+        {
+            List = ListKind.Number,
+        },
         new("List Paragraph", "Akapitzlist", StyleValues.Paragraph, Gallery: true, Priority: 34, Custom: false,
             Paragraph: () => new StyleParagraphProperties(new Indentation { Left = "720" }, new ContextualSpacing()),
             Run: null),
+        new("Nagłówek tabeli", "Nagwektabeli", StyleValues.Paragraph, Gallery: true, Priority: 38, Custom: true,
+            Paragraph: () => new StyleParagraphProperties(
+                new SpacingBetweenLines { After = "0", Line = Line12, LineRule = LineSpacingRuleValues.Auto },
+                new Justification { Val = JustificationValues.Left }),
+            Run: () => new StyleRunProperties(new Bold(), new BoldComplexScript())),
+        // Nagłówek „Spis treści”: SUN Me pogrubiony 10 pt i nie jest nagłówkiem (nie trafia do własnego spisu).
+        new("TOC Heading", "Nagwekspisutreci", StyleValues.Paragraph, Gallery: true, Priority: 39, Custom: false,
+            Paragraph: () => new StyleParagraphProperties(
+                new KeepNext(),
+                new SpacingBetweenLines { Before = "240", After = "120", Line = Line12, LineRule = LineSpacingRuleValues.Auto }),
+            Run: () => new StyleRunProperties(new Bold(), new BoldComplexScript()))
+        {
+            NextIsNormal = true,
+        },
         new("Hyperlink", "Hipercze", StyleValues.Character, Gallery: true, Priority: 99, Custom: false,
             Paragraph: null,
             Run: () => new StyleRunProperties(new Color { Val = Violet }, new Underline { Val = UnderlineValues.Single })),
@@ -48,6 +101,10 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
             Paragraph: () => new StyleParagraphProperties(
                 new SpacingBetweenLines { Before = "60", After = "0", Line = Line15, LineRule = LineSpacingRuleValues.Auto }),
             Run: () => new StyleRunProperties(new Color { Val = Gray }, new FontSize { Val = "16" }, new FontSizeComplexScript { Val = "16" })),
+        // Napis WZÓR w nagłówku strony szablonu: SUN Me pogrubiony 28 pt, czarny.
+        new("Napis WZÓR", "NapisWZR", StyleValues.Paragraph, Gallery: true, Priority: 41, Custom: true,
+            Paragraph: null,
+            Run: () => new StyleRunProperties(new Bold(), new BoldComplexScript(), new Color { Val = Black }, new FontSize { Val = "56" }, new FontSizeComplexScript { Val = "56" })),
         // Stopka strony: styl jest w dokumencie, ale poza Galerią – tak jak w Wordzie (nadaje go sama stopka).
         new("footer", "Stopka", StyleValues.Paragraph, Gallery: false, Priority: 99, Custom: false,
             Paragraph: null,
@@ -94,7 +151,8 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
                 var main = package.MainDocumentPart ?? throw new StyleGalleryException("Plik nie zawiera treści dokumentu Word.");
                 var part = main.StyleDefinitionsPart ?? main.AddNewPart<StyleDefinitionsPart>();
                 part.Styles ??= new Styles();
-                entries = Merge(part.Styles);
+                entries = Merge(part.Styles, main);
+                main.NumberingDefinitionsPart?.Numbering?.Save();
                 HideLatentQuickStyles(part.Styles);
                 part.Styles.Save();
             }
@@ -107,16 +165,17 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
         }
     }
 
-    private static List<StyleGalleryEntry> Merge(Styles styles)
+    private static List<StyleGalleryEntry> Merge(Styles styles, MainDocumentPart main)
     {
         var entries = new List<StyleGalleryEntry>();
 
-        // Styl podstawowy idzie pierwszy: pozostałe style akapitu opierają się na jego identyfikatorze w tym dokumencie.
-        var normalId = "";
+        // Styl podstawowy idzie pierwszy: pozostałe style akapitu opierają się na jego identyfikatorze w tym dokumencie
+        // (ids: nazwa stylu zestawu → identyfikator, pod którym jest w dokumencie).
+        var ids = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var definition in Definitions)
         {
             var existing = Find(styles, definition);
-            var style = Build(definition, normalId);
+            var style = Build(definition, ids);
             if (existing is null)
             {
                 style.StyleId = UniqueId(styles, definition.Id);
@@ -148,13 +207,98 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
                 entries.Add(Entry(style, definition, StyleGalleryAction.Updated));
             }
 
-            if (definition.Name == "Normal")
+            ids[definition.Name] = style.StyleId!.Value!;
+            if (definition.List != ListKind.None)
             {
-                normalId = style.StyleId!.Value!;
+                // Styl listy wskazuje definicję listy, a definicja – styl (tak Word wiąże styl akapitu z numeracją).
+                var paragraph = style.StyleParagraphProperties ??= new StyleParagraphProperties();
+                paragraph.NumberingProperties = new NumberingProperties(new NumberingId { Val = EnsureNumbering(main, style.StyleId!.Value!, definition.List) });
             }
         }
 
         return entries;
+    }
+
+    // Definicja listy stylu: istniejąca (rozpoznana po stylu wpisanym w poziom 0) jest podmieniana w miejscu, żeby
+    // ponowne użycie nie mnożyło definicji; brakująca dostaje kolejne wolne numery.
+    private static int EnsureNumbering(MainDocumentPart main, string styleId, ListKind kind)
+    {
+        var part = main.NumberingDefinitionsPart ?? main.AddNewPart<NumberingDefinitionsPart>();
+        var numbering = part.Numbering ??= new Numbering();
+
+        var abstracts = numbering.Elements<AbstractNum>().ToList();
+        var instances = numbering.Elements<NumberingInstance>().ToList();
+        foreach (var candidate in abstracts)
+        {
+            if (candidate.Elements<Level>().FirstOrDefault()?.ParagraphStyleIdInLevel?.Val?.Value != styleId)
+            {
+                continue;
+            }
+
+            var instance = instances.FirstOrDefault(i => i.AbstractNumId?.Val?.Value == candidate.AbstractNumberId?.Value);
+            if (instance?.NumberID?.Value is { } existingId)
+            {
+                var replacement = ListDefinition(kind, styleId);
+                replacement.AbstractNumberId = candidate.AbstractNumberId!.Value;
+                numbering.ReplaceChild(replacement, candidate);
+                return existingId;
+            }
+        }
+
+        var definition = ListDefinition(kind, styleId);
+        definition.AbstractNumberId = abstracts.Select(a => a.AbstractNumberId?.Value ?? -1).DefaultIfEmpty(-1).Max() + 1;
+        var numberId = instances.Select(i => i.NumberID?.Value ?? 0).DefaultIfEmpty(0).Max() + 1;
+
+        // Schemat: wszystkie definicje (abstractNum) stoją przed egzemplarzami list (num).
+        if (abstracts.Count > 0)
+        {
+            numbering.InsertAfter(definition, abstracts[^1]);
+        }
+        else if (instances.Count > 0)
+        {
+            numbering.InsertBefore(definition, instances[0]);
+        }
+        else
+        {
+            numbering.Append(definition);
+        }
+
+        var added = new NumberingInstance(new AbstractNumId { Val = definition.AbstractNumberId.Value }) { NumberID = numberId };
+        if (instances.Count > 0)
+        {
+            numbering.InsertAfter(added, instances[^1]);
+        }
+        else
+        {
+            numbering.InsertAfter(added, definition);
+        }
+
+        return numberId;
+    }
+
+    // Punktor „•” w #FF6200 albo numer „1)” pogrubiony, wcięcie 0,63 cm z wysunięciem.
+    private static AbstractNum ListDefinition(ListKind kind, string styleId)
+    {
+        var bullet = kind == ListKind.Bullet;
+        var symbol = bullet
+            ? new NumberingSymbolRunProperties(
+                new RunFonts { Ascii = CorporateStandard20.TextFont, HighAnsi = CorporateStandard20.TextFont, ComplexScript = CorporateStandard20.TextFont },
+                new Color { Val = Orange })
+            : new NumberingSymbolRunProperties(new Bold(), new BoldComplexScript(), new Color { Val = Black });
+
+        return new AbstractNum(
+            new MultiLevelType { Val = MultiLevelValues.SingleLevel },
+            new Level(
+                new StartNumberingValue { Val = 1 },
+                new NumberingFormat { Val = bullet ? NumberFormatValues.Bullet : NumberFormatValues.Decimal },
+                new ParagraphStyleIdInLevel { Val = styleId },
+                new LevelText { Val = bullet ? "•" : "%1)" },
+                new LevelJustification { Val = LevelJustificationValues.Left },
+                new PreviousParagraphProperties(new Indentation { Left = "360", Hanging = "360" }),
+                symbol)
+            {
+                LevelIndex = 0,
+            });
     }
 
     // Style wbudowane, których dokument nie definiuje (Tytuł, Cytat, Bez odstępów…), Word sam pokazuje w Galerii –
@@ -215,8 +359,9 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
     }
 
     // Kolejność elementów ustala schemat (właściwości typowane SDK wstawiają je we właściwe miejsce).
-    private static Style Build(Definition definition, string normalId)
+    private static Style Build(Definition definition, IReadOnlyDictionary<string, string> ids)
     {
+        var normalId = ids.GetValueOrDefault("Normal", "");
         var style = new Style { Type = definition.Type, StyleName = new StyleName { Val = definition.Name } };
         if (definition.Custom)
         {
@@ -225,8 +370,8 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
 
         if (definition.Type == StyleValues.Paragraph && definition.Name != "Normal")
         {
-            style.BasedOn = new BasedOn { Val = normalId };
-            if (definition.HeadingLevel is not null)
+            style.BasedOn = new BasedOn { Val = definition.BasedOn is { } parent ? ids[parent] : normalId };
+            if (definition.HeadingLevel is not null || definition.NextIsNormal)
             {
                 style.NextParagraphStyle = new NextParagraphStyle { Val = normalId };
             }
@@ -328,5 +473,20 @@ public sealed class WcagStyleGalleryWriter : IWcagStyleGalleryWriter
         Func<StyleRunProperties>? Run)
     {
         public int? HeadingLevel { get; init; }
+
+        /// <summary>Nazwa stylu zestawu, na którym styl się opiera; <c>null</c> = tekst podstawowy.</summary>
+        public string? BasedOn { get; init; }
+
+        /// <summary>Po akapicie w tym stylu następny akapit wraca do tekstu podstawowego.</summary>
+        public bool NextIsNormal { get; init; }
+
+        public ListKind List { get; init; }
+    }
+
+    private enum ListKind
+    {
+        None,
+        Bullet,
+        Number,
     }
 }
