@@ -488,3 +488,26 @@ Treść formuł (w tym `HYPERLINK()`), style tabel i ich pasy, obrazy tła arkus
 - **UI (ścieżka Excel):** strefa pliku i fokus „Wybierz plik” mają w stanie innym niż Word kolory z `document-check.colors.ts` (tekst ≥ 4,5:1, obramowanie i fokus ≥ 3:1, test obliczeniowy); ścieżka Word zachowuje dotychczasowe kolory (pomarańcz #ff6200 na #ececec, ok. 2,5:1) z powodu zasady 0.1 – zmiana wymaga decyzji. Przebieg audytu Excel ogłasza jedno źródło: początek – stały region live, wynik – fokus na nagłówku raportu.
 - **Etykieta zgłoszeń spoza WCAG:** jedno źródło – `XlsxFinding.CategoryLabel` (z `XlsxRuleDescriptor.CategoryLabel`, domyślnie „dobra praktyka, nie wymóg WCAG”), w API pole `categoryLabel` (pomijane przy zgłoszeniach z kryterium). `XL-MACROS` ma etykietę „informacja, poza WCAG” (`XlsxFinding.OutsideWcagInfoLabel`) – to informacja o zakresie analizy, nie zalecenie. Komunikaty nie mają już przedrostka „Informacja (dobra praktyka, nie wymóg WCAG): ” (dotąd tylko `XL-HIDDEN` i `XL-START-A1`) – etykietę pokazuje UI (znacznik przy karcie, grupa „Poza WCAG – dobre praktyki i informacje”) i raport DOCX (kolumna „Kryterium”), bez dublowania.
 - **Sformułowania:** żaden tekst dla użytkownika nie mówi, że skoroszyt „spełnia” kryterium (test `Criteria_Reasons_NeverStateThatTheWorkbookMeetsACriterion`); raport DOCX nosi tytuł „Raport z automatycznej analizy dostępności”.
+
+## 8. Krytyczność i wskaźnik automatyczny
+
+Reguły, tabela wyjątków, wzór i przykład rachunku: [`docs/criticality.md`](criticality.md).
+
+- **Biblioteka:** `XlsxFinding.Criticality` (`IssueCriticality`, wyliczana) = wyjątek z `XlsxCriticalities.Exceptions`
+  (tylko dla błędu) albo `XlsxCriticalities.Default(waga, kryteria)`: błąd przy kryterium A → krytyczny, błąd AA → wysoki,
+  ostrzeżenie → średni, „do weryfikacji” i informacja → niski. `XlsxAuditResult.CriticalityCounts` i `.Score`
+  (`AutomaticScore`; `null`, gdy pliku nie odczytano).
+- **Wskaźnik:** `XlsxScore.For(wersja, kryteria, zgłoszenia)` – pozycjami są kryteria profilu: „Niespełnione” → 0,
+  „Brak wykrytych problemów” → 1, „Do oceny ręcznej” z ostrzeżeniem → 0,5; pozostałe „Do oceny ręcznej”, „Nie dotyczy”
+  i „Zależy od programu” są poza wskaźnikiem. Waga: A = 4, AA = 3. Brak policzonych kryteriów → `Value == null`.
+- **Zasada 4 bez zmian:** wskaźnik nazywa się „Wskaźnik automatyczny” i jest podawany jako „N na 100” – nigdy „zgodność
+  z WCAG: N%”. Zdanie podsumowania (`Summary`) i stałe zastrzeżenie nie zależą od wskaźnika; przy wskaźniku stoi dodatkowo
+  `AutomaticScore.Disclaimer`. Teksty wskaźnika przechodzą te same testy sformułowań co reszta raportu
+  (`ConformanceClaim`, `ConformanceClaimInReport`, `FORBIDDEN` w testach UI) – strażników nie osłabiono.
+- **API:** `findings[].criticality` + `criticalityLabel`, `criticality` (`{ critical, high, medium, low }`) i `score`
+  (`ScoreDto` – ten sam kształt co w `api/wcag-documents`, jedna część o kluczu `wcag/{wersja}`, pozycje z `level`
+  zamiast `criticality`). `score.value` pomijane przy braku danych.
+- **Eksport:** sekcja „Wskaźnik automatyczny” po „Podsumowaniu liczbowym” (wartość, zastrzeżenie, liczniki krytyczności,
+  tabela policzonych kryteriów, „Jak to policzono”); kolumna „Waga i krytyczność” w tabelach zgłoszeń.
+- **UI:** ten sam `app-score-block` i `app-criticality-badge` co dla Worda (adapter `xlsx-results.adapter.ts`).
+- **Kolejność zgłoszeń** bez zmian (waga, klucz lokalizacji, kod, komunikat).
