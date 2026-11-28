@@ -96,6 +96,7 @@
       {
         "code": "F20-FINAL-TEMPLATE-COLOR",
         "severity": "Error",
+        "criticality": "Critical",
         "category": "Text",
         "standard": "firmowy/2.0",
         "message": "2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa.",
@@ -117,6 +118,7 @@
       {
         "code": "FIN-VARIABLE",
         "severity": "Error",
+        "criticality": "Critical",
         "category": "Text",
         "standard": "firmowy/2.0",
         "message": "Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością.",
@@ -162,6 +164,7 @@
       {
         "code": "FIN-VARIANT-MARKER",
         "severity": "Error",
+        "criticality": "Critical",
         "category": "Text",
         "standard": "firmowy/2.0",
         "message": "Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników.",
@@ -215,6 +218,7 @@
       {
         "code": "FIN-SAMPLE-MARK",
         "severity": "Error",
+        "criticality": "Critical",
         "category": "Quality",
         "standard": "firmowy/2.0",
         "message": "Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być.",
@@ -233,6 +237,256 @@
         "fix": "1. Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny. 2. Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny. 3. Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa. 4. Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”.",
         "scope": "Paragraph"
       }
-    ]
+    ],
+    "criticalityCounts": {
+      "critical": 4,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "score": {
+      "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+      "value": 84,
+      "totals": {
+        "counted": 25,
+        "passed": 21,
+        "warned": 0,
+        "failed": 4,
+        "excluded": 6,
+        "weightTotal": 73,
+        "weightEarned": 61,
+        "value": 84
+      },
+      "parts": [
+        {
+          "key": "firmowy/2.0",
+          "name": "Standard pism firmowych 2.0",
+          "value": 84,
+          "totals": {
+            "counted": 25,
+            "passed": 21,
+            "warned": 0,
+            "failed": 4,
+            "excluded": 6,
+            "weightTotal": 73,
+            "weightEarned": 61,
+            "value": 84
+          },
+          "items": [
+            {
+              "id": "g01",
+              "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g04",
+              "name": "G-04 Wyrównanie do lewej, bez justowania",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "fonts",
+              "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "line",
+              "name": "Interlinia 1,2",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g02",
+              "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g03",
+              "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "body",
+              "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "links",
+              "name": "Łącza #7724FF z podkreśleniem",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g05",
+              "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g06",
+              "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "toc-heading",
+              "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "lists",
+              "name": "Punktory #FF6200/#000000, numery pogrubione",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g07",
+              "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g08",
+              "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g09",
+              "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "table-title",
+              "name": "Tytuł i opis tabeli w tekście alternatywnym",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g10",
+              "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g11",
+              "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "registration",
+              "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g12",
+              "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "g13",
+              "name": "G-13 Język dokumentu ustawiony",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "final-variants",
+              "name": "Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub])",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Failed"
+            },
+            {
+              "id": "final-variables",
+              "name": "Bez niewypełnionych zapisów zmiennych (<…>)",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Failed"
+            },
+            {
+              "id": "final-sample-mark",
+              "name": "Bez napisu WZÓR",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Failed"
+            },
+            {
+              "id": "final-template-colors",
+              "name": "Bez kolorów oznaczeń szablonu (#0000FF, #AB0066)",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Failed"
+            },
+            {
+              "id": "manual-g07",
+              "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-g10",
+              "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-g13",
+              "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-g15",
+              "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-layout",
+              "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-signatures",
+              "name": "Pola podpisów, separatory i kontrolki formularza",
+              "weight": 0,
+              "outcome": "Excluded"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

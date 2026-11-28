@@ -236,6 +236,9 @@ public static class FinalDocumentRules
                 wrong)];
     });
 
+    /// <summary>Deskryptory wszystkich reguł dokumentu finalnego (dla tabel krytyczności i wskaźnika).</summary>
+    public static IReadOnlyList<RuleDescriptor> Descriptors => [VariantMarkerDescriptor, VariableDescriptor, SampleMarkDescriptor, TemplateColorDescriptor];
+
     /// <summary>Reguły niezależne od standardu: znaczniki wariantów, zapisy zmienne, napis WZÓR.</summary>
     public static IReadOnlyList<IDocumentRule> Leftovers() => [VariantMarkers(), Variables(), SampleMark()];
 

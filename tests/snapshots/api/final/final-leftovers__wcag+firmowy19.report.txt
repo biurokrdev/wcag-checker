@@ -8,6 +8,17 @@ Wynik: niepoprawny. 4 błędy, 1 ostrzeżenie, 1 informacja.
 Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word); Standard pism firmowych 1.9; Dokument finalny: pozostałości szablonu.
 Rodzaj dokumentu: dokument finalny.
 Dokument: tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 13 akapitów, 3 nagłówków, 0 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 82 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 3, wysoki: 1, średni: 1, niski: 1.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 100 na 100 | 24 | 24 | 0 | 0 | 8 | 65 z 65 |
+| Standard pism firmowych 1.9 | 40 na 100 | 2 | 1 | 0 | 1 | 0 | 2 z 5 |
+| Dokument finalny: pozostałości szablonu | 0 na 100 | 3 | 0 | 0 | 3 | 0 | 0 z 12 |
+| Łącznie | 82 na 100 | 29 | 25 | 0 | 4 | 8 | 67 z 82 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 29 (bez wykrytych problemów: 25, z ostrzeżeniem: 0, z błędem: 4); pominięto: 8 (weryfikacja ręczna). Suma wag: 67 z 82.
 Podsumowanie kontroli
 WCAG 2.1 AA (dokument Word)
 Sekcja „Dokument”
@@ -60,18 +71,18 @@ Sekcja „Weryfikacja ręczna”
 | Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
 Sekcja „Inne”
 | Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
+| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
 Standard pism firmowych 1.9
 Sekcja „Standard pism firmowych 1.9”
 | Status | Kontrola | Szczegóły |
-| Błąd | Fraza „SUN Example Company S. A.” w tytule i autorze | Tytuł bez wymaganej nazwy instytucji: Tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. ⏎ Autor bez wymaganej nazwy instytucji: Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. |
+| Błąd | Fraza „SUN Example Company S. A.” w tytule i autorze | Tytuł bez wymaganej nazwy instytucji (poziom wysoki): Tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. ⏎ Autor bez wymaganej nazwy instytucji (poziom średni): Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. |
 | Zatwierdzono | Marginesy 36 pt | – |
 Dokument finalny: pozostałości szablonu
 Sekcja „Dokument finalny”
 | Status | Kontrola | Szczegóły |
-| Błąd | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | Znacznik wariantu w dokumencie finalnym: Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. (5 wystąpień) |
-| Błąd | Bez niewypełnionych zapisów zmiennych (<…>) | Niewypełniony zapis zmienny w dokumencie finalnym: Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. (4 wystąpień) |
-| Błąd | Bez napisu WZÓR | Napis WZÓR w dokumencie finalnym: Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. (2 wystąpień) |
+| Błąd | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | Znacznik wariantu w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. (5 wystąpień) |
+| Błąd | Bez niewypełnionych zapisów zmiennych (<…>) | Niewypełniony zapis zmienny w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. (4 wystąpień) |
+| Błąd | Bez napisu WZÓR | Napis WZÓR w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. (2 wystąpień) |
 Kryteria WCAG 2.1
 3 kryteria spełnione, 0 niespełnionych, 15 do przeglądu ręcznego.
 Tabela stanu kryteriów WCAG 2.1
@@ -97,20 +108,20 @@ Tabela stanu kryteriów WCAG 2.1
 Wyniki walidacji
 14 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<imię i nazwisko>” (1/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 2 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<numer umowy>” (2/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 3 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<data zawarcia umowy>” (3/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 4 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<tytuł dokumentu>” (4/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 5 | błąd | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[wariant 1]” (1/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 6 | błąd | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[lub]” (2/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 7 | błąd | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[koniec wariantu 1]” (3/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 8 | błąd | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[wariant 2]” (4/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 9 | błąd | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[koniec wariantu 2]” (5/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 10 | błąd | Tytuł bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
-| 11 | błąd | Napis WZÓR w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „WZÓR” (1/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
-| 12 | błąd | Napis WZÓR w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „WZÓR” (2/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
-| 13 | ostrzeżenie | Autor bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
-| 14 | informacja | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<imię i nazwisko>” (1/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 2 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<numer umowy>” (2/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 3 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<data zawarcia umowy>” (3/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 4 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „<tytuł dokumentu>” (4/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 5 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[wariant 1]” (1/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 6 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[lub]” (2/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 7 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[koniec wariantu 1]” (3/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 8 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[wariant 2]” (4/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 9 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „[koniec wariantu 2]” (5/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 10 | błąd | wysoki | Tytuł bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
+| 11 | błąd | krytyczny | Napis WZÓR w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „WZÓR” (1/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+| 12 | błąd | krytyczny | Napis WZÓR w dokumencie finalnym | Dokument finalny: pozostałości szablonu | akapit: „WZÓR” (2/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+| 13 | ostrzeżenie | średni | Autor bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
+| 14 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
 
-PDF: %PDF-, strony: 9
+PDF: %PDF-, strony: 10

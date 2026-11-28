@@ -195,6 +195,7 @@ public static class IssueCriticalities
         [HierarchyCodes.Fake] = High("Fałszywy nagłówek nie trafia do nawigacji, ale jego tekst pozostaje czytelny."),
         [StyleCodes.FakeHeading] = High("Fałszywy nagłówek nie trafia do nawigacji, ale jego tekst pozostaje czytelny."),
         [StyleCodes.DirectOverride] = High("Wymagana reguła formatowania stylami; nie wpływa na dostęp do treści."),
+        [FinalDocumentCodes.TemplateColor] = High("Kolor oznaczeń szablonu w dokumencie finalnym to wymóg wyglądu; treść pozostaje czytelna. Pozostawione znaczniki, zmienne i napis WZÓR zostają krytyczne."),
     };
 
     // ---- krytyczność nominalna: najwyższa, jaką kod może dać w danym standardzie (do wag kontroli we wskaźniku).
@@ -240,6 +241,8 @@ public static class IssueCriticalities
         Rules.Layout20Rules.HeadingSizeDescriptor,
         Rules.Layout20Rules.EffectiveDateDescriptor,
         Rules.Layout20Rules.RegistrationPlacementDescriptor,
+        // Reguły dokumentu finalnego (działają tylko przy rodzaju „dokument finalny”).
+        .. Rules.FinalDocumentRules.Descriptors,
     ];
 
     /// <summary>Wagi nadawane przez reguły wbudowane kodom bez statusu specyfikacji (najwyższa, gdy reguła ma warianty).</summary>

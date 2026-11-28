@@ -52,7 +52,8 @@
       "standard": "dokument-finalny/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”."
+      "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
+      "criticality": "Critical"
     },
     {
       "code": "FIN-VARIANT-MARKER",
@@ -63,7 +64,8 @@
       "standard": "dokument-finalny/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”."
+      "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
+      "criticality": "Critical"
     },
     {
       "code": "TITLE_PHRASE_MISSING",
@@ -72,7 +74,8 @@
       "category": "Metadata",
       "message": "Tytuł „Wzór pisma firmowego. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "High"
     },
     {
       "code": "FIN-SAMPLE-MARK",
@@ -83,7 +86,8 @@
       "standard": "dokument-finalny/1.0",
       "fixable": false,
       "status": "Required",
-      "fix": "1. Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny. 2. Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny. 3. Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa. 4. Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”."
+      "fix": "1. Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny. 2. Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny. 3. Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa. 4. Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”.",
+      "criticality": "Critical"
     },
     {
       "code": "AUTHOR_PHRASE_MISSING",
@@ -92,7 +96,8 @@
       "category": "Metadata",
       "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
       "standard": "firmowy/1.9",
-      "fixable": true
+      "fixable": true,
+      "criticality": "Medium"
     },
     {
       "code": "MANUAL_CHECK_SUGGESTED",
@@ -101,7 +106,8 @@
       "category": "Document",
       "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
       "standard": "wcag/2.1",
-      "fixable": false
+      "fixable": false,
+      "criticality": "Low"
     }
   ],
   "outline": [
@@ -674,7 +680,9 @@
               "label": "Zalecane sprawdzenie ręczne",
               "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
               "occurrences": 1,
-              "severity": "Info"
+              "severity": "Info",
+              "criticality": "Low",
+              "criticalityLabel": "niski"
             }
           ],
           "note": null
@@ -696,14 +704,18 @@
               "label": "Tytuł bez wymaganej nazwy instytucji",
               "message": "Tytuł „Wzór pisma firmowego. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
             },
             {
               "code": "AUTHOR_PHRASE_MISSING",
               "label": "Autor bez wymaganej nazwy instytucji",
               "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
               "occurrences": 1,
-              "severity": "Warning"
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
             }
           ],
           "note": null
@@ -732,7 +744,9 @@
               "label": "Znacznik wariantu w dokumencie finalnym",
               "message": "Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników.",
               "occurrences": 3,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -747,7 +761,9 @@
               "label": "Niewypełniony zapis zmienny w dokumencie finalnym",
               "message": "Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością.",
               "occurrences": 5,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -762,7 +778,9 @@
               "label": "Napis WZÓR w dokumencie finalnym",
               "message": "Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być.",
               "occurrences": 1,
-              "severity": "Error"
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
             }
           ],
           "note": null
@@ -798,6 +816,8 @@
       "occurrenceCount": 5,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -828,6 +848,8 @@
       "occurrenceCount": 5,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -858,6 +880,8 @@
       "occurrenceCount": 5,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -888,6 +912,8 @@
       "occurrenceCount": 5,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -918,6 +944,8 @@
       "occurrenceCount": 5,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -948,6 +976,8 @@
       "occurrenceCount": 3,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -978,6 +1008,8 @@
       "occurrenceCount": 3,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -1008,6 +1040,8 @@
       "occurrenceCount": 3,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
       "scope": "Range"
     },
@@ -1031,7 +1065,9 @@
         "snippet": "(metadane dokumentu)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
     },
     {
       "index": 9,
@@ -1056,6 +1092,8 @@
       "occurrenceCount": 1,
       "status": "Required",
       "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
       "fix": "1. Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny. 2. Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny. 3. Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa. 4. Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”.",
       "scope": "Paragraph"
     },
@@ -1079,7 +1117,9 @@
         "snippet": "(metadane dokumentu)"
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
     },
     {
       "index": 11,
@@ -1101,7 +1141,9 @@
         "snippet": ""
       },
       "occurrence": 1,
-      "occurrenceCount": 1
+      "occurrenceCount": 1,
+      "criticality": "Low",
+      "criticalityLabel": "niski"
     }
   ],
   "structure": [
@@ -1336,5 +1378,443 @@
       "styleName": "Nagłówek 1"
     }
   ],
+  "criticality": {
+    "critical": 3,
+    "high": 1,
+    "medium": 1,
+    "low": 1
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 82,
+    "valueText": "82 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 29,
+      "passed": 25,
+      "warned": 0,
+      "failed": 4,
+      "excluded": 8,
+      "weightTotal": 82,
+      "weightEarned": 67
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 100,
+        "valueText": "100 na 100",
+        "totals": {
+          "counted": 24,
+          "passed": 24,
+          "warned": 0,
+          "failed": 0,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 65
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      },
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 40,
+        "valueText": "40 na 100",
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      },
+      {
+        "key": "dokument-finalny/1.0",
+        "name": "Dokument finalny: pozostałości szablonu",
+        "value": 0,
+        "valueText": "0 na 100",
+        "totals": {
+          "counted": 3,
+          "passed": 0,
+          "warned": 0,
+          "failed": 3,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 0
+        },
+        "items": [
+          {
+            "id": "final-variants",
+            "name": "Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub])",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "final-variables",
+            "name": "Bez niewypełnionych zapisów zmiennych (<…>)",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "final-sample-mark",
+            "name": "Bez napisu WZÓR",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          }
+        ]
+      }
+    ]
+  },
   "documentKind": "final"
 }

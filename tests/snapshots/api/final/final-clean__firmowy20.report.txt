@@ -8,6 +8,14 @@ Wynik: poprawny. Dokument spełnia wszystkie automatycznie sprawdzane wymagania.
 Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
 Rodzaj dokumentu: dokument finalny.
 Dokument: tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 26 akapitów, 6 nagłówków, 1 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 0, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Standard pism firmowych 2.0 | 100 na 100 | 25 | 25 | 0 | 0 | 6 | 76 z 76 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 25 (bez wykrytych problemów: 25, z ostrzeżeniem: 0, z błędem: 0); pominięto: 6 (weryfikacja ręczna). Suma wag: 76 z 76.
 Podsumowanie kontroli
 Standard pism firmowych 2.0
 Sekcja „Format strony i ustawienia bazowe”
@@ -62,6 +70,6 @@ Sekcja „Weryfikacja ręczna”
 Wyniki walidacji
 0 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
 
-PDF: %PDF-, strony: 3
+PDF: %PDF-, strony: 4

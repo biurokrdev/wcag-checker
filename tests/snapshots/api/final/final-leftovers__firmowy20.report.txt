@@ -8,6 +8,14 @@ Wynik: niepoprawny. 4 błędy.
 Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
 Rodzaj dokumentu: dokument finalny.
 Dokument: tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 13 akapitów, 3 nagłówków, 0 tabel, 0 obrazów.
+Wskaźnik automatyczny
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 80 na 100.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Zgłoszenia według krytyczności: krytyczny: 3, wysoki: 1, średni: 0, niski: 0.
+Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
+| Standard pism firmowych 2.0 | 80 na 100 | 25 | 21 | 0 | 4 | 6 | 61 z 76 |
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 25 (bez wykrytych problemów: 21, z ostrzeżeniem: 0, z błędem: 4); pominięto: 6 (weryfikacja ręczna). Suma wag: 61 z 76.
 Podsumowanie kontroli
 Standard pism firmowych 2.0
 Sekcja „Format strony i ustawienia bazowe”
@@ -47,10 +55,10 @@ Sekcja „Stopka i metadane”
 | Zatwierdzono | G-13 Język dokumentu ustawiony | – |
 Sekcja „Dokument finalny”
 | Status | Kontrola | Szczegóły |
-| Błąd | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | Znacznik wariantu w dokumencie finalnym: Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. (5 wystąpień) |
-| Błąd | Bez niewypełnionych zapisów zmiennych (<…>) | Niewypełniony zapis zmienny w dokumencie finalnym: Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. (4 wystąpień) |
-| Błąd | Bez napisu WZÓR | Napis WZÓR w dokumencie finalnym: Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. (2 wystąpień) |
-| Błąd | Bez kolorów oznaczeń szablonu (#0000FF, #AB0066) | Kolor oznaczeń szablonu w dokumencie finalnym: 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. (2 wystąpień) |
+| Błąd | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | Znacznik wariantu w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. (5 wystąpień) |
+| Błąd | Bez niewypełnionych zapisów zmiennych (<…>) | Niewypełniony zapis zmienny w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. (4 wystąpień) |
+| Błąd | Bez napisu WZÓR | Napis WZÓR w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. (2 wystąpień) |
+| Błąd | Bez kolorów oznaczeń szablonu (#0000FF, #AB0066) | Kolor oznaczeń szablonu w dokumencie finalnym (poziom wysoki): 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. (2 wystąpień) |
 Sekcja „Weryfikacja ręczna”
 | Status | Kontrola | Szczegóły |
 | Ręczna weryfikacja | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. |
@@ -62,19 +70,19 @@ Sekcja „Weryfikacja ręczna”
 Wyniki walidacji
 13 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
 Tabela wystąpień
-| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | Kolor oznaczeń szablonu w dokumencie finalnym | Standard pism firmowych 2.0 | fragment tekstu: „PLN (#0000FF)” (1/2) | 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. | nie |
-| 2 | błąd | Kolor oznaczeń szablonu w dokumencie finalnym | Standard pism firmowych 2.0 | fragment tekstu: „Akapit tylko dla klientów z kartą. (#AB0066)” (2/2) | 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. | nie |
-| 3 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<imię i nazwisko>” (1/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 4 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<numer umowy>” (2/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 5 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<data zawarcia umowy>” (3/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 6 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<tytuł dokumentu>” (4/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 7 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 1]” (1/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 8 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[lub]” (2/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 9 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 1]” (3/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 10 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 2]” (4/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 11 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 2]” (5/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 12 | błąd | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” (1/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
-| 13 | błąd | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” (2/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | wysoki | Kolor oznaczeń szablonu w dokumencie finalnym | Standard pism firmowych 2.0 | fragment tekstu: „PLN (#0000FF)” (1/2) | 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. | nie |
+| 2 | błąd | wysoki | Kolor oznaczeń szablonu w dokumencie finalnym | Standard pism firmowych 2.0 | fragment tekstu: „Akapit tylko dla klientów z kartą. (#AB0066)” (2/2) | 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. | nie |
+| 3 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<imię i nazwisko>” (1/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 4 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<numer umowy>” (2/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 5 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<data zawarcia umowy>” (3/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 6 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<tytuł dokumentu>” (4/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 7 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 1]” (1/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 8 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[lub]” (2/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 9 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 1]” (3/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 10 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 2]” (4/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 11 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 2]” (5/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 12 | błąd | krytyczny | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” (1/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+| 13 | błąd | krytyczny | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” (2/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
 
 PDF: %PDF-, strony: 7
