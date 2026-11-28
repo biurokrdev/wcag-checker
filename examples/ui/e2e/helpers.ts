@@ -106,6 +106,9 @@ export interface ApiResult {
   findings: ApiFinding[];
   structure?: unknown;
   reportId?: string | null;
+  // Word: rodzaj dokumentu z odpowiedzi (pole pomijane, gdy żądanie go nie podało) i zastosowane standardy.
+  documentKind?: 'template' | 'final' | null;
+  standards?: { key: string; name: string }[];
 }
 
 export interface UploadOptions {
@@ -113,6 +116,8 @@ export interface UploadOptions {
   // Word: klucze standardów do zaznaczenia (pozostałe zostają odznaczone); Excel: wersja WCAG.
   standards?: readonly string[];
   wcagVersion?: '2.2' | '2.1';
+  // Word: rodzaj dokumentu do zaznaczenia w sekcji „Rodzaj dokumentu”; pominięty = bez zmiany (domyślnie szablon).
+  documentKind?: 'template' | 'final';
 }
 
 // Otwiera ekran, wybiera typ pliku i standardy, wysyła plik i czeka na raport. Zwraca odpowiedź API.
@@ -134,6 +139,7 @@ export async function uploadSample(page: Page, opts: UploadOptions): Promise<Api
       wanted.delete(key);
     }
     expect(sorted(wanted), 'standardy, których nie ma w katalogu API').toEqual([]);
+    if (opts.documentKind) await page.getByTestId(`document-kind-${opts.documentKind}`).check();
   } else {
     await page.getByTestId(`wcag-version-${opts.wcagVersion ?? '2.2'}`).check();
   }
