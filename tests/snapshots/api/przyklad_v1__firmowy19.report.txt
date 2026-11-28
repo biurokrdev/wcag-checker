@@ -1,34 +1,109 @@
-Tytuł: Raport walidacji: przyklad_v1.docx
-Autor: D2.Wcag
+Tytuł: Raport z automatycznej analizy: przyklad_v1.docx. Example Company S. A.
+Autor: Example Company S. A.
 Język: pl-PL
 Obrazy: 0
 
-Raport walidacji dokumentu „przyklad_v1.docx”
-Wynik: poprawny. 5 ostrzeżeń.
-Data sprawdzenia: <data>. Standardy: Standard pism firmowych 1.9.
-Dokument: tytuł „brak”, autor „Krzysztof Rybka”, język pl-PL, 13 akapitów, 0 nagłówków, 1 tabel, 2 obrazów.
-Wskaźnik automatyczny
+Raport z automatycznej analizy dokumentu „przyklad_v1.docx”
+W skrócie
+Kontrole automatyczne wykryły 5 problemów w 5 miejscach (błędy: 0, ostrzeżenia: 5, informacje: 0).
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 50 na 100.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
-Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 5, niski: 0.
-Wskaźnik automatyczny według standardów
-| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
-| Standard pism firmowych 1.9 | 50 na 100 | 2 | 0 | 2 | 0 | 0 | 2,5 z 5 |
-Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 2 (bez wykrytych problemów: 0, z ostrzeżeniem: 2, z błędem: 0); pominięto: 0 (weryfikacja ręczna). Suma wag: 2,5 z 5.
-Podsumowanie kontroli
-Standard pism firmowych 1.9
-Sekcja „Standard pism firmowych 1.9”
-| Status | Kontrola | Szczegóły |
-| Ostrzeżenie | Fraza „SUN Example Company S. A.” w tytule i autorze | Autor bez wymaganej nazwy instytucji (poziom średni): Autor „Krzysztof Rybka” nie zawiera wymaganej frazy „SUN Example Company S. A.”. |
-| Ostrzeżenie | Marginesy 36 pt | Marginesy inne niż wymagane (poziom średni): Margines górny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom średni): Margines dolny ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom średni): Margines lewy ma 70,9 pt, a wymagane jest 36 pt. ⏎ Marginesy inne niż wymagane (poziom średni): Margines prawy ma 70,9 pt, a wymagane jest 36 pt. |
-Wyniki walidacji
-5 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
-Tabela wystąpień
-| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | ostrzeżenie | średni | Autor bez wymaganej nazwy instytucji | Standard pism firmowych 1.9 | dokument: „(metadane dokumentu)” | Autor „Krzysztof Rybka” nie zawiera wymaganej frazy „SUN Example Company S. A.”. | nie |
-| 2 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines górny ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 3 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines dolny ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 4 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines lewy ma 70,9 pt, a wymagane jest 36 pt. | nie |
-| 5 | ostrzeżenie | średni | Marginesy inne niż wymagane | Standard pism firmowych 1.9 | dokument: „(ustawienia strony)” | Margines prawy ma 70,9 pt, a wymagane jest 36 pt. | nie |
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | przyklad_v1.docx |
+| Rodzaj dokumentu | szablon (domyślnie) |
+| Sprawdzono według | Standard pism firmowych 1.9 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 5 miejsc |
 
-PDF: %PDF-, strony: 2
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Problemy | Miejsca |
+| krytyczny | – | 0 | 0 |
+| wysoki | – | 0 | 0 |
+| średni | ostrzeżenie | 5 | 5 |
+| niski | – | 0 | 0 |
+| Razem | – | 5 | 5 |
+
+Co poprawić w pierwszej kolejności
+Autor bez wymaganej nazwy instytucji – cały dokument (metadane dokumentu) (zgłoszenie nr 1, poziom średni).
+Marginesy inne niż wymagane – cały dokument (ustawienia strony) (zgłoszenie nr 2, poziom średni).
+Marginesy inne niż wymagane – cały dokument (ustawienia strony) (zgłoszenie nr 3, poziom średni).
+Marginesy inne niż wymagane – cały dokument (ustawienia strony) (zgłoszenie nr 4, poziom średni).
+Marginesy inne niż wymagane – cały dokument (ustawienia strony) (zgłoszenie nr 5, poziom średni).
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Średnie (5)
+Nr 1. Autor bez wymaganej nazwy instytucji
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Autor „Krzysztof Rybka” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
+Gdzie: cały dokument (metadane dokumentu).
+Nr 2. Marginesy inne niż wymagane
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Margines górny ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Nr 3. Marginesy inne niż wymagane
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Margines dolny ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Nr 4. Marginesy inne niż wymagane
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Margines lewy ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Nr 5. Marginesy inne niż wymagane
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Margines prawy ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 5. W kartach mają dopisek „sprawdzono ręcznie”.
+Wybrane standardy nie mają pozycji, które ocenia wyłącznie człowiek.
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+Standard pism firmowych 1.9
+Kontrole ze zgłoszeniami: 2; bez uwag z kontroli automatycznej: 0; do sprawdzenia przez człowieka: 0.
+Tabela 3. Kontrole ze zgłoszeniami – Standard pism firmowych 1.9
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Standard pism firmowych 1.9 | Fraza „SUN Example Company S. A.” w tytule i autorze | ostrzeżenie | nr 1 |
+| Standard pism firmowych 1.9 | Marginesy 36 pt | ostrzeżenie | nr 2–5 |
+
+Zgłoszenia według miejsca
+Tabela 4. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| cały dokument | 5 | nr 1–5 |
+
+Załącznik A. Kontrole bez uwag
+Każda kontrola automatyczna coś zgłosiła albo wymaga sprawdzenia przez człowieka.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „brak”, autor „Krzysztof Rybka”, język pl-PL; akapity: 13, nagłówki: 0, tabele: 1, obrazy: 2.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 5, niski: 0.
+Tabela 5. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Standard pism firmowych 1.9 | 50 na 100 | 2 | bez wykrytych problemów: 0 ¶ z ostrzeżeniem: 2 ¶ z błędem: 0 ¶ pominięte (ręczne): 0 | 2,5 z 5 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 2 (bez wykrytych problemów: 0, z ostrzeżeniem: 2, z błędem: 0); pominięto: 0 (weryfikacja ręczna). Suma wag: 2,5 z 5.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 4

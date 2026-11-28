@@ -171,8 +171,10 @@ public class ScoreApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains("Suma wag: 36 z 133.", text);
         Assert.Contains("Zgłoszenia według krytyczności: krytyczny: 5, wysoki: 42, średni: 31, niski: 5.", text);
         Assert.Contains("Krytyczność", text);
-        // Zastrzeżenie stoi bezpośrednio po wartości wskaźnika.
-        Assert.True(text.IndexOf(Disclaimer, StringComparison.Ordinal) > text.IndexOf("27 na 100", StringComparison.Ordinal));
+        // Zastrzeżenie stoi bezpośrednio po wartości wskaźnika, na stronie 1; rozbicie – w załączniku B.
+        Assert.Contains("27 na 100." + Disclaimer, text);
+        Assert.True(text.IndexOf(Disclaimer, StringComparison.Ordinal) < text.IndexOf("Co poprawić w pierwszej kolejności", StringComparison.Ordinal));
+        Assert.True(text.IndexOf("Jak to policzono.", StringComparison.Ordinal) > text.IndexOf("Załącznik B.", StringComparison.Ordinal));
         Assert.DoesNotContain("zgodność z WCAG: ", text, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -252,8 +254,11 @@ public class ScoreApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains(Disclaimer, text);
         Assert.Contains("Kryteria policzone we wskaźniku automatycznym", text);
         Assert.Contains("Jak to policzono.", text);
-        Assert.Contains("Waga i krytyczność", text);
+        Assert.Contains("Zgłoszenia według krytyczności", text);
         Assert.Contains("Krytyczność: ", text);
+        // Wartość i zastrzeżenie stoją na stronie 1 (przed listą „co poprawić”), rozbicie – w załączniku B.
+        Assert.True(text.IndexOf(Disclaimer, StringComparison.Ordinal) < text.IndexOf("Co poprawić w pierwszej kolejności", StringComparison.Ordinal));
+        Assert.True(text.IndexOf("Jak to policzono.", StringComparison.Ordinal) > text.IndexOf("Załącznik B.", StringComparison.Ordinal));
         Assert.DoesNotMatch(ConformanceClaimInReport(), text);
         // Najmocniejsze zdanie raportu pozostaje zdaniem podsumowania z biblioteki.
         Assert.Contains(result.Summary, text);

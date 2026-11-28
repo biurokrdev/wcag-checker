@@ -1,84 +1,135 @@
-Tytuł: Raport walidacji: clean.docx
-Autor: D2.Wcag
+Tytuł: Raport z automatycznej analizy: clean.docx. Example Company S. A.
+Autor: Example Company S. A.
 Język: pl-PL
 Obrazy: 0
 
-Raport walidacji dokumentu „clean.docx”
-Wynik: niepoprawny. 3 błędy.
-Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
-Rodzaj dokumentu: dokument finalny.
-Dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 30 akapitów, 7 nagłówków, 1 tabel, 0 obrazów.
-Wskaźnik automatyczny
+Raport z automatycznej analizy dokumentu „clean.docx”
+W skrócie
+Kontrole automatyczne wykryły 3 problemy w 9 miejscach (błędy: 3, ostrzeżenia: 0, informacje: 0).
+Najpierw popraw problemy krytyczne (3) i wysokie (0). Człowiek musi jeszcze sprawdzić 6 pozycji – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 84 na 100.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
-Zgłoszenia według krytyczności: krytyczny: 3, wysoki: 0, średni: 0, niski: 0.
-Wskaźnik automatyczny według standardów
-| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
-| Standard pism firmowych 2.0 | 84 na 100 | 25 | 22 | 0 | 3 | 6 | 64 z 76 |
-Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 25 (bez wykrytych problemów: 22, z ostrzeżeniem: 0, z błędem: 3); pominięto: 6 (weryfikacja ręczna). Suma wag: 64 z 76.
-Podsumowanie kontroli
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | clean.docx |
+| Rodzaj dokumentu | dokument finalny |
+| Sprawdzono według | Standard pism firmowych 2.0 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 9 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Problemy | Miejsca |
+| krytyczny | błąd | 3 | 9 |
+| wysoki | – | 0 | 0 |
+| średni | – | 0 | 0 |
+| niski | – | 0 | 0 |
+| Razem | – | 3 | 9 |
+
+Co poprawić w pierwszej kolejności
+Niewypełniony zapis zmienny w dokumencie finalnym – akapit: „<imię i nazwisko>” i 4 inne miejsca (zgłoszenie nr 1–5, poziom krytyczny).
+Znacznik wariantu w dokumencie finalnym – akapit: „[wariant 1]” i 2 inne miejsca (zgłoszenie nr 6–8, poziom krytyczny).
+Napis WZÓR w dokumencie finalnym – akapit w nagłówku strony: „WZÓR” (zgłoszenie nr 9, poziom krytyczny).
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Krytyczne (3)
+Nr 1–5. Niewypełniony zapis zmienny w dokumencie finalnym
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 5. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością.
+Gdzie: 5 miejsc.
+Nr 1 – akapit: „<imię i nazwisko>”.
+Nr 2 – akapit: „<numer umowy>”.
+Nr 3 – akapit: „<data zawarcia umowy>”.
+Nr 4 – akapit: „<waluta>”.
+Nr 5 – akapit: „<imię i nazwisko pracownika>”.
+Jak naprawić: 4 kroki.
+Odszukaj wskazany zapis zmienny (<…>).
+Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”.
+Wstawionej wartości nadaj kolor zwykłego tekstu.
+Jeśli to jednak szablon, sprawdź plik jako „Szablon”.
+Nr 6–8. Znacznik wariantu w dokumencie finalnym
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 3. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników.
+Gdzie: 3 miejsca.
+Nr 6 – akapit: „[wariant 1]”.
+Nr 7 – akapit: „[lub]”.
+Nr 8 – akapit: „[koniec wariantu 1]”.
+Jak naprawić: 4 kroki.
+Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]).
+Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią.
+Usuń same znaczniki.
+Jeśli to jednak szablon, sprawdź plik jako „Szablon”.
+Nr 9. Napis WZÓR w dokumencie finalnym
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być.
+Gdzie: akapit w nagłówku strony: „WZÓR”.
+Jak naprawić: 4 kroki.
+Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny.
+Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny.
+Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa.
+Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”.
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 9. W kartach mają dopisek „sprawdzono ręcznie”.
+Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
+Tabela 3. Pozycje do sprawdzenia przez człowieka
+| Nr | Co sprawdzić | Wskazówka | Wymaganie |
+| 1 | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
+| 2 | G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
+| 3 | G-13 Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
+| 4 | G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
+| 5 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. | Standard pism firmowych 2.0 |
+| 6 | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. | Standard pism firmowych 2.0 |
+
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
 Standard pism firmowych 2.0
-Sekcja „Format strony i ustawienia bazowe”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-01 A4 210 × 297 mm, marginesy 12,7 mm | – |
-| Zatwierdzono | G-04 Wyrównanie do lewej, bez justowania | – |
-| Zatwierdzono | Czcionka SUN Me (H1: SUN Display), grubość osobno | – |
-| Zatwierdzono | Interlinia 1,2 | – |
-Sekcja „Paleta kolorów”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | – |
-Sekcja „Typografia”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-03 Style H1–H5 zgodne z tabelą typografii | – |
-| Zatwierdzono | Tekst podstawowy 10 pt (12/14 pt warunkowo) | – |
-| Zatwierdzono | Łącza #7724FF z podkreśleniem | – |
-| Zatwierdzono | G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | – |
-| Zatwierdzono | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | – |
-Sekcja „Spis treści i listy”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-06 Automatyczny spis treści powyżej 9 stron | – |
-| Zatwierdzono | Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt | – |
-| Zatwierdzono | Punktory #FF6200/#000000, numery pogrubione | – |
-Sekcja „Tabele”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | – |
-| Zatwierdzono | G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | – |
-| Zatwierdzono | Tytuł i opis tabeli w tekście alternatywnym | – |
-Sekcja „Grafika”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | – |
-Sekcja „Stopka i metadane”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | – |
-| Zatwierdzono | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | – |
-| Zatwierdzono | G-12 Title „[Tytuł]. Bank”, Author = bank | – |
-| Zatwierdzono | G-13 Język dokumentu ustawiony | – |
-Sekcja „Dokument finalny”
-| Status | Kontrola | Szczegóły |
-| Błąd | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | Znacznik wariantu w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. (3 wystąpień) |
-| Błąd | Bez niewypełnionych zapisów zmiennych (<…>) | Niewypełniony zapis zmienny w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. (5 wystąpień) |
-| Błąd | Bez napisu WZÓR | Napis WZÓR w dokumencie finalnym (poziom krytyczny): Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. |
-| Zatwierdzono | Bez kolorów oznaczeń szablonu (#0000FF, #AB0066) | – |
-Sekcja „Weryfikacja ręczna”
-| Status | Kontrola | Szczegóły |
-| Ręczna weryfikacja | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. |
-| Ręczna weryfikacja | G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. |
-| Ręczna weryfikacja | G-13 Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. |
-| Ręczna weryfikacja | G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. |
-| Ręczna weryfikacja | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. |
-| Ręczna weryfikacja | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. |
-Wyniki walidacji
-9 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
-Tabela wystąpień
-| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<imię i nazwisko>” (1/5) | Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 2 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<numer umowy>” (2/5) | Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 3 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<data zawarcia umowy>” (3/5) | Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 4 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<waluta>” (4/5) | Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 5 | błąd | krytyczny | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<imię i nazwisko pracownika>” (5/5) | Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
-| 6 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 1]” (1/3) | Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 7 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[lub]” (2/3) | Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 8 | błąd | krytyczny | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 1]” (3/3) | Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
-| 9 | błąd | krytyczny | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+Kontrole ze zgłoszeniami: 3; bez uwag z kontroli automatycznej: 22; do sprawdzenia przez człowieka: 6.
+Tabela 4. Kontrole ze zgłoszeniami – Standard pism firmowych 2.0
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Dokument finalny | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | błąd | nr 6–8 |
+| Dokument finalny | Bez niewypełnionych zapisów zmiennych (<…>) | błąd | nr 1–5 |
+| Dokument finalny | Bez napisu WZÓR | błąd | nr 9 |
+
+Zgłoszenia według miejsca
+Tabela 5. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| akapit | 8 | nr 1–8 |
+| akapit w nagłówku strony | 1 | nr 9 |
+
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+Standard pism firmowych 2.0 (22): G-01 A4 210 × 297 mm, marginesy 12,7 mm; G-04 Wyrównanie do lewej, bez justowania; Czcionka SUN Me (H1: SUN Display), grubość osobno; Interlinia 1,2; G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem; G-03 Style H1–H5 zgodne z tabelą typografii; Tekst podstawowy 10 pt (12/14 pt warunkowo); Łącza #7724FF z podkreśleniem; G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; G-07 Hierarchia nagłówków: start od H1, bez przeskoków; G-06 Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Punktory #FF6200/#000000, numery pogrubione; G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne; G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie; Tytuł i opis tabeli w tekście alternatywnym; G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka; G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej; Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5; G-12 Title „[Tytuł]. Bank”, Author = bank; G-13 Język dokumentu ustawiony; Bez kolorów oznaczeń szablonu (#0000FF, #AB0066).
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 30, nagłówki: 7, tabele: 1, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 3, wysoki: 0, średni: 0, niski: 0.
+Tabela 6. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Standard pism firmowych 2.0 | 84 na 100 | 25 | bez wykrytych problemów: 22 ¶ z ostrzeżeniem: 0 ¶ z błędem: 3 ¶ pominięte (ręczne): 6 | 64 z 76 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 25 (bez wykrytych problemów: 22, z ostrzeżeniem: 0, z błędem: 3); pominięto: 6 (weryfikacja ręczna). Suma wag: 64 z 76.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
 
 PDF: %PDF-, strony: 6

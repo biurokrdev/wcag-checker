@@ -42,12 +42,15 @@ public class DocumentKindApiTests : IClassFixture<DefaultApiTestHost>
         return (System.Text.Json.JsonSerializer.Deserialize<ValidationResponse>(text, Json)!, JsonNode.Parse(text)!);
     }
 
-    private async Task<List<string>> ExportedParagraphs(string? reportId)
+    // Wiersze tabel raportu jako „komórka | komórka | …” (tabela „Sprawdzany plik” na stronie 1 i tabele kontroli).
+    private async Task<List<string>> ExportedTableRows(string? reportId)
     {
         var response = await _client.PostAsJsonAsync($"{Base}/reports/{reportId}/export?format=docx", new ExportReportRequest { IncludePreviews = false });
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         using var package = WordprocessingDocument.Open(new MemoryStream(await response.Content.ReadAsByteArrayAsync()), false);
-        return package.MainDocumentPart!.Document.Body!.Elements<Paragraph>().Select(p => p.InnerText).ToList();
+        return package.MainDocumentPart!.Document.Body!.Descendants<TableRow>()
+            .Select(r => string.Join(" | ", r.Elements<TableCell>().Select(c => c.InnerText)))
+            .ToList();
     }
 
     private async Task<List<string>> Comments(string? reportId)
@@ -191,13 +194,14 @@ public class DocumentKindApiTests : IClassFixture<DefaultApiTestHost>
         var (template, _) = await Validate("clean", "template", "firmowy/2.0");
         var (final, _) = await Validate("clean", "final", "firmowy/2.0");
 
-        Assert.DoesNotContain(await ExportedParagraphs(omitted.ReportId), p => p.StartsWith("Rodzaj dokumentu", StringComparison.Ordinal));
-        Assert.Contains("Rodzaj dokumentu: szablon.", await ExportedParagraphs(template.ReportId));
-        var paragraphs = await ExportedParagraphs(final.ReportId);
-        Assert.Contains("Rodzaj dokumentu: dokument finalny.", paragraphs);
-        Assert.Contains("Sekcja „Dokument finalny”", paragraphs);
-        // Wiersz stoi w nagłówku raportu: zaraz po dacie i standardach.
-        Assert.StartsWith("Data sprawdzenia:", paragraphs[paragraphs.IndexOf("Rodzaj dokumentu: dokument finalny.") - 1]);
+        // Raport zawsze podaje rodzaj dokumentu; gdy żądanie go nie wskazało – z dopiskiem, że to wartość domyślna.
+        Assert.Contains("Rodzaj dokumentu | szablon (domyślnie)", await ExportedTableRows(omitted.ReportId));
+        Assert.Contains("Rodzaj dokumentu | szablon", await ExportedTableRows(template.ReportId));
+        var rows = await ExportedTableRows(final.ReportId);
+        Assert.Contains("Rodzaj dokumentu | dokument finalny", rows);
+        Assert.Contains(rows, r => r.StartsWith("Dokument finalny | ", StringComparison.Ordinal));
+        // Wiersz stoi w tabeli „Sprawdzany plik” na stronie 1: zaraz po nazwie pliku.
+        Assert.StartsWith("Plik | ", rows[rows.IndexOf("Rodzaj dokumentu | dokument finalny") - 1]);
 
         var pdf = await _client.PostAsJsonAsync($"{Base}/reports/{final.ReportId}/export?format=pdf", new ExportReportRequest { IncludePreviews = false });
         Assert.Equal(HttpStatusCode.OK, pdf.StatusCode);

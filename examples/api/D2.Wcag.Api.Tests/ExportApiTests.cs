@@ -12,6 +12,7 @@ using static D2.Wcag.Api.Tests.ApiTestHost;
 namespace D2.Wcag.Api.Tests;
 
 // Eksport raportu: DOCX zbudowany tak, że sam przechodzi walidację WCAG, i PDF ze schematu stron; stan weryfikacji ręcznej w treści.
+// Układ raportu (rozdziały, karty, kompletność, samokontrola dla wszystkich standardów) sprawdza ReportLayoutTests.
 public class ExportApiTests : IClassFixture<DefaultApiTestHost>
 {
     private const string Validate = "/api/wcag-documents/validate";
@@ -47,19 +48,24 @@ public class ExportApiTests : IClassFixture<DefaultApiTestHost>
 
         using var package = WordprocessingDocument.Open(new MemoryStream(docx), false);
         var text = package.MainDocumentPart!.Document.Body!.InnerText;
-        Assert.Contains("Raport walidacji dokumentu „pismo.docx”", text);
-        Assert.Contains("Podsumowanie kontroli", text);
+        Assert.Contains("Raport z automatycznej analizy dokumentu „pismo.docx”", text);
+        Assert.Contains("W skrócie", text);
+        Assert.Contains("Co poprawić w pierwszej kolejności", text);
         Assert.Contains("Tytuł dokumentu w metadanych", text);
         Assert.Contains("Kryteria WCAG 2.1", text);
-        Assert.Contains("Wyniki walidacji", text);
-        Assert.Contains("w tym 1 oznaczonych jako zweryfikowane", text);
-        Assert.Contains("Miejsca wystąpień", text);
-        Assert.Contains("(zweryfikowano)", text);
-        Assert.Contains("Biały tekst bez tła", text);
+        Assert.Contains("Wynik według wymagań", text);
+        // Dwa wystąpienia białego tekstu to jedna karta z dwoma miejscami; jedno oznaczono jako sprawdzone.
+        Assert.Contains($"Nr {hidden[0] + 1}, {hidden[1] + 1}. Biały tekst bez tła", text);
+        Assert.Contains($"Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 1 z {result.Findings.Count}.", text);
+        Assert.Single(System.Text.RegularExpressions.Regex.Matches(text, System.Text.RegularExpressions.Regex.Escape("(sprawdzono ręcznie)")));
         Assert.DoesNotContain("HIDDEN_TEXT_LOW_CONTRAST", text);
         Assert.DoesNotContain("MANUAL_CHECK_SUGGESTED", text);
-        Assert.Contains("Anna Nowak", package.PackageProperties.Creator);
-        Assert.True(package.MainDocumentPart.ImageParts.Count() >= 2, "wycinki podglądu osadzone jako obrazy");
+        Assert.DoesNotContain("poprawny", text);
+        // Autor pakietu to instytucja (wymaganie standardu pism 2.0); osoba sprawdzająca jest w tabeli na stronie 1.
+        Assert.Equal("Example Company S. A.", package.PackageProperties.Creator);
+        Assert.Equal("Raport z automatycznej analizy: pismo.docx. Example Company S. A.", package.PackageProperties.Title);
+        Assert.Contains("Sprawdzenie ręczne" + "Anna Nowak; sprawdzono ręcznie 1 z", text);
+        Assert.True(package.MainDocumentPart.ImageParts.Count() >= 2, "wycinki podglądu osadzone jako obrazy w kartach");
 
         // Raport o dostępności sam ma być dostępny: WCAG bez błędów.
         var selfCheck = new WcagDocxValidator().Validate(docx, new WcagValidationProfile().WithStandards(WcagStandard.StandardKey));

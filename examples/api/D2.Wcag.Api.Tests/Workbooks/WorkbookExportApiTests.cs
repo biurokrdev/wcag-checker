@@ -14,6 +14,7 @@ namespace D2.Wcag.Api.Tests.Workbooks;
 
 // Eksport raportu audytu skoroszytu: DOCX zbudowany tak, że sam przechodzi walidację WCAG biblioteki, i PDF ze schematu
 // stron. Zastrzeżenie „Wynik automatyczny nie potwierdza zgodności z WCAG” jest w treści i w stopce stron.
+// Układ wspólny z raportem Word (kolejność rozdziałów, kompletność, samokontrola dla wszystkich standardów): ReportLayoutTests.
 public class WorkbookExportApiTests : IClassFixture<DefaultApiTestHost>
 {
     private const string Disclaimer = "Wynik automatyczny nie potwierdza zgodności z WCAG";
@@ -58,9 +59,10 @@ public class WorkbookExportApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains($"Raport z automatycznej analizy dostępności skoroszytu „{FixtureFile(fixture)}”", text);
         Assert.Contains(result.Summary, text);
         Assert.Contains("WCAG 2.2 AA (arkusz Excel)", text);
-        Assert.Contains("Podsumowanie liczbowe", text);
-        Assert.Contains("Zgłoszenia", text);
-        Assert.Contains("Macierz kryteriów WCAG 2.2 (poziomy A i AA)", text);
+        Assert.Contains("W skrócie", text);
+        Assert.Contains("Zgłoszenia według krytyczności", text);
+        Assert.Contains("Co poprawić w pierwszej kolejności", text);
+        Assert.Contains("Załącznik A. Macierz kryteriów WCAG 2.2 (poziomy A i AA)", text);
         Assert.Contains("Kryteria zależne od oprogramowania", text);
         Assert.Contains("Checklista oceny ręcznej", text);
         Assert.Contains($"Odhaczono 0 z {result.ManualChecks.Count}", text);
@@ -72,7 +74,9 @@ public class WorkbookExportApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains(Disclaimer, package.MainDocumentPart.FooterParts.Single().Footer.InnerText);
         Assert.DoesNotMatch(ConformanceClaimInReport(), text);
 
-        Assert.Equal($"Raport z automatycznej analizy dostępności: {FixtureFile(fixture)}", package.PackageProperties.Title);
+        // Tytuł z dopiskiem nazwy instytucji i autor = instytucja: wymagania standardu pism firmowych 2.0.
+        Assert.Equal($"Raport z automatycznej analizy dostępności: {FixtureFile(fixture)}. Example Company S. A.", package.PackageProperties.Title);
+        Assert.Equal("Example Company S. A.", package.PackageProperties.Creator);
         Assert.Equal("pl-PL", package.PackageProperties.Language);
         AssertPassesTheWcagValidator(docx);
     }
@@ -92,7 +96,7 @@ public class WorkbookExportApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Contains($"Odhaczono 1 z {result.ManualChecks.Count}", body.InnerText);
         Assert.Contains("Nie zmienia statusów kryteriów ani podsumowania", body.InnerText);
 
-        var checklist = body.Elements<Table>().Last();
+        var checklist = body.Elements<Table>().Single(t => t.GetFirstChild<TableProperties>()!.GetFirstChild<TableCaption>()!.Val!.Value!.EndsWith("Checklista oceny ręcznej", StringComparison.Ordinal));
         var rows = checklist.Elements<TableRow>().Skip(1).ToList();
         Assert.Equal(result.ManualChecks.Count, rows.Count);
         Assert.Equal(["tak"], rows.Select(r => r.Elements<TableCell>().Last().InnerText).Where(t => t == "tak"));
@@ -177,22 +181,34 @@ public class WorkbookExportApiTests : IClassFixture<DefaultApiTestHost>
         using var package = WordprocessingDocument.Open(new MemoryStream(docx), false);
         var body = package.MainDocumentPart!.Document.Body!;
         var headings = body.Elements<Paragraph>()
-            .Where(p => p.ParagraphProperties?.ParagraphStyleId?.Val?.Value?.StartsWith("Heading", StringComparison.Ordinal) == true)
+            .Where(p => p.ParagraphProperties?.ParagraphStyleId?.Val?.Value?.StartsWith("Nagwek", StringComparison.Ordinal) == true)
             .Select(p => p.InnerText)
             .ToList();
+        // Karty (nagłówki 4. poziomu „Nr …”) sprawdza osobno ReportLayoutTests; tu kolejność rozdziałów i grup.
         Assert.Equal(
         [
             "Raport z automatycznej analizy dostępności skoroszytu „Budżet 2026.xlsx”",
-            "Podsumowanie liczbowe",
+            "W skrócie",
+            "Co poprawić w pierwszej kolejności",
             "Zgłoszenia",
-            "Skoroszyt",
-            "Arkusz „Budżet 2026”",
-            "Arkusz „Dane”",
-            "Macierz kryteriów WCAG 2.2 (poziomy A i AA)",
+            // Wynik złożony ręcznie nie ustawia krytyczności, więc wszystkie zgłoszenia mają poziom domyślny.
+            "Niskie (5)",
+            "Do sprawdzenia przez człowieka",
+            "Wynik według kryteriów WCAG 2.2",
+            "Zgłoszenia według miejsca",
+            "Załącznik A. Macierz kryteriów WCAG 2.2 (poziomy A i AA)",
             "Kryteria zależne od oprogramowania",
-            "Checklista oceny ręcznej",
-            "Zastrzeżenie",
-        ], headings);
+            "Załącznik B. Metoda i ograniczenia",
+            "Jak policzono wskaźnik",
+            "Załącznik C. Legenda i słowniczek",
+            "Legenda",
+            "Słowniczek",
+            "Indeks techniczny",
+        ], headings.Where(h => !h.StartsWith("Nr ", StringComparison.Ordinal)));
+
+        // Zgłoszenia według arkusza: najpierw cały skoroszyt, potem arkusze w kolejności skoroszytu.
+        var bySheet = body.Elements<Table>().Single(t => t.InnerText.StartsWith("MiejsceLiczba miejsc", StringComparison.Ordinal));
+        Assert.Equal(["Skoroszyt", "Arkusz „Budżet 2026”", "Arkusz „Dane”"], bySheet.Elements<TableRow>().Skip(1).Select(r => r.Elements<TableCell>().First().InnerText));
 
         var text = body.InnerText;
         Assert.Contains("'Budżet 2026'!B4:D10", text);
@@ -217,6 +233,10 @@ public class WorkbookExportApiTests : IClassFixture<DefaultApiTestHost>
         {
             Assert.Contains(label, matrix.InnerText);
         }
+
+        // Kod reguły tylko w indeksie technicznym (załącznik C), nie w kartach.
+        Assert.Contains("kod XL-CONTRAST", tables.Last().InnerText);
+        Assert.DoesNotContain("kod XL-", text[..text.IndexOf("Załącznik C.", StringComparison.Ordinal)]);
 
         // Każda tabela ma wiersz nagłówka i podpis.
         Assert.All(tables, t =>

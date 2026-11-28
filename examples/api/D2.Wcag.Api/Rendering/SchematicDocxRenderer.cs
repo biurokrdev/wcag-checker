@@ -44,10 +44,18 @@ public sealed class SchematicDocxRenderer : IDisposable
 
     private readonly bool _showContentFrame;
 
+    // Tryb raportu (eksport PDF raportu): numery list numerowanych, tło komórek, powtarzany wiersz nagłówka tabeli,
+    // odstępy nagłówków ze stylu, stopka z polami PAGE i NUMPAGES łamana na wiersze, lewa krawędź akapitu ze stylu.
+    // Podglądy dokumentów użytkownika (tryb domyślny) rysują się jak dotąd – pilnuje tego RendererGeometryTests.
+    private readonly bool _report;
+    private readonly Dictionary<int, int> _listCounters = [];
+
     /// <param name="showContentFrame">Przerywana ramka obszaru tekstu (pomoc przy podglądach); wyłączana w eksporcie PDF.</param>
-    public SchematicDocxRenderer(byte[] docx, bool showContentFrame = true)
+    /// <param name="reportMode">Układ dla PDF raportu; nie zmienia geometrii podglądów, bo jest włączany tylko w eksporcie.</param>
+    public SchematicDocxRenderer(byte[] docx, bool showContentFrame = true, bool reportMode = false)
     {
         _showContentFrame = showContentFrame;
+        _report = reportMode;
         _package = WordprocessingDocument.Open(new MemoryStream(docx, writable: false), isEditable: false);
         _document = new DocxDocument(_package);
 
@@ -250,16 +258,40 @@ public sealed class SchematicDocxRenderer : IDisposable
             flow.NewPage();
         }
 
-        var line = flow.BeginParagraph(indent, level is not null ? 10f : 0f);
-        if (format.NumberingId is not null)
+        var bar = _report && !flow.IsBuffered && HasLeftBorder(paragraph);
+        if (bar)
         {
-            line.Marker("•");
+            indent += ReportBarIndentPx;
+        }
+
+        var spacingBefore = level is not null ? 10f : 0f;
+        if (_report && !flow.IsBuffered)
+        {
+            // Odstęp nad akapitem ze stylu (nagłówki, podpisy); akapit „trzymany z następnym” nie zostaje sam na dole strony.
+            spacingBefore = (float)(format.SpacingBeforePt ?? 0) * Dpi / 72f;
+            if (KeepsWithNext(paragraph) && flow.Y + spacingBefore + ReportKeepWithNextPx > flow.Bottom && flow.Y > flow.Top + 1)
+            {
+                flow.NewPage();
+            }
+
+            if (flow.Y <= flow.Top + 1)
+            {
+                spacingBefore = Math.Min(spacingBefore, 12f);
+            }
+        }
+
+        var line = flow.BeginParagraph(indent, spacingBefore);
+        var barTop = flow.Y;
+        var barPage = flow.Page;
+        if (format.NumberingId is { } numberingId)
+        {
+            line.Marker(_report ? ListMarker(paragraph, numberingId) : "•");
         }
 
         var runs = paragraph.Descendants<Run>().ToList();
         if (runs.Count == 0)
         {
-            line.EnsureHeight(FontFor(false, 11).Size * 1.35f);
+            line.EnsureHeight(_report ? 4f : FontFor(false, 11).Size * 1.35f);
         }
 
         foreach (var run in runs)
@@ -297,8 +329,46 @@ public sealed class SchematicDocxRenderer : IDisposable
             }
         }
 
-        flow.EndParagraph(_document.Locate(paragraph)?.Key, ParagraphSpacingPx);
+        flow.EndParagraph(_document.Locate(paragraph)?.Key, _report && runs.Count == 0 ? 0f : ParagraphSpacingPx);
+        if (bar && flow.Page == barPage)
+        {
+            var x = flow.Left + 2f;
+            var bottom = flow.Y - ParagraphSpacingPx;
+            flow.Draw(barPage, canvas =>
+            {
+                using var paint = new SKPaint { Color = SKColors.Black, Style = SKPaintStyle.Stroke, StrokeWidth = 3 };
+                canvas.DrawLine(x, barTop, x, bottom, paint);
+            });
+        }
     }
+
+    private const float ReportBarIndentPx = 12f;
+    private const float ReportKeepWithNextPx = 70f;
+
+    // Znak listy w trybie raportu: punktor albo kolejny numer listy (każdy identyfikator numeracji liczy od 1).
+    private string ListMarker(Paragraph paragraph, int numberingId)
+    {
+        if (string.Equals(_document.Resolved(paragraph).Numbering?.Format, "bullet", StringComparison.Ordinal))
+        {
+            return "•";
+        }
+
+        var number = _listCounters.TryGetValue(numberingId, out var last) ? last + 1 : 1;
+        _listCounters[numberingId] = number;
+        return number.ToString(System.Globalization.CultureInfo.InvariantCulture) + ".";
+    }
+
+    private Style? StyleOf(Paragraph paragraph)
+    {
+        var id = paragraph.ParagraphProperties?.ParagraphStyleId?.Val?.Value;
+        return id is null ? null : _document.Main.StyleDefinitionsPart?.Styles?.Elements<Style>().FirstOrDefault(s => s.StyleId?.Value == id);
+    }
+
+    private bool KeepsWithNext(Paragraph paragraph) =>
+        paragraph.ParagraphProperties?.KeepNext is not null || StyleOf(paragraph)?.StyleParagraphProperties?.KeepNext is not null;
+
+    private bool HasLeftBorder(Paragraph paragraph) =>
+        StyleOf(paragraph)?.StyleParagraphProperties?.ParagraphBorders?.LeftBorder is not null;
 
     private void LayoutDrawing(Drawing drawing, Line line, string? runKey)
     {
@@ -330,14 +400,21 @@ public sealed class SchematicDocxRenderer : IDisposable
         var columnWidths = ColumnWidths(table, rows, flow.Width);
         var tableRects = new Dictionary<int, SKRect>();
 
-        foreach (var row in rows)
+        var headerRow = _report && rows[0].TableRowProperties?.GetFirstChild<TableHeader>() is not null ? rows[0] : null;
+
+        void PlaceRow(TableRow row, bool repeated)
         {
             var cells = row.Elements<TableCell>().ToList();
             var rowTop = flow.Y;
             var cellLayouts = LayoutRow(cells, columnWidths, flow, rowTop, out var rowHeight);
-            if (flow.Y + rowHeight > flow.Bottom && flow.Y > flow.Top + 1)
+            if (!repeated && flow.Y + rowHeight > flow.Bottom && flow.Y > flow.Top + 1)
             {
                 flow.NewPage();
+                if (headerRow is not null && !ReferenceEquals(row, headerRow))
+                {
+                    PlaceRow(headerRow, repeated: true);
+                }
+
                 rowTop = flow.Y;
                 cellLayouts = LayoutRow(cells, columnWidths, flow, rowTop, out rowHeight);
             }
@@ -348,9 +425,16 @@ public sealed class SchematicDocxRenderer : IDisposable
                 var cellWidth = CellWidth(cells[i], i, columnWidths);
                 var rect = new SKRect(x, rowTop, x + cellWidth, rowTop + rowHeight);
                 var page = flow.Page;
+                var fill = _report && cells[i].TableCellProperties?.Shading?.Fill?.Value is { Length: 6 } hex && SKColor.TryParse("#" + hex, out var parsed) ? parsed : (SKColor?)null;
                 flow.Draw(page, canvas =>
                 {
-                    using var paint = new SKPaint { Color = Grid, Style = SKPaintStyle.Stroke, StrokeWidth = 1 };
+                    if (fill is { } color)
+                    {
+                        using var background = new SKPaint { Color = color, Style = SKPaintStyle.Fill };
+                        canvas.DrawRect(rect, background);
+                    }
+
+                    using var paint = new SKPaint { Color = _report ? SKColors.Black : Grid, Style = SKPaintStyle.Stroke, StrokeWidth = 1 };
                     canvas.DrawRect(rect, paint);
                 });
                 foreach (var draw in cellLayouts[i])
@@ -358,16 +442,25 @@ public sealed class SchematicDocxRenderer : IDisposable
                     flow.Draw(page, draw);
                 }
 
-                if (_document.Locate(cells[i])?.Key is { } cellKey)
+                if (!repeated && _document.Locate(cells[i])?.Key is { } cellKey)
                 {
                     Place(cellKey, page, rect);
                 }
 
-                tableRects[page] = tableRects.TryGetValue(page, out var existing) ? SKRect.Union(existing, rect) : rect;
+                if (!repeated)
+                {
+                    tableRects[page] = tableRects.TryGetValue(page, out var existing) ? SKRect.Union(existing, rect) : rect;
+                }
+
                 x += cellWidth;
             }
 
             flow.Y = rowTop + rowHeight;
+        }
+
+        foreach (var row in rows)
+        {
+            PlaceRow(row, repeated: false);
         }
 
         if (tableKey is not null)
@@ -447,7 +540,14 @@ public sealed class SchematicDocxRenderer : IDisposable
 
             if (footer?.Footer is { } footerRoot)
             {
-                DrawStoryLine(footerRoot, footerKey!, page, _pageHeight - _marginBottom * 0.55f, pageNumber);
+                if (_report)
+                {
+                    DrawReportFooter(footerRoot, page, pageNumber);
+                }
+                else
+                {
+                    DrawStoryLine(footerRoot, footerKey!, page, _pageHeight - _marginBottom * 0.55f, pageNumber);
+                }
             }
 
             if (_showContentFrame)
@@ -458,6 +558,66 @@ public sealed class SchematicDocxRenderer : IDisposable
                     canvas.DrawRect(new SKRect(_marginLeft, _marginTop, _pageWidth - _marginRight, _pageHeight - _marginBottom), paint);
                 });
             }
+        }
+    }
+
+    // Stopka raportu: tekst akapitów z polami PAGE i NUMPAGES zastąpionymi numerem i liczbą stron, w kolorze i rozmiarze
+    // ze stylu, łamany na wiersze w szerokości obszaru tekstu (długie zastrzeżenie raportu Excel).
+    private void DrawReportFooter(OpenXmlElement root, int page, int pageNumber)
+    {
+        var lines = new List<(string Text, SKFont Font, SKColor Color)>();
+        foreach (var paragraph in root.Descendants<Paragraph>())
+        {
+            var text = new System.Text.StringBuilder();
+            foreach (var node in paragraph.ChildElements)
+            {
+                if (node is SimpleField field)
+                {
+                    var instruction = field.Instruction?.Value ?? "";
+                    text.Append(instruction.Contains("NUMPAGES", StringComparison.OrdinalIgnoreCase) ? _pages.Count
+                        : instruction.Contains("PAGE", StringComparison.OrdinalIgnoreCase) ? pageNumber : 0);
+                }
+                else
+                {
+                    text.Append(string.Concat(node.Descendants<Text>().Select(t => t.Text)));
+                }
+            }
+
+            var run = paragraph.Descendants<Run>().FirstOrDefault();
+            var format = run is null ? null : _document.ResolveRun(run);
+            var font = FontFor(false, format?.SizePt ?? HeaderFontPt);
+            var color = format is null ? Muted : Color(format);
+            var current = "";
+            foreach (var word in text.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var candidate = current.Length == 0 ? word : current + " " + word;
+                if (current.Length > 0 && font.MeasureText(candidate) > _pageWidth - _marginLeft - _marginRight)
+                {
+                    lines.Add((current, font, color));
+                    current = word;
+                }
+                else
+                {
+                    current = candidate;
+                }
+            }
+
+            if (current.Length > 0)
+            {
+                lines.Add((current, font, color));
+            }
+        }
+
+        var baseline = _pageHeight - 10f - lines.Skip(1).Sum(l => l.Font.Size * 1.3f);
+        foreach (var (text, font, color) in lines)
+        {
+            var y = baseline;
+            _pages[page].Add(canvas =>
+            {
+                using var paint = new SKPaint { Color = color, IsAntialias = true };
+                canvas.DrawText(text, _marginLeft, y, SKTextAlign.Left, font, paint);
+            });
+            baseline += font.Size * 1.3f;
         }
     }
 
@@ -565,6 +725,8 @@ public sealed class SchematicDocxRenderer : IDisposable
         public int Page { get; private set; } = -1;
 
         public List<Action<SKCanvas>> Buffered { get; } = [];
+
+        public bool IsBuffered => buffered;
 
         public void NewPage(int? existing = null)
         {

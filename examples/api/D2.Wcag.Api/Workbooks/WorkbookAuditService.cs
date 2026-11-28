@@ -25,7 +25,10 @@ public interface IWorkbookAuditService
 
 // Audyt dostępności skoroszytów Excel: rozpoznanie pliku po zawartości (OfficePackage), audyt (IWcagXlsxAuditor z AddD2WcagXlsx),
 // wynik w pamięci na potrzeby eksportu. Ścieżki Word (DocumentCheckService) nie dotyka.
-public sealed class WorkbookAuditService(IWcagXlsxAuditor auditor, IWorkbookReportStore reports) : IWorkbookAuditService
+public sealed class WorkbookAuditService(
+    IWcagXlsxAuditor auditor,
+    IWorkbookReportStore reports,
+    Microsoft.Extensions.Options.IOptions<D2.Wcag.Standards.CorporateStandard20Options>? corporate = null) : IWorkbookAuditService
 {
     private const int MaxFileNameLength = 255;
 
@@ -96,12 +99,13 @@ public sealed class WorkbookAuditService(IWcagXlsxAuditor auditor, IWorkbookRepo
             throw new DocumentRejectedException($"Nieznany format raportu „{format}”; dostępne: docx, pdf.");
         }
 
-        var docx = WorkbookReportDocxWriter.Write(report, checkedManual);
+        var institution = corporate?.Value.Institution;
+        var docx = WorkbookReportDocxWriter.Write(report, checkedManual, institution);
         var baseName = Path.GetFileNameWithoutExtension(report.Response.File.FileName) + "_raport";
         return normalized == "docx"
             ? new ExportedWorkbookReport(baseName + ".docx", DocxContentType, docx)
             : new ExportedWorkbookReport(baseName + ".pdf", "application/pdf",
-                ReportPdfWriter.FromDocx(docx, WorkbookReportDocxWriter.Title(report.Response), null));
+                ReportPdfWriter.FromDocx(docx, WorkbookReportDocxWriter.Title(report.Response, institution), null));
     }
 
     private static string TooLargeMessage => $"Plik jest za duży. Dopuszczalny rozmiar to {WordDocument.MaxSizeBytes / (1024 * 1024)} MB.";

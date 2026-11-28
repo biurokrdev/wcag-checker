@@ -95,7 +95,7 @@ public partial class SnapshotApiTests : IClassFixture<DefaultApiTestHost>
             }
         }
 
-        return ReportDate().Replace(text.ToString(), "Data sprawdzenia: <data>");
+        return ReportDate().Replace(text.ToString(), "| Data analizy | <data> |");
     }
 
     private static string TextOf(OpenXmlElement element)
@@ -127,7 +127,7 @@ public partial class SnapshotApiTests : IClassFixture<DefaultApiTestHost>
         return $"\nPDF: %PDF-, strony: {PdfPage().Matches(content).Count}\n";
     }
 
-    [GeneratedRegex(@"Data sprawdzenia: \d{4}-\d{2}-\d{2} \d{2}:\d{2}")]
+    [GeneratedRegex(@"\| Data analizy \| [^|\n]+ \|")]
     private static partial Regex ReportDate();
 
     [GeneratedRegex(@"/Type /Page(?![A-Za-z])")]

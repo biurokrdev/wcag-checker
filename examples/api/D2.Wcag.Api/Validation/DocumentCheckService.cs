@@ -16,7 +16,8 @@ public sealed class DocumentCheckService(
     IWcagDocxFixer fixer,
     StandardCatalog catalog,
     IReportStore reports,
-    IOptions<WcagValidationProfile> defaultProfile) : IDocumentCheckService
+    IOptions<WcagValidationProfile> defaultProfile,
+    IOptions<CorporateStandard20Options>? corporate = null) : IDocumentCheckService
 {
     public StandardsResponse Standards() => new(
         catalog.Infos.Select(StandardDto.From).ToList(),
@@ -124,14 +125,15 @@ public sealed class DocumentCheckService(
         var options = new ReportExportOptions(
             (request.Verified ?? []).Where(i => i >= 0 && i < report.Findings.Count).ToHashSet(),
             request.IncludePreviews,
-            request.Reviewer);
+            request.Reviewer,
+            Institution: corporate?.Value.Institution);
         var docx = ReportDocxWriter.Write(report, options);
         var baseName = Path.GetFileNameWithoutExtension(report.FileName) + "_raport";
 
         return format.Trim().ToLowerInvariant() switch
         {
             "docx" => new ExportedReport(baseName + ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", docx),
-            "pdf" => new ExportedReport(baseName + ".pdf", "application/pdf", ReportPdfWriter.FromDocx(docx, $"Raport walidacji: {report.FileName}", request.Reviewer)),
+            "pdf" => new ExportedReport(baseName + ".pdf", "application/pdf", ReportPdfWriter.FromDocx(docx, ReportDocxWriter.Title(report.FileName, options.Institution), request.Reviewer)),
             _ => throw new DocumentRejectedException($"Nieznany format raportu „{format}”; dostępne: docx, pdf."),
         };
     }

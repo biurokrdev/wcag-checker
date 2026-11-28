@@ -1,159 +1,217 @@
-Tytuł: Raport walidacji: edge.docx
-Autor: D2.Wcag
+Tytuł: Raport z automatycznej analizy: edge.docx. Example Company S. A.
+Autor: Example Company S. A.
 Język: pl-PL
 Obrazy: 0
 
-Raport walidacji dokumentu „edge.docx”
-Wynik: niepoprawny. 3 błędy, 5 ostrzeżeń, 1 informacja.
-Data sprawdzenia: <data>. Standardy: WCAG 2.1 AA (dokument Word); Standard pism firmowych 2.0.
-Dokument: tytuł „Przypadki brzegowe. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 21 akapitów, 3 nagłówków, 1 tabel, 1 obrazów.
-Wskaźnik automatyczny
+Raport z automatycznej analizy dokumentu „edge.docx”
+W skrócie
+Kontrole automatyczne wykryły 9 problemów w 11 miejscach (błędy: 3, ostrzeżenia: 5, informacje: 1).
+Najpierw popraw problemy krytyczne (1) i wysokie (2). Człowiek musi jeszcze sprawdzić 22 pozycje – rozdział „Do sprawdzenia przez człowieka”.
 Wskaźnik zgodności z wybranymi standardami (automatyczny): 89 na 100.
 Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
-Zgłoszenia według krytyczności: krytyczny: 1, wysoki: 2, średni: 5, niski: 1.
-Wskaźnik automatyczny według standardów
-| Standard | Wskaźnik | Policzone kontrole | Bez wykrytych problemów | Z ostrzeżeniem | Z błędem | Pominięte (ręczne) | Suma wag |
-| WCAG 2.1 AA (dokument Word) | 85 na 100 | 24 | 20 | 2 | 2 | 8 | 55 z 65 |
-| Standard pism firmowych 2.0 | 94 na 100 | 23 | 21 | 1 | 1 | 6 | 64 z 68 |
-| Łącznie | 89 na 100 | 47 | 41 | 3 | 3 | 14 | 119 z 133 |
-Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 47 (bez wykrytych problemów: 41, z ostrzeżeniem: 3, z błędem: 3); pominięto: 14 (weryfikacja ręczna). Suma wag: 119 z 133.
-Podsumowanie kontroli
-WCAG 2.1 AA (dokument Word)
-Sekcja „Dokument”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | Poprawność pliku DOCX | – |
-| Zatwierdzono | Tytuł dokumentu w metadanych | – |
-| Zatwierdzono | Autor w metadanych | – |
-| Zatwierdzono | Język dokumentu | – |
-| Ostrzeżenie | Wersja ostateczna (bez zmian śledzonych i komentarzy) | Komentarze w dokumencie (poziom średni): Dokument zawiera 1 komentarz; usuń je przed publikacją. |
-| Zatwierdzono | Sekcje i ustawienia strony | – |
-| Zatwierdzono | Numer strony w stopce albo nagłówku | – |
-| Zatwierdzono | Spis treści w długim dokumencie | – |
-Sekcja „Struktura”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | Hierarchia nagłówków | – |
-| Zatwierdzono | Nagłówki jako style, nie formatowanie | – |
-| Ostrzeżenie | Kolejność odczytu (elementy pływające, pola tekstowe) | Elementy pływające poza kolejnością odczytu (poziom średni): Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. (2 wystąpień) |
-| Zatwierdzono | Treść strukturalna | – |
-| Zatwierdzono | Układ bez tabulatorów i pustych znaków | – |
-| Zatwierdzono | Listy jako listy | – |
-Sekcja „Tekst”
-| Status | Kontrola | Szczegóły |
-| Błąd | Kontrast tekstu z tłem | Za mały kontrast tekstu (poziom wysoki): 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. |
-| Zatwierdzono | Tekst bez długich ciągów wielkich liter | – |
-| Zatwierdzono | Wyrównanie do lewej (zalecenie) | – |
-Sekcja „Obrazy”
-| Status | Kontrola | Szczegóły |
-| Błąd | Tekst alternatywny obrazów | Obraz bez tekstu alternatywnego (poziom krytyczny): Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. |
-Sekcja „Tabele”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | Wiersz nagłówkowy tabel | – |
-| Zatwierdzono | Regularna siatka bez scaleń | – |
-| Zatwierdzono | Podpis tabeli | – |
-| Zatwierdzono | Bez tabel zagnieżdżonych i tabel układu | – |
-Sekcja „Łącza”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | Opisowe i jednoznaczne łącza | – |
-Sekcja „Formularze”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | Etykiety pól formularza | – |
-Sekcja „Weryfikacja ręczna”
-| Status | Kontrola | Szczegóły |
-| Ręczna weryfikacja | 1.3.3 Właściwości zmysłowe | Odwołania typu „zielone pole po prawej” wymagają lektury. |
-| Ręczna weryfikacja | 1.4.1 Użycie koloru | Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek. |
-| Ręczna weryfikacja | 1.4.5 Obrazy tekstu | Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek. |
-| Ręczna weryfikacja | 1.4.10 Dopasowanie do ekranu | Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek. |
-| Ręczna weryfikacja | 3.1.2 Język części | Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu. |
-| Ręczna weryfikacja | Treść tekstów alternatywnych | Czy opisy obrazów oddają ich treść i funkcję. |
-| Ręczna weryfikacja | Sens tekstów łączy | Czy tekst każdego łącza mówi, dokąd prowadzi. |
-| Ręczna weryfikacja | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. |
-Sekcja „Inne”
-| Status | Kontrola | Szczegóły |
-| Informacja | Zalecane sprawdzenie ręczne | Zalecane sprawdzenie ręczne (poziom niski): Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. |
-Standard pism firmowych 2.0
-Sekcja „Format strony i ustawienia bazowe”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-01 A4 210 × 297 mm, marginesy 12,7 mm | – |
-| Zatwierdzono | G-04 Wyrównanie do lewej, bez justowania | – |
-| Zatwierdzono | Czcionka SUN Me (H1: SUN Display), grubość osobno | – |
-| Zatwierdzono | Interlinia 1,2 | – |
-Sekcja „Paleta kolorów”
-| Status | Kontrola | Szczegóły |
-| Ostrzeżenie | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | Kolor tekstu spoza palety (poziom średni): 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. (2 wystąpień) |
-Sekcja „Typografia”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-03 Style H1–H5 zgodne z tabelą typografii | – |
-| Zatwierdzono | Tekst podstawowy 10 pt (12/14 pt warunkowo) | – |
-| Zatwierdzono | Łącza #7724FF z podkreśleniem | – |
-| Zatwierdzono | G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | – |
-| Zatwierdzono | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | – |
-Sekcja „Spis treści i listy”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-06 Automatyczny spis treści powyżej 9 stron | – |
-| Zatwierdzono | Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt | – |
-| Zatwierdzono | Punktory #FF6200/#000000, numery pogrubione | – |
-Sekcja „Tabele”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | – |
-| Zatwierdzono | G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | – |
-| Zatwierdzono | Tytuł i opis tabeli w tekście alternatywnym | – |
-Sekcja „Grafika”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | – |
-Sekcja „Stopka i metadane”
-| Status | Kontrola | Szczegóły |
-| Błąd | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | Brak pola numeru strony w stopce (poziom wysoki): Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł” (poziom średni): Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. ⏎ Stopka w innej postaci niż „Strona: X z Y. Tytuł” (poziom średni): Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. |
-| Zatwierdzono | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | – |
-| Zatwierdzono | G-12 Title „[Tytuł]. Bank”, Author = bank | – |
-| Zatwierdzono | G-13 Język dokumentu ustawiony | – |
-Sekcja „Warianty i oznaczenia”
-| Status | Kontrola | Szczegóły |
-| Zatwierdzono | G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika | – |
-| Zatwierdzono | G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt | – |
-Sekcja „Weryfikacja ręczna”
-| Status | Kontrola | Szczegóły |
-| Ręczna weryfikacja | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. |
-| Ręczna weryfikacja | G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. |
-| Ręczna weryfikacja | G-13 Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. |
-| Ręczna weryfikacja | G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. |
-| Ręczna weryfikacja | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. |
-| Ręczna weryfikacja | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. |
-Kryteria WCAG 2.1
-3 kryteria spełnione, 2 niespełnione, 13 do przeglądu ręcznego.
-Tabela stanu kryteriów WCAG 2.1
-| Kryterium | Poziom | Pokrycie | Stan | Uwagi |
-| 1.1.1 Treść nietekstowa | A | częściowo | niespełnione | Obraz bez tekstu alternatywnego: Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. |
-| 1.3.1 Informacje i relacje | A | częściowo | do przeglądu | Nagłówki jako style (także fałszywe nagłówki rozpoznawane po formatowaniu efektywnym), listy jako listy, tabele danych z wierszem nagłówkowym, tabele układu wskazane osobno, bez układu robionego tabulatorami i pustymi akapitami. Czy hierarchia nagłówków odpowiada treści, ocenia człowiek. |
-| 1.3.2 Zrozumiała kolejność | A | częściowo | do przeglądu | Elementy pływające poza kolejnością odczytu: Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. |
-| 1.3.3 Właściwości zmysłowe | A | ręcznie | do przeglądu | Odwołania typu „zielone pole po prawej” wymagają lektury. |
-| 1.4.1 Użycie koloru | A | ręcznie | do przeglądu | Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek. |
-| 1.4.3 Kontrast (minimum) | AA | częściowo | niespełnione | Za mały kontrast tekstu: 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. |
-| 1.4.5 Obrazy tekstu | AA | ręcznie | do przeglądu | Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek. |
-| 1.4.8 Prezentacja wizualna (zalecenie) | AAA | częściowo | do przeglądu | Wyjustowanie tekstu zgłaszane jako informacja; poziom AAA, nie wpływa na wynik. |
-| 1.4.10 Dopasowanie do ekranu | AA | ręcznie | do przeglądu | Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek. |
-| 2.4.2 Tytuł strony | A | automatycznie | spełnione | Tytuł w metadanych, inny niż nazwa domyślna albo nazwa pliku. |
-| 2.4.4 Cel łącza (w kontekście) | A | częściowo | do przeglądu | Automat wykrywa łącza bez celu, bez tekstu, z samym adresem, z tekstem w rodzaju „tutaj” i ten sam tekst prowadzący do różnych miejsc. Czy tekst łącza opisuje cel, ocenia człowiek. |
-| 2.4.5 Wiele dróg | AA | częściowo | do przeglądu | Spis treści w długim dokumencie i numery stron. |
-| 2.4.6 Nagłówki i etykiety | AA | częściowo | do przeglądu | Nagłówki istnieją, nie są puste ani nadmiernie długie; pola formularza mają etykiety. Czy opisują treść, ocenia człowiek. |
-| 3.1.1 Język strony | A | automatycznie | spełnione | Język dokumentu ustawiony (właściwości pakietu albo domyślne ustawienia stylów) i zapisany jako kod języka. |
-| 3.1.2 Język części | AA | ręcznie | do przeglądu | Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu. |
-| 3.3.2 Etykiety lub instrukcje | A | częściowo | do przeglądu | Pola FORMTEXT i formanty zawartości mają tekst etykiety albo tytuł. |
-| 4.1.1 Poprawność kodu | A | automatycznie | spełnione | Pakiet DOCX otwiera się i ma część główną. |
-| 4.1.2 Nazwa, rola, wartość | A | częściowo | do przeglądu | Formanty mają nazwę (etykietę albo tytuł); rola i wartość wynikają z typu formantu w Wordzie. |
-Wyniki walidacji
-11 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
-Tabela wystąpień
-| Nr | Waga | Krytyczność | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
-| 1 | błąd | krytyczny | Obraz bez tekstu alternatywnego | WCAG 2.1 AA (dokument Word) | fragment tekstu: „(obiekt VML)” | Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego. | nie |
-| 2 | błąd | wysoki | Za mały kontrast tekstu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „rozjaśniony akcent (2,4:1)” | 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”. | nie |
-| 3 | błąd | wysoki | Brak pola numeru strony w stopce | Standard pism firmowych 2.0 | akapit: „Stopka pierwszej strony” | Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury. | nie |
-| 4 | ostrzeżenie | średni | Komentarze w dokumencie | WCAG 2.1 AA (dokument Word) | akapit: „(komentarz)” | Dokument zawiera 1 komentarz; usuń je przed publikacją. | nie |
-| 5 | ostrzeżenie | średni | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „Stopka stron parzystych: 2” | Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
-| 6 | ostrzeżenie | średni | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | Standard pism firmowych 2.0 | akapit: „Sekcja 2. Strona: 3. Przypadki brzegowe” | Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”. | nie |
-| 7 | ostrzeżenie | średni | Elementy pływające poza kolejnością odczytu | WCAG 2.1 AA (dokument Word) | obraz: „(element pływający)” (1/2) | Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. | nie |
-| 8 | ostrzeżenie | średni | Elementy pływające poza kolejnością odczytu | WCAG 2.1 AA (dokument Word) | fragment tekstu: „(pole tekstowe)” (2/2) | Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści. | nie |
-| 9 | ostrzeżenie | średni | Kolor tekstu spoza palety | Standard pism firmowych 2.0 | fragment tekstu: „rozjaśniony akcent (#8EAADB)” (1/2) | 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. | nie |
-| 10 | ostrzeżenie | średni | Kolor tekstu spoza palety | Standard pism firmowych 2.0 | fragment tekstu: „przyciemniony akcent (#2F5496)” (2/2) | 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020. | nie |
-| 11 | informacja | niski | Zalecane sprawdzenie ręczne | WCAG 2.1 AA (dokument Word) | dokument: „” | Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie. | nie |
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | edge.docx |
+| Rodzaj dokumentu | szablon (domyślnie) |
+| Sprawdzono według | WCAG 2.1 AA (dokument Word); Standard pism firmowych 2.0 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 11 miejsc |
 
-PDF: %PDF-, strony: 11
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Problemy | Miejsca |
+| krytyczny | błąd | 1 | 1 |
+| wysoki | błąd | 2 | 2 |
+| średni | ostrzeżenie | 5 | 7 |
+| niski | informacja | 1 | 1 |
+| Razem | – | 9 | 11 |
+
+Co poprawić w pierwszej kolejności
+Obraz bez tekstu alternatywnego – fragment tekstu: „(obiekt VML)” (zgłoszenie nr 1, poziom krytyczny).
+Za mały kontrast tekstu – fragment tekstu: „rozjaśniony akcent (2,4:1)” (zgłoszenie nr 2, poziom wysoki).
+Brak pola numeru strony w stopce – akapit w stopce: „Stopka pierwszej strony” (zgłoszenie nr 3, poziom wysoki).
+Komentarze w dokumencie – akapit: „(komentarz)” (zgłoszenie nr 4, poziom średni).
+Stopka w innej postaci niż „Strona: X z Y. Tytuł” – akapit w stopce: „Stopka stron parzystych: 2” (zgłoszenie nr 5, poziom średni).
+Pozostałe zgłoszenia (4) opisuje rozdział „Zgłoszenia”.
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Krytyczne (1)
+Nr 1. Obraz bez tekstu alternatywnego
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word); kryterium WCAG 1.1.1 Treść nietekstowa (A).
+Co jest nie tak: Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego.
+Gdzie: fragment tekstu: „(obiekt VML)”.
+Wysokie (2)
+Nr 2. Za mały kontrast tekstu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word); kryterium WCAG 1.4.3 Kontrast (minimum) (AA).
+Co jest nie tak: 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”.
+Gdzie: fragment tekstu: „rozjaśniony akcent (2,4:1)”.
+Nr 3. Brak pola numeru strony w stopce
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.
+Gdzie: akapit w stopce: „Stopka pierwszej strony”.
+Jak naprawić: 4 kroki.
+Kliknij dwukrotnie stopkę.
+Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer).
+Numer wpisany z klawiatury usuń – ma go zastąpić pole.
+Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.
+Średnie (5)
+Nr 4. Komentarze w dokumencie
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word).
+Co jest nie tak: Dokument zawiera 1 komentarz; usuń je przed publikacją.
+Gdzie: akapit: „(komentarz)”.
+Nr 5. Stopka w innej postaci niż „Strona: X z Y. Tytuł”
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.
+Gdzie: akapit w stopce: „Stopka stron parzystych: 2”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z
+Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).
+Nr 6. Stopka w innej postaci niż „Strona: X z Y. Tytuł”
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.
+Gdzie: akapit w stopce: „Sekcja 2. Strona: 3. Przypadki brzegowe”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z
+Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).
+Nr 7, 8. Elementy pływające poza kolejnością odczytu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 2. Wymaganie: WCAG 2.1 AA (dokument Word); kryterium WCAG 1.3.2 Zrozumiała kolejność (A).
+Co jest nie tak: Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.
+Gdzie: 2 miejsca.
+Nr 7 – obraz: „(element pływający)”.
+Nr 8 – fragment tekstu: „(pole tekstowe)”.
+Nr 9, 10. Kolor tekstu spoza palety
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.
+Gdzie: 2 miejsca.
+Nr 9 – fragment tekstu: „rozjaśniony akcent (#8EAADB)”.
+Nr 10 – fragment tekstu: „przyciemniony akcent (#2F5496)”.
+Jak naprawić: 3 kroki.
+Zaznacz fragment.
+Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK.
+Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl.
+Niskie (1)
+Nr 11. Zalecane sprawdzenie ręczne
+Krytyczność: niski. Waga: informacja. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word).
+Co jest nie tak: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
+Gdzie: cały dokument.
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 11. W kartach mają dopisek „sprawdzono ręcznie”.
+Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
+Tabela 3. Pozycje do sprawdzenia przez człowieka
+| Nr | Co sprawdzić | Wskazówka | Wymaganie |
+| 1 | 1.3.3 Właściwości zmysłowe | Odwołania typu „zielone pole po prawej” wymagają lektury. | WCAG 2.1 AA (dokument Word) |
+| 2 | 1.4.1 Użycie koloru | Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 3 | 1.4.5 Obrazy tekstu | Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 4 | 1.4.10 Dopasowanie do ekranu | Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek. | WCAG 2.1 AA (dokument Word) |
+| 5 | 3.1.2 Język części | Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu. | WCAG 2.1 AA (dokument Word) |
+| 6 | Treść tekstów alternatywnych | Czy opisy obrazów oddają ich treść i funkcję. | WCAG 2.1 AA (dokument Word) |
+| 7 | Sens tekstów łączy | Czy tekst każdego łącza mówi, dokąd prowadzi. | WCAG 2.1 AA (dokument Word) |
+| 8 | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. | WCAG 2.1 AA (dokument Word) |
+| 9 | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
+| 10 | G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
+| 11 | G-13 Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
+| 12 | G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
+| 13 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. | Standard pism firmowych 2.0 |
+| 14 | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. | Standard pism firmowych 2.0 |
+| 15 | Kryterium 1.3.1 Informacje i relacje (A) | Nagłówki jako style (także fałszywe nagłówki rozpoznawane po formatowaniu efektywnym), listy jako listy, tabele danych z wierszem nagłówkowym, tabele układu wskazane osobno, bez układu robionego tabulatorami i pustymi akapitami. Czy hierarchia nagłówków odpowiada treści, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 16 | Kryterium 1.3.2 Zrozumiała kolejność (A) | Automat wskazuje elementy pływające, pola tekstowe i tabele z opływaniem, których miejsce w kolejności odczytu nie wynika z treści, oraz brak nagłówków. Sam porządek treści ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 17 | Kryterium 1.4.8 Prezentacja wizualna (zalecenie) (AAA) | Wyjustowanie tekstu zgłaszane jako informacja; poziom AAA, nie wpływa na wynik. | WCAG 2.1 AA (dokument Word) |
+| 18 | Kryterium 2.4.4 Cel łącza (w kontekście) (A) | Automat wykrywa łącza bez celu, bez tekstu, z samym adresem, z tekstem w rodzaju „tutaj” i ten sam tekst prowadzący do różnych miejsc. Czy tekst łącza opisuje cel, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 19 | Kryterium 2.4.5 Wiele dróg (AA) | Spis treści w długim dokumencie i numery stron. | WCAG 2.1 AA (dokument Word) |
+| 20 | Kryterium 2.4.6 Nagłówki i etykiety (AA) | Nagłówki istnieją, nie są puste ani nadmiernie długie; pola formularza mają etykiety. Czy opisują treść, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 21 | Kryterium 3.3.2 Etykiety lub instrukcje (A) | Pola FORMTEXT i formanty zawartości mają tekst etykiety albo tytuł. | WCAG 2.1 AA (dokument Word) |
+| 22 | Kryterium 4.1.2 Nazwa, rola, wartość (A) | Formanty mają nazwę (etykietę albo tytuł); rola i wartość wynikają z typu formantu w Wordzie. | WCAG 2.1 AA (dokument Word) |
+
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+WCAG 2.1 AA (dokument Word)
+Kontrole ze zgłoszeniami: 5; bez uwag z kontroli automatycznej: 20; do sprawdzenia przez człowieka: 8.
+Tabela 4. Kontrole ze zgłoszeniami – WCAG 2.1 AA (dokument Word)
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Dokument | Wersja ostateczna (bez zmian śledzonych i komentarzy) | ostrzeżenie | nr 4 |
+| Struktura | Kolejność odczytu (elementy pływające, pola tekstowe) | ostrzeżenie | nr 7, 8 |
+| Tekst | Kontrast tekstu z tłem | błąd | nr 2 |
+| Obrazy | Tekst alternatywny obrazów | błąd | nr 1 |
+| Inne | Zalecane sprawdzenie ręczne | informacja | nr 11 |
+
+Standard pism firmowych 2.0
+Kontrole ze zgłoszeniami: 2; bez uwag z kontroli automatycznej: 21; do sprawdzenia przez człowieka: 6.
+Tabela 5. Kontrole ze zgłoszeniami – Standard pism firmowych 2.0
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Paleta kolorów | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | ostrzeżenie | nr 9, 10 |
+| Stopka i metadane | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | błąd | nr 3, 5, 6 |
+
+Kryteria WCAG 2.1
+Niespełnione: 2; do sprawdzenia przez człowieka: 13; bez uwag z kontroli automatycznej: 3; niesprawdzone: 0. „Bez uwag z kontroli automatycznej” znaczy tylko, że narzędzie nic nie zgłosiło.
+Tabela 6. Stan kryteriów WCAG 2.1
+| Kryterium | Poziom | Zakres kontroli | Stan | Zgłoszenia i uwagi |
+| 1.1.1 Treść nietekstowa | A | częściowo | niespełnione | nr 1 |
+| 1.3.1 Informacje i relacje | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.3.2 Zrozumiała kolejność | A | częściowo | do sprawdzenia przez człowieka | nr 7, 8 |
+| 1.3.3 Właściwości zmysłowe | A | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.1 Użycie koloru | A | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.3 Kontrast (minimum) | AA | częściowo | niespełnione | nr 2 |
+| 1.4.5 Obrazy tekstu | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.8 Prezentacja wizualna (zalecenie) | AAA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.10 Dopasowanie do ekranu | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.2 Tytuł strony | A | automatycznie | bez uwag z kontroli automatycznej | Tytuł w metadanych, inny niż nazwa domyślna albo nazwa pliku. |
+| 2.4.4 Cel łącza (w kontekście) | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.5 Wiele dróg | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.6 Nagłówki i etykiety | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 3.1.1 Język strony | A | automatycznie | bez uwag z kontroli automatycznej | Język dokumentu ustawiony (właściwości pakietu albo domyślne ustawienia stylów) i zapisany jako kod języka. |
+| 3.1.2 Język części | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 3.3.2 Etykiety lub instrukcje | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 4.1.1 Poprawność kodu | A | automatycznie | bez uwag z kontroli automatycznej | Pakiet DOCX otwiera się i ma część główną. |
+| 4.1.2 Nazwa, rola, wartość | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+
+Zgłoszenia według miejsca
+Tabela 7. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| fragment tekstu | 5 | nr 1, 2, 8–10 |
+| akapit w stopce | 3 | nr 3, 5, 6 |
+| akapit | 1 | nr 4 |
+| obraz | 1 | nr 7 |
+| cały dokument | 1 | nr 11 |
+
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+WCAG 2.1 AA (dokument Word) (20): Poprawność pliku DOCX; Tytuł dokumentu w metadanych; Autor w metadanych; Język dokumentu; Sekcje i ustawienia strony; Numer strony w stopce albo nagłówku; Spis treści w długim dokumencie; Hierarchia nagłówków; Nagłówki jako style, nie formatowanie; Treść strukturalna; Układ bez tabulatorów i pustych znaków; Listy jako listy; Tekst bez długich ciągów wielkich liter; Wyrównanie do lewej (zalecenie); Wiersz nagłówkowy tabel; Regularna siatka bez scaleń; Podpis tabeli; Bez tabel zagnieżdżonych i tabel układu; Opisowe i jednoznaczne łącza; Etykiety pól formularza.
+Standard pism firmowych 2.0 (21): G-01 A4 210 × 297 mm, marginesy 12,7 mm; G-04 Wyrównanie do lewej, bez justowania; Czcionka SUN Me (H1: SUN Display), grubość osobno; Interlinia 1,2; G-03 Style H1–H5 zgodne z tabelą typografii; Tekst podstawowy 10 pt (12/14 pt warunkowo); Łącza #7724FF z podkreśleniem; G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; G-07 Hierarchia nagłówków: start od H1, bez przeskoków; G-06 Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Punktory #FF6200/#000000, numery pogrubione; G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne; G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie; Tytuł i opis tabeli w tekście alternatywnym; G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka; Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5; G-12 Title „[Tytuł]. Bank”, Author = bank; G-13 Język dokumentu ustawiony; G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika; G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Przypadki brzegowe. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 21, nagłówki: 3, tabele: 1, obrazy: 1.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 1, wysoki: 2, średni: 5, niski: 1.
+Tabela 8. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 85 na 100 | 24 | bez wykrytych problemów: 20 ¶ z ostrzeżeniem: 2 ¶ z błędem: 2 ¶ pominięte (ręczne): 8 | 55 z 65 |
+| Standard pism firmowych 2.0 | 94 na 100 | 23 | bez wykrytych problemów: 21 ¶ z ostrzeżeniem: 1 ¶ z błędem: 1 ¶ pominięte (ręczne): 6 | 64 z 68 |
+| Łącznie | 89 na 100 | 47 | bez wykrytych problemów: 41 ¶ z ostrzeżeniem: 3 ¶ z błędem: 3 ¶ pominięte (ręczne): 14 | 119 z 133 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 47 (bez wykrytych problemów: 41, z ostrzeżeniem: 3, z błędem: 3); pominięto: 14 (weryfikacja ręczna). Suma wag: 119 z 133.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 9
