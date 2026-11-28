@@ -15,7 +15,7 @@ using static D2.Wcag.Api.Tests.ApiTestHost;
 namespace D2.Wcag.Api.Tests;
 
 // „Pobierz z komentarzami”: POST reports/{id}/commented-document zwraca kopię sprawdzonego dokumentu z komentarzami
-// Worda – jeden na każdą pozycję listy wyników (plus zbiorczy dla pozycji bez miejsca w treści).
+// Worda – dokładnie jeden na każdą pozycję listy wyników (pozycje bez miejsca w treści: osobne komentarze na pierwszym akapicie).
 public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
 {
     private const string Base = "/api/wcag-documents";
@@ -45,7 +45,7 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
     [InlineData("edge", "wcag/2.1", "firmowy/2.0")]
     [InlineData("audit20-gaps", "firmowy/2.0")]
     [InlineData("direct-formatting", "wcag/2.1", "firmowy/1.9")]
-    public async Task CommentedDocument_HasOneCommentPerFinding_PlusOneCollective(string fixture, params string[] standards)
+    public async Task CommentedDocument_HasExactlyOneCommentPerFinding(string fixture, params string[] standards)
     {
         var original = SnapshotCases.Load(fixture);
         var result = await Validate(original, fixture + ".docx", standards);
@@ -62,7 +62,9 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
 
         var existing = Comments(original);
         var added = Comments(docx).Where(c => c.Author == Author).ToList();
-        Assert.Equal(located + (unlocated > 0 ? 1 : 0), added.Count);
+        // Komentarzy jest tyle, ile pozycji na liście wyników – także pozycje bez miejsca w treści mają własne.
+        Assert.Equal(result.Findings.Count, added.Count);
+        Assert.Equal(unlocated, added.Count(c => c.Text.StartsWith("Uwaga do ", StringComparison.Ordinal) || c.Text.StartsWith("Miejsca tej uwagi", StringComparison.Ordinal)));
         Assert.Equal(existing, Comments(docx).Take(existing.Count));
         Assert.All(added, c => Assert.Equal("AS", c.Initials));
 
@@ -179,7 +181,7 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
         }
 
         var located = result.Findings.Count(f => f.Location is { Kind: not LocationKind.Document });
-        Assert.Equal(located + (result.Findings.Count > located ? 1 : 0), Comments(copy).Count(c => c.Author == Author));
+        Assert.Equal(result.Findings.Count, Comments(copy).Count(c => c.Author == Author));
 
         // Istniejące nazwy raportu zostają takie, jak były (z doklejonym przy przyjęciu „.docx”).
         var report = await _client.PostAsync($"{Base}/reports/{result.ReportId}/export?format=docx", JsonContent("{\"includePreviews\":false}"));
@@ -247,7 +249,7 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
         var comments = Comments(exported.Content);
         Assert.Equal(2, comments.Count);
         Assert.Equal(
-            "Uwagi bez wskazanego miejsca w treści (1 uwaga)\nStyle\n[STY-STYLES] Tytuł STY-STYLES  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni\nProblem: Komunikat STY-STYLES",
+            "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.\n[STY-STYLES] Tytuł STY-STYLES  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni\nProblem: Komunikat STY-STYLES",
             comments[0].Text);
         Assert.Equal(
             "[STY-RANGE] Tytuł STY-RANGE  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny\nProblem: Komunikat STY-RANGE\nJak naprawić: Zastosuj styl „Normalny”.",

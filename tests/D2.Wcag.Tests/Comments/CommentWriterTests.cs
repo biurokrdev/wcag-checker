@@ -104,7 +104,7 @@ public class CommentWriterTests
     // ------------------------------------------------------------ kotwice
 
     [Fact]
-    public void RangeAcrossRuns_IsAnchoredOnRunBoundaries_WithoutSplittingRuns()
+    public void RangeAcrossRuns_CoversExactlyTheRange_SplittingRunsAtItsEnds()
     {
         var paragraph = BodyParagraph(Edge, "Administratorem danych jest");
         var text = "Administratorem danych jest Example Company S. A. z siedzibą w Warszawie.";
@@ -119,10 +119,63 @@ public class CommentWriterTests
         var comments = Added(annotated.Content).ToDictionary(c => c.Lines[0].Split(']')[0][1..]);
 
         Assert.Equal("Example Company S. A.", comments["R-EXACT"].AnchorText);
-        Assert.Equal(" Company S. A.", comments["R-PART"].AnchorText);
+        // Zakres w środku runów: runy są dzielone, komentarz obejmuje dokładnie wskazany tekst.
+        Assert.Equal("ompany S.", comments["R-PART"].AnchorText);
         // Zakres poza tekstem akapitu: komentarz na całym akapicie.
         Assert.Equal(text, comments["R-OUT"].AnchorText);
         Assert.Equal(MainXml(Edge), MainXmlWithoutComments(annotated.Content));
+    }
+
+    // Kilka zakresów w tym samym runie, do tego komentarz do całego akapitu: każdy komentarz obejmuje dokładnie swój
+    // tekst, a tekst i formatowanie akapitu po podziale runów się nie zmieniają.
+    [Fact]
+    public void SeveralRangesInOneRun_EachCommentCoversExactlyItsText()
+    {
+        var paragraph = BodyParagraph(Edge, "Administratorem danych jest");
+        var text = "Administratorem danych jest Example Company S. A. z siedzibą w Warszawie.";
+        IssueLocation Range(string part) => paragraph with { Range = new TextRange(text.IndexOf(part, StringComparison.Ordinal), part.Length) };
+
+        var annotated = Writer.Annotate(
+            Edge,
+            [
+                Issue("R-A", IssueSeverity.Info, "a", Range("danych")),
+                Issue("R-B", IssueSeverity.Info, "b", Range("siedzibą")),
+                Issue("R-C", IssueSeverity.Info, "c", Range("Warszawie")),
+                Issue("R-D", IssueSeverity.Info, "d", Range("dan")),
+                Issue("R-P", IssueSeverity.Info, "p", paragraph),
+            ],
+            Options);
+        var comments = Added(annotated.Content).ToDictionary(c => c.Lines[0].Split(']')[0][1..]);
+
+        Assert.Equal(5, comments.Count);
+        Assert.Equal("danych", comments["R-A"].AnchorText);
+        Assert.Equal("siedzibą", comments["R-B"].AnchorText);
+        Assert.Equal("Warszawie", comments["R-C"].AnchorText);
+        Assert.Equal("dan", comments["R-D"].AnchorText);
+        Assert.Equal(text, comments["R-P"].AnchorText);
+        Assert.Equal(MainXml(Edge), MainXmlWithoutComments(annotated.Content));
+    }
+
+    // Dokument finalny z pozostałościami szablonu: komentarz stoi dokładnie na zapisie zmiennej albo znaczniku wariantu.
+    [Fact]
+    public void FinalDocumentLeftovers_AreMarkedExactly_OneCommentPerFinding()
+    {
+        var docx = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "samples", "szablon_pisma_2.0.docx"));
+        var result = new WcagDocxValidator().Validate(
+            docx, new WcagValidationProfile().WithStandards("firmowy/2.0").WithDocumentKind(WcagDocumentKind.Final));
+
+        var annotated = Writer.Annotate(docx, result, Options);
+        var read = Added(annotated.Content);
+
+        Assert.Equal(result.Issues.Sum(i => Math.Max(1, i.Locations.Count)), read.Count);
+        var ranged = result.Issues.SelectMany(i => i.Locations.Select(l => (Issue: i, Location: l))).Where(x => x.Location.Range is not null).ToList();
+        Assert.NotEmpty(ranged);
+        Assert.All(ranged, x =>
+        {
+            var written = annotated.Comments.Where(c => c.Code == x.Issue.Code && c.LocationKey == x.Location.Key).Select(c => c.Id).ToList();
+            Assert.Contains(read.Where(c => written.Contains(c.Id)), c => c.AnchorText == x.Location.Snippet);
+        });
+        Assert.Equal(MainXml(docx), MainXmlWithoutComments(annotated.Content));
     }
 
     [Fact]
@@ -244,8 +297,10 @@ public class CommentWriterTests
         var comments = Added(annotated.Content);
         ReadComment Of(string code) => comments.Single(c => c.Lines.Any(l => l.StartsWith($"[{code}]", StringComparison.Ordinal)));
 
-        Assert.Equal("Dotyczy całej tabeli (komentarz w jej pierwszej komórce).", Of("K-TABLE").Lines[0]);
-        Assert.Equal("Etap", Of("K-TABLE").AnchorText);
+        // Tabela: zakres komentarza od pierwszej do ostatniej komórki.
+        Assert.Equal("Dotyczy całej tabeli.", Of("K-TABLE").Lines[0]);
+        Assert.StartsWith("Etap", Of("K-TABLE").AnchorText);
+        Assert.True(Of("K-TABLE").EndParagraph > Of("K-TABLE").Paragraph, "zakres kończy się w ostatniej komórce tabeli");
         Assert.Equal("Decyzja", Of("K-CELL").AnchorText);
         Assert.Equal("Regulamin (PDF)", Of("K-LINK").AnchorText);
         Assert.Equal("Regulamin (PDF)", Of("K-LINKRUN").AnchorText);
@@ -268,10 +323,10 @@ public class CommentWriterTests
         Assert.Equal("Druga sekcja", comment.AnchorText);
     }
 
-    // ------------------------------------------------------------ komentarz zbiorczy i brak zgłoszeń
+    // ------------------------------------------------------------ zgłoszenia bez miejsca w treści i brak zgłoszeń
 
     [Fact]
-    public void IssuesWithoutPlaceInContent_GoToOneCollectiveComment_GroupedAndOrdered()
+    public void IssuesWithoutPlaceInContent_GetOneCommentEach_OnTheFirstParagraph_GroupedAndOrdered()
     {
         var annotated = Writer.Annotate(
             Edge,
@@ -286,37 +341,67 @@ public class CommentWriterTests
             ],
             Options);
 
-        Assert.Equal(6, annotated.CollectedIssues);
-        Assert.Equal([CommentKind.Collective, CommentKind.Occurrence], annotated.Comments.Select(c => c.Kind));
+        // Sześć zgłoszeń bez miejsca = sześć osobnych komentarzy (nie jeden zbiorczy), potem komentarz w treści.
+        Assert.Equal(6, annotated.UnplacedIssues);
+        Assert.Equal(
+            [CommentKind.Unplaced, CommentKind.Unplaced, CommentKind.Unplaced, CommentKind.Unplaced, CommentKind.Unplaced, CommentKind.Unplaced, CommentKind.Occurrence],
+            annotated.Comments.Select(c => c.Kind));
+        Assert.Equal(
+            [IssueCodes.TitleMissing, IssueCodes.AuthorMissing, "STY-BROKEN", "STY-UNUSED", "F-ORPHAN", "P-GONE", "P-OK"],
+            annotated.Comments.Select(c => c.Code));
         var comments = Added(annotated.Content);
-        Assert.Equal(2, comments.Count);
-        var collective = comments[0];
-        Assert.Equal(0, collective.Paragraph);
-        Assert.Equal("Przypadki brzegowe", collective.AnchorText);
+        Assert.Equal(7, comments.Count);
+        Assert.All(comments.Take(6), c =>
+        {
+            Assert.Equal(0, c.Paragraph);
+            Assert.Equal("Przypadki brzegowe", c.AnchorText);
+        });
+
         Assert.Equal(
             [
-                "Uwagi bez wskazanego miejsca w treści (6 uwag)",
-                "Dokument i metadane",
+                "Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.",
                 $"[TITLE_MISSING] {IssueLabels.Of(IssueCodes.TitleMissing)}  ·  błąd  ·  poziom krytyczności: krytyczny",
                 "Problem: Brak tytułu w metadanych.",
+            ],
+            comments[0].Lines);
+        Assert.Equal(
+            [
+                "Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.",
                 $"[AUTHOR_MISSING] {IssueLabels.Of(IssueCodes.AuthorMissing)}  ·  ostrzeżenie  ·  poziom krytyczności: średni",
                 "Problem: Brak autora.",
-                "Style",
+            ],
+            comments[1].Lines);
+        Assert.Equal(
+            [
+                "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.",
                 "[STY-BROKEN] Zły styl  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny",
                 "Problem: Styl „Zły” ma złą czcionkę.",
+            ],
+            comments[2].Lines);
+        Assert.Equal(
+            [
+                "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.",
                 "[STY-UNUSED] Nieużywany styl  ·  ostrzeżenie  ·  poziom krytyczności: średni",
                 "Problem: Styl „Stary” nie jest używany.",
                 "Jak naprawić: Usuń styl.",
-                "Nagłówki i stopki",
+            ],
+            comments[3].Lines);
+        Assert.Equal(
+            [
+                "Uwaga do nagłówków i stopek – nie dotyczy tylko tego akapitu.",
+                "Dotyczy stopki (nieużywanej w żadnej sekcji): osierocona",
                 $"[F-ORPHAN] {IssueLabels.Of("F-ORPHAN")}  ·  informacja  ·  poziom krytyczności: niski",
                 "Problem: Stopka bez sekcji.",
-                "Dotyczy stopki (nieużywanej w żadnej sekcji): osierocona",
-                "Miejsca, których nie udało się wskazać w treści",
+            ],
+            comments[4].Lines);
+        Assert.Equal(
+            [
+                "Miejsca tej uwagi nie udało się wskazać w treści – komentarz stoi na pierwszym akapicie.",
+                "Miejsce: zniknął",
                 $"[P-GONE] {IssueLabels.Of("P-GONE")}  ·  informacja  ·  poziom krytyczności: niski",
                 "Problem: Akapit, którego nie ma.",
-                "Miejsce: zniknął",
             ],
-            collective.Lines);
+            comments[5].Lines);
     }
 
     [Fact]

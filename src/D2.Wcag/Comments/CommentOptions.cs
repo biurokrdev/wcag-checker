@@ -35,30 +35,34 @@ public enum CommentKind
     /// <summary>Jedno wystąpienie zgłoszenia, zakotwiczone w treści.</summary>
     Occurrence,
 
-    /// <summary>Komentarz zbiorczy na pierwszym akapicie: zgłoszenia bez miejsca w treści.</summary>
-    Collective,
+    /// <summary>
+    /// Jedno zgłoszenie bez miejsca w treści (metadane, style, nieużywana stopka, miejsce nie do wskazania): osobny
+    /// komentarz na pierwszym akapicie dokumentu.
+    /// </summary>
+    Unplaced,
 
     /// <summary>Jedyny komentarz dokumentu bez zgłoszeń („Brak uwag”).</summary>
     NoIssues,
 }
 
 /// <summary>
-/// Komentarz dopisany do kopii dokumentu. <paramref name="Code"/> i <paramref name="LocationKey"/> są ustawione tylko dla
-/// <see cref="CommentKind.Occurrence"/> (klucz wystąpienia ze zgłoszenia, np. <c>footer/1:Paragraph:0</c> – kotwica
-/// może leżeć gdzie indziej, np. w treści sekcji). <paramref name="Text"/>: akapity komentarza rozdzielone znakiem nowego wiersza.
+/// Komentarz dopisany do kopii dokumentu – jeden na każde wystąpienie zgłoszenia. <paramref name="Code"/> jest ustawiony
+/// dla <see cref="CommentKind.Occurrence"/> i <see cref="CommentKind.Unplaced"/>, <paramref name="LocationKey"/> – gdy
+/// wystąpienie ma miejsce (klucz ze zgłoszenia, np. <c>footer/1:Paragraph:0</c> – kotwica może leżeć gdzie indziej,
+/// np. w treści sekcji). <paramref name="Text"/>: akapity komentarza rozdzielone znakiem nowego wiersza.
 /// </summary>
 public sealed record WrittenComment(int Id, CommentKind Kind, string? Code, string? LocationKey, string Text);
 
 /// <summary>Kopia dokumentu z komentarzami i lista komentarzy, które dopisano (w kolejności identyfikatorów).</summary>
 public sealed class CommentedDocument
 {
-    internal CommentedDocument(byte[] content, IReadOnlyList<WrittenComment> comments, int collectedIssues, string fileExtension, string mediaType)
+    internal CommentedDocument(byte[] content, IReadOnlyList<WrittenComment> comments, int unplacedIssues, string fileExtension, string mediaType)
     {
         FileExtension = fileExtension;
         MediaType = mediaType;
         Content = content;
         Comments = comments;
-        CollectedIssues = collectedIssues;
+        UnplacedIssues = unplacedIssues;
     }
 
     /// <summary>Nowy pakiet DOCX; bajty wejściowe pozostają nietknięte.</summary>
@@ -75,8 +79,8 @@ public sealed class CommentedDocument
 
     public IReadOnlyList<WrittenComment> Comments { get; }
 
-    /// <summary>Ile wystąpień trafiło do komentarza zbiorczego (0 = komentarza zbiorczego nie ma).</summary>
-    public int CollectedIssues { get; }
+    /// <summary>Ile komentarzy stoi na pierwszym akapicie, bo ich zgłoszenie nie ma miejsca w treści (<see cref="CommentKind.Unplaced"/>).</summary>
+    public int UnplacedIssues { get; }
 }
 
 /// <summary>

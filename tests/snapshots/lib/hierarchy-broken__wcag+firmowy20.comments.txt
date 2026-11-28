@@ -1,59 +1,61 @@
 #0 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Hierarchia treści”
-    Uwagi bez wskazanego miejsca w treści (2 uwagi)
-    Dokument i metadane
+    Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
     [MANUAL_CHECK_SUGGESTED] Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski
     Problem: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
+
+#1 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Hierarchia treści”
+    Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
     [TOC_MISSING] Brak spisu treści  ·  informacja  ·  poziom krytyczności: niski
     Problem: Dokument ma 11 nagłówków, a nie ma spisu treści (pole TOC); spis ułatwia nawigację czytnikiem ekranu.
 
-#1 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 1: „Ten akapit stoi przed pierwszym nagłówkiem dokumentu.”
+#2 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 1: „Ten akapit stoi przed pierwszym nagłówkiem dokumentu.”
     [CONTENT_BEFORE_HEADING] Treść przed pierwszym nagłówkiem  ·  ostrzeżenie  ·  poziom krytyczności: średni
     Problem: Treść zaczyna się przed pierwszym nagłówkiem: „Ten akapit stoi przed pierwszym nagłówkiem dokumentu.”.
 
-#2 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 2: „Zakres dokumentu”
+#3 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 2: „Zakres dokumentu”
     [HEADING_LEVEL_SKIPPED] Pominięty poziom nagłówka  ·  WYMAGANE → błąd  ·  poziom krytyczności: wysoki
     Problem: Pierwszy nagłówek „Zakres dokumentu” ma poziom 2; dokument powinien zaczynać się od nagłówka poziomu 1.
     Jak naprawić: 1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji.
 
-#3 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 2: „Zakres dokumentu”
+#4 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 2: „Zakres dokumentu”
     [HEADING_LEVEL_SKIPPED] Pominięty poziom nagłówka  ·  ostrzeżenie  ·  poziom krytyczności: średni
     Problem: Pierwszy nagłówek „Zakres dokumentu” ma poziom 2; dokument powinien zaczynać się od nagłówka poziomu 1.
-
-#4 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 4: „Szczegóły zakresu”
-    [HEADING_LEVEL_SKIPPED] Pominięty poziom nagłówka  ·  WYMAGANE → błąd  ·  poziom krytyczności: wysoki
-    Problem: Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3.
-    Jak naprawić: 1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji.
 
 #5 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 4: „Szczegóły zakresu”
+    [HEADING_LEVEL_SKIPPED] Pominięty poziom nagłówka  ·  WYMAGANE → błąd  ·  poziom krytyczności: wysoki
+    Problem: Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3.
+    Jak naprawić: 1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji.
+
+#6 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 4: „Szczegóły zakresu”
     [HEADING_LEVEL_SKIPPED] Pominięty poziom nagłówka  ·  ostrzeżenie  ·  poziom krytyczności: średni
     Problem: Nagłówek „Szczegóły zakresu” ma poziom 4 zaraz po poziomie 2; pominięto poziom 3.
 
-#6 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 6: „”
+#7 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 6: „”
     [EMPTY_HEADING] Pusty nagłówek  ·  błąd  ·  poziom krytyczności: wysoki
     Problem: Nagłówek poziomu 3 w akapicie 7 jest pusty.
 
-#7 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 8: „Postanowienia ogólne”
+#8 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 8: „Postanowienia ogólne”
     [FAKE_HEADING] Nagłówek zrobiony formatowaniem  ·  ostrzeżenie  ·  poziom krytyczności: średni
     Problem: 1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Postanowienia ogólne”.
 
-#8 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 10: „Nagłówek z poziomu konspektu”
+#9 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 10: „Nagłówek z poziomu konspektu”
     [HEADING_STYLE_MISMATCH] Nagłówek niezgodny z typografią standardu  ·  błąd  ·  poziom krytyczności: wysoki
     Problem: Nagłówek H3 „Nagłówek z poziomu konspektu”: rozmiar 10 pt zamiast 14 pt; brak pogrubienia.
     Jak naprawić: 1. Kliknij nagłówek. 2. Narzędzia główne → Style → prawy przycisk myszy na stylu nagłówka → Modyfikuj. 3. Ustaw czcionkę, rozmiar, pogrubienie i kolor według tabeli typografii: H1 SUN Display 24 albo 32 pt, H2 16 pt, H3 14 pt, H4 12 pt, H5 10 pt SUN Me, wszystkie pogrubione → OK. 4. Formatowanie nadane ręcznie w nagłówku usuń skrótem Ctrl+Spacja.
 
-#9 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 12: „Ten nagłówek jest zdecydowanie za długi, ponieważ zawiera całe zdanie opisujące zawartość sekcji zamiast krótkiego tytułu, a do tego ciągnie się dalej i dalej”
+#10 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 12: „Ten nagłówek jest zdecydowanie za długi, ponieważ zawiera całe zdanie opisujące zawartość sekcji zamiast krótkiego tytułu, a do tego ciągnie się dalej i dalej”
     [HEADING_TOO_LONG] Za długi nagłówek  ·  ostrzeżenie  ·  poziom krytyczności: średni
     Problem: Nagłówek „Ten nagłówek jest zdecydowanie za długi, ponieważ zawiera ca…” ma 158 znaków; to raczej akapit treści ze stylem nagłówka niż tytuł sekcji.
 
-#10 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 22: „- pierwsza pozycja,”
+#11 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 22: „- pierwsza pozycja,”
     [LIST_MISSING_SEMANTIC] Lista zrobiona ręcznie  ·  błąd  ·  poziom krytyczności: wysoki
     Problem: 3 akapity wyglądają na element listy (znak wypunktowania albo numer wpisany w tekst), ale bez właściwości listy; pierwszy: „- pierwsza pozycja,”.
 
-#11 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 23: „- druga pozycja,”
+#12 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 23: „- druga pozycja,”
     [LIST_MISSING_SEMANTIC] Lista zrobiona ręcznie  ·  błąd  ·  poziom krytyczności: wysoki
     Problem: 3 akapity wyglądają na element listy (znak wypunktowania albo numer wpisany w tekst), ale bez właściwości listy; pierwszy: „- pierwsza pozycja,”.
 
-#12 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 24: „- trzecia pozycja.”
+#13 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 24: „- trzecia pozycja.”
     [LIST_MISSING_SEMANTIC] Lista zrobiona ręcznie  ·  błąd  ·  poziom krytyczności: wysoki
     Problem: 3 akapity wyglądają na element listy (znak wypunktowania albo numer wpisany w tekst), ale bez właściwości listy; pierwszy: „- pierwsza pozycja,”.
 

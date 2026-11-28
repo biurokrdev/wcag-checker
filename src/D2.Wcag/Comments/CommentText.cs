@@ -12,7 +12,7 @@ internal sealed record CommentLine(IReadOnlyList<(string Text, bool Bold)> Segme
     public static CommentLine Strong(string text) => new([(text, true)]);
 }
 
-/// <summary>Wystąpienie, które trafia do komentarza zbiorczego, z opcjonalnym dopiskiem o miejscu.</summary>
+/// <summary>Wystąpienie bez miejsca w treści (komentarz na pierwszym akapicie), z opcjonalnym dopiskiem o miejscu.</summary>
 internal sealed record CollectedIssue(WcagIssue Issue, IssueLocation? Location, string? Note);
 
 // Treść komentarzy:
@@ -49,36 +49,30 @@ internal static class CommentText
         return lines;
     }
 
-    public static List<CommentLine> Collective(IReadOnlyList<CollectedIssue> entries)
+    /// <summary>
+    /// Komentarz jednego zgłoszenia bez miejsca w treści: wiersz „czego dotyczy” (komentarz stoi na pierwszym akapicie,
+    /// choć nie o nim mówi), opcjonalny dopisek o miejscu i treść zgłoszenia.
+    /// </summary>
+    public static List<CommentLine> Unplaced(CollectedIssue entry)
     {
-        var lines = new List<CommentLine>
+        var lines = new List<CommentLine> { CommentLine.Plain(UnplacedIntro(GroupOf(entry))) };
+        if (!string.IsNullOrWhiteSpace(entry.Note))
         {
-            CommentLine.Strong($"Uwagi bez wskazanego miejsca w treści ({Polish.Count(entries.Count, "uwaga", "uwagi", "uwag")})"),
-        };
-
-        var groups = entries
-            .Select((entry, index) => (Entry: entry, Index: index, Group: GroupOf(entry)))
-            .GroupBy(e => e.Group)
-            .OrderBy(g => g.Key);
-        foreach (var group in groups)
-        {
-            lines.Add(CommentLine.Strong(GroupTitle(group.Key)));
-            var ordered = group
-                .OrderByDescending(e => e.Entry.Issue.Severity)
-                .ThenBy(e => e.Entry.Issue.Code, StringComparer.Ordinal)
-                .ThenBy(e => e.Index);
-            foreach (var (entry, _, _) in ordered)
-            {
-                AppendIssue(lines, entry.Issue);
-                if (!string.IsNullOrWhiteSpace(entry.Note))
-                {
-                    lines.Add(CommentLine.Plain(Clean(entry.Note)));
-                }
-            }
+            lines.Add(CommentLine.Plain(Clean(entry.Note)));
         }
 
+        AppendIssue(lines, entry.Issue);
         return lines;
     }
+
+    /// <summary>Kolejność komentarzy bez miejsca: grupa (dokument, style, nagłówki i stopki, sekcje, reszta), waga malejąco, kod.</summary>
+    public static IEnumerable<CollectedIssue> OrderUnplaced(IReadOnlyList<CollectedIssue> entries) => entries
+        .Select((entry, index) => (Entry: entry, Index: index))
+        .OrderBy(e => GroupOf(e.Entry))
+        .ThenByDescending(e => e.Entry.Issue.Severity)
+        .ThenBy(e => e.Entry.Issue.Code, StringComparer.Ordinal)
+        .ThenBy(e => e.Index)
+        .Select(e => e.Entry);
 
     /// <summary>Wiersz otwierający pierwszy komentarz kopii, gdy podano rodzaj dokumentu.</summary>
     public static CommentLine DocumentKind(WcagDocumentKind kind) => CommentLine.Plain($"Rodzaj dokumentu: {WcagDocumentKinds.Label(kind)}.");
@@ -125,13 +119,13 @@ internal static class CommentText
         _ => 4,
     };
 
-    private static string GroupTitle(int group) => group switch
+    private static string UnplacedIntro(int group) => group switch
     {
-        0 => "Dokument i metadane",
-        1 => "Style",
-        2 => "Nagłówki i stopki",
-        3 => "Sekcje",
-        _ => "Miejsca, których nie udało się wskazać w treści",
+        0 => "Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.",
+        1 => "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.",
+        2 => "Uwaga do nagłówków i stopek – nie dotyczy tylko tego akapitu.",
+        3 => "Uwaga do sekcji dokumentu – nie dotyczy tylko tego akapitu.",
+        _ => "Miejsca tej uwagi nie udało się wskazać w treści – komentarz stoi na pierwszym akapicie.",
     };
 
     // XML 1.0 nie dopuszcza znaków sterujących (poza tabulatorem i końcem wiersza) ani osieroconych surogatów.

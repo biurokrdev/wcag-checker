@@ -261,10 +261,10 @@ Testy `tests/D2.Wcag.Tests/Core/LocationRoundTripTests.cs`: `ReferenceEquals(Res
 ### Reguły dla A1
 1. Kopia powstaje z bajtów `StoredReport.Document` – tych samych, które walidowano.
 2. **Wszystkie klucze rozwiązać do elementów przed pierwszą mutacją.** Po dodaniu `comments.xml` nie wołać `Locate`, `Resolve` ani `StoryKey`.
-3. `Range` kotwiczy się na granicach runów (`RunsCovering`), bez dzielenia runów.
-4. Nagłówek/stopka: `StoryUsages(story)` → pierwszy `Active` → `Sections()[n].FirstParagraphIndex` → prefiks z `DescribeStory`. Część osierocona → komentarz zbiorczy. Przypis → `NoteReferenceParagraph`.
+3. `Range` obejmuje dokładnie wskazane znaki: skrajne runy są dzielone na granicach zakresu (kawałki z tymi samymi atrybutami i `w:rPr`, tekst akapitu bez zmian). Cięcia zbiera się po rozwiązaniu wszystkich kluczy, a wykonuje przed ustaleniem kolejności i wstawieniem znaczników. Nie dzieli się runów w kontenerach, do których Word nie przyjmuje znaczników (zamknięta kontrolka treści, pole proste, usunięcie śledzone) – tam zakres obejmuje cały kontener. Tabela: zakres od pierwszego akapitu pierwszej komórki do ostatniego akapitu ostatniej.
+4. Nagłówek/stopka: `StoryUsages(story)` → pierwszy `Active` → `Sections()[n].FirstParagraphIndex` → prefiks z `DescribeStory`. Część osierocona → komentarz bez miejsca (`CommentKind.Unplaced`) na pierwszym akapicie. Przypis → `NoteReferenceParagraph`.
 5. Istniejące komentarze zachować; nowe identyfikatory od `max(id)+1`.
-6. Kolejność komentarzy w jednym miejscu: wg wagi (malejąco), potem kodu; osobny komentarz na każde zgłoszenie.
+6. Kolejność komentarzy w jednym miejscu: wg wagi (malejąco), potem kodu; osobny komentarz na każde wystąpienie zgłoszenia – **także bez miejsca w treści** (komentarza zbiorczego nie ma; liczba komentarzy = liczba wystąpień, a przy braku zgłoszeń jeden komentarz „Brak uwag”).
 
 ## 5. Rejestr reguł i deduplikacja
 

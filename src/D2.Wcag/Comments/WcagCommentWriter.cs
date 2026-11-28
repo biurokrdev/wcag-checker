@@ -7,8 +7,9 @@ namespace D2.Wcag.Docx;
 /// <summary>
 /// Zapis zgłoszeń jako komentarzy Worda. Bezstanowy. Przebieg: otwarcie tych samych bajtów tylko do odczytu →
 /// rozwiązanie WSZYSTKICH wystąpień do elementów → dopiero potem wstawienie znaczników w modelu części głównej →
-/// złożenie nowego pakietu (<see cref="CommentPackage"/>). Runów nie dzieli: zakres kotwiczy się na granicach runów
-/// albo na całym akapicie.
+/// złożenie nowego pakietu (<see cref="CommentPackage"/>). Każde wystąpienie zgłoszenia dostaje własny komentarz
+/// (komentarza zbiorczego nie ma), a zakres komentarza obejmuje dokładnie wskazany element: dla zakresu znaków run jest
+/// dzielony na granicach zakresu (tekst i formatowanie bez zmian), dla tabeli zakres biegnie od pierwszej do ostatniej komórki.
 /// </summary>
 public sealed class WcagCommentWriter : IWcagCommentWriter
 {
@@ -136,8 +137,23 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
             }
         }
 
+        // Zakresy znaków: runy dzielone na granicach zakresów (po rozwiązaniu wszystkich miejsc, przed kolejnością
+        // i wstawianiem znaczników), żeby komentarz obejmował dokładnie wskazany tekst, a nie cały run.
+        var splitter = new RunSplitter(document);
+        foreach (var placement in placements)
+        {
+            splitter.Request(placement.Anchor);
+        }
+
+        splitter.Apply();
+        for (var i = 0; i < placements.Count; i++)
+        {
+            placements[i] = placements[i] with { Anchor = splitter.Resolve(placements[i].Anchor) };
+        }
+
         // Kolejność: początek zakresu w dokumencie; komentarze zaczynające się w tym samym miejscu (także akapit
-        // i jego pierwszy fragment) – waga malejąco, potem kod; dalej koniec zakresu. Zbiorczy zawsze pierwszy.
+        // i jego pierwszy fragment) – waga malejąco, potem kod; dalej koniec zakresu. Komentarze zgłoszeń bez miejsca
+        // w treści stoją na pierwszym akapicie przed pozostałymi – każde zgłoszenie osobno.
         var order = new Dictionary<OpenXmlElement, int>(ReferenceEqualityComparer.Instance);
         foreach (var element in body.Descendants())
         {
@@ -154,7 +170,8 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
 
         if (collected.Count > 0)
         {
-            ordered.Insert(0, new Placement(whole, CommentKind.Collective, null, null, CommentText.Collective(collected), -1));
+            ordered.InsertRange(0, CommentText.OrderUnplaced(collected)
+                .Select(entry => new Placement(whole, CommentKind.Unplaced, entry.Issue, entry.Location, CommentText.Unplaced(entry), -1)));
         }
         else if (ordered.Count == 0)
         {
@@ -282,7 +299,11 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
     /// staje początek zakresu i za którym staje koniec; <c>null</c> = początek / koniec akapitu (początek tylko
     /// w akapicie bez treści – inaczej cały akapit zaczyna się przed swoim pierwszym elementem treści).
     /// </summary>
-    private sealed record Anchor(Paragraph StartParagraph, OpenXmlElement? First, Paragraph EndParagraph, OpenXmlElement? Last);
+    private sealed record Anchor(Paragraph StartParagraph, OpenXmlElement? First, Paragraph EndParagraph, OpenXmlElement? Last)
+    {
+        /// <summary>Zakres znaków w akapicie, do którego kotwica ma zostać zawężona po podziale runów; null = bez zawężania.</summary>
+        public TextRange? Range { get; init; }
+    }
 
     private sealed record Placement(Anchor Anchor, CommentKind Kind, WcagIssue? Issue, IssueLocation? Location, IReadOnlyList<CommentLine> Lines, int Sequence);
 
@@ -443,9 +464,11 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
                     return (location.Range is { } range ? Ranged(paragraph, range) : Whole(paragraph), null);
 
                 case Table table:
-                    var inTable = table.Elements<TableRow>().SelectMany(r => r.Elements<TableCell>()).SelectMany(c => c.Elements<Paragraph>()).FirstOrDefault()
-                        ?? table.Descendants<Paragraph>().FirstOrDefault(p => !IsEmbedded(p));
-                    return inTable is null ? (null, null) : (Whole(inTable), "Dotyczy całej tabeli (komentarz w jej pierwszej komórce).");
+                    // Zakres obejmuje całą tabelę: od pierwszego akapitu pierwszej komórki do ostatniego akapitu ostatniej.
+                    var inTable = table.Descendants<Paragraph>().Where(p => !IsEmbedded(p)).ToList();
+                    return inTable.Count == 0
+                        ? (null, null)
+                        : (new Anchor(inTable[0], Whole(inTable[0]).First, inTable[^1], null), "Dotyczy całej tabeli.");
 
                 case TableCell cell:
                     var paragraphs = cell.Elements<Paragraph>().ToList();
@@ -469,7 +492,8 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
             }
         }
 
-        // Zakres znaków: granice runów, które go obejmują (bez dzielenia runów); gdy się nie da – cały akapit.
+        // Zakres znaków: wstępnie granice runów, które go obejmują, z zapamiętanym zakresem – RunSplitter dzieli potem
+        // skrajne runy i zawęża kotwicę dokładnie do zakresu; gdy runów nie da się wskazać – cały akapit.
         private Anchor Ranged(Paragraph paragraph, TextRange range)
         {
             var map = document.TextMap(paragraph);
@@ -498,7 +522,7 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
                 return Whole(paragraph);
             }
 
-            return new Anchor(paragraph, Hoist(first, paragraph), paragraph, Hoist(last, paragraph));
+            return new Anchor(paragraph, Hoist(first, paragraph), paragraph, Hoist(last, paragraph)) { Range = range.Length > 0 ? range : null };
         }
 
         // Cały akapit: początek przed pierwszym elementem treści (po w:pPr i po znacznikach zakładek, zakresów
@@ -513,7 +537,7 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
 
         private static Paragraph Outermost(Paragraph paragraph) => paragraph.Ancestors<Paragraph>().LastOrDefault() ?? paragraph;
 
-        private static bool IsEmbedded(OpenXmlElement element, OpenXmlElement? until = null) =>
+        public static bool IsEmbedded(OpenXmlElement element, OpenXmlElement? until = null) =>
             element.Ancestors().TakeWhile(a => !ReferenceEquals(a, until)).Any(a => a is AlternateContent || a.LocalName == "txbxContent");
 
         // Znaczniki zakresu i run z odwołaniem stają obok elementu tylko w kontenerach, w których Word je przyjmuje:
@@ -521,7 +545,7 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
         // OpenControlProperties). Każdy inny kontener między elementem a akapitem (kontrolka zwykłego tekstu, daty,
         // listy, obrazu, pole proste, usunięcie śledzone, ruby…) staje się kotwicą w całości – znaczniki lądują
         // poza nim, tak jak zapisuje je sam Word.
-        private static OpenXmlElement Hoist(OpenXmlElement element, Paragraph owner)
+        public static OpenXmlElement Hoist(OpenXmlElement element, Paragraph owner)
         {
             var current = element;
             foreach (var ancestor in element.Ancestors().TakeWhile(a => !ReferenceEquals(a, owner)))
@@ -540,6 +564,181 @@ public sealed class WcagCommentWriter : IWcagCommentWriter
             }
 
             return current;
+        }
+    }
+
+    /// <summary>
+    /// Dzielenie runów na granicach zakresów znaków. Najpierw zbiera wszystkie cięcia (<see cref="Request"/>), potem tnie
+    /// (<see cref="Apply"/>): oryginalny run zostaje pierwszym kawałkiem, kolejne kawałki są jego kopiami (te same
+    /// atrybuty i w:rPr) wstawionymi tuż za nim – tekst i formatowanie akapitu się nie zmieniają. Dzielone są tylko runy,
+    /// obok których Word przyjmuje znaczniki komentarza (akapit, łącze, wstawienie śledzone, otwarta kontrolka treści).
+    /// </summary>
+    private sealed class RunSplitter(DocxDocument document)
+    {
+        private readonly Dictionary<Run, SortedSet<int>> _cuts = new(ReferenceEqualityComparer.Instance);
+        private readonly Dictionary<Run, List<(int Start, int End, Run Piece)>> _pieces = new(ReferenceEqualityComparer.Instance);
+        private readonly Dictionary<Anchor, Ends> _ends = new(ReferenceEqualityComparer.Instance);
+
+        private sealed record Ends(Run? FirstRun, int FirstOffset, Run? LastRun, int LastOffset);
+
+        public void Request(Anchor anchor)
+        {
+            if (anchor.Range is not { } range)
+            {
+                return;
+            }
+
+            var paragraph = anchor.StartParagraph;
+            var end = range.Start + range.Length;
+            Run? firstRun = null;
+            Run? lastRun = null;
+            var firstOffset = 0;
+            var lastOffset = 0;
+            foreach (var segment in document.TextMap(paragraph).Segments)
+            {
+                var segmentEnd = segment.Start + segment.Length;
+                if (segment.Length == 0 || segment.Start >= end || segmentEnd <= range.Start)
+                {
+                    continue;
+                }
+
+                if (firstRun is null)
+                {
+                    firstRun = segment.Run;
+                    firstOffset = Math.Max(0, range.Start - segment.Start);
+                }
+
+                lastRun = segment.Run;
+                lastOffset = Math.Min(segment.Length, end - segment.Start);
+            }
+
+            if (firstRun is null || lastRun is null)
+            {
+                return;
+            }
+
+            var first = Splittable(firstRun, paragraph) ? firstRun : null;
+            var last = Splittable(lastRun, paragraph) ? lastRun : null;
+            if (first is not null && firstOffset > 0)
+            {
+                Cuts(first).Add(firstOffset);
+            }
+
+            if (last is not null && lastOffset < Units(last))
+            {
+                Cuts(last).Add(lastOffset);
+            }
+
+            _ends[anchor] = new Ends(first, firstOffset, last, lastOffset);
+        }
+
+        public void Apply()
+        {
+            foreach (var (run, cuts) in _cuts)
+            {
+                var pieces = new List<(int Start, int End, Run Piece)>();
+                var end = Units(run);
+                // Od ostatniego cięcia: ogon odcinany od oryginału staje tuż za nim, więc kolejność kawałków się zgadza.
+                foreach (var cut in cuts.Reverse())
+                {
+                    pieces.Insert(0, (cut, end, SplitAt(run, cut)));
+                    end = cut;
+                }
+
+                pieces.Insert(0, (0, end, run));
+                _pieces[run] = pieces;
+            }
+        }
+
+        public Anchor Resolve(Anchor anchor)
+        {
+            var first = anchor.First;
+            var last = anchor.Last;
+            if (_ends.TryGetValue(anchor, out var ends))
+            {
+                if (ends.FirstRun is { } firstRun)
+                {
+                    var pieces = PiecesOf(firstRun);
+                    first = pieces.Where(p => p.Start == ends.FirstOffset).Select(p => p.Piece).FirstOrDefault() ?? firstRun;
+                }
+
+                if (ends.LastRun is { } lastRun)
+                {
+                    var pieces = PiecesOf(lastRun);
+                    last = pieces.Where(p => p.End == ends.LastOffset).Select(p => p.Piece).FirstOrDefault() ?? pieces[^1].Piece;
+                }
+            }
+            else if (last is Run run && _pieces.TryGetValue(run, out var pieces))
+            {
+                // Kotwica „cały run”, a run podzielono dla innego komentarza: koniec zakresu za ostatnim kawałkiem.
+                last = pieces[^1].Piece;
+            }
+
+            return ReferenceEquals(first, anchor.First) && ReferenceEquals(last, anchor.Last) && anchor.Range is null
+                ? anchor
+                : anchor with { First = first, Last = last, Range = null };
+        }
+
+        private List<(int Start, int End, Run Piece)> PiecesOf(Run run) =>
+            _pieces.TryGetValue(run, out var pieces) ? pieces : [(0, Units(run), run)];
+
+        private SortedSet<int> Cuts(Run run)
+        {
+            if (!_cuts.TryGetValue(run, out var cuts))
+            {
+                _cuts[run] = cuts = [];
+            }
+
+            return cuts;
+        }
+
+        private static bool Splittable(Run run, Paragraph paragraph) =>
+            !AnchorLocator.IsEmbedded(run, paragraph) && ReferenceEquals(AnchorLocator.Hoist(run, paragraph), run);
+
+        // Jednostki tekstu jak w ParagraphTextMap: znaki w:t, tabulator i podział wiersza po jednej.
+        private static int Units(OpenXmlElement child) => child switch
+        {
+            Text text => text.Text.Length,
+            TabChar or Break or CarriageReturn => 1,
+            _ => 0,
+        };
+
+        private static int Units(Run run) => run.ChildElements.Sum(Units);
+
+        // Odcina od runu wszystko od pozycji offset (0 < offset < długość) i zwraca nowy run wstawiony tuż za nim.
+        private static Run SplitAt(Run run, int offset)
+        {
+            var tail = (Run)run.CloneNode(false);
+            if (run.RunProperties is { } properties)
+            {
+                tail.Append(properties.CloneNode(true));
+            }
+
+            var position = 0;
+            foreach (var child in run.ChildElements.Where(c => c is not RunProperties).ToList())
+            {
+                var units = Units(child);
+                if (position >= offset)
+                {
+                    child.Remove();
+                    tail.Append(child);
+                }
+                else if (child is Text text && position + units > offset)
+                {
+                    var value = text.Text;
+                    var rest = (Text)text.CloneNode(false);
+                    rest.Text = value[(offset - position)..];
+                    rest.Space = SpaceProcessingModeValues.Preserve;
+                    text.Text = value[..(offset - position)];
+                    text.Space = SpaceProcessingModeValues.Preserve;
+                    tail.Append(rest);
+                }
+
+                position += units;
+            }
+
+            run.InsertAfterSelf(tail);
+            return tail;
         }
     }
 

@@ -27,7 +27,7 @@ public class CommentExportInvariantTests
 
     [Theory]
     [MemberData(nameof(Cases))]
-    public void CommentCount_EqualsOccurrences_PlusOneCollective(string document, string profile)
+    public void CommentCount_EqualsOccurrences_OneCommentEach(string document, string profile)
     {
         var (original, result, annotated) = Annotate(document, profile);
         var occurrences = result.Issues.Sum(i => Math.Max(1, i.Locations.Count));
@@ -36,10 +36,11 @@ public class CommentExportInvariantTests
         var all = Read(annotated.Content);
         var added = all.Where(c => c.Author == CommentOptions.DefaultAuthor).ToList();
 
-        // Każde wystąpienie ma swój komentarz albo trafiło do zbiorczego; zbiorczy jest najwyżej jeden.
+        // Każde wystąpienie ma własny komentarz: w swoim miejscu albo – gdy miejsca w treści nie ma – na pierwszym akapicie.
         var separate = annotated.Comments.Count(c => c.Kind == CommentKind.Occurrence);
-        Assert.Equal(occurrences, separate + annotated.CollectedIssues);
-        var expected = occurrences == 0 ? 1 : separate + (annotated.CollectedIssues > 0 ? 1 : 0);
+        Assert.Equal(annotated.UnplacedIssues, annotated.Comments.Count(c => c.Kind == CommentKind.Unplaced));
+        Assert.Equal(occurrences, separate + annotated.UnplacedIssues);
+        var expected = occurrences == 0 ? 1 : occurrences;
         Assert.Equal(expected, added.Count);
         Assert.Equal(expected, annotated.Comments.Count);
         Assert.Equal(annotated.Comments.Select(c => (c.Id, c.Text)), added.Select(c => (c.Id, c.Text)));

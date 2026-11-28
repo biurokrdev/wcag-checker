@@ -44,15 +44,16 @@ public class EndToEndApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
         var commented = await response.Content.ReadAsByteArrayAsync();
 
-        // Jeden komentarz na pozycję z miejscem w treści i jeden zbiorczy na pozycje bez miejsca.
+        // Dokładnie jeden komentarz na każdą pozycję listy wyników (pozycje bez miejsca: osobno na pierwszym akapicie).
         var located = result.Findings.Count(f => f.Location is { Kind: not LocationKind.Document });
         var unlocated = result.Findings.Count - located;
         Assert.True(located > 0);
         Assert.True(unlocated > 0);
         var comments = AuditorComments(commented);
         Assert.Empty(AuditorComments(original));
-        Assert.Equal(located + 1, comments.Count);
-        Assert.Single(comments, c => c.StartsWith("Uwagi bez wskazanego miejsca w treści (", StringComparison.Ordinal));
+        Assert.Equal(result.Findings.Count, comments.Count);
+        Assert.DoesNotContain(comments, c => c.StartsWith("Uwagi bez wskazanego miejsca w treści (", StringComparison.Ordinal));
+        Assert.All(comments, c => Assert.Single(c.Split('\n'), line => line.StartsWith("Problem: ", StringComparison.Ordinal)));
 
         // Każdy kod z listy wyników jest w treści któregoś komentarza, a wierszy „Problem:” jest tyle, ile pozycji.
         Assert.All(result.Findings.Select(f => f.Code).Distinct(), code => Assert.Contains(comments, c => c.Contains($"[{code}] ", StringComparison.Ordinal)));
@@ -96,6 +97,43 @@ public class EndToEndApiTests : IClassFixture<DefaultApiTestHost>
                 Assert.Empty(run.InnerText);
                 run.Remove();
             }
+        }
+
+        // Zapis komentarzy dzieli run na granicach wskazanego zakresu znaków (kawałki mają te same atrybuty i w:rPr):
+        // do porównania sąsiednie runy o tym samym formatowaniu są sklejane po obu stronach, a xml:space pomijany.
+        foreach (var run in body.Descendants<Run>().ToList())
+        {
+            if (run.Parent is null)
+            {
+                continue;
+            }
+
+            while (run.NextSibling() is Run next
+                && (run.RunProperties?.OuterXml ?? "") == (next.RunProperties?.OuterXml ?? "")
+                && run.GetAttributes().Select(a => (a.NamespaceUri, a.LocalName, a.Value)).SequenceEqual(next.GetAttributes().Select(a => (a.NamespaceUri, a.LocalName, a.Value))))
+            {
+                foreach (var child in next.ChildElements.Where(c => c is not RunProperties).ToList())
+                {
+                    child.Remove();
+                    run.Append(child);
+                }
+
+                next.Remove();
+            }
+
+            foreach (var text in run.Elements<Text>().ToList())
+            {
+                while (text.Parent is not null && text.NextSibling() is Text following)
+                {
+                    text.Text += following.Text;
+                    following.Remove();
+                }
+            }
+        }
+
+        foreach (var text in body.Descendants<Text>())
+        {
+            text.Space = null;
         }
 
         return body.OuterXml;

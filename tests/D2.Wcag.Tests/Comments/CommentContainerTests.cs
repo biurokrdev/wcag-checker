@@ -177,7 +177,8 @@ public class CommentContainerTests
         var annotated = Writer.Annotate(docx, [Issue("T-RANGE", IssueSeverity.Error, paragraph)], Options);
 
         Assert.Empty(MarkersInsideControl(annotated.Content));
-        Assert.Equal("Przed CEL i dalej", Assert.Single(Added(annotated.Content)).AnchorText);
+        // Początek zakresu leży w zwykłym runie – run jest dzielony dokładnie tam; koniec w zamkniętej kontrolce – cała kontrolka.
+        Assert.Equal("ed CEL i dalej", Assert.Single(Added(annotated.Content)).AnchorText);
         AssertIntact(docx, annotated.Content);
     }
 
@@ -232,7 +233,7 @@ public class CommentContainerTests
     }
 
     [Fact]
-    public void ClosedBlockControl_AtDocumentStart_MovesCommentsToTheParagraphAfterIt_IncludingTheCollectiveOne()
+    public void ClosedBlockControl_AtDocumentStart_MovesCommentsToTheParagraphAfterIt_IncludingTheUnplacedOne()
     {
         var docx = Document(Sdt(Closed["text"], $"<w:p>{R("CEL")}</w:p>"), title: false);
 
@@ -243,7 +244,7 @@ public class CommentContainerTests
 
         Assert.Empty(MarkersInsideControl(annotated.Content));
         var comments = Added(annotated.Content);
-        Assert.Equal([CommentKind.Collective, CommentKind.Occurrence], annotated.Comments.Select(c => c.Kind));
+        Assert.Equal([CommentKind.Unplaced, CommentKind.Occurrence], annotated.Comments.Select(c => c.Kind));
         Assert.All(comments, c => Assert.Equal("Koniec.", c.AnchorText));
         Assert.Equal("Dotyczy kontrolki treści przed tym akapitem (Word nie pozwala komentować wnętrza kontrolki tego typu): CEL", comments[1].Lines[0]);
         AssertIntact(docx, annotated.Content);

@@ -134,14 +134,64 @@ internal static class CommentTestKit
             reference.Ancestors<Run>().First().Remove();
         }
 
-        return document.OuterXml;
+        return Normalized(document);
     }
 
     public static string MainXml(byte[] docx)
     {
         using var package = WordprocessingDocument.Open(new MemoryStream(docx, writable: false), false);
-        return package.MainDocumentPart!.Document.OuterXml;
+        return Normalized(package.MainDocumentPart!.Document);
     }
+
+    // Zapis komentarzy dzieli run na granicach wskazanego zakresu znaków (kawałki mają te same atrybuty i w:rPr).
+    // Do porównania „tekst i formatowanie bez zmian” sąsiednie runy o tych samych atrybutach i właściwościach są
+    // sklejane po obu stronach – w oryginale i w kopii – a atrybut xml:space pomijany (kawałki zawsze go mają).
+    private static string Normalized(Document document)
+    {
+        foreach (var run in document.Descendants<Run>().ToList())
+        {
+            if (run.Parent is null)
+            {
+                continue;
+            }
+
+            while (run.NextSibling() is Run next && SameFormatting(run, next))
+            {
+                foreach (var child in next.ChildElements.Where(c => c is not RunProperties).ToList())
+                {
+                    child.Remove();
+                    run.Append(child);
+                }
+
+                next.Remove();
+            }
+
+            foreach (var text in run.Elements<Text>().ToList())
+            {
+                if (text.Parent is null)
+                {
+                    continue;
+                }
+
+                while (text.NextSibling() is Text following)
+                {
+                    text.Text += following.Text;
+                    following.Remove();
+                }
+            }
+        }
+
+        foreach (var text in document.Descendants<Text>())
+        {
+            text.Space = null;
+        }
+
+        return document.OuterXml;
+    }
+
+    private static bool SameFormatting(Run a, Run b) =>
+        (a.RunProperties?.OuterXml ?? "") == (b.RunProperties?.OuterXml ?? "")
+        && a.GetAttributes().Select(x => (x.NamespaceUri, x.LocalName, x.Value)).SequenceEqual(b.GetAttributes().Select(x => (x.NamespaceUri, x.LocalName, x.Value)));
 
     /// <summary>Błędy walidatora schematu z SDK jako zbiór „część | identyfikator | opis” (bez ścieżek, które przesuwają się po wstawieniu znaczników).</summary>
     public static IReadOnlyList<string> SchemaErrors(byte[] docx)
