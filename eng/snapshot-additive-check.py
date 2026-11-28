@@ -3,10 +3,18 @@
 
 Dla każdego zmienionego pliku w tests/snapshots porównuje wersję z gałęzi bazowej (git show BASE:plik) z wersją bieżącą
 po usunięciu NOWYCH pól/fragmentów. Po usunięciu obie wersje muszą być identyczne (łącznie z kolejnością zgłoszeń).
+
+Porównywane są snapshoty wyników (*.json) i komentarzy (*.comments.txt). Osobno, bez wpływu na kod wyjścia, zliczane są:
+- *.report.txt – tekst raportu do pobrania; układ raportu zmieniono celowo (docs/raport-uklad.md), więc porównanie
+  „po usunięciu nowych pól” nie ma sensu. Treść raportu pilnują testy ReportLayoutTests i same snapshoty;
+- pliki nowe – nie ma ich w wersji bazowej (np. tests/snapshots/**/final/*), więc nie ma czego porównać.
+
+Kod wyjścia: 0, gdy wszystkie porównywalne pliki są identyczne po usunięciu nowych pól; 1, gdy którykolwiek się różni.
 Użycie: python eng/snapshot-additive-check.py <repo> <ref-bazowy>
 """
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -32,47 +40,27 @@ def strip_comments(text):
     return re.sub(r"  ·  poziom krytyczności: (?:%s)" % LEVELS, "", text)
 
 
-def strip_report(text):
-    lines = text.split("\n")
-    out = []
-    skipping = False
-    for line in lines:
-        # Nowa sekcja „Wskaźnik automatyczny”: od nagłówka do nagłówka następnej sekcji raportu.
-        if line == "Wskaźnik automatyczny":
-            skipping = True
-            continue
-        if skipping:
-            if line in ("Podsumowanie kontroli", "Zgłoszenia"):
-                skipping = False
-            else:
-                continue
-        # Word: kolumna „Krytyczność” w tabeli wystąpień (trzecia komórka wiersza).
-        if line.startswith("| Nr | Waga | Krytyczność | Zgłoszenie |"):
-            line = line.replace("| Nr | Waga | Krytyczność | Zgłoszenie |", "| Nr | Waga | Zgłoszenie |")
-        else:
-            line = re.sub(r"^(\| \d+ \| (?:błąd|ostrzeżenie|informacja)) \| (?:%s) \| " % LEVELS, r"\1 | ", line)
-        # Word: dopisek przy szczegółach kontroli w tabeli podsumowania.
-        line = re.sub(r" \(poziom (?:%s)\): " % LEVELS, ": ", line)
-        # Excel: nagłówek i komórka „Waga i krytyczność”.
-        line = line.replace("| Nr | Waga i krytyczność | Zgłoszenie |", "| Nr | Waga | Zgłoszenie |")
-        line = re.sub(r" ⏎ Krytyczność: (?:%s) \| " % LEVELS, " | ", line)
-        out.append(line)
-    return PDF_PAGES.sub("PDF: %PDF-, strony: N", "\n".join(out))
-
-
 changed = [l[3:].strip().strip('"') for l in git("status", "--short", "--", "tests/snapshots").splitlines() if l.strip()]
 committed = git("diff", "--name-only", base, "HEAD", "--", "tests/snapshots").splitlines()
 files = sorted(set(changed) | set(committed))
-ok = bad = pdf_longer = 0
-# Raport ma nową sekcję i kolumnę, więc PDF bywa dłuższy o stronę – liczba stron nie jest porównywana (zliczana osobno).
-PDF_PAGES = re.compile(r"PDF: %PDF-, strony: \d+")
+ok = bad = 0
+new_files = []
+reports = []
 kinds = {}
 for path in files:
+    if not os.path.exists(os.path.join(repo, path)):
+        print("USUNIĘTY PLIK:", path)
+        bad += 1
+        continue
+    if path.endswith(".received.txt") or path.endswith(".received.json"):
+        continue
     try:
         old = git("show", "%s:%s" % (base, path))
     except subprocess.CalledProcessError:
-        print("NOWY PLIK:", path)
-        bad += 1
+        new_files.append(path)
+        continue
+    if path.endswith(".report.txt"):
+        reports.append(path)
         continue
     new = io.open(repo + "/" + path, encoding="utf-8", newline="").read().replace("\r\n", "\n")
     old = old.replace("\r\n", "\n")
@@ -84,18 +72,28 @@ for path in files:
     elif path.endswith(".comments.txt"):
         same = strip_comments(new) == old
     else:
-        same = strip_report(new) == PDF_PAGES.sub("PDF: %PDF-, strony: N", old)
-        if PDF_PAGES.search(new).group(0) != PDF_PAGES.search(old).group(0):
-            pdf_longer += 1
-    kind = path.split("/")[2] + " " + (".comments.txt" if path.endswith(".comments.txt") else ".report.txt" if path.endswith(".report.txt") else ".json")
+        same = new == old
+    kind = path.split("/")[2] + " " + (".comments.txt" if path.endswith(".comments.txt") else ".json" if path.endswith(".json") else "inne")
     kinds.setdefault(kind, [0, 0])[0 if same else 1] += 1
     if same:
         ok += 1
     else:
         bad += 1
         print("RÓŻNICA:", path)
+
+
+def by_folder(paths):
+    folders = {}
+    for path in paths:
+        folder = path.rsplit("/", 1)[0]
+        folders[folder] = folders.get(folder, 0) + 1
+    return ", ".join("%s: %d" % item for item in sorted(folders.items())) or "brak"
+
+
 for kind, (good, wrong) in sorted(kinds.items()):
     print("%-22s identyczne po usunięciu nowych pól: %d, różne: %d" % (kind, good, wrong))
-print("RAZEM plików: %d, identycznych po usunięciu nowych pól: %d, różnych: %d" % (len(files), ok, bad))
-print("Raporty z inną liczbą stron PDF (dłuższy raport): %d" % pdf_longer)
+print("RAZEM plików porównywalnych: %d, identycznych po usunięciu nowych pól: %d, różnych: %d" % (ok + bad, ok, bad))
+print("Raporty (*.report.txt) – układ raportu zmieniony celowo, nieporównywane: %d (%s)" % (len(reports), by_folder(reports)))
+print("Pliki nowe (brak w %s), nieporównywane: %d (%s)" % (base, len(new_files), by_folder(new_files)))
+print("WYNIK: %s" % ("RÓŻNICE – zmiana nie jest addytywna" if bad else "OK – zmiany wyłącznie addytywne"))
 sys.exit(1 if bad else 0)
