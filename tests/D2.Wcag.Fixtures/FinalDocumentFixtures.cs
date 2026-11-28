@@ -7,8 +7,9 @@ namespace D2.Wcag.Fixtures;
 // Fixtury rodzaju dokumentu „dokument finalny” (WcagDocumentKind.Final).
 //
 // „final-clean”: gotowe pismo z danymi – ta sama budowa co „clean”, ale bez wariantów, zapisów zmiennych i napisu
-// WZÓR; 0 zgłoszeń w profilu firmowy/2.0 zarówno jako dokument finalny, jak i jako szablon. Zawiera treść, która
-// zapisem zmiennym NIE jest: adres e-mail i adres WWW w nawiasach ostrych oraz nierówności matematyczne.
+// WZÓR; 0 zgłoszeń w profilu firmowy/2.0 jako dokument finalny. Zawiera treść, która zapisem zmiennym NIE jest:
+// adres e-mail i adres WWW w nawiasach ostrych oraz nierówności matematyczne. (Sprawdzony jako szablon ma
+// VARIABLE_COLOR_MISMATCH: reguła szablonu bierze każde <…> za zapis zmienny – to dotychczasowe zachowanie.)
 //
 // „final-leftovers”: to samo pismo wypełnione tylko częściowo. Pozostałości szablonu (jako dokument finalny – błędy):
 //  - napis WZÓR w nagłówku strony (domyślny nagłówek fixtur) i drugi w treści,

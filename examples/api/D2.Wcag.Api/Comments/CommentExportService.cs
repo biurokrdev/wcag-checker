@@ -38,6 +38,8 @@ public sealed class CommentExportService(IReportStore reports, IWcagCommentWrite
             // Data komentarzy = data analizy, nie chwila pobrania: ponowne pobranie daje ten sam plik.
             Date = report.CreatedAt,
             StandardNames = report.Response.Standards.Select(s => s.Name).ToList(),
+            // Rodzaj dokumentu z raportu (null, gdy żądanie walidacji go nie podało): otwiera pierwszy komentarz kopii.
+            DocumentKind = WcagDocumentKinds.TryParse(report.Response.DocumentKind, out var kind) ? kind : null,
         };
 
         try

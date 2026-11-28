@@ -35,6 +35,11 @@ public static class ReportDocxWriter
             body.Append(Heading(1, $"Raport walidacji dokumentu „{report.FileName}”"));
             body.Append(Paragraph($"Wynik: {(response.Status == ValidationOutcome.Valid ? "poprawny" : "niepoprawny")}. {response.Summary}", bold: true));
             body.Append(Paragraph($"Data sprawdzenia: {report.CreatedAt.ToLocalTime():yyyy-MM-dd HH:mm}. Standardy: {string.Join("; ", response.Standards.Select(s => s.Name + (s.Confirmed ? "" : " (wersja robocza)")))}."));
+            if (WcagDocumentKinds.TryParse(response.DocumentKind, out var documentKind))
+            {
+                body.Append(Paragraph($"Rodzaj dokumentu: {WcagDocumentKinds.Label(documentKind)}."));
+            }
+
             if (!string.IsNullOrWhiteSpace(options.Reviewer))
             {
                 body.Append(Paragraph($"Weryfikacja ręczna: {options.Reviewer.Trim()}."));

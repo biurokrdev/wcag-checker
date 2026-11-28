@@ -37,7 +37,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<ActionResult<ValidationResponse>> Validate([FromForm] CheckDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        return Ok(service.Validate(document, request.Standards));
+        return Ok(service.Validate(document, request.Standards, DocumentKindField.Parse(request.DocumentKind)));
     }
 
     [HttpPost("fix")]
@@ -50,7 +50,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<ActionResult<FixResponse>> Fix([FromForm] FixDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        return Ok(service.Fix(document, request.Standards, request.Title, request.Author, request.Language));
+        return Ok(service.Fix(document, request.Standards, request.Title, request.Author, request.Language, DocumentKindField.Parse(request.DocumentKind)));
     }
 
     // Podgląd jednego wystąpienia (pozycja z findings[]) z raportu trzymanego w pamięci API: obrazy jako data URI, nic nie jest zapisywane.
@@ -91,7 +91,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<IActionResult> FixFile([FromForm] FixDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        var result = service.Fix(document, request.Standards, request.Title, request.Author, request.Language);
+        var result = service.Fix(document, request.Standards, request.Title, request.Author, request.Language, DocumentKindField.Parse(request.DocumentKind));
         Response.Headers["X-Applied-Fixes"] = result.Applied.Count.ToString();
         return File(Convert.FromBase64String(result.DocumentBase64), DocxContentType, result.FileName);
     }

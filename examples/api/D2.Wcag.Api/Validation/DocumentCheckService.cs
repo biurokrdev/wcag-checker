@@ -22,22 +22,22 @@ public sealed class DocumentCheckService(
         catalog.Infos.Select(StandardDto.From).ToList(),
         [.. defaultProfile.Value.EffectiveStandards]);
 
-    public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards)
+    public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null)
     {
-        var profile = Profile(standards);
+        var profile = Profile(standards, documentKind);
         var result = validator.Validate(document.Content, profile);
         if (!result.IsDocumentReadable)
         {
             throw new UnreadableDocumentException(result.Summary);
         }
 
-        var response = ValidationResponse.From(result, document.FileName, fixer.FixableCodes(profile), catalog);
+        var response = ValidationResponse.From(result, document.FileName, fixer.FixableCodes(profile), catalog, documentKind);
         return reports.Save(document.FileName, document.Content, response).Response;
     }
 
-    public FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language)
+    public FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language, WcagDocumentKind? documentKind = null)
     {
-        var profile = Profile(standards);
+        var profile = Profile(standards, documentKind);
         var result = fixer.Fix(document.Content, profile, new WcagFixOptions
         {
             FileName = document.FileName,
@@ -52,8 +52,8 @@ public sealed class DocumentCheckService(
         }
 
         var fixable = fixer.FixableCodes(profile);
-        var before = ValidationResponse.From(result.Before, document.FileName, fixable, catalog);
-        var after = ValidationResponse.From(result.After, document.FixedFileName, fixable, catalog);
+        var before = ValidationResponse.From(result.Before, document.FileName, fixable, catalog, documentKind);
+        var after = ValidationResponse.From(result.After, document.FixedFileName, fixable, catalog, documentKind);
         before = reports.Save(document.FileName, document.Content, before).Response;
         after = reports.Save(document.FixedFileName, result.Document, after).Response;
 
@@ -136,9 +136,11 @@ public sealed class DocumentCheckService(
         };
     }
 
-    private WcagValidationProfile? Profile(IReadOnlyList<string>? standards)
+    // Profil na jedno wywołanie tylko wtedy, gdy żądanie coś zmienia (standardy albo rodzaj dokumentu); inaczej domyślny.
+    private WcagValidationProfile? Profile(IReadOnlyList<string>? standards, WcagDocumentKind? documentKind)
     {
         var keys = standards?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
-        return keys.Length == 0 ? null : defaultProfile.Value.WithStandards(keys);
+        var profile = keys.Length == 0 ? null : defaultProfile.Value.WithStandards(keys);
+        return documentKind is { } kind ? (profile ?? defaultProfile.Value).WithDocumentKind(kind) : profile;
     }
 }

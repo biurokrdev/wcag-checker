@@ -1,0 +1,80 @@
+Tytuł: Raport walidacji: final-leftovers.docx
+Autor: D2.Wcag
+Język: pl-PL
+Obrazy: 0
+
+Raport walidacji dokumentu „final-leftovers.docx”
+Wynik: niepoprawny. 4 błędy.
+Data sprawdzenia: <data>. Standardy: Standard pism firmowych 2.0.
+Rodzaj dokumentu: dokument finalny.
+Dokument: tytuł „Potwierdzenie zawarcia umowy. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL, 13 akapitów, 3 nagłówków, 0 tabel, 0 obrazów.
+Podsumowanie kontroli
+Standard pism firmowych 2.0
+Sekcja „Format strony i ustawienia bazowe”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-01 A4 210 × 297 mm, marginesy 12,7 mm | – |
+| Zatwierdzono | G-04 Wyrównanie do lewej, bez justowania | – |
+| Zatwierdzono | Czcionka SUN Me (H1: SUN Display), grubość osobno | – |
+| Zatwierdzono | Interlinia 1,2 | – |
+Sekcja „Paleta kolorów”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | – |
+Sekcja „Typografia”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-03 Style H1–H5 zgodne z tabelą typografii | – |
+| Zatwierdzono | Tekst podstawowy 10 pt (12/14 pt warunkowo) | – |
+| Zatwierdzono | Łącza #7724FF z podkreśleniem | – |
+| Zatwierdzono | G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | – |
+| Zatwierdzono | G-07 Hierarchia nagłówków: start od H1, bez przeskoków | – |
+Sekcja „Spis treści i listy”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-06 Automatyczny spis treści powyżej 9 stron | – |
+| Zatwierdzono | Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt | – |
+| Zatwierdzono | Punktory #FF6200/#000000, numery pogrubione | – |
+Sekcja „Tabele”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | – |
+| Zatwierdzono | G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | – |
+| Zatwierdzono | Tytuł i opis tabeli w tekście alternatywnym | – |
+Sekcja „Grafika”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | – |
+Sekcja „Stopka i metadane”
+| Status | Kontrola | Szczegóły |
+| Zatwierdzono | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | – |
+| Zatwierdzono | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | – |
+| Zatwierdzono | G-12 Title „[Tytuł]. Bank”, Author = bank | – |
+| Zatwierdzono | G-13 Język dokumentu ustawiony | – |
+Sekcja „Dokument finalny”
+| Status | Kontrola | Szczegóły |
+| Błąd | Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub]) | Znacznik wariantu w dokumencie finalnym: Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. (5 wystąpień) |
+| Błąd | Bez niewypełnionych zapisów zmiennych (<…>) | Niewypełniony zapis zmienny w dokumencie finalnym: Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. (4 wystąpień) |
+| Błąd | Bez napisu WZÓR | Napis WZÓR w dokumencie finalnym: Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. (2 wystąpień) |
+| Błąd | Bez kolorów oznaczeń szablonu (#0000FF, #AB0066) | Kolor oznaczeń szablonu w dokumencie finalnym: 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. (2 wystąpień) |
+Sekcja „Weryfikacja ręczna”
+| Status | Kontrola | Szczegóły |
+| Ręczna weryfikacja | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. |
+| Ręczna weryfikacja | G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. |
+| Ręczna weryfikacja | G-13 Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. |
+| Ręczna weryfikacja | G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. |
+| Ręczna weryfikacja | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. |
+| Ręczna weryfikacja | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. |
+Wyniki walidacji
+13 wystąpień, w tym 0 oznaczonych jako zweryfikowane.
+Tabela wystąpień
+| Nr | Waga | Zgłoszenie | Standard | Miejsce | Komunikat | Zweryfikowano |
+| 1 | błąd | Kolor oznaczeń szablonu w dokumencie finalnym | Standard pism firmowych 2.0 | fragment tekstu: „PLN (#0000FF)” (1/2) | 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. | nie |
+| 2 | błąd | Kolor oznaczeń szablonu w dokumencie finalnym | Standard pism firmowych 2.0 | fragment tekstu: „Akapit tylko dla klientów z kartą. (#AB0066)” (2/2) | 2 fragmenty tekstu mają kolor zarezerwowany dla oznaczeń szablonu (#0000FF – zapis zmienny, #AB0066 – znacznik wariantu i komentarz); w dokumencie finalnym tych kolorów się nie używa. | nie |
+| 3 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<imię i nazwisko>” (1/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 4 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<numer umowy>” (2/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 5 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<data zawarcia umowy>” (3/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 6 | błąd | Niewypełniony zapis zmienny w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „<tytuł dokumentu>” (4/4) | Dokument finalny zawiera 4 niewypełnione zapisy zmienne (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością. | nie |
+| 7 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 1]” (1/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 8 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[lub]” (2/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 9 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 1]” (3/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 10 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[wariant 2]” (4/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 11 | błąd | Znacznik wariantu w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „[koniec wariantu 2]” (5/5) | Dokument finalny zawiera 5 znaczników wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników. | nie |
+| 12 | błąd | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” (1/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+| 13 | błąd | Napis WZÓR w dokumencie finalnym | Standard pism firmowych 2.0 | akapit: „WZÓR” (2/2) | Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być. | nie |
+
+PDF: %PDF-, strony: 7

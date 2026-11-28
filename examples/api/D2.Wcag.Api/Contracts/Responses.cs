@@ -97,6 +97,18 @@ public sealed record ValidationResponse(
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<StructureNodeDto>? Structure { get; init; }
 
+    // Rodzaj dokumentu, dla którego wykonano sprawdzenie: "template" albo "final". Pomijane w JSON, gdy żądanie nie
+    // podało pola documentKind (wtedy szablon, odpowiedź jak przed wprowadzeniem rodzaju dokumentu).
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DocumentKind { get; init; }
+
+    // declaredKind: rodzaj podany w żądaniu (null = pominięty). Rodzaj inny niż szablon jest podawany zawsze.
+    public static ValidationResponse From(WcagValidationResult result, string fileName, IReadOnlySet<string> fixable, StandardCatalog catalog, WcagDocumentKind? declaredKind)
+        => From(result, fileName, fixable, catalog) with
+        {
+            DocumentKind = declaredKind is not null || result.DocumentKind != WcagDocumentKind.Template ? WcagDocumentKinds.Value(result.DocumentKind) : null,
+        };
+
     public static ValidationResponse From(WcagValidationResult result, string fileName, IReadOnlySet<string> fixable, StandardCatalog catalog, string? reportId = null)
     {
         var document = result.Document!;

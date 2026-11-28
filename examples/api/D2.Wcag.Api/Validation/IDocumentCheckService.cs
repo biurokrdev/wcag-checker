@@ -8,9 +8,10 @@ public interface IDocumentCheckService
 {
     StandardsResponse Standards();
 
-    ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards);
+    /// <param name="documentKind">Rodzaj dokumentu z żądania; <c>null</c> = pole pominięte (szablon).</param>
+    ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null);
 
-    FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language);
+    FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language, WcagDocumentKind? documentKind = null);
 
     /// <summary>Podgląd wystąpienia z raportu w pamięci: strona schematu z zaznaczeniem i powiększony wycinek.</summary>
     FindingPreviewDto Preview(string reportId, int findingIndex);

@@ -403,4 +403,24 @@ public class FinalDocumentTests
         Assert.Equal(WcagDocumentKind.Final, result.After.DocumentKind);
         Assert.Contains(result.After.Issues, i => i.Code == FinalDocumentCodes.Variable);
     }
+
+    [Fact]
+    public void CommentWriter_StatesTheKind_InTheFirstComment_ForFinalResultOrWhenAsked()
+    {
+        var docx = FixtureCatalog.Build("clean");
+        var writer = new WcagCommentWriter();
+        var options = new CommentOptions { Date = new DateTimeOffset(2026, 4, 14, 10, 0, 0, TimeSpan.Zero) };
+        var template = Validate(docx, WcagDocumentKind.Template, Audit20.Key);
+        var final = Final20(docx);
+
+        var plain = writer.Annotate(docx, template, options);
+        var stated = writer.Annotate(docx, template, options with { DocumentKind = WcagDocumentKind.Template });
+        var finalCopy = writer.Annotate(docx, final, options);
+
+        Assert.DoesNotContain(plain.Comments, c => c.Text.Contains("Rodzaj dokumentu", StringComparison.Ordinal));
+        Assert.StartsWith("Rodzaj dokumentu: szablon.\nBrak uwag po walidacji", Assert.Single(stated.Comments).Text);
+        Assert.StartsWith("Rodzaj dokumentu: dokument finalny.\n[", finalCopy.Comments[0].Text);
+        Assert.Single(finalCopy.Comments, c => c.Text.Contains("Rodzaj dokumentu", StringComparison.Ordinal));
+        Assert.Equal(final.Issues.Sum(i => i.Locations.Count), finalCopy.Comments.Count);
+    }
 }

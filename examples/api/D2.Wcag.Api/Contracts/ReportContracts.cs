@@ -144,9 +144,10 @@ public static class ReportBuilder
         var sections = new List<SummarySectionDto>();
         foreach (var info in result.Standards)
         {
-            var standard = catalog.Find(info.Key);
+            // Zestaw „dokument finalny” walidator dołącza sam, więc nie ma go w katalogu standardów do wyboru.
+            var standard = catalog.Find(info.Key) ?? FinalDocumentStandard.Find(info.Key);
             var issues = result.For(info.Key).ToList();
-            var checks = standard?.Checks ?? [];
+            var checks = standard?.ChecksFor(result.DocumentKind) ?? [];
             var covered = new HashSet<string>(StringComparer.Ordinal);
 
             foreach (var group in checks.GroupBy(c => c.Section))
