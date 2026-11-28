@@ -23,7 +23,9 @@ internal static partial class TemplateLeftovers
 
     /// <summary>
     /// Znaczniki wariantów. Zapis jest rozpoznawany luźniej niż w szablonie (tam obowiązuje dokładna postać z numerem):
-    /// także bez numeru i z dodatkowymi spacjami, bo w dokumencie finalnym pozostałością jest każdy taki nawias.
+    /// każdy nawias kwadratowy, którego treść zaczyna się słowem „wariant” albo „koniec wariantu” – bez numeru, z literą,
+    /// z opisem („[Wariant 1: klient firmowy]”), bez spacji („[wariant1]”) – oraz „[lub]”, bo w dokumencie finalnym
+    /// pozostałością jest każdy taki nawias. Treść po słowie „wariant” ma najwyżej 40 znaków.
     /// </summary>
     public static IEnumerable<TemplateMark> VariantMarkers(DocxDocument document, Paragraph paragraph)
     {
@@ -34,14 +36,15 @@ internal static partial class TemplateLeftovers
     }
 
     /// <summary>
-    /// Zapisy zmienne <c>&lt;…&gt;</c>: ten sam wzorzec co w szablonie (<see cref="Variants20Rule.Variable"/>),
-    /// zawężony przez <see cref="IsPlaceholder"/>, żeby zwykła treść w nawiasach ostrych nie była błędem.
+    /// Zapisy zmienne <c>&lt;…&gt;</c>: dowolna treść do 60 znaków w nawiasach ostrych (luźniej niż wzorzec szablonu
+    /// <see cref="Variants20Rule.Variable"/> – także ze spacją po nawiasie otwierającym), zawężona przez
+    /// <see cref="IsPlaceholder"/>, żeby zwykła treść w nawiasach ostrych nie była błędem.
     /// </summary>
     public static IEnumerable<TemplateMark> Variables(DocxDocument document, Paragraph paragraph)
     {
         var text = document.TextMap(paragraph).Text;
         return text.Contains('<', StringComparison.Ordinal)
-            ? Variants20Rule.Variable().Matches(text)
+            ? AngleBrackets().Matches(text)
                 .Where(m => IsPlaceholder(text, m.Index, m.Length))
                 .Select(m => new TemplateMark(paragraph, m.Index, m.Length, m.Value))
             : [];
@@ -49,16 +52,31 @@ internal static partial class TemplateLeftovers
 
     /// <summary>
     /// Czy dopasowanie <c>&lt;…&gt;</c> jest zapisem zmiennym, a nie zwykłą treścią. Pomijane są:
-    /// adres e-mail i adres WWW w nawiasach ostrych („Jan Kowalski &lt;jan@example.org&gt;”, „&lt;https://…&gt;”);
-    /// zapis matematyczny – treść nie zaczyna się literą („&lt;5 i &gt;”), kończy się spacją („&lt;b i c &gt; d”)
-    /// albo nawias przylega do litery lub cyfry („a&lt;b i c&gt;d”, „x&lt;y, y&gt;2”).
+    /// nawias przylegający do litery lub cyfry („a&lt;b i c&gt;d”, „x&lt;y, y&gt;2”, „&lt;b&gt;tekst&lt;/b&gt;”);
+    /// adres e-mail i adres WWW („Jan Kowalski &lt;jan@example.org&gt;”, „&lt;https://…&gt;”);
+    /// przedział – para krótkich wartości po przecinku lub średniku („&lt;a, b&gt;”, „&lt;0, 10&gt;”, „&lt;0,5&gt;”);
+    /// treść, która nie zaczyna się literą („&lt;5 i 10&gt;”, „&lt;/b&gt;”), z wyjątkiem samego wypełniacza
+    /// („&lt;...&gt;”, „&lt;___&gt;”) i zmiennej numerowanej („&lt;1. imię&gt;”);
+    /// zapis ze spacją przy nawiasie, jeśli wygląda na porównanie (<see cref="IsPaddedPlaceholder"/>).
     /// </summary>
     public static bool IsPlaceholder(string text, int index, int length)
     {
-        var inner = text.AsSpan(index + 1, length - 2);
-        if (inner.Length == 0 || !char.IsLetter(inner[0]) || char.IsWhiteSpace(inner[^1]))
+        var end = index + length;
+        if ((index > 0 && char.IsLetterOrDigit(text[index - 1])) || (end < text.Length && char.IsLetterOrDigit(text[end])))
         {
             return false;
+        }
+
+        var raw = text.AsSpan(index + 1, length - 2);
+        var inner = raw.Trim();
+        if (inner.Length == 0)
+        {
+            return false;
+        }
+
+        if (IsFiller(inner))
+        {
+            return true;
         }
 
         if (inner.Contains('@') || inner.Contains("://", StringComparison.Ordinal)
@@ -67,28 +85,70 @@ internal static partial class TemplateLeftovers
             return false;
         }
 
-        var end = index + length;
-        return !(index > 0 && char.IsLetterOrDigit(text[index - 1])) && !(end < text.Length && char.IsLetterOrDigit(text[end]));
+        if (Interval().IsMatch(inner))
+        {
+            return false;
+        }
+
+        if (!char.IsLetter(inner[0]) && !NumberedVariable().IsMatch(inner))
+        {
+            return false;
+        }
+
+        return raw.Length == inner.Length || IsPaddedPlaceholder(text, index, end, inner);
     }
 
+    // Sam wypełniacz: kropki, wielokropek lub podkreślenia („<...>”, „<…>”, „<___>”); pojedyncza kropka nim nie jest.
+    private static bool IsFiller(ReadOnlySpan<char> inner) =>
+        inner.IndexOfAnyExcept('.', '_', '…') < 0 && (inner.Length > 1 || inner[0] != '.');
+
     /// <summary>
-    /// Napis WZÓR: akapit o treści dokładnie „WZÓR” poza tabelą (jak w regule szablonu) albo akapit ze znakiem wodnym
-    /// Worda (kształt VML z tekstem „WZÓR”) – w dowolnej historii.
+    /// Zapis ze spacją przy nawiasie („&lt;kwota w zł &gt;”, „&lt; imię &gt;”) jest zmienną, gdy pierwsze i ostatnie słowo
+    /// treści mają co najmniej dwie litery. Porównaniem pozostaje: treść z jednoliterowym wyrazem na brzegu
+    /// („a &lt; b i c &gt; d”), treść zakończona spójnikiem („&lt;niższa niż 100 zł, ale &gt; 50 zł”) oraz treść ze
+    /// spójnikiem, gdy nawiasy stoją jak operatory między wyrazami („saldo &lt; limit i obrót &gt; próg”).
     /// </summary>
-    public static IEnumerable<(Paragraph Paragraph, bool Watermark)> SampleMarks(DocxDocument document)
+    private static bool IsPaddedPlaceholder(string text, int index, int end, ReadOnlySpan<char> inner)
+    {
+        var words = inner.ToString().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
+        if (!IsWord(words[0]) || !IsWord(words[^1]) || Conjunctions.Contains(words[^1]))
+        {
+            return false;
+        }
+
+        var operators = char.IsWhiteSpace(text[index + 1]) && char.IsWhiteSpace(text[end - 2])
+            && index > 1 && char.IsWhiteSpace(text[index - 1]) && char.IsLetterOrDigit(text[index - 2])
+            && end + 1 < text.Length && char.IsWhiteSpace(text[end]) && char.IsLetterOrDigit(text[end + 1]);
+        return !(operators && words.Any(Conjunctions.Contains));
+    }
+
+    private static bool IsWord(string token) => token.Length >= 2 && token.All(char.IsLetter);
+
+    private static readonly HashSet<string> Conjunctions =
+        new(["i", "a", "oraz", "lub", "albo", "ale", "and", "or"], StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Napis WZÓR – w dowolnej historii: akapit, którego jedyną treścią jest napis wielkimi literami, także rozstrzelony
+    /// („W Z Ó R”), z ozdobnikami („- WZÓR -”) albo z dopiskiem („WZÓR DOKUMENTU”, „WZÓR PISMA”); w tabeli tylko wtedy,
+    /// gdy jest jedyną treścią komórki; oraz akapit ze znakiem wodnym Worda (kształt VML z tekstem „WZÓR”).
+    /// Rzeczownik „wzór” w zdaniu i tytuł w rodzaju „WZÓR UMOWY” nie są napisem WZÓR.
+    /// </summary>
+    public static IEnumerable<(Paragraph Paragraph, bool Watermark, string Text)> SampleMarks(DocxDocument document)
     {
         foreach (var paragraph in Paragraphs(document))
         {
-            if (string.Equals(paragraph.InnerText.Trim(), SampleText, StringComparison.Ordinal))
+            var text = paragraph.InnerText.Trim();
+            if (text.Contains('W', StringComparison.Ordinal) && SampleMarkOnly().IsMatch(text))
             {
-                if (!paragraph.Ancestors<TableCell>().Any())
+                var cell = paragraph.Ancestors<TableCell>().FirstOrDefault();
+                if (cell is null || string.Equals(cell.InnerText.Trim(), text, StringComparison.Ordinal))
                 {
-                    yield return (paragraph, false);
+                    yield return (paragraph, false, text);
                 }
             }
             else if (paragraph.Descendants().Any(e => IsSampleWatermark(e) && ReferenceEquals(e.Ancestors<Paragraph>().FirstOrDefault(), paragraph)))
             {
-                yield return (paragraph, true);
+                yield return (paragraph, true, SampleText);
             }
         }
     }
@@ -102,8 +162,23 @@ internal static partial class TemplateLeftovers
             ? location with { Range = new TextRange(mark.Start, mark.Length) }
             : null;
 
-    [GeneratedRegex(@"\[\s*(?:koniec\s+)?wariant\p{L}*(?:\s+\d+(?:\.\d+)*)?\s*\]|\[\s*lub\s*\]", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"\[\s*(?:koniec\s+)?wariant\p{L}{0,2}(?!\p{L})[^\[\]]{0,40}\]|\[\s*lub\s*\]", RegexOptions.IgnoreCase)]
     private static partial Regex AnyMarker();
+
+    [GeneratedRegex(@"<[^<>]{1,60}>")]
+    private static partial Regex AngleBrackets();
+
+    // Przedział: dwie krótkie wartości (liczba, ∞ albo oznaczenie do trzech liter) rozdzielone przecinkiem lub średnikiem.
+    [GeneratedRegex(@"^(?:[+\-−]?(?:\d+(?:[.,]\d+)?|∞)|\p{L}{1,3}\d?)\s*[,;]\s*(?:[+\-−]?(?:\d+(?:[.,]\d+)?|∞)|\p{L}{1,3}\d?)$")]
+    private static partial Regex Interval();
+
+    // Zmienna numerowana: „1. imię”, „2) nazwisko”.
+    [GeneratedRegex(@"^\d{1,2}[.)]\s*\p{L}{2}")]
+    private static partial Regex NumberedVariable();
+
+    // Sam napis WZÓR wielkimi literami (bez RegexOptions.IgnoreCase): rozstrzelony, z ozdobnikami, z dopiskiem.
+    [GeneratedRegex(@"^[\s\p{P}\p{S}]*W\s*Z\s*Ó\s*R(?:\s+(?:DOKUMENTU|PISMA))?[\s\p{P}\p{S}]*$")]
+    private static partial Regex SampleMarkOnly();
 }
 
 /// <summary>
@@ -192,7 +267,7 @@ public static class FinalDocumentRules
             ? []
             : [new RuleHit(
                 "Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być.",
-                marks.Select(m => document.Locate(m.Paragraph, m.Watermark ? "WZÓR (znak wodny)" : TemplateLeftovers.SampleText)).ToList())];
+                marks.Select(m => document.Locate(m.Paragraph, m.Watermark ? "WZÓR (znak wodny)" : DocxDocument.Snippet(m.Text, 60))).ToList())];
     });
 
     /// <summary>

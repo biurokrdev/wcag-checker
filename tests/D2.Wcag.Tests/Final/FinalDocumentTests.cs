@@ -223,6 +223,18 @@ public class FinalDocumentTests
     [InlineData("Przedział <5 i 10> oraz wynik <0,5>.")]
     [InlineData("Zakres a <b i c > d jest pusty.")]
     [InlineData("Lista wariantów oferty: [1] podstawowy, [2] rozszerzony; lub inny po uzgodnieniu [zob. regulamin].")]
+    [InlineData("Wartość należy do przedziału <a, b> zgodnie z umową, a wynik do <0, 10> albo <-5; 5>.")]
+    [InlineData("Tekst <b>pogrubiony</b> w kodzie HTML.")]
+    [InlineData("Kwota <niższa niż 100 zł, ale >50 zł.")]
+    [InlineData("Kwota <niższa niż 100 zł, ale > 50 zł.")]
+    [InlineData("Jeżeli a < b i c > d, to rabat rośnie.")]
+    [InlineData("Jeżeli saldo < limit i obrót > próg, to rabat rośnie.")]
+    [InlineData("Stawka wynosi <5% i >3% w zależności od obrotu.")]
+    [InlineData("Znaki < > oraz <.> i <1.5 mln> nie są zmiennymi.")]
+    [InlineData("Wzór umowy stanowi załącznik nr 1. WZÓR UMOWY przekazujemy osobno.")]
+    [InlineData("Wzór")]
+    [InlineData("WZÓR UMOWY")]
+    [InlineData("Zgodnie z przypisem [1] i [zob. regulamin] oraz [sic], także [wariantowość] i [koniec].")]
     public void OrdinaryText_IsNotALeftover(string text)
     {
         var result = Final20(Letter([P(text)]));
@@ -234,11 +246,21 @@ public class FinalDocumentTests
     [InlineData("Szanowny Panie <imię i nazwisko>,", "<imię i nazwisko>")]
     [InlineData("Umowa nr <numer umowy>.", "<numer umowy>")]
     [InlineData("Termin: (<data>)", "<data>")]
+    [InlineData("Imię: <...> i nazwisko.", "<...>")]
+    [InlineData("Imię: <…> i nazwisko.", "<…>")]
+    [InlineData("Imię: <___> i nazwisko.", "<___>")]
+    [InlineData("Dane: <1. imię> i nazwisko.", "<1. imię>")]
+    [InlineData("Do zapłaty <kwota w zł > brutto.", "<kwota w zł >")]
+    [InlineData("Szanowna Pani < imię >,", "< imię >")]
+    [InlineData("Szanowna Pani < imię i nazwisko >,", "< imię i nazwisko >")]
+    [InlineData("NIP: <NIP>, termin <data: dd.mm.rrrr>.", "<NIP>")]
+    // Nazwa klawisza w nawiasach ostrych jest nie do odróżnienia od zapisu zmiennego – zostaje zgłoszona.
+    [InlineData("Po wpisaniu kodu naciśnij <Enter> na klawiaturze.", "<Enter>")]
     public void UnfilledVariable_IsReported(string text, string variable)
     {
         var result = Final20(Letter([P(text)]));
 
-        var location = Assert.Single(result.LocationsOf(FinalDocumentCodes.Variable));
+        var location = result.LocationsOf(FinalDocumentCodes.Variable)[0];
         Assert.Equal(variable, location.Snippet);
         Assert.Equal(new TextRange(text.IndexOf('<'), variable.Length), location.Range);
     }
@@ -251,6 +273,15 @@ public class FinalDocumentTests
     [InlineData("[wariant]")]
     [InlineData("[koniec wariantu]")]
     [InlineData("[Wariant 3 ]")]
+    [InlineData("[Wariant A]")]
+    [InlineData("[wariant 1a]")]
+    [InlineData("[WARIANT 2.1]")]
+    [InlineData("[wariant nr 3]")]
+    [InlineData("[wariant I]")]
+    [InlineData("[Wariant 1: klient firmowy]")]
+    [InlineData("[wariant1]")]
+    [InlineData("[koniec wariantu A]")]
+    [InlineData("[Koniec wariantu 1: klient firmowy]")]
     public void VariantMarker_IsReported_AlsoInLooseNotation(string marker)
     {
         var result = Final20(Letter([P("Treść ", marker, " dalsza treść.")]));
@@ -260,12 +291,66 @@ public class FinalDocumentTests
         Assert.Equal(new TextRange("Treść ".Length, marker.Length), location.Range);
     }
 
+    // Udokumentowane ograniczenie: „[lub]” w zwykłym zdaniu i znacznik przytoczony w cudzysłowie też są zgłaszane.
+    [Theory]
+    [InlineData("W formularzu zaznacz pole [lub] zostaw je puste.", "[lub]")]
+    [InlineData("W szablonie znacznik „[wariant 1]” oznacza początek wariantu.", "[wariant 1]")]
+    public void VariantMarker_InProseOrQuoted_StaysReported(string text, string marker)
+    {
+        var result = Final20(Letter([P(text)]));
+
+        Assert.Equal(marker, Assert.Single(result.LocationsOf(FinalDocumentCodes.VariantMarker)).Snippet);
+    }
+
     [Fact]
-    public void SampleMark_AsWordWatermark_IsReported_ButNotInTableCell()
+    public void VariantMarker_LongBracketedSentence_IsNotAMarker()
+    {
+        var result = Final20(Letter([P("Zobacz [wariant oferty opisany szczegółowo w załączniku numer trzy do umowy ramowej] oraz [warianty].")]));
+
+        Assert.Equal(["[warianty]"], result.LocationsOf(FinalDocumentCodes.VariantMarker).Select(l => l.Snippet));
+    }
+
+    [Theory]
+    [InlineData("WZÓR")]
+    [InlineData("WZÓR ")]
+    [InlineData("- WZÓR -")]
+    [InlineData("— WZÓR —")]
+    [InlineData("*** WZÓR ***")]
+    [InlineData("W Z Ó R")]
+    [InlineData("WZÓR DOKUMENTU")]
+    [InlineData("WZÓR PISMA")]
+    [InlineData("(WZÓR)")]
+    public void SampleMark_AloneInParagraph_IsReported_AlsoDecorated(string text)
+    {
+        var result = Final20(Letter([P("Treść pisma."), P(text)]));
+
+        var location = Assert.Single(result.LocationsOf(FinalDocumentCodes.SampleMark));
+        Assert.Equal(("body", text.Trim()), (location.Story, location.Snippet));
+    }
+
+    [Fact]
+    public void SampleMark_InTableCell_IsReported_OnlyWhenItIsTheWholeCell()
+    {
+        var docx = Letter(
+        [
+            P("Treść pisma."),
+            new Table(new TableRow(
+                new TableCell(P("WZÓR")),
+                new TableCell(P("WZÓR"), P("podpisu")),
+                new TableCell(P("Wzór")))),
+        ]);
+
+        var result = Final20(docx);
+
+        Assert.Equal("WZÓR", Assert.Single(result.LocationsOf(FinalDocumentCodes.SampleMark)).Snippet);
+    }
+
+    [Fact]
+    public void SampleMark_AsWordWatermark_IsReported_ButNotInSharedTableCell()
     {
         const string v = "urn:schemas-microsoft-com:vml";
         var docx = Letter(
-            [P("Treść pisma."), new Table(new TableRow(new TableCell(P("WZÓR"))))],
+            [P("Treść pisma."), new Table(new TableRow(new TableCell(P("WZÓR"), P("podpisu"))))],
             main =>
             {
                 var header = main.AddNewPart<HeaderPart>("rIdWatermark");
