@@ -10,7 +10,8 @@ import { NOTICE_COLORS, NOTICE_SEVERITY_COLORS } from './notice.colors';
 //    a przyciski leżą poza nim, żeby czytnik nie odczytywał ich etykiet jako części komunikatu;
 //  - waga nie jest oddana samym kolorem: każda ma inny kształt ikony i słowo („Błąd:”) czytane przed tytułem;
 //  - komponent nie przenosi fokusu; Escape (fokus wewnątrz komunikatu) i przycisk „Zamknij komunikat” zgłaszają
-//    zamknięcie, a ekran decyduje, dokąd wraca fokus;
+//    zamknięcie, a ekran decyduje, dokąd wraca fokus. Escape z pola, którego komunikat dotyczy (fokus poza
+//    komunikatem), obsługuje ekran – np. przycisk „Wybierz plik” w document-check (onPickEscape);
 //  - animacja wejścia jest wyłączona przy prefers-reduced-motion.
 // Kolory: notice.colors.ts (zmienne --nt-* na elemencie komponentu), kontrast liczony w notice.colors.spec.ts.
 @Component({

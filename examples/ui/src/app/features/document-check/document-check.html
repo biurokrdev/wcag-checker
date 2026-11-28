@@ -126,7 +126,7 @@
           data-testid="file-input"
         />
       }
-      <button #pickButton type="button" class="link pick" (click)="openFilePicker()" [disabled]="!canSelectFile()" [attr.aria-describedby]="pickDescribedBy()" data-testid="pick-button">⊕ Wybierz plik</button>
+      <button #pickButton type="button" class="link pick" (click)="openFilePicker()" (keydown.escape)="onPickEscape($event)" [disabled]="!canSelectFile()" [attr.aria-describedby]="pickDescribedBy()" data-testid="pick-button">⊕ Wybierz plik</button>
       @if (fileError(); as problem) {
         <!-- Komunikat przy polu pliku (Word i Excel): region z tekstem ma id i data-testid „file-error” (messageId) i opisuje
              przycisk „Wybierz plik”; formularz zostaje, akcje: „Spróbuj ponownie”, „Wybierz inny plik”, zamknięcie. -->

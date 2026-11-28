@@ -778,6 +778,16 @@ export class DocumentCheck implements OnInit, OnDestroy {
     if (upload && !this.busy()) this.analyse(upload);
   }
 
+  // Escape na przycisku „Wybierz plik”: po błędzie fokus stoi właśnie tu (nie w komunikacie), a komunikat opisuje ten
+  // przycisk (aria-describedby) – Escape zamyka więc komunikat także stąd. Fokus zostaje na przycisku. Bez komunikatu
+  // klawisz nie jest obsługiwany (zdarzenie biegnie dalej).
+  protected onPickEscape(event: Event): void {
+    if (!this.fileError()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.dismissFileError();
+  }
+
   // Zamknięcie komunikatu (przycisk albo Escape): fokus wraca na „Wybierz plik”, żeby nie spadł na body.
   protected dismissFileError(): void {
     this.fileError.set(null);

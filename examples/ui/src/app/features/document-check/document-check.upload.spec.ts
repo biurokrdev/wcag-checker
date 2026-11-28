@@ -376,6 +376,33 @@ describe('DocumentCheck – reading the chosen file and upload problems', () => 
     http.expectNone(VALIDATE);
   });
 
+  it('closes the message with Escape also when the focus is on the pick button, where the app puts it after an error', async () => {
+    const { q, selectFile, until, code } = render();
+    const { file, state } = diskFile('otwarty.docx');
+    state.failure = domError('NotReadableError');
+    const escape = () => new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+
+    selectFile(file);
+    await until(() => expect(code()).toBe('file-in-use'));
+    const pick = q('pick-button')!;
+    pick.focus();
+    const event = escape();
+    pick.dispatchEvent(event);
+    await until(() => expect(q('upload-notice')).toBeNull());
+    expect(event.defaultPrevented).toBe(true);
+    // Fokus zostaje na „Wybierz plik”; przycisk nie jest już opisany komunikatem.
+    expect(document.activeElement).toBe(pick);
+    expect(pick.hasAttribute('aria-describedby')).toBe(false);
+
+    // Bez komunikatu Escape na przycisku nic nie robi i nie jest zatrzymywany.
+    const idle = escape();
+    pick.dispatchEvent(idle);
+    expect(idle.defaultPrevented).toBe(false);
+    expect(q('upload-notice')).toBeNull();
+    expect(q('pick-button')).not.toBeNull();
+    http.expectNone(VALIDATE);
+  });
+
   it('replaces the message when another file is picked and clears it for a good one', async () => {
     const { q, selectFile, until, code, requests } = render();
     const locked = diskFile('otwarty.docx');

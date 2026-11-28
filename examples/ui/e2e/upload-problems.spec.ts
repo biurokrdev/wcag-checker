@@ -253,6 +253,17 @@ test('komunikat: klawiatura (Tab, Enter, Escape), fokus wraca na „Wybierz plik
   await expect(notice(page)).toHaveCount(0);
   await expect(page.getByTestId('pick-button')).toBeFocused();
   await expect(page.locator('form.setup')).toBeVisible();
+
+  // Escape zamyka komunikat także wtedy, gdy fokus stoi na „Wybierz plik” – tam, gdzie aplikacja stawia go po błędzie
+  // (bez wchodzenia tabulatorem do komunikatu). Fokus zostaje na przycisku.
+  await page.getByTestId('file-input').setInputFiles(path);
+  await expect(notice(page)).toBeVisible();
+  await expect(page.getByTestId('pick-button')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(notice(page)).toHaveCount(0);
+  await expect(page.getByTestId('pick-button')).toBeFocused();
+  await expect(page.getByTestId('pick-button')).not.toHaveAttribute('aria-describedby', /file-error/);
+  await expect(page.locator('form.setup')).toBeVisible();
 });
 
 test('komunikat: axe bez naruszeń (z kontrastem), wskaźnik fokusu, animacja wyłączona przy prefers-reduced-motion', async ({ page }) => {
