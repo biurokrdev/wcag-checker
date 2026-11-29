@@ -251,7 +251,7 @@ describe('DocumentCheck – Excel audit', () => {
     const { fixture, q, text, audit } = render();
     audit();
     const tabs = Array.from(q('tab-summary')!.parentElement!.querySelectorAll<HTMLElement>('[role="tab"]'));
-    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Standardy', 'Checklista (0 z 2)', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
+    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Standardy', 'Ręczna ocena (0 z 2)', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
     expect(q('tab-summary')!.getAttribute('aria-selected')).toBe('true');
     expect(q('panel-summary')!.hidden).toBe(false);
     expect(q('panel-standards')!.hidden).toBe(true);
@@ -438,7 +438,7 @@ describe('DocumentCheck – Excel audit', () => {
     fixture.detectChanges();
     expect(text(q('xlsx-checklist-count'))).toBe('Odhaczono 1 z 2.');
     // Checklista ma własną zakładkę z licznikiem odhaczonych pytań, a odhaczenie przelicza wskaźnik w usłudze.
-    expect(text(q('tab-checklist'))).toBe('Checklista (1 z 2)');
+    expect(text(q('tab-checklist'))).toBe('Ręczna ocena (1 z 2)');
     expect(q('panel-checklist')!.contains(q('xlsx-checklist'))).toBe(true);
     expect(q('panel-standards')!.contains(q('xlsx-checklist'))).toBe(false);
     const score = http.expectOne('/api/wcag-workbooks/reports/rep-1/score');

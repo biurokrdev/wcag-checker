@@ -333,7 +333,7 @@
       }
       @if (xlsxResult(); as x) {
         <button type="button" role="tab" id="report-tab-checklist" aria-controls="report-panel-checklist" [attr.aria-selected]="tab() === 'checklist'" [tabindex]="tab() === 'checklist' ? 0 : -1" [class.active]="tab() === 'checklist'" (click)="showTab('checklist')" data-testid="tab-checklist">
-          Checklista ({{ checkedManualCount() }} z {{ x.manualChecks.length }})
+          Ręczna ocena ({{ checkedManualCount() }} z {{ x.manualChecks.length }})
         </button>
       }
       <button type="button" role="tab" id="report-tab-findings" aria-controls="report-panel-findings" [attr.aria-selected]="tab() === 'findings'" [tabindex]="tab() === 'findings' ? 0 : -1" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
