@@ -17,7 +17,7 @@ export const EXCEL_FILE_BAD = 'przyklad_arkusz_niezgodny.xlsx';
 export const WORD_STANDARDS = ['wcag/2.1', 'firmowy/2.0', 'style/1.0', 'hierarchia/1.0'] as const;
 export const IMPLIED_WORD_STANDARDS: readonly string[] = ['style/1.0', 'hierarchia/1.0'];
 
-// „Standardy” ma tylko raport Word (kontrole każdego standardu pod osobną zakładką).
+// Zakładki raportu – te same dla Worda i Excela.
 export type ReportTab = 'summary' | 'standards' | 'findings' | 'hierarchy';
 export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findings', 'hierarchy'];
 
@@ -188,7 +188,6 @@ export function panel(page: Page, t: ReportTab): Locator {
 
 export async function expectActiveTab(page: Page, t: ReportTab): Promise<void> {
   for (const other of REPORT_TABS) {
-    if (other === 'standards' && (await tab(page, other).count()) === 0) continue;
     await expect(tab(page, other)).toHaveAttribute('aria-selected', String(other === t));
     if (other === t) await expect(panel(page, other)).toBeVisible();
     else await expect(panel(page, other)).toBeHidden();

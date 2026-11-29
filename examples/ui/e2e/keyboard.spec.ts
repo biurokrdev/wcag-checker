@@ -22,8 +22,8 @@ for (const f of files) {
       await expect(tab(page, 'summary')).toHaveAttribute('tabindex', '0');
       await expect(tab(page, 'findings')).toHaveAttribute('tabindex', '-1');
 
-      // Word ma między „Podsumowaniem” a „Zgłoszeniami” zakładkę „Standardy”.
-      const word = f.format === 'docx';
+      // Word i Excel mają te same cztery zakładki.
+      const word = true;
       const steps: [string, 'summary' | 'standards' | 'findings' | 'hierarchy'][] = [
         ...(word ? ([['ArrowRight', 'standards']] as [string, 'standards'][]) : []),
         ['ArrowRight', 'findings'],

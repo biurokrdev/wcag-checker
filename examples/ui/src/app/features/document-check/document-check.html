@@ -328,7 +328,7 @@
          Wszystkie panele są w DOM (aria-controls zawsze wskazuje istniejący element); nieaktywne mają atrybut hidden. -->
     <div class="tabs" role="tablist" aria-label="Raport" (keydown)="onTabKey($event)">
       <button type="button" role="tab" id="report-tab-summary" aria-controls="report-panel-summary" [attr.aria-selected]="tab() === 'summary'" [tabindex]="tab() === 'summary' ? 0 : -1" [class.active]="tab() === 'summary'" (click)="showTab('summary')" data-testid="tab-summary">Podsumowanie</button>
-      @if (result()) {
+      @if (result() || xlsxResult()) {
         <button type="button" role="tab" id="report-tab-standards" aria-controls="report-panel-standards" [attr.aria-selected]="tab() === 'standards'" [tabindex]="tab() === 'standards' ? 0 : -1" [class.active]="tab() === 'standards'" (click)="showTab('standards')" data-testid="tab-standards">Standardy</button>
       }
       <button type="button" role="tab" id="report-tab-findings" aria-controls="report-panel-findings" [attr.aria-selected]="tab() === 'findings'" [tabindex]="tab() === 'findings' ? 0 : -1" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
@@ -383,9 +383,9 @@
     </app-hierarchy-panel>
     </div>
 
-    <!-- Standardy (tylko Word): kontrole każdego standardu w osobnej zakładce – jeden standard naraz, bez przewijania
+    <!-- Standardy (Word i Excel): kontrole każdego standardu w osobnej zakładce – jeden standard naraz, bez przewijania
          przez wszystkie; pierwsza, domyślna zakładka „Wszystkie” pokazuje je razem. Druga lista zakładek (WAI-ARIA Tabs) wybiera standard; panel pokazuje wybrany. -->
-    @if (result()) {
+    @if (result() || xlsxResult()) {
     <div role="tabpanel" id="report-panel-standards" aria-labelledby="report-tab-standards" tabindex="0" [hidden]="tab() !== 'standards'" data-testid="panel-standards">
       <div class="subtabs" role="tablist" aria-label="Standard" (keydown)="onStandardKey($event)" data-testid="standard-tabs">
         @for (s of standardTabs(); track s.id; let i = $index) {
@@ -475,23 +475,17 @@
           }
         }
       }
-      </div>
-    </div>
-    }
-
-    <div role="tabpanel" id="report-panel-summary" aria-labelledby="report-tab-summary" tabindex="0" [hidden]="tab() !== 'summary'" data-testid="panel-summary">
-      <!-- Wskaźnik automatyczny i liczniki krytyczności – ten sam blok dla Word i Excel; nic nie rysuje, gdy API ich nie podało. -->
-      <app-score-block [score]="vm.summary.score" [counts]="vm.summary.criticalityCounts" />
       @if (xlsxResult(); as x) {
-        <!-- Excel: własne sekcje Podsumowania w tej samej oprawie co bloki standardów Word (pasek bloku, zwijane sekcje).
-             Kolory macierzy kryteriów, checklisty i komunikatów – zmienne --xr-* z xlsx-results.colors.ts. -->
+        <!-- Excel: te same bloki co w raporcie Word (pasek zwija blok, sekcje w środku zawsze rozwinięte), wybierane
+             tą samą listą zakładek. Kolory macierzy kryteriów, checklisty i komunikatów – zmienne --xr-* z xlsx-results.colors.ts. -->
         <div class="xlsx-summary" [style]="xlsxCssVars" data-testid="xlsx-summary">
-          <section class="standard-block" data-standard="xlsx-workbook">
-            <h3 class="standard-bar">{{ x.profile.profileName }}</h3>
+          @if (standardShown(xlsxWorkbookTab)) {
+          <details class="standard-block" open data-standard="xlsx-workbook">
+            <summary class="standard-bar"><h3>{{ xlsxWorkbookName() }}</h3></summary>
             <div class="standard-body">
               @if (x.workbook.isEmpty || x.workbook.hasMacros) {
-                <details class="section" open data-section="notices">
-                  <summary class="section-bar">Uwagi o skoroszycie</summary>
+                <div class="section static" data-section="notices">
+                  <h4 class="section-bar">Uwagi o skoroszycie</h4>
                   @if (x.workbook.isEmpty) {
                     <p class="xlsx-notice" data-testid="xlsx-empty">
                       <span class="mark" aria-hidden="true">i</span>
@@ -505,10 +499,10 @@
                       wymagają oceny ręcznej.
                     </p>
                   }
-                </details>
+                </div>
               }
-              <details class="section" open data-section="counts" data-testid="xlsx-counts">
-                <summary class="section-bar">Zgłoszenia według wagi <span class="muted">({{ vm.findings.length }})</span></summary>
+              <div class="section static" data-section="counts" data-testid="xlsx-counts">
+                <h4 class="section-bar">Zgłoszenia według wagi <span class="muted">({{ vm.findings.length }})</span></h4>
                 <table class="checks">
                   <thead>
                     <tr><th class="col-status">Waga</th><th>Liczba</th></tr>
@@ -526,23 +520,26 @@
                     </tr>
                   </tbody>
                 </table>
-              </details>
+              </div>
             </div>
-          </section>
+          </details>
+          }
 
-          <section class="standard-block" data-standard="xlsx-criteria">
-            <h3 class="standard-bar">Kryteria WCAG {{ x.profile.wcagVersion }}</h3>
+          @if (standardShown(xlsxCriteriaTab)) {
+          <details class="standard-block" open data-standard="xlsx-criteria">
+            <summary class="standard-bar"><h3>{{ xlsxCriteriaName() }}</h3></summary>
             <div class="standard-body">
-              <details class="section" open data-section="criteria">
-                <summary class="section-bar">Stan kryteriów <span class="muted">({{ xlsxCriteriaSummary() }})</span></summary>
+              <div class="section static" data-section="criteria">
+                <h4 class="section-bar">Stan kryteriów <span class="muted">({{ xlsxCriteriaSummary() }})</span></h4>
                 <app-xlsx-criteria [result]="x" data-testid="xlsx-criteria" />
-              </details>
-              <details class="section" open data-section="checklist">
-                <summary class="section-bar">Checklista oceny ręcznej <span class="muted">({{ x.manualChecks.length }})</span></summary>
+              </div>
+              <div class="section static" data-section="checklist">
+                <h4 class="section-bar">Checklista oceny ręcznej <span class="muted">({{ x.manualChecks.length }})</span></h4>
                 <app-xlsx-checklist [items]="x.manualChecks" [checked]="checkedManual()" (checkedChange)="checkedManual.set($event)" data-testid="xlsx-checklist" />
-              </details>
+              </div>
             </div>
-          </section>
+          </details>
+          }
 
           <p class="xlsx-disclaimer" data-testid="xlsx-disclaimer">
             <b>{{ xlsxDisclaimer }}.</b> Raport z automatycznej analizy pliku; nie zastępuje audytu dostępności ani testów
@@ -550,6 +547,13 @@
           </p>
         </div>
       }
+      </div>
+    </div>
+    }
+
+    <div role="tabpanel" id="report-panel-summary" aria-labelledby="report-tab-summary" tabindex="0" [hidden]="tab() !== 'summary'" data-testid="panel-summary">
+      <!-- Wskaźnik automatyczny i liczniki krytyczności – ten sam blok dla Word i Excel; nic nie rysuje, gdy API ich nie podało. -->
+      <app-score-block [score]="vm.summary.score" [counts]="vm.summary.criticalityCounts" />
     </div>
 
       @if (findings().length === 0) {

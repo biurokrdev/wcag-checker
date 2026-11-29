@@ -267,10 +267,13 @@
   margin: 0;
 }
 
+// Przyciski raportu stoją po prawej stronie także wtedy, gdy nie mieszczą się w wierszu tytułu (Excel ma ich więcej).
 .title-actions {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
 }
 
 // Werdykt jako pasek: kolor tekstu ze statusu, do tego tło i krawędź (nie sam kolor).
@@ -661,7 +664,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   padding: 0.5rem 0.75rem;
   position: sticky;
   top: 0.5rem;
-  max-height: calc(100vh - 1rem);
+  max-height: calc(100vh - 1rem - var(--footer-height));
   display: flex;
   flex-direction: column;
 

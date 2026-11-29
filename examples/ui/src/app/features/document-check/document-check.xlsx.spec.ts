@@ -244,20 +244,25 @@ describe('DocumentCheck – Excel audit', () => {
 
   // ------------------------------------------------------------ zakładki i lista zgłoszeń
 
-  it('renders the same three WAI-ARIA tabs as Word, with the arrow keys', () => {
-    const { fixture, el, q, text, audit } = render();
+  it('renders the same four WAI-ARIA tabs as Word, with the arrow keys', () => {
+    const { fixture, q, text, audit } = render();
     audit();
-    const tabs = Array.from(el.querySelectorAll<HTMLElement>('[role="tab"]'));
-    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
-    // Zakładka „Standardy” jest tylko w raporcie Word.
-    expect(q('tab-standards')).toBeNull();
-    expect(q('panel-standards')).toBeNull();
+    const tabs = Array.from(q('tab-summary')!.parentElement!.querySelectorAll<HTMLElement>('[role="tab"]'));
+    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Standardy', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
     expect(q('tab-summary')!.getAttribute('aria-selected')).toBe('true');
     expect(q('panel-summary')!.hidden).toBe(false);
+    expect(q('panel-standards')!.hidden).toBe(true);
     expect(q('panel-findings')!.hidden).toBe(true);
 
-    q('tab-summary')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    fixture.detectChanges();
+    const right = () => {
+      (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      fixture.detectChanges();
+    };
+    q('tab-summary')!.focus();
+    right();
+    expect(document.activeElement).toBe(q('tab-standards'));
+    expect(q('panel-standards')!.hidden).toBe(false);
+    right();
     expect(q('tab-findings')!.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(q('tab-findings'));
     expect(q('panel-findings')!.hidden).toBe(false);
@@ -473,14 +478,29 @@ describe('DocumentCheck – Excel audit', () => {
 
   // ------------------------------------------------------------ podsumowanie
 
-  it('shows the Excel summary sections in the Word block shell: counts, criteria matrix, checklist and the disclaimer', () => {
-    const { el, q, text, audit } = render();
+  it('shows the Excel sections in the standards tab like Word: a tab per block, collapsible blocks, always-open sections', () => {
+    const { fixture, el, q, text, audit } = render();
     audit();
-    const panel = q('panel-summary')!;
-    const blocks = Array.from(panel.querySelectorAll<HTMLElement>('section.standard-block'));
-    expect(blocks.map((b) => text(b.querySelector(':scope > h3.standard-bar')))).toEqual(['WCAG 2.2 A+AA', 'Kryteria WCAG 2.2']);
-    for (const b of blocks) expect(b.querySelector(':scope > .standard-body > details.section')).toBeTruthy();
-    const sections = Array.from(panel.querySelectorAll<HTMLElement>('details.section > summary.section-bar')).map((s) => text(s));
+    // „Podsumowanie” ma sam wskaźnik; bloki są w zakładce „Standardy”, wybierane tą samą listą zakładek co w Wordzie.
+    expect(q('panel-summary')!.querySelector('.standard-block')).toBeNull();
+    const panel = q('panel-standards')!;
+    const subtabs = Array.from(q('standard-tabs')!.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    expect(subtabs.map((t) => text(t))).toEqual(['Wszystkie', 'WCAG 2.2 – zgłoszenia', 'WCAG 2.2 – kryteria']);
+    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
+    const shown = () => Array.from(panel.querySelectorAll<HTMLElement>('details.standard-block')).map((b) => b.getAttribute('data-standard'));
+    subtabs[2].click();
+    fixture.detectChanges();
+    expect(shown()).toEqual(['xlsx-criteria']);
+    subtabs[0].click();
+    fixture.detectChanges();
+    expect(shown()).toEqual(['xlsx-workbook', 'xlsx-criteria']);
+
+    const blocks = Array.from(panel.querySelectorAll<HTMLDetailsElement>('details.standard-block'));
+    expect(blocks.map((b) => text(b.querySelector(':scope > summary.standard-bar > h3')))).toEqual(['WCAG 2.2 – zgłoszenia', 'WCAG 2.2 – kryteria']);
+    expect(blocks.every((b) => b.open)).toBe(true);
+    for (const b of blocks) expect(b.querySelector(':scope > .standard-body > .section.static')).toBeTruthy();
+    expect(panel.querySelector('details.section')).toBeNull();
+    const sections = Array.from(panel.querySelectorAll<HTMLElement>('.section.static > h4.section-bar')).map((s) => text(s));
     expect(sections).toEqual(['Zgłoszenia według wagi (5)', 'Stan kryteriów (niespełnione: 1, brak wykrytych problemów: 1, do oceny ręcznej: 2, nie dotyczy: 1, zależy od programu – nie oceniano: 1)', 'Checklista oceny ręcznej (2)']);
 
     const counts = Array.from(q('xlsx-counts')!.querySelectorAll('tbody tr')).map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => text(td)).join(': '));

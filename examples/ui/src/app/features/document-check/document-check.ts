@@ -92,12 +92,16 @@ class FileProblem extends Error {
   }
 }
 
-// Kolejność zakładek raportu (strzałki, Home/End); „Standardy” ma tylko raport Word.
+// Kolejność zakładek raportu (strzałki, Home/End) – ta sama dla Worda i Excela.
 export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findings', 'hierarchy'];
 
 // Identyfikator zakładki „Kryteria WCAG 2.1” na liście standardów (obok kluczy standardów z wyniku).
 export const WCAG_CRITERIA_TAB = 'wcag-criteria';
 export const WCAG_CRITERIA_NAME = 'WCAG 2.1 – kryteria';
+
+// Excel: dwa bloki zakładki „Standardy”.
+export const XLSX_WORKBOOK_TAB = 'xlsx-workbook';
+export const XLSX_CRITERIA_TAB = 'xlsx-criteria';
 
 // Pierwsza, domyślnie wybrana zakładka listy standardów: wszystkie standardy naraz, jeden pod drugim.
 export const ALL_STANDARDS_TAB = 'all';
@@ -339,8 +343,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     });
   });
 
-  // Zakładki raportu dla bieżącego wyniku: Excel nie ma „Standardów”.
-  private readonly reportTabs = computed(() => REPORT_TABS.filter((t) => t !== 'standards' || this.result() !== null));
+  private readonly reportTabs = computed(() => REPORT_TABS);
 
   protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.visibleFindings().length / DocumentCheck.PAGE_SIZE)));
 
@@ -367,12 +370,20 @@ export class DocumentCheck implements OnInit, OnDestroy {
   });
 
   // Zakładka „Standardy”: jeden standard naraz; po standardach z wyniku stoi macierz „Kryteria WCAG 2.1”, gdy jest.
+  protected readonly xlsxWorkbookTab = XLSX_WORKBOOK_TAB;
+  protected readonly xlsxCriteriaTab = XLSX_CRITERIA_TAB;
+  protected readonly xlsxWorkbookName = computed(() => `WCAG ${this.xlsxResult()?.profile.wcagVersion ?? ''} – zgłoszenia`);
+  protected readonly xlsxCriteriaName = computed(() => `WCAG ${this.xlsxResult()?.profile.wcagVersion ?? ''} – kryteria`);
   protected readonly wcagCriteriaTab = WCAG_CRITERIA_TAB;
   protected readonly wcagCriteriaName = WCAG_CRITERIA_NAME;
   protected readonly standardTab = signal<string | null>(null);
   protected readonly standardTabs = computed(() => {
     const tabs = this.summaryByStandard().map((g) => ({ id: g.standard, name: g.name }));
     if (this.result()?.wcag) tabs.push({ id: WCAG_CRITERIA_TAB, name: WCAG_CRITERIA_NAME });
+    // Excel: te same dwa widoki co w Wordzie – zgłoszenia skoroszytu i macierz kryteriów z checklistą.
+    if (this.xlsxResult()) {
+      tabs.push({ id: XLSX_WORKBOOK_TAB, name: this.xlsxWorkbookName() }, { id: XLSX_CRITERIA_TAB, name: this.xlsxCriteriaName() });
+    }
     if (tabs.length > 1) tabs.unshift({ id: ALL_STANDARDS_TAB, name: 'Wszystkie' });
     return tabs;
   });

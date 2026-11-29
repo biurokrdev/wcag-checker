@@ -13,7 +13,7 @@ for (const f of [
   test(`zrzuty zakładek: ${f.file}`, async ({ page }) => {
     await uploadSample(page, { file: f.file });
     for (const t of REPORT_TABS) {
-      if (t === 'standards' && (await tab(page, t).count()) === 0) continue; // Excel nie ma zakładki „Standardy”
+
       await tab(page, t).click();
       await settle(page);
       await page.mouse.move(0, 0);

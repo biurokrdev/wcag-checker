@@ -68,8 +68,17 @@ for (const c of cases) {
       }
       await page.getByTestId('tab-summary').click();
     } else {
+      // Excel: te same zakładki co w Wordzie – „Wszystkie”, zgłoszenia skoroszytu i kryteria.
+      await expect(page.locator('[data-testid="panel-summary"] .standard-block')).toHaveCount(0);
+      await page.getByTestId('tab-standards').click();
+      await expectActiveTab(page, 'standards');
       await expect(page.getByTestId('xlsx-summary')).toBeVisible();
-      await expect(page.locator('[data-testid="xlsx-summary"] .standard-bar').nth(1)).toHaveText(`Kryteria WCAG ${c.wcagVersion}`);
+      const standardTabs = page.locator('[data-testid="standard-tabs"] [role="tab"]');
+      await expect(standardTabs).toHaveText(['Wszystkie', `WCAG ${c.wcagVersion} – zgłoszenia`, `WCAG ${c.wcagVersion} – kryteria`]);
+      await expect(page.locator('[data-testid="xlsx-summary"] .standard-bar').nth(1)).toHaveText(`WCAG ${c.wcagVersion} – kryteria`);
+      await standardTabs.nth(2).click();
+      await expect(page.locator('[data-testid="panel-standards"] .standard-block')).toHaveCount(1);
+      await page.getByTestId('tab-summary').click();
     }
 
     // 1a. Wskaźnik automatyczny: pierwszy blok „Podsumowania”, liczba tekstem i paskiem (role="meter"), zastrzeżenie
