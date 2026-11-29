@@ -16,6 +16,8 @@ export type MessageCode =
   | 'file-changed'
   | 'file-missing'
   | 'lock-file'
+  | 'drop-no-file'
+  | 'drop-many'
   | 'wrong-type'
   | 'wrong-format'
   | 'empty'
@@ -66,6 +68,7 @@ export const MESSAGE_SEVERITY_LABEL: Record<MessageSeverity, string> = {
 const RETRY: MessageAction = { id: 'retry', label: 'Spróbuj ponownie' };
 const PICK_OTHER: MessageAction = { id: 'pick', label: 'Wybierz inny plik' };
 const PICK_AGAIN: MessageAction = { id: 'pick', label: 'Wybierz plik ponownie' };
+const PICK_FILE: MessageAction = { id: 'pick', label: 'Wybierz plik' };
 
 // Czego dotyczy komunikat: typ pliku (nazwy programu i dokumentu) i operacja, przy której wystąpił błąd.
 export type MessageOperation = 'validate' | 'preview' | 'export' | 'comments' | 'catalog' | 'gallery';
@@ -176,6 +179,30 @@ export function fileReadMessage(error: LocalFileReadError, ctx: MessageContext, 
     `Poczekaj chwilę i wybierz „Spróbuj ponownie”. Jeśli to nie pomoże, ${wayOut}.`,
     [RETRY, PICK_OTHER],
     details,
+  );
+}
+
+// Na stronę upuszczono coś, co nie jest plikiem z dysku: tekst, łącze, obraz z innej strony albo dokument przeciągnięty
+// wprost z okna programu (Word i Excel nie przekazują wtedy pliku) – albo cały folder.
+export function dropWithoutFileMessage(ctx: MessageContext): UserMessage {
+  const w = WORDING[ctx.kind];
+  return message(
+    'drop-no-file',
+    'Nie upuszczono pliku',
+    `To, co zostało przeciągnięte, nie jest plikiem z dysku. ${w.app} nie przekazuje pliku, gdy przeciągasz ${w.noun} wprost z jego okna, a folderu nie da się sprawdzić w całości.`,
+    `Przeciągnij plik ${w.extension} z folderu, w którym jest zapisany (z Eksploratora plików), albo użyj „Wybierz plik”. Plik może być w tym czasie otwarty w programie ${w.app} – wystarczy, że jest zapisany.`,
+    [PICK_FILE],
+  );
+}
+
+// Upuszczono kilka plików naraz – sprawdzany jest jeden.
+export function dropManyFilesMessage(count: number): UserMessage {
+  return message(
+    'drop-many',
+    'Upuszczono kilka plików',
+    `Przeciągnięto ${count} pliki albo więcej, a sprawdzany jest jeden plik naraz.`,
+    'Przeciągnij jeden plik albo użyj „Wybierz plik”.',
+    [PICK_FILE],
   );
 }
 

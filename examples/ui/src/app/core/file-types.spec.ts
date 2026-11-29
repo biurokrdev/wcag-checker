@@ -30,10 +30,11 @@ describe('FILE_TYPES', () => {
     expect(xlsx.standards).toEqual({
       kind: 'fixed',
       items: [{ key: 'wcag-xlsx', name: 'WCAG (arkusz Excel)', required: true }],
+      intro: 'Arkusz Excel jest sprawdzany według wytycznych WCAG. Wybierz wersję, z którą ma być porównany:',
       versionLegend: 'Wersja WCAG',
       versions: [
-        { id: '2.2', label: 'WCAG 2.2 AA' },
-        { id: '2.1', label: 'WCAG 2.1 AA' },
+        { id: '2.2', label: 'WCAG 2.2 AA', hint: 'Aktualna wersja – zalecana. Zawiera wszystkie kryteria wersji 2.1 i nowe z wersji 2.2.' },
+        { id: '2.1', label: 'WCAG 2.1 AA', hint: 'Wybierz, gdy przepisy albo umowa wymagają zgodności z wersją 2.1 (np. ustawa o dostępności cyfrowej).' },
       ],
       defaultVersion: '2.2',
     });

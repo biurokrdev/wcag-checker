@@ -11,6 +11,8 @@ export type WcagVersion = '2.2' | '2.1';
 export interface WcagVersionOption {
   id: WcagVersion;
   label: string;
+  // Kiedy wybrać tę wersję – jedno zdanie pod nazwą.
+  hint: string;
 }
 
 export interface FixedStandard {
@@ -26,7 +28,7 @@ export interface FixedStandard {
 //  - 'none': typ jeszcze nieobsługiwany.
 export type StandardsSource =
   | { kind: 'api-catalog' }
-  | { kind: 'fixed'; items: readonly FixedStandard[]; versionLegend: string; versions: readonly WcagVersionOption[]; defaultVersion: WcagVersion }
+  | { kind: 'fixed'; items: readonly FixedStandard[]; intro: string; versionLegend: string; versions: readonly WcagVersionOption[]; defaultVersion: WcagVersion }
   | { kind: 'none' };
 
 export interface FileTypeConfig {
@@ -91,10 +93,11 @@ export const FILE_TYPES: readonly FileTypeConfig[] = [
     standards: {
       kind: 'fixed',
       items: [{ key: 'wcag-xlsx', name: 'WCAG (arkusz Excel)', required: true }],
+      intro: 'Arkusz Excel jest sprawdzany według wytycznych WCAG. Wybierz wersję, z którą ma być porównany:',
       versionLegend: 'Wersja WCAG',
       versions: [
-        { id: '2.2', label: 'WCAG 2.2 AA' },
-        { id: '2.1', label: 'WCAG 2.1 AA' },
+        { id: '2.2', label: 'WCAG 2.2 AA', hint: 'Aktualna wersja – zalecana. Zawiera wszystkie kryteria wersji 2.1 i nowe z wersji 2.2.' },
+        { id: '2.1', label: 'WCAG 2.1 AA', hint: 'Wybierz, gdy przepisy albo umowa wymagają zgodności z wersją 2.1 (np. ustawa o dostępności cyfrowej).' },
       ],
       defaultVersion: '2.2',
     },

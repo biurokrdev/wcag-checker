@@ -575,6 +575,80 @@ describe('DocumentCheck', () => {
     expect(q('result')).toBeTruthy();
   });
 
+  // Upuszczanie: zdarzenie na dokumencie (obok strefy) z dowolną zawartością dataTransfer.
+  function dropOnPage(transfer: Partial<DataTransfer>): Event {
+    const event = Object.assign(new Event('drop', { cancelable: true, bubbles: true }), { dataTransfer: transfer as DataTransfer });
+    document.dispatchEvent(event);
+    return event;
+  }
+
+  it('takes a file dropped next to the drop zone and stops the browser from opening it', () => {
+    const { fixture, q } = render();
+
+    const over = Object.assign(new Event('dragover', { cancelable: true, bubbles: true }), { dataTransfer: { types: ['Files'] } });
+    document.dispatchEvent(over);
+    expect(over.defaultPrevented).toBe(true);
+
+    const drop = dropOnPage({ types: ['Files'], files: [docx('obok.docx')] as unknown as FileList });
+    fixture.detectChanges();
+    expect(drop.defaultPrevented).toBe(true);
+    const req = http.expectOne(VALIDATE);
+    expect(((req.request.body as FormData).get('file') as File).name).toBe('obok.docx');
+    req.flush(validation());
+    fixture.detectChanges();
+    expect(q('result')).toBeTruthy();
+
+    // Przy otwartym raporcie upuszczony plik niczego nie zmienia (ale przeglądarka nadal go nie otwiera).
+    const later = dropOnPage({ types: ['Files'], files: [docx('kolejny.docx')] as unknown as FileList });
+    fixture.detectChanges();
+    expect(later.defaultPrevented).toBe(true);
+    http.expectNone(VALIDATE);
+    expect(q('result')).toBeTruthy();
+  });
+
+  it('explains a drop that carries no file from the disk, e.g. a document dragged out of the Word window', () => {
+    const { fixture, q } = render();
+    const el = fixture.nativeElement as HTMLElement;
+    const zone = q('dropzone')!;
+
+    zone.dispatchEvent(Object.assign(new Event('drop', { cancelable: true, bubbles: true }), { dataTransfer: { types: ['text/plain'], files: [] } }));
+    fixture.detectChanges();
+
+    http.expectNone(VALIDATE);
+    const notice = el.querySelector('app-notice')!.textContent!;
+    expect(notice).toContain('Nie upuszczono pliku');
+    expect(notice).toContain('Word nie przekazuje pliku, gdy przeciągasz dokument wprost z jego okna');
+    expect(notice).toContain('Plik może być w tym czasie otwarty w programie Word – wystarczy, że jest zapisany.');
+    // Formularz zostaje, można od razu wybrać plik.
+    expect(q('pick-button')).toBeTruthy();
+  });
+
+  it('asks for one file when several are dropped at once', () => {
+    const { fixture, q } = render();
+    const el = fixture.nativeElement as HTMLElement;
+
+    q('dropzone')!.dispatchEvent(
+      Object.assign(new Event('drop', { cancelable: true, bubbles: true }), { dataTransfer: { types: ['Files'], files: [docx('a.docx'), docx('b.docx')] } }),
+    );
+    fixture.detectChanges();
+
+    http.expectNone(VALIDATE);
+    expect(el.querySelector('app-notice')!.textContent).toContain('Upuszczono kilka plików');
+    expect(q('pick-button')).toBeTruthy();
+  });
+
+  it('does not touch drags that carry no files, such as selected text', () => {
+    render();
+
+    const over = Object.assign(new Event('dragover', { cancelable: true, bubbles: true }), { dataTransfer: { types: ['text/plain'] } });
+    document.dispatchEvent(over);
+    const drop = dropOnPage({ types: ['text/plain'], files: [] as unknown as FileList });
+
+    expect(over.defaultPrevented).toBe(false);
+    expect(drop.defaultPrevented).toBe(false);
+    http.expectNone(VALIDATE);
+  });
+
   it('rejects a file that is not a DOCX without calling the API', () => {
     const { q, selectFile } = render();
 

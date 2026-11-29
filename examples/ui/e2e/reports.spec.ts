@@ -208,7 +208,11 @@ for (const c of cases) {
       problems = api.findings.filter((f) => hasHierarchyRef(f, 'xlsx') && keys.has(f.location?.kind === 'Workbook' ? '-001|Workbook|0000000|00000||' : (f.location?.key ?? ''))).length;
       if (!c.compliant) expect(problems).toBeGreaterThan(0);
     }
-    await expect(page.getByTestId('hierarchy-count')).toHaveText(` (${problemsLabel(problems)})`);
-    await expect(tab(page, 'hierarchy')).toHaveText(new RegExp(`Hierarchia dokumentu \\(${problemsLabel(problems)}\\)`));
+    // Licznik na zakładce jest tylko wtedy, gdy są problemy – „0 problemów” się nie pokazuje.
+    if (problems > 0) await expect(page.getByTestId('hierarchy-count')).toHaveText(` (${problemsLabel(problems)})`);
+    else await expect(page.getByTestId('hierarchy-count')).toHaveCount(0);
+    await expect(tab(page, 'hierarchy')).toHaveText(
+      problems > 0 ? new RegExp(`Hierarchia dokumentu \\(${problemsLabel(problems)}\\)`) : /^\s*Hierarchia dokumentu\s*$/,
+    );
   });
 }

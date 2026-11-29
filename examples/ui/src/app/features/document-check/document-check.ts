@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, OnDestroy, OnInit, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, Injector, OnDestroy, OnInit, afterNextRender, computed, inject, signal, viewChild } from '@angular/core';
 import { Observable, Subscription, finalize, map, of, switchMap, tap } from 'rxjs';
 import { DEFAULT_DOCUMENT_KIND, DOCUMENT_KIND_HINT, DOCUMENT_KIND_OPTIONS, DocumentKind } from '../../core/document-kind';
 import { saveBlob } from '../../core/download';
@@ -28,6 +28,8 @@ import {
   errorMessageAsync,
   fileReadMessage,
   fileRejectionMessage,
+  dropManyFilesMessage,
+  dropWithoutFileMessage,
   lockFileMessage,
   messageText,
   packageSignatureMessage,
@@ -461,11 +463,6 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.liveMessage.set(`Pokazano standardy dla plików ${target.liveName}.`);
   }
 
-  // Wymagany standard: kliknięcie i spacja nie odznaczają pola (anulowane zdarzenie przywraca zaznaczenie).
-  protected keepRequired(event: Event, required: boolean): void {
-    if (required) event.preventDefault();
-  }
-
   protected openFilePicker(): void {
     this.fileInput()?.nativeElement.click();
   }
@@ -484,9 +481,52 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   protected onDrop(event: DragEvent): void {
     event.preventDefault();
+    // Upuszczenie obsłużone na strefie – obsługa na poziomie dokumentu (niżej) ma je pominąć.
+    event.stopPropagation();
     this.dragging.set(false);
-    const file = event.dataTransfer?.files?.[0];
-    if (file && this.canSelectFile()) this.handleFile(file);
+    this.takeDropped(event);
+  }
+
+  // Plik przeciągany nad stroną poza strefą: bez tego przeglądarka po upuszczeniu otworzyłaby go albo pobrała,
+  // zamiast przekazać aplikacji.
+  @HostListener('document:dragover', ['$event'])
+  protected onDocumentDragOver(event: DragEvent): void {
+    if (event.dataTransfer?.types?.includes('Files')) event.preventDefault();
+  }
+
+  // Upuszczenie obok strefy też się liczy, dopóki widać formularz wczytania; przy otwartym raporcie jest ignorowane.
+  @HostListener('document:drop', ['$event'])
+  protected onDocumentDrop(event: DragEvent): void {
+    if (!event.dataTransfer?.types?.includes('Files')) return;
+    event.preventDefault();
+    this.dragging.set(false);
+    if (this.fileInput()) this.takeDropped(event);
+  }
+
+  // Co upuszczono: jeden plik idzie do sprawdzenia; brak pliku (tekst, łącze, dokument przeciągnięty z okna programu,
+  // folder) i kilka plików naraz dostają własny komunikat zamiast ciszy.
+  private takeDropped(event: DragEvent): void {
+    if (this.busy() || !this.canSelectFile()) return;
+    const transfer = event.dataTransfer;
+    const files = Array.from(transfer?.files ?? []);
+    const folder = Array.from(transfer?.items ?? []).some((item) => item.kind === 'file' && item.webkitGetAsEntry?.()?.isDirectory === true);
+    const kind = this.typeConfig().id;
+    if (files.length === 0 || folder) {
+      this.rejectDrop(dropWithoutFileMessage({ kind }));
+      return;
+    }
+    if (files.length > 1) {
+      this.rejectDrop(dropManyFilesMessage(files.length));
+      return;
+    }
+    this.handleFile(files[0]);
+  }
+
+  private rejectDrop(message: UserMessage): void {
+    this.reset();
+    this.fileError.set(null);
+    this.pending = null;
+    this.showFileProblem(message, false);
   }
 
   // ------------------------------------------------------------ raport

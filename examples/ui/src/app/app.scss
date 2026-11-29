@@ -3,9 +3,10 @@
 }
 
 .content {
-  max-width: 1600px;
+  // Treść do 1600 px, a po bokach ok. 5 cm odstępu od krawędzi ekranu; na węższych oknach odstęp maleje.
+  max-width: calc(1600px + 10cm);
   margin: 0 auto;
-  padding: 1.25rem 1.25rem 2.5rem;
+  padding: 1.25rem clamp(1.25rem, 10vw, 5cm) 2.5rem;
 
   @media (max-width: 640px) {
     padding: 0.75rem;

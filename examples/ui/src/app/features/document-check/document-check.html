@@ -106,34 +106,17 @@
     } @else if (fixedStandards(); as fixed) {
     <!-- Typ ze stałą listą (Excel): standardy Word nie są renderowane. -->
     <div class="panel-soft fixed-standards" data-testid="fixed-standards">
-      @for (s of fixed.items; track s.key) {
-        <div class="fixed-standard">
-          <label class="standard">
-            <!-- Zaznaczony i nieodznaczalny: pole zostaje dostępne z klawiatury i dla czytnika (aria-disabled + opis),
-                 a próba odznaczenia jest anulowana. Atrybut disabled wyjąłby je z kolejności tabulacji. -->
-            <input
-              type="checkbox"
-              [checked]="true"
-              [attr.aria-disabled]="s.required ? 'true' : null"
-              [attr.aria-describedby]="s.required ? 'standard-' + s.key + '-required' : null"
-              (click)="keepRequired($event, s.required)"
-              [attr.data-testid]="'standard-' + s.key"
-            />
-            <span class="name">{{ s.name }}</span>
-          </label>
-          @if (s.required) {
-            <p class="required-note" [id]="'standard-' + s.key + '-required'" [attr.data-testid]="'standard-' + s.key + '-required'">
-              Wymagany – jedyny standard dla tego typu pliku, nie można go odznaczyć.
-            </p>
-          }
-        </div>
-      }
-      <fieldset class="versions" data-testid="wcag-versions">
-        <legend>{{ fixed.versionLegend }}</legend>
+      <!-- Jedyna decyzja dla Excela to wersja WCAG: zdanie mówi, co będzie sprawdzane, a każda wersja – kiedy ją wybrać. -->
+      <p class="fixed-intro" id="wcag-version-intro" data-testid="wcag-version-intro">
+        {{ fixed.intro }}
+      </p>
+      <fieldset class="versions" aria-describedby="wcag-version-intro" data-testid="wcag-versions">
+        <legend class="visually-hidden">{{ fixed.versionLegend }}</legend>
         @for (v of fixed.versions; track v.id) {
-          <label class="version">
-            <input type="radio" name="wcag-version" [value]="v.id" [checked]="v.id === wcagVersion()" (change)="wcagVersion.set(v.id)" [attr.data-testid]="'wcag-version-' + v.id" />
-            <span>{{ v.label }}</span>
+          <label class="wcag-version">
+            <input type="radio" name="wcag-version" [value]="v.id" [checked]="v.id === wcagVersion()" (change)="wcagVersion.set(v.id)" [attr.aria-describedby]="'wcag-version-' + v.id + '-hint'" [attr.data-testid]="'wcag-version-' + v.id" />
+            <span class="version-name">{{ v.label }}</span>
+            <span class="version-hint" [id]="'wcag-version-' + v.id + '-hint'">{{ v.hint }}</span>
           </label>
         }
       </fieldset>

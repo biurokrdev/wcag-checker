@@ -109,34 +109,24 @@ describe('DocumentCheck – file type', () => {
 
   // ------------------------------------------------------------ standardy zależne od typu
 
-  it('shows only the required WCAG standard for Excel instead of the Word standards', () => {
+  it('shows for Excel only the WCAG version choice with an explanation, without the Word standards or a fixed checkbox', () => {
     const { el, q, chooseType } = render();
     chooseType('xlsx');
 
     expect(el.querySelector('[data-testid^="standard-wcag/"]')).toBeNull();
     expect(el.querySelector('[data-testid^="standard-firmowy/"]')).toBeNull();
-    expect(el.querySelectorAll('.fixed-standards input[type="checkbox"]').length).toBe(1);
-
-    const box = q<HTMLInputElement>('standard-wcag-xlsx')!;
-    expect(box.closest('label')!.textContent!.trim()).toBe('WCAG (arkusz Excel)');
-    expect(box.checked).toBe(true);
-    expect(box.disabled).toBe(false);
-    expect(box.getAttribute('aria-disabled')).toBe('true');
-    const note = q('standard-wcag-xlsx-required')!;
-    expect(box.getAttribute('aria-describedby')).toBe(note.id);
-    expect(note.textContent!.trim()).toBe('Wymagany – jedyny standard dla tego typu pliku, nie można go odznaczyć.');
-  });
-
-  it('does not let the Excel WCAG standard be unchecked', () => {
-    const { fixture, q, chooseType } = render();
-    chooseType('xlsx');
-
-    const box = q<HTMLInputElement>('standard-wcag-xlsx')!;
-    box.click();
-    box.closest('label')!.click();
-    fixture.detectChanges();
-
-    expect(box.checked).toBe(true);
+    // Pola „wymagany standard”, którego nie dało się odznaczyć, już nie ma – jedyną decyzją jest wersja WCAG.
+    expect(el.querySelectorAll('.fixed-standards input[type="checkbox"]').length).toBe(0);
+    expect(q('standard-wcag-xlsx')).toBeNull();
+    expect(q('wcag-version-intro')!.textContent!.trim()).toBe('Arkusz Excel jest sprawdzany według wytycznych WCAG. Wybierz wersję, z którą ma być porównany:');
+    expect(q('wcag-versions')!.getAttribute('aria-describedby')).toBe('wcag-version-intro');
+    // Każda wersja mówi, kiedy ją wybrać.
+    const hints = Array.from(q('wcag-versions')!.querySelectorAll('.version-hint')).map((h) => h.textContent);
+    expect(hints).toEqual([
+      'Aktualna wersja – zalecana. Zawiera wszystkie kryteria wersji 2.1 i nowe z wersji 2.2.',
+      'Wybierz, gdy przepisy albo umowa wymagają zgodności z wersją 2.1 (np. ustawa o dostępności cyfrowej).',
+    ]);
+    expect(q<HTMLInputElement>('wcag-version-2.1')!.getAttribute('aria-describedby')).toBe('wcag-version-2.1-hint');
     expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(false);
     expect(q('no-standards')).toBeNull();
   });
@@ -149,7 +139,7 @@ describe('DocumentCheck – file type', () => {
     expect(group.tagName).toBe('FIELDSET');
     expect(group.querySelector('legend')!.textContent).toBe('Wersja WCAG');
     const radios = Array.from(group.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
-    expect(radios.map((r) => r.closest('label')!.textContent!.trim())).toEqual(['WCAG 2.2 AA', 'WCAG 2.1 AA']);
+    expect(radios.map((r) => r.closest('label')!.querySelector('.version-name')!.textContent)).toEqual(['WCAG 2.2 AA', 'WCAG 2.1 AA']);
     expect(radios.map((r) => r.checked)).toEqual([true, false]);
     expect(new Set(radios.map((r) => r.name)).size).toBe(1);
 
@@ -213,7 +203,7 @@ describe('DocumentCheck – file type', () => {
 
     chooseType('xlsx');
     expect(q('catalog-error')).toBeNull();
-    expect(q('standard-wcag-xlsx')).toBeTruthy();
+    expect(q('wcag-versions')).toBeTruthy();
     expect(q<HTMLButtonElement>('pick-button')!.disabled).toBe(false);
   });
 

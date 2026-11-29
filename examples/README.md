@@ -94,6 +94,10 @@ Podgląd jednego wystąpienia (`findings[index]` z wyniku walidacji) z raportu t
 
 Schemat strony liczy aplikacja (akapity łamane w obszarze tekstu A4 z marginesami z sekcji, tabele jako siatka, obrazy jako ramki, nagłówek i stopka, przypisy na osobnej stronie). Nie odwzorowuje wiernie Worda, ale każdy element dostaje prostokąt pod tymi samymi numerami co `IssueLocation`, więc zaznaczenie trafia dokładnie w element, także w pojedynczą spację.
 
+### `POST /api/wcag-documents/reports/{reportId}/score` (`application/json`, treść opcjonalna)
+
+Wskaźnik i liczniki krytyczności raportu po odliczeniu wystąpień, które człowiek oznaczył w aplikacji jako zweryfikowane: `{ "verified": [indeksy z findings] }`. Zweryfikowane wystąpienie nie liczy się już jako błąd ani ostrzeżenie – kontrola, której wszystkie błędy zweryfikowano, liczy się jak kontrola bez zastrzeżeń (wagi kontroli i kontrole ręczne zostają bez zmian); zgłoszenie znika z licznika krytyczności, gdy zweryfikowano wszystkie jego wystąpienia. Odpowiedź: `verified` (liczba uwzględnionych wystąpień), `criticality`, `score` (jak w `validate`). Bez listy – wartości z raportu. Tę samą listę przyjmują `export` (pole `verified`: wskaźnik, zdanie wyniku, tabela krytyczności i priorytety raportu nie obejmują zweryfikowanych miejsc, raport mówi o tym wprost) oraz `commented-document` (treść opcjonalna `{ "verified": [...] }`: komentarz takiego wystąpienia zaczyna się od „Zweryfikowano ręcznie – ”).
+
 ### `POST /api/wcag-documents/reports/{reportId}/export?format=docx|pdf` (`application/json`)
 
 ```json
