@@ -452,7 +452,7 @@
         @if (r.wcag; as w) {
           @if (standardShown(wcagCriteriaTab)) {
           <details class="standard-block" open data-standard="wcag-criteria">
-            <summary class="standard-bar"><h3>Kryteria WCAG 2.1</h3></summary>
+            <summary class="standard-bar"><h3>{{ wcagCriteriaName }}</h3></summary>
             <div class="standard-body">
               <div class="section static" data-testid="wcag-report">
                 <h4 class="section-bar">Stan kryteriów <span class="muted">({{ w.summary }})</span></h4>

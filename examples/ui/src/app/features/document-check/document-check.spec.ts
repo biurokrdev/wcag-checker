@@ -310,7 +310,8 @@ describe('DocumentCheck', () => {
     // „Wszystkie” stoi pierwsze i jest wybrane domyślnie: oba standardy i kryteria WCAG jeden pod drugim.
     expect(subtabs.map((t) => t.getAttribute('data-standard-tab'))).toEqual(['all', 'wcag/2.1', 'firmowy/1.9', 'wcag-criteria']);
     expect(subtabs[0].textContent).toBe('Wszystkie');
-    expect(subtabs[3].textContent).toBe('Kryteria WCAG 2.1');
+    // Kontrole WCAG i macierz kryteriów WCAG mają nazwy, które je odróżniają.
+    expect(subtabs.map((t) => t.textContent)).toEqual(['Wszystkie', 'WCAG 2.1 – kontrole', 'Standard pism firmowych 1.9', 'WCAG 2.1 – kryteria']);
     expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false', 'false']);
     expect(subtabs.map((t) => t.tabIndex)).toEqual([0, -1, -1, -1]);
     expect(q('standard-panel')!.getAttribute('aria-labelledby')).toBe(subtabs[0].id);
@@ -328,7 +329,7 @@ describe('DocumentCheck', () => {
     // Blok standardu da się zwinąć paskiem z nazwą (domyślnie rozwinięty); sekcje w środku są zawsze rozwinięte.
     expect(blocks[0].tagName).toBe('DETAILS');
     expect((blocks[0] as HTMLDetailsElement).open).toBe(true);
-    expect(blocks[0].querySelector(':scope > summary.standard-bar > h3')!.textContent).toBe('WCAG 2.1 (dokument Word)');
+    expect(blocks[0].querySelector(':scope > summary.standard-bar > h3')!.textContent).toBe('WCAG 2.1 – kontrole');
     expect(blocks[0].querySelectorAll('.section').length).toBe(2);
     expect(blocks[0].querySelectorAll('details.section').length).toBe(0);
     expect(blocks[0].querySelector('.section')!.getAttribute('data-section')).toBe('Dokument');
@@ -357,7 +358,7 @@ describe('DocumentCheck', () => {
     expect(q('wcag-report')!.textContent).toContain('1 niespełnione');
     // „Stan kryteriów” też jest zawsze rozwinięty, a zwija się cały blok kryteriów.
     expect(q('wcag-report')!.tagName).toBe('DIV');
-    expect(q('wcag-report')!.closest('details')!.querySelector('summary')!.textContent).toBe('Kryteria WCAG 2.1');
+    expect(q('wcag-report')!.closest('details')!.querySelector('summary')!.textContent).toBe('WCAG 2.1 – kryteria');
 
     // Klawiatura listy standardów: ←/→ cyklicznie, Home/End, fokus na wybranej zakładce.
     const key = (k: string) => {

@@ -56,7 +56,7 @@ for (const c of cases) {
       await expectActiveTab(page, 'standards');
       const standardTabs = page.locator('[data-testid="standard-tabs"] [role="tab"]');
       const withChecks = new Set(api.summaryTable!.map((s) => s.standard));
-      await expect(standardTabs).toHaveText(['Wszystkie', ...api.standards!.filter((s) => withChecks.has(s.key)).map((s) => s.name), 'Kryteria WCAG 2.1']);
+      await expect(standardTabs).toHaveText(['Wszystkie', ...api.standards!.filter((s) => withChecks.has(s.key)).map((s) => (s.key === 'wcag/2.1' ? 'WCAG 2.1 – kontrole' : s.name)), 'WCAG 2.1 – kryteria']);
       const count = await standardTabs.count();
       // Pierwsza zakładka „Wszystkie” jest wybrana domyślnie i pokazuje wszystkie bloki naraz.
       await expect(standardTabs.first()).toHaveAttribute('aria-selected', 'true');

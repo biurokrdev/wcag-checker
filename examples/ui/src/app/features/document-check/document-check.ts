@@ -95,6 +95,7 @@ export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findi
 
 // Identyfikator zakładki „Kryteria WCAG 2.1” na liście standardów (obok kluczy standardów z wyniku).
 export const WCAG_CRITERIA_TAB = 'wcag-criteria';
+export const WCAG_CRITERIA_NAME = 'WCAG 2.1 – kryteria';
 
 // Pierwsza, domyślnie wybrana zakładka listy standardów: wszystkie standardy naraz, jeden pod drugim.
 export const ALL_STANDARDS_TAB = 'all';
@@ -339,7 +340,10 @@ export class DocumentCheck implements OnInit, OnDestroy {
     for (const section of this.result()?.summaryTable ?? []) {
       let group = groups.find((g) => g.standard === section.standard);
       if (!group) {
-        group = { standard: section.standard, name: section.standardName, sections: [] };
+        // Zakładka „Standardy”: kontrole WCAG i macierz kryteriów WCAG mają nazwy, które je odróżniają
+        // („WCAG 2.1 – kontrole” / „WCAG 2.1 – kryteria”); pozostałe standardy – nazwę z wyniku.
+        const name = section.standard.startsWith('wcag/') ? `WCAG ${section.standard.slice(5)} – kontrole` : section.standardName;
+        group = { standard: section.standard, name, sections: [] };
         groups.push(group);
       }
       group.sections.push(section);
@@ -349,10 +353,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   // Zakładka „Standardy”: jeden standard naraz; po standardach z wyniku stoi macierz „Kryteria WCAG 2.1”, gdy jest.
   protected readonly wcagCriteriaTab = WCAG_CRITERIA_TAB;
+  protected readonly wcagCriteriaName = WCAG_CRITERIA_NAME;
   protected readonly standardTab = signal<string | null>(null);
   protected readonly standardTabs = computed(() => {
     const tabs = this.summaryByStandard().map((g) => ({ id: g.standard, name: g.name }));
-    if (this.result()?.wcag) tabs.push({ id: WCAG_CRITERIA_TAB, name: 'Kryteria WCAG 2.1' });
+    if (this.result()?.wcag) tabs.push({ id: WCAG_CRITERIA_TAB, name: WCAG_CRITERIA_NAME });
     if (tabs.length > 1) tabs.unshift({ id: ALL_STANDARDS_TAB, name: 'Wszystkie' });
     return tabs;
   });
