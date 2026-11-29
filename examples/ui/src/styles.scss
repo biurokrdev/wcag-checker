@@ -48,7 +48,7 @@ p {
 
 button {
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   padding: 0.5rem 1.1rem;
   border: 1px solid var(--indigo);
   border-radius: 8px;
@@ -64,12 +64,15 @@ button {
     border-color: var(--indigo-dark);
   }
 
+  // Przycisk drugorzędny: neutralna ramka i ciemny tekst – kolor akcentu zostaje dla jednej głównej akcji.
   &.secondary {
     background: var(--surface);
-    color: var(--indigo);
+    border-color: var(--line-strong);
+    color: var(--ink);
 
     &:hover:not(:disabled) {
-      background: #eef2ff;
+      background: var(--page);
+      border-color: var(--muted);
     }
   }
 
@@ -138,10 +141,12 @@ table {
     border-bottom: 1px solid var(--line);
   }
 
+  // Nagłówki kolumn: drobne i stonowane, z cienką linią – bez kolorowej belki.
   th {
+    font-size: 0.82rem;
     font-weight: 600;
-    color: var(--ink);
-    border-bottom: 2px solid var(--accent);
+    color: var(--muted);
+    border-bottom: 1px solid var(--line-strong);
   }
 }
 

@@ -1,4 +1,8 @@
 <div class="workbook-tree" data-testid="workbook-tree">
+  <!-- Dwa panele: po lewej nagłówek zakładki (z app-hierarchy-panel), filtr i drzewo; po prawej szczegóły. -->
+  <div class="tree-layout">
+  <div class="tree-main">
+  <ng-content select="[treeHeading]" />
   <div class="toolbar">
     <label class="filter">
       <input type="checkbox" [checked]="onlyProblems()" (change)="setOnlyProblems($any($event.target).checked)" data-testid="tree-only-problems" />
@@ -9,9 +13,6 @@
     <span class="muted" data-testid="tree-problems">{{ problemsSummary() }}</span>
   </div>
 
-  <!-- Drzewo po lewej, szczegóły wybranego elementu po prawej (jak w drzewie treści Word). -->
-  <div class="tree-layout">
-  <div class="tree-main">
   @if (visible().length === 0) {
     <p class="muted empty" data-testid="tree-no-problems">Żaden element struktury nie ma zgłoszeń.</p>
   } @else {

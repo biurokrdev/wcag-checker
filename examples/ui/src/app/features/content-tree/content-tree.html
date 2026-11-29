@@ -2,9 +2,13 @@
 <!-- Treść wstawiana przez ekran (podgląd miejsca): jedno gniazdo, rysowane w kolumnie szczegółów albo – gdy drzewa
      nie ma – pod listą nagłówków. -->
 <ng-template #slot><ng-content /></ng-template>
+<!-- Nagłówek zakładki (z app-hierarchy-panel) stoi na górze lewego panelu, nad drzewem. -->
+<ng-template #head><ng-content select="[treeHeading]" /></ng-template>
 <div class="content-tree" data-testid="content-tree">
   @if (tree().all.length === 0) {
     <!-- Brak drzewa treści (pusty dokument albo API bez drzewa): lista nagłówków z wyniku. -->
+    <div class="tree-main single">
+    <ng-container [ngTemplateOutlet]="head" />
     <h4 class="sub-heading">Struktura nagłówków <span class="muted">({{ outline().length }})</span></h4>
     @if (outline().length === 0) {
       <p class="muted empty" data-testid="outline-empty">Dokument nie zawiera nagłówków ani innej treści do pokazania w drzewie.</p>
@@ -16,7 +20,13 @@
       </ol>
     }
     <div class="outline-slot"><ng-container [ngTemplateOutlet]="slot" /></div>
+    </div>
   } @else {
+    <!-- Dwa panele: po lewej nagłówek, podsumowanie, filtr i drzewo; po prawej szczegóły wybranego elementu
+         (i podgląd miejsca, wstawiany przez ekran). -->
+    <div class="tree-layout">
+    <div class="tree-main">
+    <ng-container [ngTemplateOutlet]="head" />
     <p class="muted summary-line" data-testid="tree-summary">{{ summary() }}</p>
 
     @if (tree().headings === 0) {
@@ -42,9 +52,6 @@
       <p class="muted summary-line" data-testid="tree-outside">{{ outside }}</p>
     }
 
-    <!-- Drzewo po lewej, szczegóły wybranego elementu (i podgląd miejsca, wstawiany przez ekran) po prawej. -->
-    <div class="tree-layout">
-    <div class="tree-main">
     @if (visible().length === 0) {
       <p class="muted empty" data-testid="tree-no-problems">Żaden węzeł drzewa nie ma błędów ani ostrzeżeń.</p>
     } @else {

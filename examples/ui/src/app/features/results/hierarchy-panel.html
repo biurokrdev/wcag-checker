@@ -24,7 +24,6 @@
       </div>
     }
     @default {
-      <h3 class="panel-heading">{{ heading() }}</h3>
       @if (hierarchy().status === 'not-analyzed') {
         <div class="hierarchy-notice" data-testid="hierarchy-not-analyzed">
           <span class="notice-icon" aria-hidden="true">ⓘ</span>
@@ -35,9 +34,12 @@
         </div>
       }
       @if (format() === 'xlsx') {
-        <app-workbook-tree [nodes]="hierarchy().tree" [issues]="hierarchy().issues" [findings]="findings()" (showFinding)="showFinding.emit($event)" />
+        <app-workbook-tree [nodes]="hierarchy().tree" [issues]="hierarchy().issues" [findings]="findings()" (showFinding)="showFinding.emit($event)">
+          <h3 class="panel-heading" treeHeading>{{ heading() }}</h3>
+        </app-workbook-tree>
       } @else {
         <app-content-tree [nodes]="wordNodes()" [outline]="wordOutline()" [findings]="wordFindings()" (locate)="previewPlace.emit($event)" (showFinding)="showFinding.emit($event)">
+          <h3 class="panel-heading" treeHeading>{{ heading() }}</h3>
           <!-- Podgląd miejsca w dokumencie (z ekranu) trafia do kolumny szczegółów drzewa. -->
           <ng-content />
         </app-content-tree>

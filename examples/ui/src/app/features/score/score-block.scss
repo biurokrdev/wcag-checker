@@ -5,9 +5,10 @@
 
 .score-block {
   margin-bottom: 1rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--sc-meter-border);
-  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+  // Ramka karty jak w pozostałych kartach ekranu (globalne --line); ciemne obramowanie ma tylko tor paska.
+  border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--sc-surface);
   color: var(--sc-text);
 }

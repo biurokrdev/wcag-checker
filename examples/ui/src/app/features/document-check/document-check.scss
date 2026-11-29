@@ -6,13 +6,9 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--ink);
-  margin: 0 0 1.75rem;
-  padding: 1rem 1.25rem 1.05rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--accent);
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  // Tytuł stoi wprost na tle strony, bez karty i paska – najlżejszy element ekranu.
+  margin: 0.25rem 0 1.5rem;
+  padding: 0;
 
   .version {
     font-size: 0.7rem;
@@ -167,7 +163,7 @@
   gap: 0.9rem;
   min-height: 13rem;
   padding: 1.5rem 1rem;
-  border: 2px dashed #64748b;
+  border: 1.5px dashed #64748b;
   border-radius: 12px;
   color: var(--ink);
   background: #f8fafc;
@@ -299,9 +295,9 @@
 }
 
 .report-title {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--indigo);
+  color: var(--ink);
   margin: 0;
 }
 
@@ -360,7 +356,7 @@
     background: transparent;
     color: var(--muted);
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     border-radius: 0;
     margin-bottom: -1px;
     padding: 0.6rem 1rem;
@@ -512,12 +508,11 @@
 
 // Pasek standardu: ciemny tekst na białym z pomarańczową krawędzią (biały tekst na pomarańczu miał kontrast 3:1).
 .standard-bar {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  padding: 0.8rem 1.25rem 0.8rem 1rem;
+  padding: 0.8rem 1.25rem;
   background: var(--surface);
   color: var(--ink);
-  border-left: 5px solid var(--accent);
   border-bottom: 1px solid var(--line);
 }
 
@@ -569,12 +564,12 @@ details.standard-block:not([open]) > summary.standard-bar {
   .section-bar {
     list-style: none;
     cursor: pointer;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    padding: 0.55rem 1rem;
-    background: var(--surface-2);
+    padding: 0.5rem 0.85rem;
+    background: var(--page);
     color: var(--ink);
-    border-radius: 6px;
+    border-radius: 8px;
 
     &::-webkit-details-marker {
       display: none;
@@ -879,7 +874,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--accent);
+  border-bottom: 1px solid var(--line);
 
   h3 {
     margin: 0;

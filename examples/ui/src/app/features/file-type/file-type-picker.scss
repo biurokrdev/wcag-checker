@@ -40,10 +40,10 @@
 .tile {
   position: relative;
   flex: 1 1 11rem;
-  min-height: 4.5rem;
+  min-height: 4rem;
   display: flex;
   flex-direction: column;
-  border: 2px solid var(--ftp-tile-border);
+  border: 1px solid var(--ftp-tile-border);
   border-radius: 12px;
   background: var(--ftp-tile);
   color: var(--ftp-text);
@@ -53,11 +53,11 @@
     border-color: var(--ftp-accent);
   }
 
-  // Zaznaczenie: obramowanie 4 px (2 px ramki + 2 px cienia do środka) w kolorze akcentu oraz znacznik ✓.
+  // Zaznaczenie: obramowanie 2 px (1 px ramki + 1 px cienia do środka) w kolorze akcentu oraz znacznik ✓.
   &.selected {
     border-color: var(--ftp-accent);
     background: var(--ftp-tile-selected);
-    box-shadow: inset 0 0 0 2px var(--ftp-accent);
+    box-shadow: inset 0 0 0 1px var(--ftp-accent);
   }
 
   // Niedostępny: szare tło i przerywane obramowanie; tekst zostaje w pełnym kolorze.
@@ -109,9 +109,9 @@ input {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 2px solid var(--ftp-tile-border);
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 1.5px solid var(--ftp-tile-border);
   border-radius: 50%;
   background: var(--ftp-tile);
   font-size: 0.95rem;
