@@ -84,6 +84,11 @@ internal static class CommentTestKit
         return result;
     }
 
+    // Kod reguły z wiersza tytułu komentarza: „Tytuł  ·  waga  ·  krytyczność  ·  kod KOD”.
+    public static string CodeOf(string line) => line[(line.LastIndexOf(CodeMark, StringComparison.Ordinal) + CodeMark.Length)..];
+
+    private const string CodeMark = "  ·  kod ";
+
     public static IReadOnlyList<ReadComment> Added(byte[] docx) => Read(docx).Where(c => c.Author == CommentOptions.DefaultAuthor).ToList();
 
     /// <summary>Lista komentarzy z kotwicami do snapshotu.</summary>

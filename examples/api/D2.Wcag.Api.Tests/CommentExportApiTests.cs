@@ -68,11 +68,12 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Equal(existing, Comments(docx).Take(existing.Count));
         Assert.All(added, c => Assert.Equal("AS", c.Initials));
 
-        // Każda pozycja listy wyników ma w komentarzach swój wiersz „[KOD] etykieta” i swój komunikat.
+        // Każda pozycja listy wyników ma w komentarzach swój wiersz „etykieta · waga · krytyczność · kod KOD” i swój komunikat.
         var texts = string.Join("\n", added.Select(c => c.Text));
         Assert.All(result.Findings, f =>
         {
-            Assert.Contains($"[{f.Code}] {f.Label}  ·  ", texts);
+            Assert.Contains($"{f.Label}  ·  ", texts);
+            Assert.Contains($"  ·  kod {f.Code}\n", texts + "\n");
             Assert.Contains($"Problem: {f.Message}", texts);
         });
         Assert.Equal(result.Findings.Count, texts.Split('\n').Count(line => line.StartsWith("Problem: ", StringComparison.Ordinal)));
@@ -249,10 +250,10 @@ public class CommentExportApiTests : IClassFixture<DefaultApiTestHost>
         var comments = Comments(exported.Content);
         Assert.Equal(2, comments.Count);
         Assert.Equal(
-            "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.\n[STY-STYLES] Tytuł STY-STYLES  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni\nProblem: Komunikat STY-STYLES",
+            "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.\nTytuł STY-STYLES  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni  ·  kod STY-STYLES\nProblem: Komunikat STY-STYLES",
             comments[0].Text);
         Assert.Equal(
-            "[STY-RANGE] Tytuł STY-RANGE  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny\nProblem: Komunikat STY-RANGE\nJak naprawić: Zastosuj styl „Normalny”.",
+            "Tytuł STY-RANGE  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny  ·  kod STY-RANGE\nProblem: Komunikat STY-RANGE\nJak naprawić: Zastosuj styl „Normalny”.",
             comments[1].Text);
 
         using var package = WordprocessingDocument.Open(new MemoryStream(exported.Content), false);

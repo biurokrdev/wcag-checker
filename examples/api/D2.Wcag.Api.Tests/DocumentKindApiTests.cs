@@ -226,7 +226,7 @@ public class DocumentKindApiTests : IClassFixture<DefaultApiTestHost>
         Assert.Equal(final.Findings.Count, finalComments.Count);
         Assert.StartsWith("Rodzaj dokumentu: dokument finalny.\n", finalComments[0]);
         Assert.Single(finalComments, c => c.Contains("Rodzaj dokumentu", StringComparison.Ordinal));
-        Assert.Contains(finalComments, c => c.Contains("[FIN-VARIABLE] Niewypełniony zapis zmienny w dokumencie finalnym", StringComparison.Ordinal));
+        Assert.Contains(finalComments, c => c.Contains("Niewypełniony zapis zmienny w dokumencie finalnym  ·  ", StringComparison.Ordinal) && c.Contains("  ·  kod FIN-VARIABLE", StringComparison.Ordinal));
     }
 
     [Fact]

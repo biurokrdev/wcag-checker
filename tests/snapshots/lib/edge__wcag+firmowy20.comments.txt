@@ -3,54 +3,54 @@
 
 #1 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Przypadki brzegowe”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [MANUAL_CHECK_SUGGESTED] Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski
+    Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski  ·  kod MANUAL_CHECK_SUGGESTED
     Problem: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
 
 #2 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Przypadki brzegowe”
     Dotyczy stopki (sekcja 1, strona: pierwsza): Stopka pierwszej strony
-    [F20-FOOTER-PAGE-NUMBER-MISSING] Brak pola numeru strony w stopce  ·  WYMAGANE → błąd  ·  poziom krytyczności: wysoki
+    Brak pola numeru strony w stopce  ·  WYMAGANE → błąd  ·  poziom krytyczności: wysoki  ·  kod F20-FOOTER-PAGE-NUMBER-MISSING
     Problem: Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.
     Jak naprawić: 1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.
 
 #3 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Przypadki brzegowe”
     Dotyczy stopki (sekcja 1, strony: parzyste): Stopka stron parzystych: 2
-    [F20-FOOTER-FORMAT] Stopka w innej postaci niż „Strona: X z Y. Tytuł”  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni
+    Stopka w innej postaci niż „Strona: X z Y. Tytuł”  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni  ·  kod F20-FOOTER-FORMAT
     Problem: Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.
     Jak naprawić: 1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).
 
 #4 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 1: „Ten akapit ma fragment z istniejącym komentarzem recenzenta.”
-    [COMMENTS_PRESENT] Komentarze w dokumencie  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Komentarze w dokumencie  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod COMMENTS_PRESENT
     Problem: Dokument zawiera 1 komentarz; usuń je przed publikacją.
 
 #5 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 3: „rozjaśniony akcent”
-    [TEXT_LOW_CONTRAST] Za mały kontrast tekstu  ·  błąd  ·  poziom krytyczności: wysoki
+    Za mały kontrast tekstu  ·  błąd  ·  poziom krytyczności: wysoki  ·  kod TEXT_LOW_CONTRAST
     Problem: 1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”.
 
 #6 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 3: „rozjaśniony akcent”
-    [TEXT_COLOR_NOT_ALLOWED] Kolor tekstu spoza palety  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Kolor tekstu spoza palety  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod TEXT_COLOR_NOT_ALLOWED
     Problem: 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.
     Jak naprawić: 1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl.
 
 #7 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 3: „przyciemniony akcent”
-    [TEXT_COLOR_NOT_ALLOWED] Kolor tekstu spoza palety  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Kolor tekstu spoza palety  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod TEXT_COLOR_NOT_ALLOWED
     Problem: 2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.
     Jak naprawić: 1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl.
 
 #8 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 6: „Uwaga w polu tekstowym.”
-    [IMAGE_MISSING_ALT_TEXT] Obraz bez tekstu alternatywnego  ·  błąd  ·  poziom krytyczności: krytyczny
+    Obraz bez tekstu alternatywnego  ·  błąd  ·  poziom krytyczności: krytyczny  ·  kod IMAGE_MISSING_ALT_TEXT
     Problem: Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego.
 
 #9 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 6: „Uwaga w polu tekstowym.”
-    [FLOATING_ELEMENTS_PRESENT] Elementy pływające poza kolejnością odczytu  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Elementy pływające poza kolejnością odczytu  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod FLOATING_ELEMENTS_PRESENT
     Problem: Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.
 
 #10 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 6: „Uwaga w polu tekstowym.”
-    [FLOATING_ELEMENTS_PRESENT] Elementy pływające poza kolejnością odczytu  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Elementy pływające poza kolejnością odczytu  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod FLOATING_ELEMENTS_PRESENT
     Problem: Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.
 
 #11 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 18: „Druga sekcja”
     Dotyczy stopki (sekcja 2, strony: nieparzyste): Sekcja 2. Strona: 3. Przypadki brzegowe
-    [F20-FOOTER-FORMAT] Stopka w innej postaci niż „Strona: X z Y. Tytuł”  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni
+    Stopka w innej postaci niż „Strona: X z Y. Tytuł”  ·  REKOMENDOWANE → ostrzeżenie  ·  poziom krytyczności: średni  ·  kod F20-FOOTER-FORMAT
     Problem: Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.
     Jak naprawić: 1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).
 

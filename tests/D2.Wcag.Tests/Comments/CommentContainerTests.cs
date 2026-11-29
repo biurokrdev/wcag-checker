@@ -213,7 +213,7 @@ public class CommentContainerTests
             Assert.Equal("Tytuł", c.AnchorText);
             Assert.Equal("Dotyczy kontrolki treści za tym akapitem (Word nie pozwala komentować wnętrza kontrolki tego typu): CEL", c.Lines[0]);
         });
-        Assert.Equal(["[T-RUN]", "[T-PAR]"], comments.Select(c => c.Lines[1].Split(' ')[0]));
+        Assert.Equal(["T-RUN", "T-PAR"], comments.Select(c => CodeOf(c.Lines[1])));
         AssertIntact(docx, annotated.Content);
     }
 
@@ -346,7 +346,7 @@ public class CommentContainerTests
         var comments = Added(annotated.Content);
         Assert.Equal(
             ["A-RUN-ERR", "B-PAR-ERR", "B-RUN-WARN", "C-PAR-WARN", "A-RANGE-INFO", "D-RUN-INFO", "Z-LAST-ERR"],
-            comments.Select(c => c.Lines[0].Split(']')[0][1..]));
+            comments.Select(c => CodeOf(c.Lines[0])));
         Assert.Equal(Enumerable.Range(0, 7), comments.Select(c => c.Id));
         Assert.Equal(
             ["CEL", "CEL środek koniec", "CEL", "CEL środek koniec", "CEL środek", "CEL", " koniec"],

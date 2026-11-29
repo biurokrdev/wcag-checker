@@ -1,39 +1,39 @@
 #0 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [TITLE_MISSING] Brak tytułu dokumentu  ·  błąd  ·  poziom krytyczności: krytyczny
+    Brak tytułu dokumentu  ·  błąd  ·  poziom krytyczności: krytyczny  ·  kod TITLE_MISSING
     Problem: Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).
 
 #1 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [AUTHOR_MISSING] Brak autora dokumentu  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Brak autora dokumentu  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod AUTHOR_MISSING
     Problem: Dokument nie ma autora w metadanych.
 
 #2 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [INVALID_MARGINS] Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod INVALID_MARGINS
     Problem: Margines górny ma 70,9 pt, a wymagane jest 36 pt.
 
 #3 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [INVALID_MARGINS] Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod INVALID_MARGINS
     Problem: Margines dolny ma 70,9 pt, a wymagane jest 36 pt.
 
 #4 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [INVALID_MARGINS] Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod INVALID_MARGINS
     Problem: Margines lewy ma 70,9 pt, a wymagane jest 36 pt.
 
 #5 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [INVALID_MARGINS] Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Marginesy inne niż wymagane  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod INVALID_MARGINS
     Problem: Margines prawy ma 70,9 pt, a wymagane jest 36 pt.
 
 #6 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Luki audytu 2.0”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [MANUAL_CHECK_SUGGESTED] Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski
+    Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski  ·  kod MANUAL_CHECK_SUGGESTED
     Problem: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
 
 #7 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 7: „Listy z nadpisaniami”
-    [HEADING_LEVEL_SKIPPED] Pominięty poziom nagłówka  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Pominięty poziom nagłówka  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod HEADING_LEVEL_SKIPPED
     Problem: Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.
 

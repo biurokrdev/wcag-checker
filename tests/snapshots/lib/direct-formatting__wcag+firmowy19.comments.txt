@@ -1,19 +1,19 @@
 #0 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Formatowanie bezpośrednie”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [TITLE_PHRASE_MISSING] Tytuł bez wymaganej nazwy instytucji  ·  błąd  ·  poziom krytyczności: wysoki
+    Tytuł bez wymaganej nazwy instytucji  ·  błąd  ·  poziom krytyczności: wysoki  ·  kod TITLE_PHRASE_MISSING
     Problem: Tytuł „Formatowanie bezpośrednie. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
 
 #1 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Formatowanie bezpośrednie”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [AUTHOR_PHRASE_MISSING] Autor bez wymaganej nazwy instytucji  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Autor bez wymaganej nazwy instytucji  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod AUTHOR_PHRASE_MISSING
     Problem: Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
 
 #2 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Formatowanie bezpośrednie”
     Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
-    [MANUAL_CHECK_SUGGESTED] Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski
+    Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski  ·  kod MANUAL_CHECK_SUGGESTED
     Problem: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
 
 #3 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 7: „Warunki dodatkowe”
-    [FAKE_HEADING] Nagłówek zrobiony formatowaniem  ·  ostrzeżenie  ·  poziom krytyczności: średni
+    Nagłówek zrobiony formatowaniem  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod FAKE_HEADING
     Problem: 1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Warunki dodatkowe”.
 

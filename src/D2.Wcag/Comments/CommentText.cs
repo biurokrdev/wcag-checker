@@ -91,7 +91,9 @@ internal static class CommentText
 
     private static void AppendIssue(List<CommentLine> lines, WcagIssue issue)
     {
-        lines.Add(new CommentLine([($"[{Clean(issue.Code)}] {Clean(Title(issue))}", true), ($"  ·  {Weight(issue)}  ·  {Criticality(issue)}", false)]));
+        // Komentarz zaczyna się polską nazwą zgłoszenia (w wąskim panelu komentarzy Worda widać tylko początek);
+        // kod reguły stoi na końcu wiersza jako odnośnik do listy zgłoszeń.
+        lines.Add(new CommentLine([(Clean(Title(issue)), true), ($"  ·  {Weight(issue)}  ·  {Criticality(issue)}  ·  kod {Clean(issue.Code)}", false)]));
         AppendLabeled(lines, "Problem:", issue.Message);
         if (!string.IsNullOrWhiteSpace(issue.Fix))
         {

@@ -56,7 +56,7 @@ public class EndToEndApiTests : IClassFixture<DefaultApiTestHost>
         Assert.All(comments, c => Assert.Single(c.Split('\n'), line => line.StartsWith("Problem: ", StringComparison.Ordinal)));
 
         // Każdy kod z listy wyników jest w treści któregoś komentarza, a wierszy „Problem:” jest tyle, ile pozycji.
-        Assert.All(result.Findings.Select(f => f.Code).Distinct(), code => Assert.Contains(comments, c => c.Contains($"[{code}] ", StringComparison.Ordinal)));
+        Assert.All(result.Findings.Select(f => f.Code).Distinct(), code => Assert.Contains(comments, c => c.Split('\n').Any(line => line.EndsWith($"  ·  kod {code}", StringComparison.Ordinal))));
         Assert.Equal(result.Findings.Count, comments.SelectMany(c => c.Split('\n')).Count(line => line.StartsWith("Problem: ", StringComparison.Ordinal)));
 
         // Po usunięciu komentarzy treść jest identyczna z oryginałem: XML części głównej i bajty pozostałych części.

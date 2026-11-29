@@ -42,7 +42,7 @@ public class CommentWriterTests
 
         Assert.Equal(
             [
-                "[STY-DIRECT-REDUNDANT] Zbędne formatowanie bezpośrednie  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny",
+                "Zbędne formatowanie bezpośrednie  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny  ·  kod STY-DIRECT-REDUNDANT",
                 "Problem: Interlinia 1,0; oczekiwano 1,5.",
                 "Jak naprawić: Zaznacz akapit i naciśnij Ctrl+Q.",
             ],
@@ -63,7 +63,7 @@ public class CommentWriterTests
 
         var comment = Assert.Single(Annotate(Edge, issue));
 
-        Assert.Equal($"[X-1] Tytuł  ·  {expected}", comment.Lines[0]);
+        Assert.Equal($"Tytuł  ·  {expected}  ·  kod X-1", comment.Lines[0]);
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public class CommentWriterTests
         var comment = Assert.Single(Annotate(Edge, issue));
 
         Assert.Equal(
-            [$"[JUSTIFIED_TEXT] {IssueLabels.Of(IssueCodes.JustifiedText)}  ·  ostrzeżenie  ·  poziom krytyczności: średni", "Problem: Akapit jest wyjustowany; wyrównaj do lewej."],
+            [$"{IssueLabels.Of(IssueCodes.JustifiedText)}  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod JUSTIFIED_TEXT", "Problem: Akapit jest wyjustowany; wyrównaj do lewej."],
             comment.Lines);
     }
 
@@ -92,7 +92,7 @@ public class CommentWriterTests
 
         Assert.Equal(
             [
-                "[X-2] A < B & C  ·  informacja  ·  poziom krytyczności: niski",
+                "A < B & C  ·  informacja  ·  poziom krytyczności: niski  ·  kod X-2",
                 "Problem: Tekst <b>&amp; \"cudzysłów\"   koniec",
                 "Jak naprawić: 1. Otwórz okno Style.",
                 "2. Wybierz „Normalny”.",
@@ -116,7 +116,7 @@ public class CommentWriterTests
             Edge,
             [Issue("R-EXACT", IssueSeverity.Info, "a", exact), Issue("R-PART", IssueSeverity.Info, "b", partial), Issue("R-OUT", IssueSeverity.Info, "c", outside)],
             Options);
-        var comments = Added(annotated.Content).ToDictionary(c => c.Lines[0].Split(']')[0][1..]);
+        var comments = Added(annotated.Content).ToDictionary(c => CodeOf(c.Lines[0]));
 
         Assert.Equal("Example Company S. A.", comments["R-EXACT"].AnchorText);
         // Zakres w środku runów: runy są dzielone, komentarz obejmuje dokładnie wskazany tekst.
@@ -145,7 +145,7 @@ public class CommentWriterTests
                 Issue("R-P", IssueSeverity.Info, "p", paragraph),
             ],
             Options);
-        var comments = Added(annotated.Content).ToDictionary(c => c.Lines[0].Split(']')[0][1..]);
+        var comments = Added(annotated.Content).ToDictionary(c => CodeOf(c.Lines[0]));
 
         Assert.Equal(5, comments.Count);
         Assert.Equal("danych", comments["R-A"].AnchorText);
@@ -195,7 +195,7 @@ public class CommentWriterTests
             Options);
         var comments = Added(annotated.Content);
 
-        Assert.Equal(["A-ERR", "C-ERR", "A-WARN", "B-WARN", "Z-INFO"], comments.Select(c => c.Lines[0].Split(']')[0][1..]));
+        Assert.Equal(["A-ERR", "C-ERR", "A-WARN", "B-WARN", "Z-INFO"], comments.Select(c => CodeOf(c.Lines[0])));
         Assert.Equal([1, 2, 3, 4, 5], comments.Select(c => c.Id));
         Assert.All(comments, c => Assert.Equal("rozjaśniony akcent", c.AnchorText));
 
@@ -225,7 +225,7 @@ public class CommentWriterTests
             Issue("F-FIRST", IssueSeverity.Warning, "Stopka pierwszej strony.", firstPage),
             Issue("F-SECOND", IssueSeverity.Warning, "Stopka drugiej sekcji.", secondSection),
             Issue("H-ALL", IssueSeverity.Warning, "Nagłówek.", header));
-        var byCode = comments.ToDictionary(c => c.Lines[1].Split(']')[0][1..]);
+        var byCode = comments.ToDictionary(c => CodeOf(c.Lines[1]));
 
         Assert.Equal("Dotyczy stopki (sekcja 1, strona: pierwsza): Stopka pierwszej strony", byCode["F-FIRST"].Lines[0]);
         Assert.Equal("Przypadki brzegowe", byCode["F-FIRST"].AnchorText);
@@ -295,7 +295,7 @@ public class CommentWriterTests
             ],
             Options);
         var comments = Added(annotated.Content);
-        ReadComment Of(string code) => comments.Single(c => c.Lines.Any(l => l.StartsWith($"[{code}]", StringComparison.Ordinal)));
+        ReadComment Of(string code) => comments.Single(c => c.Lines.Any(l => l.EndsWith($"  ·  kod {code}", StringComparison.Ordinal)));
 
         // Tabela: zakres komentarza od pierwszej do ostatniej komórki.
         Assert.Equal("Dotyczy całej tabeli.", Of("K-TABLE").Lines[0]);
@@ -360,28 +360,28 @@ public class CommentWriterTests
         Assert.Equal(
             [
                 "Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.",
-                $"[TITLE_MISSING] {IssueLabels.Of(IssueCodes.TitleMissing)}  ·  błąd  ·  poziom krytyczności: krytyczny",
+                $"{IssueLabels.Of(IssueCodes.TitleMissing)}  ·  błąd  ·  poziom krytyczności: krytyczny  ·  kod TITLE_MISSING",
                 "Problem: Brak tytułu w metadanych.",
             ],
             comments[0].Lines);
         Assert.Equal(
             [
                 "Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.",
-                $"[AUTHOR_MISSING] {IssueLabels.Of(IssueCodes.AuthorMissing)}  ·  ostrzeżenie  ·  poziom krytyczności: średni",
+                $"{IssueLabels.Of(IssueCodes.AuthorMissing)}  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod AUTHOR_MISSING",
                 "Problem: Brak autora.",
             ],
             comments[1].Lines);
         Assert.Equal(
             [
                 "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.",
-                "[STY-BROKEN] Zły styl  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny",
+                "Zły styl  ·  WYMAGANE → błąd  ·  poziom krytyczności: krytyczny  ·  kod STY-BROKEN",
                 "Problem: Styl „Zły” ma złą czcionkę.",
             ],
             comments[2].Lines);
         Assert.Equal(
             [
                 "Uwaga do stylów dokumentu – nie dotyczy tylko tego akapitu.",
-                "[STY-UNUSED] Nieużywany styl  ·  ostrzeżenie  ·  poziom krytyczności: średni",
+                "Nieużywany styl  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod STY-UNUSED",
                 "Problem: Styl „Stary” nie jest używany.",
                 "Jak naprawić: Usuń styl.",
             ],
@@ -390,7 +390,7 @@ public class CommentWriterTests
             [
                 "Uwaga do nagłówków i stopek – nie dotyczy tylko tego akapitu.",
                 "Dotyczy stopki (nieużywanej w żadnej sekcji): osierocona",
-                $"[F-ORPHAN] {IssueLabels.Of("F-ORPHAN")}  ·  informacja  ·  poziom krytyczności: niski",
+                $"{IssueLabels.Of("F-ORPHAN")}  ·  informacja  ·  poziom krytyczności: niski  ·  kod F-ORPHAN",
                 "Problem: Stopka bez sekcji.",
             ],
             comments[4].Lines);
@@ -398,7 +398,7 @@ public class CommentWriterTests
             [
                 "Miejsca tej uwagi nie udało się wskazać w treści – komentarz stoi na pierwszym akapicie.",
                 "Miejsce: zniknął",
-                $"[P-GONE] {IssueLabels.Of("P-GONE")}  ·  informacja  ·  poziom krytyczności: niski",
+                $"{IssueLabels.Of("P-GONE")}  ·  informacja  ·  poziom krytyczności: niski  ·  kod P-GONE",
                 "Problem: Akapit, którego nie ma.",
             ],
             comments[5].Lines);
