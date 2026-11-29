@@ -183,7 +183,7 @@ internal static class Footer20Rules
         + "5. Zamknij stopkę klawiszem Esc.",
         IssueScope.Section)
     {
-        SpecRef = "rozdz. 11, G-11",
+        SpecRef = "rozdz. 11",
     };
 
     public static readonly RuleDescriptor PageNumberDescriptor = new(
@@ -195,7 +195,7 @@ internal static class Footer20Rules
         + $"4. Docelowa postać stopki: {Pattern}.",
         IssueScope.HeaderFooter)
     {
-        SpecRef = "rozdz. 11, G-11",
+        SpecRef = "rozdz. 11",
     };
 
     public static readonly RuleDescriptor FormatDescriptor = new(

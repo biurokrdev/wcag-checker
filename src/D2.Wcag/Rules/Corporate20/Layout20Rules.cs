@@ -22,7 +22,7 @@ internal static partial class Layout20Rules
         + "2. Narzędzia główne → Style → kliknij prawym przyciskiem styl „Nagłówek 1” → Modyfikuj. "
         + "3. Ustaw rozmiar {rozmiar} i zatwierdź; rozmiaru nie zmieniaj ręcznie w samym akapicie.")
     {
-        SpecRef = "rozdz. 3.1 i 4, G-05",
+        SpecRef = "rozdz. 3.1 i 4",
     };
 
     public static readonly RuleDescriptor EffectiveDateDescriptor = new(

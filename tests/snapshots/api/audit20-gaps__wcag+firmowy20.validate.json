@@ -975,7 +975,7 @@
       "rows": [
         {
           "id": "g01",
-          "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+          "name": "A4 210 × 297 mm, marginesy 12,7 mm",
           "status": "Error",
           "details": [
             {
@@ -1028,7 +1028,7 @@
         },
         {
           "id": "g04",
-          "name": "G-04 Wyrównanie do lewej, bez justowania",
+          "name": "Wyrównanie do lewej, bez justowania",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1056,7 +1056,7 @@
       "rows": [
         {
           "id": "g02",
-          "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+          "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1070,7 +1070,7 @@
       "rows": [
         {
           "id": "g03",
-          "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+          "name": "Style H1–H5 zgodne z tabelą typografii",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1091,14 +1091,14 @@
         },
         {
           "id": "g05",
-          "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+          "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
           "status": "Passed",
           "details": [],
           "note": null
         },
         {
           "id": "g07",
-          "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+          "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
           "status": "Error",
           "details": [
             {
@@ -1122,7 +1122,7 @@
       "rows": [
         {
           "id": "g06",
-          "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+          "name": "Automatyczny spis treści powyżej 9 stron",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1169,7 +1169,7 @@
       "rows": [
         {
           "id": "g08",
-          "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+          "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
           "status": "Error",
           "details": [
             {
@@ -1195,7 +1195,7 @@
         },
         {
           "id": "g09",
-          "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+          "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
           "status": "Error",
           "details": [
             {
@@ -1244,7 +1244,7 @@
       "rows": [
         {
           "id": "g10",
-          "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+          "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1258,7 +1258,7 @@
       "rows": [
         {
           "id": "g11",
-          "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+          "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
           "status": "Error",
           "details": [
             {
@@ -1337,7 +1337,7 @@
         },
         {
           "id": "g12",
-          "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+          "name": "Title „[Tytuł]. Bank”, Author = bank",
           "status": "Error",
           "details": [
             {
@@ -1354,7 +1354,7 @@
         },
         {
           "id": "g13",
-          "name": "G-13 Język dokumentu ustawiony",
+          "name": "Język dokumentu ustawiony",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1368,7 +1368,7 @@
       "rows": [
         {
           "id": "g14",
-          "name": "G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+          "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
           "status": "Error",
           "details": [
             {
@@ -1385,7 +1385,7 @@
         },
         {
           "id": "g16",
-          "name": "G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+          "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
           "status": "Passed",
           "details": [],
           "note": null
@@ -1399,28 +1399,28 @@
       "rows": [
         {
           "id": "manual-g07",
-          "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+          "name": "Hierarchia tagów w wygenerowanym PDF",
           "status": "ManualReview",
           "details": [],
           "note": "Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie."
         },
         {
           "id": "manual-g10",
-          "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+          "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
           "status": "ManualReview",
           "details": [],
           "note": "Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć."
         },
         {
           "id": "manual-g13",
-          "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+          "name": "Znaczniki językowe fragmentów w innym języku",
           "status": "ManualReview",
           "details": [],
           "note": "Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo."
         },
         {
           "id": "manual-g15",
-          "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+          "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
           "status": "ManualReview",
           "details": [],
           "note": "Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności."
@@ -3008,7 +3008,7 @@
         "items": [
           {
             "id": "g01",
-            "name": "G-01 A4 210 × 297 mm, marginesy 12,7 mm",
+            "name": "A4 210 × 297 mm, marginesy 12,7 mm",
             "weight": 3,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3018,7 +3018,7 @@
           },
           {
             "id": "g04",
-            "name": "G-04 Wyrównanie do lewej, bez justowania",
+            "name": "Wyrównanie do lewej, bez justowania",
             "weight": 3,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3048,7 +3048,7 @@
           },
           {
             "id": "g02",
-            "name": "G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
             "weight": 2,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3058,7 +3058,7 @@
           },
           {
             "id": "g03",
-            "name": "G-03 Style H1–H5 zgodne z tabelą typografii",
+            "name": "Style H1–H5 zgodne z tabelą typografii",
             "weight": 3,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3088,7 +3088,7 @@
           },
           {
             "id": "g05",
-            "name": "G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
             "weight": 2,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3098,7 +3098,7 @@
           },
           {
             "id": "g06",
-            "name": "G-06 Automatyczny spis treści powyżej 9 stron",
+            "name": "Automatyczny spis treści powyżej 9 stron",
             "weight": 2,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3128,7 +3128,7 @@
           },
           {
             "id": "g07",
-            "name": "G-07 Hierarchia nagłówków: start od H1, bez przeskoków",
+            "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
             "weight": 3,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3138,7 +3138,7 @@
           },
           {
             "id": "g08",
-            "name": "G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
             "weight": 4,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3148,7 +3148,7 @@
           },
           {
             "id": "g09",
-            "name": "G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
             "weight": 3,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3168,7 +3168,7 @@
           },
           {
             "id": "g10",
-            "name": "G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
             "weight": 2,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3178,7 +3178,7 @@
           },
           {
             "id": "g11",
-            "name": "G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
             "weight": 3,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3198,7 +3198,7 @@
           },
           {
             "id": "g12",
-            "name": "G-12 Title „[Tytuł]. Bank”, Author = bank",
+            "name": "Title „[Tytuł]. Bank”, Author = bank",
             "weight": 4,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3208,7 +3208,7 @@
           },
           {
             "id": "g13",
-            "name": "G-13 Język dokumentu ustawiony",
+            "name": "Język dokumentu ustawiony",
             "weight": 4,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3218,7 +3218,7 @@
           },
           {
             "id": "g14",
-            "name": "G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
             "weight": 4,
             "outcome": "Failed",
             "outcomeLabel": "błąd",
@@ -3228,7 +3228,7 @@
           },
           {
             "id": "g16",
-            "name": "G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
             "weight": 3,
             "outcome": "Passed",
             "outcomeLabel": "bez wykrytych problemów",
@@ -3238,7 +3238,7 @@
           },
           {
             "id": "manual-g07",
-            "name": "G-07 Hierarchia tagów w wygenerowanym PDF",
+            "name": "Hierarchia tagów w wygenerowanym PDF",
             "weight": 0,
             "outcome": "Excluded",
             "outcomeLabel": "poza wskaźnikiem",
@@ -3246,7 +3246,7 @@
           },
           {
             "id": "manual-g10",
-            "name": "G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
             "weight": 0,
             "outcome": "Excluded",
             "outcomeLabel": "poza wskaźnikiem",
@@ -3254,7 +3254,7 @@
           },
           {
             "id": "manual-g13",
-            "name": "G-13 Znaczniki językowe fragmentów w innym języku",
+            "name": "Znaczniki językowe fragmentów w innym języku",
             "weight": 0,
             "outcome": "Excluded",
             "outcomeLabel": "poza wskaźnikiem",
@@ -3262,7 +3262,7 @@
           },
           {
             "id": "manual-g15",
-            "name": "G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
             "weight": 0,
             "outcome": "Excluded",
             "outcomeLabel": "poza wskaźnikiem",

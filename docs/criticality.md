@@ -339,10 +339,10 @@ Suma wag kontroli automatycznych: 5 (2 kontroli; poza wskaźnikiem: 0).
 
 | Kod | Zgłoszenie | Waga | Status | Kryteria WCAG | Krytyczność | Źródło | Uzasadnienie |
 |---|---|---|---|---|---|---|---|
-| `PAGE_FORMAT_NOT_A4` | Strona inna niż A4 | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła układu strony (G-01); nie wpływa na dostęp do treści. |
-| `MARGINS_MISSING` | Brak marginesów strony | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła układu strony (G-01); nie wpływa na dostęp do treści. |
-| `INVALID_MARGINS` | Marginesy inne niż wymagane | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła układu strony (G-01); nie wpływa na dostęp do treści. |
-| `JUSTIFICATION_FORBIDDEN` | Tekst wyjustowany zamiast do lewej | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła składu (G-04); justowanie utrudnia czytanie, ale nie odcina od treści. |
+| `PAGE_FORMAT_NOT_A4` | Strona inna niż A4 | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła układu strony; nie wpływa na dostęp do treści. |
+| `MARGINS_MISSING` | Brak marginesów strony | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła układu strony; nie wpływa na dostęp do treści. |
+| `INVALID_MARGINS` | Marginesy inne niż wymagane | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła układu strony; nie wpływa na dostęp do treści. |
+| `JUSTIFICATION_FORBIDDEN` | Tekst wyjustowany zamiast do lewej | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła składu; justowanie utrudnia czytanie, ale nie odcina od treści. |
 | `FONT_FAMILY_MISMATCH` | Niedozwolona rodzina czcionki | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła typografii (rozdz. 1); treść pozostaje czytelna. |
 | `FONT_WEIGHT_IN_FAMILY_NAME` | Grubość czcionki zapisana w nazwie rodziny | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany sposób zapisu czcionki (rozdz. 1); bez wpływu na odbiór treści. |
 | `LINE_SPACING_MISMATCH` | Interlinia inna niż 1,2 | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła typografii (rozdz. 1); treść pozostaje czytelna. |
@@ -362,32 +362,32 @@ Suma wag kontroli automatycznych: 5 (2 kontroli; poza wskaźnikiem: 0).
 | `LIST_NUMBER_NOT_BOLD` | Numer listy bez pogrubienia | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
 | `HEADING_LEVEL_SKIPPED` | Pominięty poziom nagłówka | błąd | WYMAGANE | 1.3.1 (A) | **wysoki** | wyjątek | Przeskok poziomu utrudnia nawigację po nagłówkach, ale treść pozostaje dostępna (w WCAG to ostrzeżenie). |
 | `TABLE_MISSING_HEADERS` | Tabela bez wiersza nagłówkowego | błąd | WYMAGANE | 1.3.1 (A) | **krytyczny** | domyślna | Błąd: status WYMAGANE i kryterium WCAG poziomu A. |
-| `TABLE_EMPTY_CELL` | Pusta komórka tabeli | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła tabel (G-08); pusta komórka dezorientuje, ale dane tabeli są dostępne. |
-| `TABLE_ROW_CAN_SPLIT` | Wiersz tabeli może dzielić się między strony | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła tabel (G-08); dotyczy podziału na strony, nie dostępu do danych. |
-| `TABLE_BORDER_MISMATCH` | Krawędzie tabeli inne niż 1 pt czarne | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła wyglądu tabel (G-09). |
-| `TABLE_HEADER_NOT_BOLD` | Nagłówek tabeli bez pogrubienia | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła wyglądu tabel (G-09); wiersz nagłówkowy jest oznaczony w strukturze. |
-| `TABLE_ALIGNMENT_MISMATCH` | Wyrównanie w tabeli niezgodne ze standardem | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła wyglądu tabel (G-09). |
+| `TABLE_EMPTY_CELL` | Pusta komórka tabeli | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła tabel; pusta komórka dezorientuje, ale dane tabeli są dostępne. |
+| `TABLE_ROW_CAN_SPLIT` | Wiersz tabeli może dzielić się między strony | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła tabel; dotyczy podziału na strony, nie dostępu do danych. |
+| `TABLE_BORDER_MISMATCH` | Krawędzie tabeli inne niż 1 pt czarne | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła wyglądu tabel. |
+| `TABLE_HEADER_NOT_BOLD` | Nagłówek tabeli bez pogrubienia | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła wyglądu tabel; wiersz nagłówkowy jest oznaczony w strukturze. |
+| `TABLE_ALIGNMENT_MISMATCH` | Wyrównanie w tabeli niezgodne ze standardem | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła wyglądu tabel. |
 | `TABLE_TITLE_MISSING` | Tabela bez tytułu w tekście alternatywnym | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
 | `TABLE_DESCRIPTION_MISSING` | Tabela bez opisu w tekście alternatywnym | informacja | – | – | **niski** | domyślna | Informacja. |
 | `BRAND_IMAGE_MISMATCH` | Logo lub symbol niezgodny z guidebookiem | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
 | `FOOTER_STYLE_MISMATCH` | Stopka niezgodna ze stylem | błąd | – | – | **wysoki** | domyślna | Błąd bez statusu WYMAGANE i bez kryterium poziomu A. |
-| `FOOTER_TITLE_MISSING` | Stopka bez tytułu dokumentu | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany element stopki (G-11); treść dokumentu pozostaje dostępna. |
+| `FOOTER_TITLE_MISSING` | Stopka bez tytułu dokumentu | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany element stopki; treść dokumentu pozostaje dostępna. |
 | `TITLE_PAGE_FOOTER_PRESENT` | Stopka na stronie tytułowej | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
-| `F20-FOOTER-MISSING` | Brak stopki | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany element układu (G-11); treść dokumentu pozostaje dostępna. |
-| `F20-FOOTER-PAGE-NUMBER-MISSING` | Brak pola numeru strony w stopce | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany element stopki (G-11); treść dokumentu pozostaje dostępna. |
+| `F20-FOOTER-MISSING` | Brak stopki | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany element układu; treść dokumentu pozostaje dostępna. |
+| `F20-FOOTER-PAGE-NUMBER-MISSING` | Brak pola numeru strony w stopce | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany element stopki; treść dokumentu pozostaje dostępna. |
 | `F20-FOOTER-FORMAT` | Stopka w innej postaci niż „Strona: X z Y. Tytuł” | ostrzeżenie | REKOMENDOWANE | – | **średni** | domyślna | Ostrzeżenie. |
 | `F20-REGISTRATION-DATA-FORMAT` | Dane rejestrowe w niewłaściwym formacie | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagany format bloku danych rejestrowych (rozdz. 10); dane są obecne i czytelne. |
 | `TITLE_MISSING` | Brak tytułu dokumentu | błąd | WYMAGANE | 2.4.2 (A) | **krytyczny** | domyślna | Błąd: status WYMAGANE i kryterium WCAG poziomu A. |
 | `TITLE_GENERIC` | Tytuł dokumentu nic nie mówi | ostrzeżenie | – | 2.4.2 (A) | **średni** | domyślna | Ostrzeżenie. |
 | `TITLE_SUFFIX_INVALID` | Tytuł bez dopisku z nazwą banku | błąd | – | – | **wysoki** | domyślna | Błąd bez statusu WYMAGANE i bez kryterium poziomu A. |
-| `AUTHOR_MISSING` | Brak autora dokumentu | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagane metadane (G-12); brak autora nie utrudnia odczytu treści (w WCAG to ostrzeżenie). |
+| `AUTHOR_MISSING` | Brak autora dokumentu | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagane metadane; brak autora nie utrudnia odczytu treści (w WCAG to ostrzeżenie). |
 | `AUTHOR_NOT_INSTITUTION` | Autor inny niż nazwa banku | błąd | – | – | **wysoki** | domyślna | Błąd bez statusu WYMAGANE i bez kryterium poziomu A. |
 | `LANGUAGE_MISSING` | Brak języka dokumentu | błąd | WYMAGANE | 3.1.1 (A) | **krytyczny** | domyślna | Błąd: status WYMAGANE i kryterium WCAG poziomu A. |
 | `LANGUAGE_INVALID` | Niepoprawny kod języka | błąd | WYMAGANE | 3.1.1 (A) | **krytyczny** | domyślna | Błąd: status WYMAGANE i kryterium WCAG poziomu A. |
 | `VARIANT_MARKER_UNBALANCED` | Niedomknięty lub przecięty wariant | błąd | WYMAGANE | – | **krytyczny** | domyślna | Błąd: status WYMAGANE. |
-| `VARIANT_MARKER_COLOR_MISMATCH` | Znacznik wariantu w złym kolorze | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagane oznaczenie kolorem (G-14); wariant pozostaje poprawny składniowo. |
-| `VARIABLE_COLOR_MISMATCH` | Zapis zmienny w złym kolorze | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagane oznaczenie kolorem (G-14); zapis zmienny pozostaje poprawny składniowo. |
-| `VARIANT_INFLECTION_SHORTCUT` | Skrót fleksyjny w wariancie | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła redakcyjna wariantów (G-14); treść pozostaje zrozumiała. |
+| `VARIANT_MARKER_COLOR_MISMATCH` | Znacznik wariantu w złym kolorze | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagane oznaczenie kolorem; wariant pozostaje poprawny składniowo. |
+| `VARIABLE_COLOR_MISMATCH` | Zapis zmienny w złym kolorze | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagane oznaczenie kolorem; zapis zmienny pozostaje poprawny składniowo. |
+| `VARIANT_INFLECTION_SHORTCUT` | Skrót fleksyjny w wariancie | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła redakcyjna wariantów; treść pozostaje zrozumiała. |
 | `VARIANT_SLASH_ALTERNATIVE` | Alternatywa z ukośnikiem zamiast [lub] | błąd | WYMAGANE | – | **wysoki** | wyjątek | Wymagana reguła redakcyjna wariantów (rozdz. 14); treść pozostaje zrozumiała. |
 | `SAMPLE_MARK_STYLE_MISMATCH` | Napis WZÓR w złym stylu | błąd | – | – | **wysoki** | domyślna | Błąd bez statusu WYMAGANE i bez kryterium poziomu A. |
 | `SAMPLE_MARK_NOT_ON_EVERY_PAGE` | Napis WZÓR nie na każdej stronie | ostrzeżenie | – | – | **średni** | domyślna | Ostrzeżenie. |
@@ -398,33 +398,33 @@ Kontrole do wskaźnika automatycznego (waga = krytyczność nominalna kontroli):
 
 | Kontrola | Krytyczność nominalna | Waga |
 |---|---|---|
-| G-01 A4 210 × 297 mm, marginesy 12,7 mm | wysoki | 3 |
-| G-04 Wyrównanie do lewej, bez justowania | wysoki | 3 |
+| A4 210 × 297 mm, marginesy 12,7 mm | wysoki | 3 |
+| Wyrównanie do lewej, bez justowania | wysoki | 3 |
 | Czcionka SUN Me (H1: SUN Display), grubość osobno | wysoki | 3 |
 | Interlinia 1,2 | wysoki | 3 |
-| G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | średni | 2 |
-| G-03 Style H1–H5 zgodne z tabelą typografii | wysoki | 3 |
+| Kolory tylko z palety, użyte zgodnie z przeznaczeniem | średni | 2 |
+| Style H1–H5 zgodne z tabelą typografii | wysoki | 3 |
 | Tekst podstawowy 10 pt (12/14 pt warunkowo) | wysoki | 3 |
 | Łącza #7724FF z podkreśleniem | wysoki | 3 |
-| G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | średni | 2 |
-| G-06 Automatyczny spis treści powyżej 9 stron | średni | 2 |
+| Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu | średni | 2 |
+| Automatyczny spis treści powyżej 9 stron | średni | 2 |
 | Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt | wysoki | 3 |
 | Punktory #FF6200/#000000, numery pogrubione | wysoki | 3 |
-| G-07 Hierarchia nagłówków: start od H1, bez przeskoków | wysoki | 3 |
-| G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | krytyczny | 4 |
-| G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | wysoki | 3 |
+| Hierarchia nagłówków: start od H1, bez przeskoków | wysoki | 3 |
+| Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | krytyczny | 4 |
+| Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | wysoki | 3 |
 | Tytuł i opis tabeli w tekście alternatywnym | średni | 2 |
-| G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | średni | 2 |
-| G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | wysoki | 3 |
+| Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | średni | 2 |
+| Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | wysoki | 3 |
 | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | wysoki | 3 |
-| G-12 Title „[Tytuł]. Bank”, Author = bank | krytyczny | 4 |
-| G-13 Język dokumentu ustawiony | krytyczny | 4 |
-| G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika | krytyczny | 4 |
-| G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt | wysoki | 3 |
-| G-07 Hierarchia tagów w wygenerowanym PDF | – | poza wskaźnikiem (weryfikacja ręczna) |
-| G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | – | poza wskaźnikiem (weryfikacja ręczna) |
-| G-13 Znaczniki językowe fragmentów w innym języku | – | poza wskaźnikiem (weryfikacja ręczna) |
-| G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | – | poza wskaźnikiem (weryfikacja ręczna) |
+| Title „[Tytuł]. Bank”, Author = bank | krytyczny | 4 |
+| Język dokumentu ustawiony | krytyczny | 4 |
+| Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika | krytyczny | 4 |
+| Napis WZÓR na każdej stronie, SUN Me Bold 28 pt | wysoki | 3 |
+| Hierarchia tagów w wygenerowanym PDF | – | poza wskaźnikiem (weryfikacja ręczna) |
+| Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | – | poza wskaźnikiem (weryfikacja ręczna) |
+| Znaczniki językowe fragmentów w innym języku | – | poza wskaźnikiem (weryfikacja ręczna) |
+| Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | – | poza wskaźnikiem (weryfikacja ręczna) |
 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | – | poza wskaźnikiem (weryfikacja ręczna) |
 | Pola podpisów, separatory i kontrolki formularza | – | poza wskaźnikiem (weryfikacja ręczna) |
 

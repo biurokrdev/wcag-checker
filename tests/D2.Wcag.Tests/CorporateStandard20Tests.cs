@@ -31,8 +31,10 @@ public class CorporateStandard20Tests
 
         Assert.Equal("Standard pism firmowych 2.0", standard.Name);
         Assert.True(standard.Confirmed);
-        Assert.Contains(standard.Checks, c => c.Name.StartsWith("G-01"));
-        Assert.Contains(standard.Checks, c => c.Manual && c.Name.StartsWith("G-15"));
+        Assert.Contains(standard.Checks, c => c.Id == "g01" && c.Name.StartsWith("A4 210"));
+        Assert.Contains(standard.Checks, c => c.Manual && c.Id == "manual-g15" && c.Name.StartsWith("Sygnatura"));
+        // Nazwy kontroli nie mają przedrostków „G-NN” (numer reguły zostaje w identyfikatorze kontroli).
+        Assert.DoesNotContain(standard.Checks, c => System.Text.RegularExpressions.Regex.IsMatch(c.Name, @"\bG-\d\d\b"));
         var codes = standard.Checks.SelectMany(c => c.Codes).ToHashSet();
         Assert.All(new[] { IssueCodes.JustificationForbidden, IssueCodes.HeadingStyleMismatch, IssueCodes.TableEmptyCell, IssueCodes.VariantMarkerUnbalanced }, c => Assert.Contains(c, codes));
         // Kody sprzed rejestru reguł mają etykietę w IssueLabels; nowe (F20-…) niosą tytuł w deskryptorze reguły.

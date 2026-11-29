@@ -271,10 +271,10 @@ Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 69. W kar
 Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
 Tabela 3. Pozycje do sprawdzenia przez człowieka
 | Nr | Co sprawdzić | Wskazówka | Wymaganie |
-| 1 | G-07 Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
-| 2 | G-10 Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
-| 3 | G-13 Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
-| 4 | G-15 Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
+| 1 | Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
+| 2 | Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
+| 3 | Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
+| 4 | Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
 | 5 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. | Standard pism firmowych 2.0 |
 | 6 | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. | Standard pism firmowych 2.0 |
 
@@ -284,18 +284,18 @@ Standard pism firmowych 2.0
 Kontrole ze zgłoszeniami: 12; bez uwag z kontroli automatycznej: 11; do sprawdzenia przez człowieka: 6.
 Tabela 4. Kontrole ze zgłoszeniami – Standard pism firmowych 2.0
 | Sekcja | Kontrola | Stan | Zgłoszenia |
-| Format strony i ustawienia bazowe | G-01 A4 210 × 297 mm, marginesy 12,7 mm | błąd | nr 34–37 |
+| Format strony i ustawienia bazowe | A4 210 × 297 mm, marginesy 12,7 mm | błąd | nr 34–37 |
 | Format strony i ustawienia bazowe | Czcionka SUN Me (H1: SUN Display), grubość osobno | błąd | nr 18–31 |
 | Format strony i ustawienia bazowe | Interlinia 1,2 | błąd | nr 38–51 |
-| Paleta kolorów | G-02 Kolory tylko z palety, użyte zgodnie z przeznaczeniem | ostrzeżenie | nr 66–68 |
+| Paleta kolorów | Kolory tylko z palety, użyte zgodnie z przeznaczeniem | ostrzeżenie | nr 66–68 |
 | Typografia | Tekst podstawowy 10 pt (12/14 pt warunkowo) | błąd | nr 16, 17, 54–65 |
 | Typografia | Łącza #7724FF z podkreśleniem | błąd | nr 12 |
-| Tabele | G-08 Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | błąd | nr 6–11 |
-| Tabele | G-09 Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | błąd | nr 1–5 |
+| Tabele | Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | błąd | nr 6–11 |
+| Tabele | Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | błąd | nr 1–5 |
 | Tabele | Tytuł i opis tabeli w tekście alternatywnym | ostrzeżenie | nr 53, 69 |
-| Grafika | G-10 Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | ostrzeżenie | nr 52 |
-| Stopka i metadane | G-11 Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | błąd | nr 13, 32, 33 |
-| Stopka i metadane | G-12 Title „[Tytuł]. Bank”, Author = bank | błąd | nr 14, 15 |
+| Grafika | Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | ostrzeżenie | nr 52 |
+| Stopka i metadane | Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | błąd | nr 13, 32, 33 |
+| Stopka i metadane | Title „[Tytuł]. Bank”, Author = bank | błąd | nr 14, 15 |
 
 Zgłoszenia według miejsca
 Tabela 5. Zgłoszenia według rodzaju miejsca
@@ -311,7 +311,7 @@ Tabela 5. Zgłoszenia według rodzaju miejsca
 
 Załącznik A. Kontrole bez uwag
 Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
-Standard pism firmowych 2.0 (11): G-04 Wyrównanie do lewej, bez justowania; G-03 Style H1–H5 zgodne z tabelą typografii; G-05 Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; G-07 Hierarchia nagłówków: start od H1, bez przeskoków; G-06 Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Punktory #FF6200/#000000, numery pogrubione; Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5; G-13 Język dokumentu ustawiony; G-14 Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika; G-16 Napis WZÓR na każdej stronie, SUN Me Bold 28 pt.
+Standard pism firmowych 2.0 (11): Wyrównanie do lewej, bez justowania; Style H1–H5 zgodne z tabelą typografii; Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; Hierarchia nagłówków: start od H1, bez przeskoków; Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Punktory #FF6200/#000000, numery pogrubione; Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5; Język dokumentu ustawiony; Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika; Napis WZÓR na każdej stronie, SUN Me Bold 28 pt.
 Załącznik B. Metoda i ograniczenia
 Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
 Sprawdzany dokument: tytuł „brak”, autor „Krzysztof Rybka”, język pl-PL; akapity: 13, nagłówki: 0, tabele: 1, obrazy: 2.
