@@ -28,8 +28,8 @@ test('Word zgodny jako dokument finalny: ten sam wynik co dla szablonu, rodzaj w
   await tab(page, 'standards').click();
   await page.locator('[data-standard-tab="firmowy/2.0"]').click();
   const summary = page.getByTestId('panel-standards');
-  await expect(summary.locator('summary.section-bar', { hasText: 'Dokument finalny' })).toHaveCount(1);
-  await expect(summary.locator('summary.section-bar', { hasText: 'Warianty i oznaczenia' })).toHaveCount(0);
+  await expect(summary.locator('.section-bar', { hasText: 'Dokument finalny' })).toHaveCount(1);
+  await expect(summary.locator('.section-bar', { hasText: 'Warianty i oznaczenia' })).toHaveCount(0);
 
   // Wybór zostaje po „Zakończ” i po zmianie typu pliku na Excel i z powrotem.
   await page.getByTestId('next-button').click();
@@ -77,7 +77,7 @@ test('Szablon pisma 2.0: jako szablon poprawny, jako dokument finalny – błęd
   // Standardy → standard pism 2.0: wiersze sekcji „Dokument finalny” ze statusem błędu.
   await tab(page, 'standards').click();
   await page.locator('[data-standard-tab="firmowy/2.0"]').click();
-  const section = page.getByTestId('panel-standards').locator('details', { has: page.locator('summary.section-bar', { hasText: 'Dokument finalny' }) });
+  const section = page.getByTestId('panel-standards').locator('.section', { has: page.locator('.section-bar', { hasText: 'Dokument finalny' }) });
   await expect(section).toHaveCount(1);
   await expect(section).toContainText('Bez niewypełnionych zapisów zmiennych');
   await expect(section).toContainText('Bez napisu WZÓR');

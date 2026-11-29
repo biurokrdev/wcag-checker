@@ -325,9 +325,14 @@ describe('DocumentCheck', () => {
     pick(1);
     const blocks = panel.querySelectorAll('.standard-block[data-standard]');
     expect(shown()).toEqual(['wcag/2.1']);
-    expect(blocks[0].querySelectorAll('details.section').length).toBe(2);
-    expect(blocks[0].querySelectorAll('details.section[open]').length).toBe(2);
-    expect(blocks[0].querySelector('details.section')!.getAttribute('data-section')).toBe('Dokument');
+    // Blok standardu da się zwinąć paskiem z nazwą (domyślnie rozwinięty); sekcje w środku są zawsze rozwinięte.
+    expect(blocks[0].tagName).toBe('DETAILS');
+    expect((blocks[0] as HTMLDetailsElement).open).toBe(true);
+    expect(blocks[0].querySelector(':scope > summary.standard-bar > h3')!.textContent).toBe('WCAG 2.1 (dokument Word)');
+    expect(blocks[0].querySelectorAll('.section').length).toBe(2);
+    expect(blocks[0].querySelectorAll('details.section').length).toBe(0);
+    expect(blocks[0].querySelector('.section')!.getAttribute('data-section')).toBe('Dokument');
+    expect(blocks[0].querySelector('.section > h4.section-bar')!.textContent).toContain('Dokument');
 
     const title = panel.querySelector('[data-check="title"]')!;
     expect(title.getAttribute('data-status')).toBe('Error');
@@ -350,6 +355,9 @@ describe('DocumentCheck', () => {
     pick(3);
     expect(shown()).toEqual(['wcag-criteria']);
     expect(q('wcag-report')!.textContent).toContain('1 niespełnione');
+    // „Stan kryteriów” też jest zawsze rozwinięty, a zwija się cały blok kryteriów.
+    expect(q('wcag-report')!.tagName).toBe('DIV');
+    expect(q('wcag-report')!.closest('details')!.querySelector('summary')!.textContent).toBe('Kryteria WCAG 2.1');
 
     // Klawiatura listy standardów: ←/→ cyklicznie, Home/End, fokus na wybranej zakładce.
     const key = (k: string) => {

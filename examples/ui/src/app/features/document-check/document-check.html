@@ -412,12 +412,13 @@
       @if (result(); as r) {
         @for (group of summaryByStandard(); track group.standard) {
           @if (standardShown(group.standard)) {
-          <section class="standard-block" [attr.data-standard]="group.standard">
-            <h3 class="standard-bar">{{ group.name }}</h3>
+          <!-- Blok standardu da się zwinąć (pasek z nazwą); sekcje w środku są zawsze rozwinięte. -->
+          <details class="standard-block" open [attr.data-standard]="group.standard">
+            <summary class="standard-bar"><h3>{{ group.name }}</h3></summary>
             <div class="standard-body">
               @for (section of group.sections; track section.section) {
-                <details class="section" open [attr.data-section]="section.section">
-                  <summary class="section-bar">{{ section.section }} <span class="muted">({{ sectionSummary(section) }})</span></summary>
+                <div class="section static" [attr.data-section]="section.section">
+                  <h4 class="section-bar">{{ section.section }} <span class="muted">({{ sectionSummary(section) }})</span></h4>
                   <table class="checks">
                     <thead>
                       <tr><th class="col-status">Status</th><th class="col-check">Kontrola</th><th>Szczegóły</th></tr>
@@ -441,20 +442,20 @@
                       }
                     </tbody>
                   </table>
-                </details>
+                </div>
               }
             </div>
-          </section>
+          </details>
           }
         }
 
         @if (r.wcag; as w) {
           @if (standardShown(wcagCriteriaTab)) {
-          <section class="standard-block" data-standard="wcag-criteria">
-            <h3 class="standard-bar">Kryteria WCAG 2.1</h3>
+          <details class="standard-block" open data-standard="wcag-criteria">
+            <summary class="standard-bar"><h3>Kryteria WCAG 2.1</h3></summary>
             <div class="standard-body">
-              <details class="section" data-testid="wcag-report">
-                <summary class="section-bar">Stan kryteriów <span class="muted">({{ w.summary }})</span></summary>
+              <div class="section static" data-testid="wcag-report">
+                <h4 class="section-bar">Stan kryteriów <span class="muted">({{ w.summary }})</span></h4>
                 <p class="muted">
                   Spełnione = kryterium sprawdzane w całości automatycznie, bez zgłoszeń. Do przeglądu = bez błędów, ale ocena wymaga człowieka;
                   ostrzeżenia przy kryterium mówią, na co patrzeć.
@@ -484,9 +485,9 @@
                     }
                   </tbody>
                 </table>
-              </details>
+              </div>
             </div>
-          </section>
+          </details>
           }
         }
       }

@@ -494,6 +494,43 @@
   padding: 1rem 1.25rem 1.25rem;
 }
 
+// Zakładka „Standardy”: pasek standardu zwija i rozwija cały blok.
+summary.standard-bar {
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: '▸';
+    display: inline-block;
+    width: 1.2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  h3 {
+    display: inline;
+    margin: 0;
+    font: inherit;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: -2px;
+  }
+}
+
+details.standard-block[open] > summary.standard-bar::before {
+  content: '▾';
+}
+
+details.standard-block:not([open]) > summary.standard-bar {
+  border-bottom: 0;
+}
+
 // Sekcja: zwijany blok z szarym paskiem tytułu, jak w produkcyjnym rozwiązaniu.
 .section {
   margin: 0 0 1rem;
@@ -523,6 +560,16 @@
 
   &[open] > .section-bar::before {
     content: '▾';
+  }
+
+  // Sekcja zawsze rozwinięta (zakładka „Standardy”): ten sam pasek, bez znacznika zwijania.
+  &.static > .section-bar {
+    margin: 0;
+    cursor: default;
+
+    &::before {
+      content: none;
+    }
   }
 
   table {
