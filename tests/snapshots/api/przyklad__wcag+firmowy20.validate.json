@@ -118,7 +118,7 @@
       "label": "Nieopisowe lub zepsute łącze",
       "severity": "Error",
       "category": "Hyperlinks",
-      "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
+      "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).",
       "standard": "wcag/2.1",
       "fixable": false,
       "criticality": "High"
@@ -651,7 +651,7 @@
             "label": "Nieopisowe lub zepsute łącze",
             "severity": "Error",
             "category": "Hyperlinks",
-            "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
+            "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).",
             "standard": "wcag/2.1",
             "fixable": false,
             "criticality": "High"
@@ -1059,7 +1059,7 @@
             {
               "code": "INVALID_HYPERLINK",
               "label": "Nieopisowe lub zepsute łącze",
-              "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
+              "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).",
               "occurrences": 1,
               "severity": "Error",
               "criticality": "High",
@@ -1988,7 +1988,7 @@
       "category": "Hyperlinks",
       "standard": "wcag/2.1",
       "standardName": "WCAG 2.1 AA (dokument Word)",
-      "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.",
+      "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).",
       "fixable": false,
       "criteria": [
         "2.4.4"

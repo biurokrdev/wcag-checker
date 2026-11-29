@@ -101,7 +101,7 @@ Prawy przycisk myszy → Właściwości tabeli → Wiersz.
 Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK.
 Nr 14. Nieopisowe lub zepsute łącze
 Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word); kryterium WCAG 2.4.4 Cel łącza (w kontekście) (A).
-Co jest nie tak: Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”.
+Co jest nie tak: Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).
 Gdzie: łącze: „www.dupeczki.pl”.
 Nr 15. Łącze w niewłaściwym stylu
 Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0.
