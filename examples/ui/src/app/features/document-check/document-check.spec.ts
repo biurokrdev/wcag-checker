@@ -297,28 +297,34 @@ describe('DocumentCheck', () => {
     expect(q('file-input')).toBeNull();
   });
 
-  it('standards tab shows one standard at a time, with its checks per section, statuses and details', () => {
+  it('standards tab shows all standards by default and one standard at a time after picking it', () => {
     const { fixture, q, validated } = render();
     validated();
 
-    // „Podsumowanie” nie ma już bloków standardów – są w zakładce „Standardy”, każdy pod własną zakładką.
+    // „Podsumowanie” nie ma już bloków standardów – są w zakładce „Standardy”.
     expect(q('panel-summary')!.querySelector('.standard-block')).toBeNull();
     const panel = q('panel-standards')!;
     const subtabs = Array.from(q('standard-tabs')!.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const shown = () => Array.from(panel.querySelectorAll('.standard-block')).map((b) => b.getAttribute('data-standard'));
     expect(q('standard-tabs')!.getAttribute('role')).toBe('tablist');
-    expect(subtabs.map((t) => t.getAttribute('data-standard-tab'))).toEqual(['wcag/2.1', 'firmowy/1.9', 'wcag-criteria']);
-    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
-    expect(subtabs.map((t) => t.tabIndex)).toEqual([0, -1, -1]);
-    expect(subtabs[2].textContent).toBe('Kryteria WCAG 2.1');
+    // „Wszystkie” stoi pierwsze i jest wybrane domyślnie: oba standardy i kryteria WCAG jeden pod drugim.
+    expect(subtabs.map((t) => t.getAttribute('data-standard-tab'))).toEqual(['all', 'wcag/2.1', 'firmowy/1.9', 'wcag-criteria']);
+    expect(subtabs[0].textContent).toBe('Wszystkie');
+    expect(subtabs[3].textContent).toBe('Kryteria WCAG 2.1');
+    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false', 'false']);
+    expect(subtabs.map((t) => t.tabIndex)).toEqual([0, -1, -1, -1]);
     expect(q('standard-panel')!.getAttribute('aria-labelledby')).toBe(subtabs[0].id);
+    expect(shown()).toEqual(['wcag/2.1', 'firmowy/1.9', 'wcag-criteria']);
+    expect(panel.querySelector('[data-check="margins"]')!.textContent).toContain('Ostrzeżenie');
+    expect(q('wcag-report')!.textContent).toContain('1 niespełnione');
     const pick = (index: number) => {
       subtabs[index].click();
       fixture.detectChanges();
     };
 
-    let blocks = panel.querySelectorAll('.standard-block[data-standard]');
-    expect(blocks.length).toBe(1);
-    expect(blocks[0].getAttribute('data-standard')).toBe('wcag/2.1');
+    pick(1);
+    const blocks = panel.querySelectorAll('.standard-block[data-standard]');
+    expect(shown()).toEqual(['wcag/2.1']);
     expect(blocks[0].querySelectorAll('details.section').length).toBe(2);
     expect(blocks[0].querySelectorAll('details.section[open]').length).toBe(2);
     expect(blocks[0].querySelector('details.section')!.getAttribute('data-section')).toBe('Dokument');
@@ -334,31 +340,32 @@ describe('DocumentCheck', () => {
     expect(panel.querySelector('[data-check="margins"]')).toBeNull();
     expect(q('wcag-report')).toBeNull();
 
-    pick(1);
-    blocks = panel.querySelectorAll('.standard-block[data-standard]');
-    expect(blocks.length).toBe(1);
-    expect(blocks[0].getAttribute('data-standard')).toBe('firmowy/1.9');
-    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['false', 'true', 'false']);
-    expect(q('standard-panel')!.getAttribute('aria-labelledby')).toBe(subtabs[1].id);
+    pick(2);
+    expect(shown()).toEqual(['firmowy/1.9']);
+    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['false', 'false', 'true', 'false']);
+    expect(q('standard-panel')!.getAttribute('aria-labelledby')).toBe(subtabs[2].id);
     expect(panel.querySelector('[data-check="margins"]')!.textContent).toContain('Ostrzeżenie');
     expect(panel.querySelector('[data-check="title"]')).toBeNull();
 
-    pick(2);
+    pick(3);
+    expect(shown()).toEqual(['wcag-criteria']);
     expect(q('wcag-report')!.textContent).toContain('1 niespełnione');
 
-    // Klawiatura listy standardów: ←/→ cyklicznie, Home/End, fokus na wybranym standardzie.
+    // Klawiatura listy standardów: ←/→ cyklicznie, Home/End, fokus na wybranej zakładce.
     const key = (k: string) => {
       (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
       fixture.detectChanges();
     };
-    subtabs[2].focus();
+    subtabs[3].focus();
     key('ArrowRight');
     expect(document.activeElement).toBe(subtabs[0]);
-    expect(panel.querySelector('.standard-block')!.getAttribute('data-standard')).toBe('wcag/2.1');
+    expect(shown()).toEqual(['wcag/2.1', 'firmowy/1.9', 'wcag-criteria']);
     key('End');
-    expect(document.activeElement).toBe(subtabs[2]);
+    expect(document.activeElement).toBe(subtabs[3]);
     key('ArrowLeft');
-    expect(document.activeElement).toBe(subtabs[1]);
+    expect(document.activeElement).toBe(subtabs[2]);
+    key('Home');
+    expect(document.activeElement).toBe(subtabs[0]);
     expect(q('fix-panel')).toBeNull();
     expect(q('next-button')).toBeTruthy();
   });

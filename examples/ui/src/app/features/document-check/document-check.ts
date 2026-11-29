@@ -96,6 +96,9 @@ export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findi
 // Identyfikator zakładki „Kryteria WCAG 2.1” na liście standardów (obok kluczy standardów z wyniku).
 export const WCAG_CRITERIA_TAB = 'wcag-criteria';
 
+// Pierwsza, domyślnie wybrana zakładka listy standardów: wszystkie standardy naraz, jeden pod drugim.
+export const ALL_STANDARDS_TAB = 'all';
+
 // Nad standardami sekcja „Typ pliku” (app-file-type-picker): Word działa jak dotąd, Excel ma własny standard
 // (WCAG + wybór wersji) i własne teksty pola pliku, PDF jest niedostępny. Wybory są pamiętane osobno dla typu.
 // Excel: plik sprawdzony w przeglądarce idzie do api/wcag-workbooks/validate z wybraną wersją WCAG; wynik – w tym samym
@@ -350,10 +353,17 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly standardTabs = computed(() => {
     const tabs = this.summaryByStandard().map((g) => ({ id: g.standard, name: g.name }));
     if (this.result()?.wcag) tabs.push({ id: WCAG_CRITERIA_TAB, name: 'Kryteria WCAG 2.1' });
+    if (tabs.length > 1) tabs.unshift({ id: ALL_STANDARDS_TAB, name: 'Wszystkie' });
     return tabs;
   });
   protected readonly activeStandardIndex = computed(() => Math.max(0, this.standardTabs().findIndex((t) => t.id === this.standardTab())));
   protected readonly activeStandard = computed(() => this.standardTabs()[this.activeStandardIndex()]?.id ?? null);
+
+  // Czy blok standardu (albo kryteriów WCAG) jest widoczny: wybrany albo „Wszystkie”.
+  protected standardShown(id: string): boolean {
+    const active = this.activeStandard();
+    return active === id || active === ALL_STANDARDS_TAB;
+  }
 
   // Excel, „Podsumowanie”: liczby zgłoszeń według wagi (odznaki jak na liście zgłoszeń).
   protected readonly xlsxCounts = computed(() => {
