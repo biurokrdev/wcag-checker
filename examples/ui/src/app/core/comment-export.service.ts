@@ -19,9 +19,14 @@ export class CommentExportService {
 
   // Nazwa pliku pochodzi z nagłówka Content-Disposition odpowiedzi; gdy go nie ma, jest wyprowadzana z nazwy
   // sprawdzonego pliku (original). Błąd strumienia to Error z komunikatem po polsku, gotowym do pokazania.
-  download(reportId: string, original = ''): Observable<CommentedDocument> {
+  // verified: wystąpienia oznaczone w aplikacji jako zweryfikowane – ich komentarze zaczynają się od „Zweryfikowano
+  // ręcznie”; bez nich żądanie nie ma treści (jak dotąd).
+  download(reportId: string, original = '', verified: readonly number[] = []): Observable<CommentedDocument> {
     return this.http
-      .post(`${CommentExportService.BASE}/reports/${encodeURIComponent(reportId)}/commented-document`, null, { responseType: 'blob', observe: 'response' })
+      .post(`${CommentExportService.BASE}/reports/${encodeURIComponent(reportId)}/commented-document`, verified.length > 0 ? { verified } : null, {
+        responseType: 'blob',
+        observe: 'response',
+      })
       .pipe(
         map((response) => ({
           blob: response.body ?? new Blob(),

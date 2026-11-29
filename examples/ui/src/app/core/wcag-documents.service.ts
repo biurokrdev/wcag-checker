@@ -7,6 +7,13 @@ import { PREPARE_OPTION_IDS, PrepareSettings, StyleGalleryResult } from './style
 import { MessageOperation, errorMessage, messageText } from './user-messages';
 
 // Klient REST dla api/wcag-documents. Wywołania idą przez proxy (/api).
+// Odpowiedź reports/{id}/score: wskaźnik i liczniki po odliczeniu zweryfikowanych wystąpień.
+export interface AdjustedScore {
+  verified: number;
+  criticality: ValidationResult['criticality'];
+  score?: ValidationResult['score'];
+}
+
 @Injectable({ providedIn: 'root' })
 export class WcagDocumentsService {
   private static readonly BASE = '/api/wcag-documents';
@@ -72,6 +79,12 @@ export class WcagDocumentsService {
   // Podgląd dowolnego miejsca dokumentu po kluczu (np. body:Paragraph:12), także bez zgłoszenia.
   previewLocation(reportId: string, key: string): Observable<FindingPreview> {
     return this.http.get<FindingPreview>(`${WcagDocumentsService.BASE}/reports/${encodeURIComponent(reportId)}/locations/preview`, { params: { key } });
+  }
+
+  // Wskaźnik i liczniki krytyczności bez wystąpień oznaczonych jako zweryfikowane (nie liczą się już jako błąd ani
+  // ostrzeżenie).
+  score(reportId: string, verified: number[]): Observable<AdjustedScore> {
+    return this.http.post<AdjustedScore>(`${WcagDocumentsService.BASE}/reports/${encodeURIComponent(reportId)}/score`, { verified });
   }
 
   // Raport do pobrania (docx albo pdf) z raportu w pamięci API, ze stanem weryfikacji ręcznej.

@@ -267,6 +267,42 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     expect(text(q('result'))).not.toMatch(/\d+\s*%/);
   });
 
+  it('Word: a verified finding no longer counts – the score and the criticality counts come back recalculated', () => {
+    const { fixture, q, all, text, word, showTab, pick } = render();
+    const result = wordResult();
+    word(result);
+    expect(text(q('score-value'))).toBe('58 na 100');
+
+    showTab('findings');
+    pick(0);
+    q('verify-button')!.click();
+    fixture.detectChanges();
+    const request = http.expectOne((r) => r.url.endsWith('/score'));
+    expect(request.request.body).toEqual({ verified: [0] });
+    request.flush({
+      verified: 1,
+      criticality: { critical: 0, high: 1, medium: 1, low: 1 },
+      score: { ...result.score!, value: 73, valueText: '73 na 100' },
+    });
+    fixture.detectChanges();
+
+    expect(text(q('score-value'))).toBe('73 na 100');
+    expect(Array.from(q('criticality-counts')!.querySelectorAll('li')).map((li) => text(li))).toEqual([
+      'krytyczność: krytyczny 0',
+      'krytyczność: wysoki 1',
+      'krytyczność: średni 1',
+      'krytyczność: niski 1',
+    ]);
+    // Lista zgłoszeń zostaje pełna – zmienia się tylko to, co liczy się do wskaźnika.
+    expect(all('finding-criticality').length).toBe(4);
+
+    // Cofnięcie weryfikacji: wraca wskaźnik z wyniku sprawdzania.
+    q('verify-button')!.click();
+    fixture.detectChanges();
+    http.expectNone((r) => r.url.endsWith('/score'));
+    expect(text(q('score-value'))).toBe('58 na 100');
+  });
+
   // ------------------------------------------------------------ filtrowanie listy zgłoszeń
 
   it('filters the findings list by text, criticality and verification state', () => {

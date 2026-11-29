@@ -434,6 +434,12 @@ describe('DocumentCheck', () => {
 
     expect(q('verified-state')!.textContent).toContain('niezweryfikowane');
     click('verify-button');
+    // Zweryfikowane zgłoszenie nie liczy się do wskaźnika: usługa przelicza go bez tego wystąpienia.
+    const score = http.expectOne('/api/wcag-documents/reports/r1/score');
+    expect(score.request.method).toBe('POST');
+    expect(score.request.body).toEqual({ verified: [1] });
+    score.flush({ verified: 1, criticality: { critical: 0, high: 0, medium: 0, low: 0 } });
+    fixture.detectChanges();
     expect(q('verified-state')!.textContent).toContain('zweryfikowano ręcznie');
     expect(q('verify-button')!.textContent).toContain('✓ Zweryfikowany');
     expect(q('verify-button')!.getAttribute('aria-pressed')).toBe('true');
@@ -454,7 +460,9 @@ describe('DocumentCheck', () => {
     expect(q<HTMLButtonElement>('export-docx')!.disabled).toBe(false);
     expect(URL.createObjectURL).toHaveBeenCalled();
 
+    // Cofnięcie ostatniej weryfikacji: wraca wskaźnik z wyniku, bez zapytania do usługi.
     click('verify-button');
+    http.expectNone('/api/wcag-documents/reports/r1/score');
     expect(q('verified-state')!.textContent).toContain('niezweryfikowane');
     expect(q('verified-count')).toBeNull();
   });

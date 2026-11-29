@@ -48,6 +48,13 @@ public static class DocumentKindField
     }
 }
 
+// JSON z listą wystąpień oznaczonych w aplikacji jako zweryfikowane: przeliczenie wskaźnika (reports/{id}/score)
+// i kopia z komentarzami (reports/{id}/commented-document). Treść żądania jest opcjonalna.
+public sealed class VerifiedFindingsRequest
+{
+    public List<int>? Verified { get; set; }
+}
+
 // JSON do eksportu raportu: które wystąpienia człowiek oznaczył jako zweryfikowane i czy dołączyć wycinki podglądu.
 public sealed class ExportReportRequest
 {

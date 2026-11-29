@@ -135,12 +135,14 @@ public sealed class DocumentCheckService(
     public ExportedReport Export(string reportId, ExportReportRequest request, string format)
     {
         var report = reports.Get(reportId);
+        var verified = VerifiedScore.Valid(request.Verified, report.Findings.Count);
         var options = new ReportExportOptions(
-            (request.Verified ?? []).Where(i => i >= 0 && i < report.Findings.Count).ToHashSet(),
+            verified,
             request.IncludePreviews,
             request.Reviewer,
             Institution: corporate?.Value.Institution);
-        var docx = ReportDocxWriter.Write(report, options);
+        // Wskaźnik w raporcie nie liczy zgłoszeń zweryfikowanych ręcznie – tak samo jak na ekranie.
+        var docx = ReportDocxWriter.Write(report with { Response = VerifiedScore.Adjusted(report.Response, verified) }, options);
         var baseName = Path.GetFileNameWithoutExtension(report.FileName) + "_raport";
 
         return format.Trim().ToLowerInvariant() switch
@@ -149,6 +151,12 @@ public sealed class DocumentCheckService(
             "pdf" => new ExportedReport(baseName + ".pdf", "application/pdf", ReportPdfWriter.FromDocx(docx, ReportDocxWriter.Title(report.FileName, options.Institution), request.Reviewer)),
             _ => throw new DocumentRejectedException($"Nieznany format raportu „{format}”; dostępne: docx, pdf."),
         };
+    }
+
+    public AdjustedScoreResponse Score(string reportId, IReadOnlyList<int>? verified)
+    {
+        var report = reports.Get(reportId);
+        return VerifiedScore.Apply(report.Response, VerifiedScore.Valid(verified, report.Findings.Count));
     }
 
     // Profil na jedno wywołanie tylko wtedy, gdy żądanie coś zmienia (standardy albo rodzaj dokumentu); inaczej domyślny.

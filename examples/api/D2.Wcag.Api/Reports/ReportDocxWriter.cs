@@ -34,10 +34,15 @@ public static class ReportDocxWriter
             using var previews = new Previews(report, options);
             var cards = Ordered(BuildCards(r, options, previews));
             var manual = ManualRows(r);
+            // Zgłoszenie, którego wszystkie miejsca człowiek oznaczył w aplikacji jako zweryfikowane, nie liczy się już
+            // jako problem: nie ma go w zdaniu wyniku, tabeli krytyczności ani w priorytetach (karty zostają w raporcie
+            // z zaznaczeniem „sprawdzono ręcznie”).
+            var open = cards.Where(c => !c.Places.All(p => p.Checked)).ToList();
+            var verifiedPlaces = cards.Sum(c => c.Places.Count(p => p.Checked));
 
             layout.Heading(1, $"Raport z automatycznej analizy dokumentu „{report.FileName}”");
             layout.Heading(2, "W skrócie");
-            foreach (var (sentence, lead) in Verdict(cards, manual.Count))
+            foreach (var (sentence, lead) in Verdict(open, manual.Count))
             {
                 if (lead)
                 {
@@ -55,9 +60,16 @@ public static class ReportDocxWriter
             }
 
             ScoreBlock(layout, r.Score, excel: false);
+            if (verifiedPlaces > 0)
+            {
+                layout.Text(
+                    $"Wskaźnik, zdanie wyniku i tabela krytyczności nie obejmują miejsc oznaczonych w aplikacji jako sprawdzone ręcznie ({N(verifiedPlaces)}"
+                    + $"{(cards.Count > open.Count ? $"; w całości sprawdzone zgłoszenia: {N(cards.Count - open.Count)}" : "")}).");
+            }
+
             FileTable(layout, report, options);
-            CriticalityTable(layout, cards, "dokumencie");
-            Priorities(layout, cards);
+            CriticalityTable(layout, open, "dokumencie");
+            Priorities(layout, open);
 
             Cards(layout, cards,
                 "Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. "

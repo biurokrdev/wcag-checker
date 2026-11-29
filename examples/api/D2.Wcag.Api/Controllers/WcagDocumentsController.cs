@@ -1,3 +1,4 @@
+using D2.Wcag.Api.Reports;
 using D2.Wcag.Api.Contracts;
 using D2.Wcag.Api.Documents;
 using D2.Wcag.Api.Validation;
@@ -78,6 +79,14 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
         var exported = service.Export(reportId, request, format);
         return File(exported.Content, exported.ContentType, exported.FileName);
     }
+
+    // Wskaźnik i liczniki krytyczności bez wystąpień oznaczonych jako zweryfikowane (lista w treści JSON, opcjonalna).
+    [HttpPost("reports/{reportId}/score")]
+    [ProducesResponseType(typeof(AdjustedScoreResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public ActionResult<AdjustedScoreResponse> Score(
+        string reportId, [FromBody(EmptyBodyBehavior = Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)] VerifiedFindingsRequest? request)
+        => Ok(service.Score(reportId, request?.Verified));
 
     // Wariant dla integracji: od razu poprawiony plik, liczba napraw w nagłówku X-Applied-Fixes.
     [HttpPost("fix/file")]

@@ -14,9 +14,11 @@ public sealed class CommentedDocumentController(ICommentExportService service) :
     [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status422UnprocessableEntity)]
-    public IActionResult Download(string reportId)
+    public IActionResult Download(
+        string reportId, [FromBody(EmptyBodyBehavior = Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)] Contracts.VerifiedFindingsRequest? request = null)
     {
-        var exported = service.Export(reportId);
+        // Lista zweryfikowanych wystąpień jest opcjonalna: takie komentarze zaczynają się od „Zweryfikowano ręcznie”.
+        var exported = service.Export(reportId, request?.Verified);
         return File(exported.Content, exported.ContentType, exported.FileName);
     }
 }

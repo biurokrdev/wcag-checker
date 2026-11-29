@@ -1,3 +1,4 @@
+using D2.Wcag.Api.Reports;
 using D2.Wcag.Api.Contracts;
 using D2.Wcag.Api.Documents;
 
@@ -26,6 +27,12 @@ public interface IDocumentCheckService
 
     /// <summary>Raport do pliku: <c>docx</c> (OpenXml) albo <c>pdf</c> (schemat stron), ze stanem weryfikacji ręcznej i wycinkami podglądu.</summary>
     ExportedReport Export(string reportId, ExportReportRequest request, string format);
+
+    /// <summary>
+    /// Wskaźnik i liczniki krytyczności raportu bez wystąpień oznaczonych jako zweryfikowane (nie liczą się już jako
+    /// błąd ani ostrzeżenie); bez zweryfikowanych – jak w raporcie.
+    /// </summary>
+    AdjustedScoreResponse Score(string reportId, IReadOnlyList<int>? verified);
 }
 
 public sealed record ExportedReport(string FileName, string ContentType, byte[] Content);

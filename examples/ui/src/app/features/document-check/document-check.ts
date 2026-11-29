@@ -33,7 +33,7 @@ import {
   packageSignatureMessage,
   unexpectedMessage,
 } from '../../core/user-messages';
-import { WcagDocumentsService } from '../../core/wcag-documents.service';
+import { AdjustedScore, WcagDocumentsService } from '../../core/wcag-documents.service';
 import { WcagWorkbooksService } from '../../core/wcag-workbooks.service';
 import {
   XLSX_CRITERION_STATUSES,
@@ -259,7 +259,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
   // Wspólny model widoku raportu: Word – adapter wordResultsViewModel, Excel – xlsxResultsViewModel.
   protected readonly vm = computed<ResultsViewModel | null>(() => {
     const r = this.result();
-    if (r) return wordResultsViewModel(r);
+    if (r) {
+      // Wskaźnik i liczniki bez zgłoszeń zweryfikowanych ręcznie (przeliczone przez usługę) zastępują te z wyniku.
+      const adjusted = this.adjustedScore();
+      return wordResultsViewModel(adjusted ? { ...r, score: adjusted.score ?? null, criticality: adjusted.criticality } : r);
+    }
     const x = this.xlsxResult();
     return x ? xlsxResultsViewModel(x) : null;
   });
@@ -271,7 +275,8 @@ export class DocumentCheck implements OnInit, OnDestroy {
   // Etykieta zakładki „Hierarchia dokumentu”: licznik problemów tylko, gdy hierarchię przeanalizowano.
   protected readonly hierarchyCount = computed(() => {
     const h = this.vm()?.hierarchy;
-    return h && h.status === 'ok' ? hierarchyIssueCountLabel(h.issues.length) : null;
+    // Zero problemów nie jest informacją wartą miejsca na zakładce – licznik pojawia się dopiero od jednego.
+    return h && h.status === 'ok' && h.issues.length > 0 ? hierarchyIssueCountLabel(h.issues.length) : null;
   });
 
   // „Pokaż w hierarchii” ma sens tylko, gdy zakładka pokazuje drzewo.
@@ -279,6 +284,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
     const status = this.vm()?.hierarchy.status;
     return status === 'ok' || status === 'not-analyzed';
   });
+
+  protected readonly verifiedList = computed(() => [...this.verified()].sort((a, b) => a - b));
+  // Word: wskaźnik przeliczony bez zweryfikowanych zgłoszeń; null = wskaźnik z wyniku sprawdzania.
+  private readonly adjustedScore = signal<AdjustedScore | null>(null);
+  private scoreRequest: Subscription | null = null;
 
   protected readonly verifiedCount = computed(() => this.findings().filter((f) => this.verified().has(f.index)).length);
 
@@ -718,6 +728,25 @@ export class DocumentCheck implements OnInit, OnDestroy {
     else next.add(finding.index);
     this.verified.set(next);
     this.persistVerified();
+    this.refreshScore();
+  }
+
+  // Zweryfikowane zgłoszenie nie liczy się już jako błąd ani ostrzeżenie: usługa przelicza wskaźnik i liczniki
+  // krytyczności bez takich wystąpień (tylko raport Word; bez zweryfikowanych zostaje wskaźnik z wyniku).
+  private refreshScore(): void {
+    this.scoreRequest?.unsubscribe();
+    this.scoreRequest = null;
+    const reportId = this.result()?.reportId;
+    const verified = this.verifiedList();
+    if (!reportId || verified.length === 0) {
+      this.adjustedScore.set(null);
+      return;
+    }
+    this.scoreRequest = this.api.score(reportId, verified).subscribe({
+      next: (adjusted) => this.adjustedScore.set(adjusted),
+      // Raport wygasł albo usługa nie odpowiada: zostaje ostatni znany wskaźnik.
+      error: () => undefined,
+    });
   }
 
   // Raport do pobrania: Word – DOCX z listą zweryfikowanych wystąpień; Excel – DOCX albo PDF z odhaczonymi pozycjami
@@ -947,8 +976,10 @@ export class DocumentCheck implements OnInit, OnDestroy {
   }
 
   private showDocumentResult(r: ValidationResult): void {
+    this.adjustedScore.set(null);
     this.result.set(r);
     this.verified.set(this.restoreVerified(r.reportId));
+    this.refreshScore();
   }
 
   // Formularz z przyciskiem „Wybierz plik” znika – fokus idzie na nagłówek panelu, który ogłasza, że plik jest gotowy.
@@ -1059,6 +1090,9 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.previewBusy.set(false);
     this.closeLocation();
     this.verified.set(new Set());
+    this.scoreRequest?.unsubscribe();
+    this.scoreRequest = null;
+    this.adjustedScore.set(null);
     this.checkedManual.set(new Set());
     this.exportRequest?.unsubscribe();
     this.exporting.set(null);

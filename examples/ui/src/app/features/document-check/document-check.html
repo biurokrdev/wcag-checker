@@ -309,7 +309,7 @@
               }
               @case ('export-comments') {
                 @if (a.available) {
-                  <app-comment-export-button [reportId]="vm.reportId" [fileName]="vm.summary.fileName" />
+                  <app-comment-export-button [reportId]="vm.reportId" [fileName]="vm.summary.fileName" [verified]="verifiedList()" />
                 } @else if (a.comingSoon) {
                   <!-- Akcja jeszcze nieobsługiwana dla formatu (Excel): przycisk zablokowany, a odznaka „Dostępne niebawem” jest
                        powiązana z nim przez aria-describedby – czytnik ogłasza stan i powód, nie tylko podpowiedź po najechaniu
