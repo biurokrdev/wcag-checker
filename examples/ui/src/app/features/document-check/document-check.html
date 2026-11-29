@@ -589,7 +589,15 @@
             }
           </div>
           <div class="findings-filter" role="search" aria-label="Filtrowanie zgłoszeń" data-testid="findings-filter">
-            <input type="search" placeholder="Szukaj w zgłoszeniach…" aria-label="Szukaj w zgłoszeniach" [value]="filterText()" (input)="setFilterText($any($event.target).value)" data-testid="filter-text" />
+            <!-- Wyszukiwarka jest zawsze widoczna; listy filtrów (rodzaj, krytyczność, weryfikacja) pokazuje ikona filtra. -->
+            <div class="filter-search">
+              <input type="search" placeholder="Szukaj w zgłoszeniach…" aria-label="Szukaj w zgłoszeniach" [value]="filterText()" (input)="setFilterText($any($event.target).value)" data-testid="filter-text" />
+              <button type="button" class="secondary filter-toggle" [class.active]="selectFilterActive()" [attr.aria-expanded]="filtersOpen()" aria-controls="filter-more" [attr.aria-label]="filtersOpen() ? 'Ukryj filtry' : 'Pokaż filtry'" [attr.title]="filtersOpen() ? 'Ukryj filtry' : 'Pokaż filtry'" (click)="filtersOpen.set(!filtersOpen())" data-testid="filter-toggle">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1.5 2h13l-5 6.2V13l-3 1.5V8.2z" fill="currentColor" /></svg>
+              </button>
+            </div>
+            @if (filtersOpen()) {
+            <div class="filter-more" id="filter-more" data-testid="filter-more">
             <select aria-label="Rodzaj zgłoszenia" (change)="setFilterKind($any($event.target).value)" data-testid="filter-kind">
               <option value="" [selected]="filterKind() === ''">Rodzaj: wszystkie</option>
               @for (kind of findingKinds(); track kind.code) {
@@ -609,6 +617,8 @@
                 <option value="verified" [selected]="filterState() === 'verified'">Zweryfikowane</option>
               </select>
             </div>
+            </div>
+            }
           </div>
           @if (pageCount() > 1) {
             <div class="pager pager-top" data-testid="pager">

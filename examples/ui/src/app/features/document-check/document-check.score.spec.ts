@@ -282,8 +282,20 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
       http.match(() => true);
     };
 
-    // Filtry są zawsze widoczne, pod nagłówkiem „Lista zgłoszeń”.
-    expect(q('filter-toggle')).toBeNull();
+    // Pod nagłówkiem „Lista zgłoszeń” zawsze widać wyszukiwarkę; listy filtrów pokazuje ikona filtra obok niej.
+    const toggle = q<HTMLButtonElement>('filter-toggle')!;
+    expect(q('filter-text')!.nextElementSibling).toBe(toggle);
+    expect(toggle.getAttribute('aria-label')).toBe('Pokaż filtry');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-controls')).toBe('filter-more');
+    expect(toggle.querySelector('svg')!.getAttribute('aria-hidden')).toBe('true');
+    expect(q('filter-more')).toBeNull();
+    expect(q('filter-kind')).toBeNull();
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-label')).toBe('Ukryj filtry');
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(q('filter-more')!.id).toBe('filter-more');
     expect(text(q('findings-list-title'))).toBe('Lista zgłoszeń');
     expect(q('findings-list-title')!.tagName).toBe('H3');
     expect(q('findings-list-title')!.parentElement!.nextElementSibling).toBe(q('findings-filter'));
@@ -359,6 +371,18 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     set('filter-criticality', 'low', 'change');
     expect(shown()).toEqual([]);
     expect(text(q('filter-status'))).toBe('Pokazano 0 z 4. Wyczyść filtry');
+
+    // Schowanie list ich nie wyłącza: ikona jest wyróżniona, stan „Pokazano…” zostaje, a wybór wraca po otwarciu.
+    toggle.click();
+    fixture.detectChanges();
+    expect(q('filter-more')).toBeNull();
+    expect(toggle.classList).toContain('active');
+    expect(shown()).toEqual([]);
+    expect(text(q('filter-status'))).toBe('Pokazano 0 z 4. Wyczyść filtry');
+    toggle.click();
+    fixture.detectChanges();
+    expect(q<HTMLSelectElement>('filter-criticality')!.value).toBe('low');
+    expect(q<HTMLSelectElement>('filter-state')!.value).toBe('verified');
     q('filter-clear')!.click();
     fixture.detectChanges();
     expect(q('filter-status')).toBeNull();

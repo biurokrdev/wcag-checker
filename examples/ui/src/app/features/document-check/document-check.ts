@@ -286,6 +286,9 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly criticalityLevels = RESULT_CRITICALITY_ORDER;
   protected readonly criticalityLabel = RESULT_CRITICALITY_LABEL;
   protected readonly criticalityShort = RESULT_CRITICALITY_SHORT;
+  // Listy filtrów są schowane pod ikoną filtra przy wyszukiwarce; ikona jest wyróżniona, gdy któraś z list filtruje.
+  protected readonly filtersOpen = signal(false);
+  protected readonly selectFilterActive = computed(() => this.filterKind() !== '' || this.filterCriticality() !== '' || this.filterState() !== 'all');
   protected readonly filterText = signal('');
   // Rodzaj zgłoszenia = kod reguły (np. tylko „Obraz bez tekstu alternatywnego”); pusty = wszystkie.
   protected readonly filterKind = signal('');
@@ -1048,6 +1051,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.tab.set('summary');
     this.standardTab.set(null);
     this.clearFilters();
+    this.filtersOpen.set(false);
     this.page.set(1);
     this.selectedFinding.set(null);
     this.preview.set(null);

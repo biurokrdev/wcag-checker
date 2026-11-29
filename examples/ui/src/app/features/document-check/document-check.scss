@@ -452,6 +452,35 @@
     display: flex;
     gap: 0.4rem;
   }
+
+  // Wyszukiwarka z ikoną filtra po prawej.
+  .filter-search {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .filter-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.6rem;
+    border-radius: 6px;
+
+    // Któraś z list filtruje (także przy schowanych listach) albo listy są otwarte.
+    &.active,
+    &[aria-expanded='true'] {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+  }
+
+  .filter-more {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
 }
 
 // Panele zakładek są zawsze w DOM; nieaktywny ma atrybut hidden, który musi wygrać z display: grid (.findings).
