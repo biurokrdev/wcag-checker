@@ -6,12 +6,12 @@ import { MessageSeverity } from '../../core/user-messages';
 // i --indigo (src/styles.scss).
 export const NOTICE_COLORS = {
   // Tła, na których komunikat może leżeć: szary panel formularza i biała karta raportu.
-  panel: '#eef1f5',
+  panel: '#efefef',
   card: '#ffffff',
   // Tekst przyczyny i następnego kroku, znak zamknięcia.
-  text: '#1f2933',
+  text: '#000000',
   // Tekst szczegółów technicznych.
-  detail: '#4b5563',
+  detail: '#4d4d4d',
   // Błąd: tło, a na nim akcent (krawędź, ikona, tytuł).
   errorBg: '#fdeeec',
   errorAccent: '#b3261e',
@@ -22,7 +22,7 @@ export const NOTICE_COLORS = {
   infoBg: '#e8f1fb',
   infoAccent: '#1f5a99',
   // Przycisk główny, tekst przycisków drugorzędnych i „Szczegóły techniczne”, wskaźnik fokusu.
-  button: '#4338ca',
+  button: '#7724ff',
   onButton: '#ffffff',
   // Tło przycisku drugorzędnego.
   buttonSecondary: '#ffffff',

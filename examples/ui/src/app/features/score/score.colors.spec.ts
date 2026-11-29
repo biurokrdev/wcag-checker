@@ -24,10 +24,10 @@ describe('Score block and criticality badge colours', () => {
     for (const value of Object.values(SCORE_COLORS)) expect(value).toMatch(/^#[0-9a-f]{6}$/);
     // src/styles.scss: --surface, --page, --select-bg, --ink (#333), --indigo.
     expect(SCORE_COLORS.surface).toBe('#ffffff');
-    expect(SCORE_COLORS.page).toBe('#f5f7fa');
-    expect(SCORE_COLORS.selected).toBe('#eef2ff');
-    expect(SCORE_COLORS.text).toBe('#1f2933');
-    expect(SCORE_COLORS.meterFill).toBe('#4338ca');
+    expect(SCORE_COLORS.page).toBe('#f6f6f6');
+    expect(SCORE_COLORS.selected).toBe('#f4eeff');
+    expect(SCORE_COLORS.text).toBe('#000000');
+    expect(SCORE_COLORS.meterFill).toBe('#7724ff');
   });
 
   it.each(SCORE_CONTRAST_PAIRS.map((pair) => [pair.what, pair] as const))('meets the WCAG threshold: %s', (_what, pair) => {

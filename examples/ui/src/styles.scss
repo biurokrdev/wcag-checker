@@ -1,23 +1,26 @@
-/* Jasne, chłodne tło, białe karty z cienką ramką i zaokrągleniem, jeden kolor akcentu (indygo) dla przycisków,
-   łączy, zaznaczeń i linii pod nagłówkami; status jako kolorowe słowo. Kolory stanów (błąd, ostrzeżenie, informacja,
+/* Kolorystyka Standardu pism firmowych 2.0: czarny tekst (#000000), szary tekst pomocniczy (#696969), fiolet
+   (#7724FF) dla przycisków, łączy i zaznaczeń, pomarańcz (#FF6200) jako akcent dekoracyjny. Jasne neutralne tło,
+   białe karty z cienką ramką i zaokrągleniem; status jako kolorowe słowo. Kolory stanów (błąd, ostrzeżenie, informacja,
    poprawnie) są osobne i nie pełnią roli akcentu. */
 :root {
-  --ink: #1f2933;
-  --muted: #5b6673;
-  --line: #e3e8ee;
-  --line-strong: #c3ccd6;
-  --page: #f5f7fa;
+  --ink: #000000;
+  --muted: #696969;
+  --line: #e4e4e4;
+  --line-strong: #c8c8c8;
+  --page: #f6f6f6;
   --surface: #fff;
-  --surface-2: #eef1f5;
-  --accent: #4338ca;
-  --accent-soft: #6366f1;
-  --indigo: #4338ca;
-  --indigo-dark: #3730a3;
+  --surface-2: #efefef;
+  // Pomarańcz ze standardu pism: tylko akcent dekoracyjny (linie, ikona strefy pliku) – na białym ma za niski
+  // kontrast dla tekstu i dla wskaźnika fokusu.
+  --accent: #ff6200;
+  --accent-soft: #ff8a3d;
+  --indigo: #7724ff;
+  --indigo-dark: #5a12d6;
   --ok: #1b7a3c;
   --bad: #c1281f;
   --warn: #9a6200;
   --info: #2d5f9a;
-  --select-bg: #eef2ff;
+  --select-bg: #f4eeff;
 }
 
 * {
@@ -119,7 +122,7 @@ input,
 a,
 summary {
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--indigo);
     outline-offset: 2px;
   }
 }

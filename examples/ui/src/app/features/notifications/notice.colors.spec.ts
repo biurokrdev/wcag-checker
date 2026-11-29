@@ -24,9 +24,9 @@ describe('Notice colours', () => {
 
   it('uses six-digit hex colours only and repeats the global tokens it relies on', () => {
     for (const value of Object.values(NOTICE_COLORS)) expect(value).toMatch(/^#[0-9a-f]{6}$/);
-    expect(NOTICE_COLORS.panel).toBe('#eef1f5');
-    expect(NOTICE_COLORS.text).toBe('#1f2933');
-    expect(NOTICE_COLORS.button).toBe('#4338ca');
+    expect(NOTICE_COLORS.panel).toBe('#efefef');
+    expect(NOTICE_COLORS.text).toBe('#000000');
+    expect(NOTICE_COLORS.button).toBe('#7724ff');
   });
 
   it.each(NOTICE_CONTRAST_PAIRS.map((pair) => [pair.what, pair] as const))('meets the WCAG threshold: %s', (_what, pair) => {

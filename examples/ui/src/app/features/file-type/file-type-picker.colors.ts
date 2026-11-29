@@ -5,27 +5,27 @@
 // przy zmianie tych tokenów trzeba je tu zaktualizować ręcznie. Globalnych tokenów sekcja nie zmienia.
 export const FILE_TYPE_PICKER_COLORS = {
   // Tło strony, na którym leży legenda.
-  page: '#f5f7fa',
+  page: '#f6f6f6',
   // Tło pod kafelkami: kafelki leżą wprost na tle strony.
-  panel: '#f5f7fa',
+  panel: '#f6f6f6',
   // Tekst kafelków i odznaki (także kafelka niedostępnego – bez przygaszania).
-  text: '#1f2933',
+  text: '#000000',
   // Legenda sekcji: drobna etykieta wersalikami, jak pozostałe etykiety sekcji (powtarza globalne --muted).
-  legend: '#5b6673',
+  legend: '#696969',
   // Obramowanie zaznaczonego kafelka, znacznik ✓, wskaźnik fokusu.
-  accent: '#4338ca',
+  accent: '#7724ff',
   // Znak ✓ na tle akcentu.
   onAccent: '#ffffff',
   // Kafelek dostępny, niezaznaczony.
   tile: '#ffffff',
   // Obramowanie kafelka niezaznaczonego i niedostępnego oraz pustego znacznika.
-  tileBorder: '#64748b',
+  tileBorder: '#696969',
   // Tło kafelka zaznaczonego.
-  tileSelected: '#eef2ff',
+  tileSelected: '#f4eeff',
   // Tło kafelka niedostępnego („wyszarzenie” tłem i przerywanym obramowaniem, nie kolorem tekstu).
-  tileUnavailable: '#d8dee6',
+  tileUnavailable: '#dcdcdc',
   // Odznaka „Dostępne niebawem”.
-  badge: '#1f2933',
+  badge: '#000000',
   onBadge: '#ffffff',
 } as const;
 

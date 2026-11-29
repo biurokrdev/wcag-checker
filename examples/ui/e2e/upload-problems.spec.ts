@@ -292,7 +292,7 @@ test('komunikat: axe bez naruszeń (z kontrastem), wskaźnik fokusu, animacja wy
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
   await expect(page.getByTestId('notice-action-retry')).toBeFocused();
-  await expect(page.getByTestId('notice-action-retry')).toHaveCSS('outline-color', 'rgb(67, 56, 202)');
+  await expect(page.getByTestId('notice-action-retry')).toHaveCSS('outline-color', 'rgb(119, 36, 255)');
   await expect(page.getByTestId('notice-action-retry')).toHaveCSS('outline-style', 'solid');
 
   // Cel dotykowy przycisków co najmniej 24 × 24 px (WCAG 2.5.8).

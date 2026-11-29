@@ -131,7 +131,7 @@ describe('DocumentCheck – Excel audit', () => {
     expect(live()).toBe('');
     expect(text(q('profile-line'))).toBe('WCAG 2.1 A+AA');
     // Tytuł strony bez zmian.
-    expect(text(el.querySelector('h1'))).toBe('Walidator dostępności oraz jakości szablonu pisma v 1.0');
+    expect(text(el.querySelector('h1'))).toBe('Walidator dostępności oraz jakości szablonu pisma v 3.0');
   });
 
   it('shows the header like Word: verdict from the API, facts with the workbook, counts and the disclaimer', () => {
@@ -154,8 +154,8 @@ describe('DocumentCheck – Excel audit', () => {
 
     chooseType('xlsx');
     expect(panel().classList).toContain('upload-accessible');
-    expect(panel().style.getPropertyValue('--dc-drop-text')).toBe('#1f2933');
-    expect(panel().style.getPropertyValue('--dc-focus')).toBe('#4338ca');
+    expect(panel().style.getPropertyValue('--dc-drop-text')).toBe('#000000');
+    expect(panel().style.getPropertyValue('--dc-focus')).toBe('#7724ff');
 
     chooseType('docx');
     expect(panel().getAttribute('class')).toBe('panel-soft');
