@@ -214,7 +214,7 @@
   margin-top: 0.4rem;
   padding: 0.6rem 0.9rem 0.9rem;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
 
   @media (max-width: 900px) {
     position: static;
@@ -241,8 +241,8 @@
 .tree-main {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
   padding: 0.25rem 0 0.75rem;
   overflow: hidden;
 
@@ -254,6 +254,6 @@
 .tree-side {
   margin-top: 0;
   background: var(--surface);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
   padding: 0.9rem 1.1rem 1.1rem;
 }

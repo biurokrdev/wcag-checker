@@ -8,19 +8,19 @@ export const SCORE_COLORS = {
   // Tło bloku wskaźnika, listy zgłoszeń i panelu szczegółów.
   surface: '#ffffff',
   // Tło wiersza listy pod kursorem.
-  page: '#f6f6f6',
+  page: '#f7f3ef',
   // Tło zaznaczonego wiersza listy.
-  selected: '#f4eeff',
-  text: '#000000',
+  selected: '#edecf6',
+  text: '#333333',
   // Tekst pomocniczy („na 100”, podpisy tabel, rozbicie).
   textSoft: '#4d4d4d',
   // Pasek wskaźnika: tor, wypełnienie i obramowanie toru.
   meterTrack: '#e6e6e6',
-  meterFill: '#7724ff',
-  meterBorder: '#696969',
+  meterFill: '#4b4a9b',
+  meterBorder: '#6b6b6b',
   // Zastrzeżenie przy wskaźniku.
-  disclaimerBg: '#f4eeff',
-  disclaimerBorder: '#7724ff',
+  disclaimerBg: '#edecf6',
+  disclaimerBorder: '#4b4a9b',
   // Odznaki krytyczności: „krytyczny” wypełniony, pozostałe jasne z obramowaniem w kolorze tekstu.
   criticalBg: '#9b1c14',
   criticalText: '#ffffff',

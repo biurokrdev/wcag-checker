@@ -1,26 +1,32 @@
-/* Kolorystyka Standardu pism firmowych 2.0: czarny tekst (#000000), szary tekst pomocniczy (#696969), fiolet
-   (#7724FF) dla przycisków, łączy i zaznaczeń, pomarańcz (#FF6200) jako akcent dekoracyjny. Jasne neutralne tło,
-   białe karty z cienką ramką i zaokrągleniem; status jako kolorowe słowo. Kolory stanów (błąd, ostrzeżenie, informacja,
+/* Wygląd wzorowany na motywie aplikacji D2 (paleta „orange”): beżowe tło strony, białe panele z dużym promieniem
+   i cienką ramką, pomarańcz jako kolor główny (przyciski głównej akcji, linie akcentu), indygo jako akcent
+   (zaznaczenia, łącza, wskaźnik fokusu), bordo dla przycisków drugorzędnych; status jako kolorowe słowo.
+   Przycisk główny ma ciemniejszy pomarańcz (#cc4e00): biały tekst na #ff6200 nie ma kontrastu 4,5:1. Kolory stanów (błąd, ostrzeżenie, informacja,
    poprawnie) są osobne i nie pełnią roli akcentu. */
 :root {
-  --ink: #000000;
-  --muted: #696969;
-  --line: #e4e4e4;
-  --line-strong: #c8c8c8;
-  --page: #f6f6f6;
+  --ink: #333333;
+  --muted: #6b6b6b;
+  --line: #e3e3e3;
+  --line-strong: #c9c9c9;
+  --page: #f7f3ef;
   --surface: #fff;
-  --surface-2: #efefef;
+  --surface-2: #f5f5f5;
   // Pomarańcz ze standardu pism: tylko akcent dekoracyjny (linie, ikona strefy pliku) – na białym ma za niski
   // kontrast dla tekstu i dla wskaźnika fokusu.
   --accent: #ff6200;
   --accent-soft: #ff8a3d;
-  --indigo: #7724ff;
-  --indigo-dark: #5a12d6;
+  --primary: #cc4e00;
+  --primary-hover: #a84000;
+  --secondary: #4d0020;
+  --secondary-hover: #340016;
+  --heading: #1c1c1c;
+  --indigo: #4b4a9b;
+  --indigo-dark: #3b3a7e;
   --ok: #1b7a3c;
   --bad: #c1281f;
   --warn: #9a6200;
   --info: #2d5f9a;
-  --select-bg: #f4eeff;
+  --select-bg: #edecf6;
 }
 
 * {
@@ -43,6 +49,7 @@ h3,
 h4 {
   line-height: 1.25;
   margin: 0;
+  color: var(--heading);
 }
 
 p {
@@ -53,9 +60,9 @@ button {
   font: inherit;
   font-weight: 500;
   padding: 0.5rem 1.1rem;
-  border: 1px solid var(--indigo);
+  border: 1px solid var(--primary);
   border-radius: 8px;
-  background: var(--indigo);
+  background: var(--primary);
   color: #fff;
   cursor: pointer;
   transition:
@@ -63,19 +70,20 @@ button {
     border-color 120ms ease;
 
   &:hover:not(:disabled) {
-    background: var(--indigo-dark);
-    border-color: var(--indigo-dark);
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
   }
 
-  // Przycisk drugorzędny: neutralna ramka i ciemny tekst – kolor akcentu zostaje dla jednej głównej akcji.
+  // Przycisk drugorzędny jak w D2: biały z bordową ramką i tekstem, po najechaniu wypełniony.
   &.secondary {
     background: var(--surface);
-    border-color: var(--line-strong);
-    color: var(--ink);
+    border-color: var(--secondary);
+    color: var(--secondary);
 
     &:hover:not(:disabled) {
-      background: var(--page);
-      border-color: var(--muted);
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: #fff;
     }
   }
 

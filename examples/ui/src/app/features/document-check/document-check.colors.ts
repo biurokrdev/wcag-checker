@@ -6,13 +6,13 @@ export const DOCUMENT_CHECK_UPLOAD_COLORS = {
   // Biała karta pod strefą (powtarza globalne --surface ze src/styles.scss).
   panel: '#ffffff',
   // Tekst strefy upuszczania (powtarza globalne --ink).
-  dropText: '#000000',
+  dropText: '#333333',
   // Przerywane obramowanie strefy (w stanie aktywnym ciągłe, w kolorze fokusu).
-  dropBorder: '#696969',
+  dropBorder: '#6b6b6b',
   // Tło strefy, gdy plik jest nad nią przeciągany.
-  dropActiveBg: '#f4eeff',
+  dropActiveBg: '#edecf6',
   // Obwódka fokusu przycisku „Wybierz plik” (indygo jak akcent sekcji „Typ pliku”).
-  focus: '#7724ff',
+  focus: '#4b4a9b',
 } as const;
 
 export type DocumentCheckUploadColor = keyof typeof DOCUMENT_CHECK_UPLOAD_COLORS;
