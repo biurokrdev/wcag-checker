@@ -349,7 +349,7 @@
         <button type="button" role="tab" id="report-tab-standards" aria-controls="report-panel-standards" [attr.aria-selected]="tab() === 'standards'" [tabindex]="tab() === 'standards' ? 0 : -1" [class.active]="tab() === 'standards'" (click)="showTab('standards')" data-testid="tab-standards">Standardy</button>
       }
       <button type="button" role="tab" id="report-tab-findings" aria-controls="report-panel-findings" [attr.aria-selected]="tab() === 'findings'" [tabindex]="tab() === 'findings' ? 0 : -1" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
-        Zgłoszenia (@if (verifiedCount() > 0) {<span data-testid="verified-count">{{ remainingLabel() }}</span>} @else {{{ findings().length }}})
+        Zgłoszenia (@if (verifiedCount() > 0) {<span data-testid="verified-count">{{ findings().length - verifiedCount() }} z {{ findings().length }}</span>} @else {{{ findings().length }}})
       </button>
       <button type="button" role="tab" id="report-tab-hierarchy" aria-controls="report-panel-hierarchy" [attr.aria-selected]="tab() === 'hierarchy'" [tabindex]="tab() === 'hierarchy' ? 0 : -1" [class.active]="tab() === 'hierarchy'" (click)="showTab('hierarchy')" data-testid="tab-hierarchy">
         Hierarchia dokumentu@if (hierarchyCount(); as count) {<span data-testid="hierarchy-count"> ({{ count }})</span>}
@@ -574,9 +574,28 @@
       } @else {
       <div role="tabpanel" id="report-panel-findings" aria-labelledby="report-tab-findings" tabindex="0" [hidden]="tab() !== 'findings'" class="findings" data-testid="panel-findings">
         <nav class="findings-list" aria-label="Wystąpienia">
-          <div class="review-progress" data-testid="review-progress">
-            <span id="review-progress-label">Przejrzano {{ verifiedCount() }} z {{ findings().length }}</span>
-            <progress aria-labelledby="review-progress-label" [value]="verifiedCount()" [max]="findings().length"></progress>
+          <!-- Wyszukiwanie i filtry listy: tekst (tytuł, komunikat, kod, fragment, miejsce), krytyczność, stan weryfikacji. -->
+          <div class="findings-filter" role="search" aria-label="Filtrowanie zgłoszeń" data-testid="findings-filter">
+            <input type="search" placeholder="Szukaj w zgłoszeniach…" aria-label="Szukaj w zgłoszeniach" [value]="filterText()" (input)="setFilterText($any($event.target).value)" data-testid="filter-text" />
+            <div class="filter-row">
+              <select aria-label="Krytyczność" (change)="setFilterCriticality($any($event.target).value)" data-testid="filter-criticality">
+                <option value="" [selected]="filterCriticality() === ''">Krytyczność: wszystkie</option>
+                @for (level of criticalityLevels; track level) {
+                  <option [value]="level" [selected]="filterCriticality() === level">{{ criticalityShort[level] }} – {{ criticalityLabel[level] }}</option>
+                }
+              </select>
+              <select aria-label="Stan weryfikacji" (change)="setFilterState($any($event.target).value)" data-testid="filter-state">
+                <option value="all" [selected]="filterState() === 'all'">Weryfikacja: wszystkie</option>
+                <option value="open" [selected]="filterState() === 'open'">Do przejrzenia</option>
+                <option value="verified" [selected]="filterState() === 'verified'">Zweryfikowane</option>
+              </select>
+            </div>
+            @if (filterActive()) {
+              <p class="filter-status" role="status" data-testid="filter-status">
+                Pokazano {{ visibleFindings().length }} z {{ findings().length }}.
+                <button type="button" class="link" (click)="clearFilters()" data-testid="filter-clear">Wyczyść filtry</button>
+              </p>
+            }
           </div>
           @if (pageCount() > 1) {
             <div class="pager pager-top" data-testid="pager">
@@ -584,6 +603,9 @@
               <span class="muted">Strona {{ page() }} z {{ pageCount() }}</span>
               <button type="button" class="secondary small" (click)="goToPage(page() + 1); list.scrollTop = 0" [disabled]="page() === pageCount()" data-testid="pager-next">Następna ›</button>
             </div>
+          }
+          @if (visibleFindings().length === 0) {
+            <p class="muted filter-empty" data-testid="filter-empty">Żadne zgłoszenie nie pasuje do filtrów.</p>
           }
           <ol #list class="findings-scroll" data-testid="findings-list">
             @for (f of pageFindings(); track f.index) {

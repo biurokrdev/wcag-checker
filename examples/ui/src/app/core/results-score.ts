@@ -15,6 +15,9 @@ export const RESULT_CRITICALITY_LABEL: Record<ResultCriticality, string> = {
   low: 'niski',
 };
 
+// Od najbardziej do najmniej krytycznego (filtr listy zgłoszeń).
+export const RESULT_CRITICALITY_ORDER: readonly ResultCriticality[] = ['critical', 'high', 'medium', 'low'];
+
 // Skrót na odznace (lista zgłoszeń, kontrole standardów); pełna nazwa jest w podpowiedzi po najechaniu.
 export const RESULT_CRITICALITY_SHORT: Record<ResultCriticality, string> = {
   critical: 'C',

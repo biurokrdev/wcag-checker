@@ -373,8 +373,8 @@ describe('DocumentCheck – Excel audit', () => {
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(text(button)).toBe('✓ Zweryfikowany');
     expect(text(q('verified-state'))).toBe('zweryfikowano ręcznie');
-    expect(text(q('verified-count'))).toBe('do przejrzenia 4 z 5');
-    expect(text(q('tab-findings'))).toBe('Zgłoszenia (do przejrzenia 4 z 5)');
+    expect(text(q('verified-count'))).toBe('4 z 5');
+    expect(text(q('tab-findings'))).toBe('Zgłoszenia (4 z 5)');
     expect(q('finding-0')!.getAttribute('data-verified')).toBe('true');
     expect(JSON.parse(localStorage.getItem('wcag-verified:rep-1')!)).toEqual([0]);
 
@@ -383,7 +383,7 @@ describe('DocumentCheck – Excel audit', () => {
     fixture.detectChanges();
     const again = render();
     again.audit();
-    expect(again.text(again.q('verified-count'))).toBe('do przejrzenia 4 z 5');
+    expect(again.text(again.q('verified-count'))).toBe('4 z 5');
   });
 
   // ------------------------------------------------------------ akcje w nagłówku

@@ -422,11 +422,9 @@ describe('DocumentCheck', () => {
     expect(q('verify-button')!.textContent).toContain('✓ Zweryfikowany');
     expect(q('verify-button')!.getAttribute('aria-pressed')).toBe('true');
     expect(q('finding-1')!.getAttribute('data-verified')).toBe('true');
-    // Licznik na zakładce maleje, a nad listą rośnie postęp przeglądu.
-    expect(q('tab-findings')!.textContent!.trim()).toBe('Zgłoszenia (do przejrzenia 2 z 3)');
-    expect(q('review-progress')!.textContent!.trim()).toBe('Przejrzano 1 z 3');
-    expect(q('review-progress')!.querySelector('progress')!.value).toBe(1);
-    expect(q('review-progress')!.querySelector('progress')!.max).toBe(3);
+    // Licznik na zakładce maleje z każdą weryfikacją.
+    expect(q('tab-findings')!.textContent!.trim()).toBe('Zgłoszenia (2 z 3)');
+    expect(q('review-progress')).toBeNull();
     expect(q('result')!.textContent).toContain('Zweryfikowane ręcznie: 1 z 3');
 
     click('export-docx');

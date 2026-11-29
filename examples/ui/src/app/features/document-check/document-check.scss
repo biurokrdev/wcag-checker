@@ -403,20 +403,46 @@
   }
 }
 
-// Postęp przeglądu nad listą zgłoszeń: rośnie z każdym „Zweryfikowany”.
-.review-progress {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.6rem;
-  font-size: 0.9rem;
-  white-space: nowrap;
+.filter-empty {
+  margin: 0.75rem 0 0.25rem;
+}
 
-  progress {
-    flex: 1;
-    min-width: 3rem;
-    height: 0.5rem;
-    accent-color: var(--indigo);
+// Wyszukiwanie i filtry nad listą zgłoszeń.
+.findings-filter {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.25rem 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+
+  input[type='search'],
+  select {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 0.35rem 0.5rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 1px;
+    }
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .filter-status {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 }
 

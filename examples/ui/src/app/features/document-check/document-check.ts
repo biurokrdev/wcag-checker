@@ -67,7 +67,7 @@ import { RESULT_SEVERITY_CLASS, ResultFinding, ResultSeverity, ResultsViewModel,
 import { HierarchyPanel } from '../results/hierarchy-panel';
 import { CriticalityBadge } from '../score/criticality-badge';
 import { ScoreBlock } from '../score/score-block';
-import { resultCriticality } from '../../core/results-score';
+import { RESULT_CRITICALITY_LABEL, RESULT_CRITICALITY_ORDER, RESULT_CRITICALITY_SHORT, ResultCriticality, resultCriticality } from '../../core/results-score';
 import { wordResultsViewModel } from '../results/word-results.adapter';
 import { XLSX_RESULT_SEVERITY, xlsxResultsViewModel } from '../results/xlsx-results.adapter';
 
@@ -278,21 +278,40 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   protected readonly verifiedCount = computed(() => this.findings().filter((f) => this.verified().has(f.index)).length);
 
-  // Licznik na zakładce „Zgłoszenia” maleje z każdym „Zweryfikowany”: „do przejrzenia 1680 z 1681”, na końcu „przejrzane wszystkie 1681”.
-  protected readonly remainingLabel = computed(() => {
-    const all = this.findings().length;
-    const left = all - this.verifiedCount();
-    return left === 0 ? `przejrzane wszystkie ${all}` : `do przejrzenia ${left} z ${all}`;
+  // Filtry listy zgłoszeń: tekst (tytuł, komunikat, kod, fragment, miejsce), krytyczność i stan weryfikacji.
+  protected readonly criticalityLevels = RESULT_CRITICALITY_ORDER;
+  protected readonly criticalityLabel = RESULT_CRITICALITY_LABEL;
+  protected readonly criticalityShort = RESULT_CRITICALITY_SHORT;
+  protected readonly filterText = signal('');
+  protected readonly filterCriticality = signal<ResultCriticality | ''>('');
+  protected readonly filterState = signal<'all' | 'open' | 'verified'>('all');
+  protected readonly filterActive = computed(() => this.filterText().trim() !== '' || this.filterCriticality() !== '' || this.filterState() !== 'all');
+
+  // Lista po filtrach, w kolejności wyniku; stronicowanie i „Poprzedni / Następny” chodzą po niej.
+  protected readonly visibleFindings = computed(() => {
+    const all = this.findings();
+    if (!this.filterActive()) return all;
+    const words = this.filterText().toLocaleLowerCase('pl').split(/\s+/).filter(Boolean);
+    const level = this.filterCriticality();
+    const state = this.filterState();
+    const verified = this.verified();
+    return all.filter((f) => {
+      if (level !== '' && f.criticality !== level) return false;
+      if (state !== 'all' && verified.has(f.index) !== (state === 'verified')) return false;
+      if (words.length === 0) return true;
+      const text = `${f.title} ${f.message} ${f.code} ${f.listSnippet} ${f.locationLabel}`.toLocaleLowerCase('pl');
+      return words.every((w) => text.includes(w));
+    });
   });
 
   // Zakładki raportu dla bieżącego wyniku: Excel nie ma „Standardów”.
   private readonly reportTabs = computed(() => REPORT_TABS.filter((t) => t !== 'standards' || this.result() !== null));
 
-  protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.findings().length / DocumentCheck.PAGE_SIZE)));
+  protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.visibleFindings().length / DocumentCheck.PAGE_SIZE)));
 
   protected readonly pageFindings = computed(() => {
     const start = (this.page() - 1) * DocumentCheck.PAGE_SIZE;
-    return this.findings().slice(start, start + DocumentCheck.PAGE_SIZE);
+    return this.visibleFindings().slice(start, start + DocumentCheck.PAGE_SIZE);
   });
 
   // Sekcje podsumowania pogrupowane po standardzie, w kolejności z wyniku.
@@ -432,7 +451,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected showTab(tab: ReportTab): void {
     this.tab.set(tab);
     if (tab !== 'hierarchy') this.closeLocation();
-    const first = this.findings()[0];
+    const first = this.visibleFindings()[0];
     if (tab === 'findings' && !this.selectedFinding() && first) {
       this.page.set(1);
       this.select(first);
@@ -520,6 +539,8 @@ export class DocumentCheck implements OnInit, OnDestroy {
     if (!finding) return;
     this.closeLocation();
     this.tab.set('findings');
+    // Filtry mogłyby ukryć wskazane zgłoszenie – wracamy do pełnej listy.
+    this.clearFilters();
     this.page.set(Math.floor(finding.index / DocumentCheck.PAGE_SIZE) + 1);
     this.select(finding);
     this.liveMessage.set(`Pokazano wynik walidacji: ${finding.title}, pozycja ${finding.index + 1} z ${this.findings().length}.`);
@@ -580,13 +601,42 @@ export class DocumentCheck implements OnInit, OnDestroy {
   }
 
   protected hasPrevious(): boolean {
-    const current = this.selectedFinding();
-    return current !== null && current.index > 0;
+    return this.neighbour(-1) !== null;
   }
 
   protected hasNext(): boolean {
+    return this.neighbour(1) !== null;
+  }
+
+  // Sąsiad zaznaczonego zgłoszenia na liście po filtrach (zaznaczone mogło z niej właśnie zniknąć, np. po weryfikacji
+  // przy filtrze „Do przejrzenia” – wtedy liczy się jego miejsce w kolejności wyniku).
+  private neighbour(offset: -1 | 1): ResultFinding | null {
     const current = this.selectedFinding();
-    return current !== null && current.index < this.findings().length - 1;
+    if (!current) return null;
+    const visible = this.visibleFindings();
+    return (offset === 1 ? visible.find((f) => f.index > current.index) : visible.filter((f) => f.index < current.index).at(-1)) ?? null;
+  }
+
+  protected setFilterText(value: string): void {
+    this.filterText.set(value);
+    this.page.set(1);
+  }
+
+  protected setFilterCriticality(value: string): void {
+    this.filterCriticality.set(RESULT_CRITICALITY_ORDER.find((level) => level === value) ?? '');
+    this.page.set(1);
+  }
+
+  protected setFilterState(value: string): void {
+    this.filterState.set(value === 'open' || value === 'verified' ? value : 'all');
+    this.page.set(1);
+  }
+
+  protected clearFilters(): void {
+    this.filterText.set('');
+    this.filterCriticality.set('');
+    this.filterState.set('all');
+    this.page.set(1);
   }
 
   protected selectedVerified(): boolean {
@@ -611,9 +661,9 @@ export class DocumentCheck implements OnInit, OnDestroy {
   private selectByOffset(offset: number): void {
     const current = this.selectedFinding();
     if (!current) return;
-    const target = this.findings()[current.index + offset];
+    const target = this.neighbour(offset < 0 ? -1 : 1);
     if (!target) return;
-    this.page.set(Math.floor(target.index / DocumentCheck.PAGE_SIZE) + 1);
+    this.page.set(Math.floor(this.visibleFindings().indexOf(target) / DocumentCheck.PAGE_SIZE) + 1);
     this.select(target);
   }
 
@@ -960,6 +1010,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.galleryResult.set(null);
     this.tab.set('summary');
     this.standardTab.set(null);
+    this.clearFilters();
     this.page.set(1);
     this.selectedFinding.set(null);
     this.preview.set(null);

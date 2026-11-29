@@ -266,6 +266,76 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     expect(text(q('result'))).not.toMatch(/\d+\s*%/);
   });
 
+  // ------------------------------------------------------------ filtrowanie listy zgłoszeń
+
+  it('filters the findings list by text, criticality and verification state', () => {
+    const { fixture, q, all, text, word, showTab, pick } = render();
+    word();
+    showTab('findings');
+    const shown = () => all('findings-list')[0].querySelectorAll('button.finding').length ? Array.from(q('findings-list')!.querySelectorAll('button.finding')).map((b) => b.getAttribute('data-code')) : [];
+    const set = (testId: string, value: string, event: 'input' | 'change') => {
+      const field = q<HTMLInputElement | HTMLSelectElement>(testId)!;
+      field.value = value;
+      field.dispatchEvent(new Event(event));
+      fixture.detectChanges();
+      http.match(() => true);
+    };
+
+    // Filtry stoją nad listą; bez filtrów nie ma wiersza „Pokazano…”, a paska postępu nie ma wcale.
+    expect(q('findings-filter')!.getAttribute('role')).toBe('search');
+    expect(q('findings-filter')!.nextElementSibling).toBe(q('findings-list'));
+    expect(q('filter-status')).toBeNull();
+    expect(q('review-progress')).toBeNull();
+    expect(Array.from(q('filter-criticality')!.querySelectorAll('option')).map((o) => text(o))).toEqual([
+      'Krytyczność: wszystkie',
+      'C – krytyczny',
+      'H – wysoki',
+      'M – średni',
+      'L – niski',
+    ]);
+    expect(Array.from(q('filter-state')!.querySelectorAll('option')).map((o) => text(o))).toEqual(['Weryfikacja: wszystkie', 'Do przejrzenia', 'Zweryfikowane']);
+    expect(shown()).toEqual(['TITLE_MISSING', 'EMPTY_HEADING', 'INVALID_MARGINS', 'MANUAL_CHECK_SUGGESTED']);
+
+    // Tekst: tytuł, komunikat albo kod; wielkość liter bez znaczenia, każde słowo musi pasować.
+    set('filter-text', 'NAGŁÓWEK pusty', 'input');
+    expect(shown()).toEqual(['EMPTY_HEADING']);
+    expect(text(q('filter-status'))).toBe('Pokazano 1 z 4. Wyczyść filtry');
+    set('filter-text', 'invalid_margins', 'input');
+    expect(shown()).toEqual(['INVALID_MARGINS']);
+    set('filter-text', 'czegoś takiego nie ma', 'input');
+    expect(shown()).toEqual([]);
+    expect(text(q('filter-empty'))).toBe('Żadne zgłoszenie nie pasuje do filtrów.');
+
+    q('filter-clear')!.click();
+    fixture.detectChanges();
+    expect(q<HTMLInputElement>('filter-text')!.value).toBe('');
+    expect(shown().length).toBe(4);
+
+    // Krytyczność.
+    set('filter-criticality', 'high', 'change');
+    expect(shown()).toEqual(['EMPTY_HEADING']);
+    set('filter-criticality', '', 'change');
+
+    // Stan weryfikacji: zweryfikowane zgłoszenie znika z „Do przejrzenia”, a licznik zakładki maleje.
+    pick(0);
+    q('verify-button')!.click();
+    fixture.detectChanges();
+    expect(text(q('tab-findings'))).toBe('Zgłoszenia (3 z 4)');
+    set('filter-state', 'open', 'change');
+    expect(shown()).toEqual(['EMPTY_HEADING', 'INVALID_MARGINS', 'MANUAL_CHECK_SUGGESTED']);
+    // „Następny” idzie po przefiltrowanej liście, licząc od miejsca zaznaczonego zgłoszenia.
+    expect(q<HTMLButtonElement>('finding-prev')!.disabled).toBe(true);
+    q('finding-next')!.click();
+    fixture.detectChanges();
+    http.match(() => true);
+    expect(q('finding-1')!.classList).toContain('selected');
+    set('filter-state', 'verified', 'change');
+    expect(shown()).toEqual(['TITLE_MISSING']);
+    // Filtry łączą się ze sobą.
+    set('filter-criticality', 'low', 'change');
+    expect(shown()).toEqual([]);
+  });
+
   it('Excel: no automatically evaluated criteria → "brak danych", and the verdict stays the library sentence', () => {
     const { q, text, excel } = render();
     const result = noFindingsResult();
