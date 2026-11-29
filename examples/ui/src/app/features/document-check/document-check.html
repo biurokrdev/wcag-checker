@@ -574,9 +574,16 @@
       } @else {
       <div role="tabpanel" id="report-panel-findings" aria-labelledby="report-tab-findings" tabindex="0" [hidden]="tab() !== 'findings'" class="findings" data-testid="panel-findings">
         <nav class="findings-list" aria-label="Wystąpienia">
-          <!-- Wyszukiwanie i filtry listy: tekst (tytuł, komunikat, kod, fragment, miejsce), krytyczność, stan weryfikacji. -->
+          <!-- Wyszukiwanie i filtry listy: tekst (tytuł, komunikat, kod, fragment, miejsce), rodzaj zgłoszenia,
+               krytyczność, stan weryfikacji. -->
           <div class="findings-filter" role="search" aria-label="Filtrowanie zgłoszeń" data-testid="findings-filter">
             <input type="search" placeholder="Szukaj w zgłoszeniach…" aria-label="Szukaj w zgłoszeniach" [value]="filterText()" (input)="setFilterText($any($event.target).value)" data-testid="filter-text" />
+            <select aria-label="Rodzaj zgłoszenia" (change)="setFilterKind($any($event.target).value)" data-testid="filter-kind">
+              <option value="" [selected]="filterKind() === ''">Rodzaj: wszystkie</option>
+              @for (kind of findingKinds(); track kind.code) {
+                <option [value]="kind.code" [selected]="filterKind() === kind.code">{{ kind.title }} ({{ kind.count }})</option>
+              }
+            </select>
             <div class="filter-row">
               <select aria-label="Krytyczność" (change)="setFilterCriticality($any($event.target).value)" data-testid="filter-criticality">
                 <option value="" [selected]="filterCriticality() === ''">Krytyczność: wszystkie</option>

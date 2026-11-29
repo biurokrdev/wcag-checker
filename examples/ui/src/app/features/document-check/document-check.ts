@@ -283,19 +283,35 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly criticalityLabel = RESULT_CRITICALITY_LABEL;
   protected readonly criticalityShort = RESULT_CRITICALITY_SHORT;
   protected readonly filterText = signal('');
+  // Rodzaj zgłoszenia = kod reguły (np. tylko „Obraz bez tekstu alternatywnego”); pusty = wszystkie.
+  protected readonly filterKind = signal('');
+  // Rodzaje obecne w wyniku, alfabetycznie, z liczbą wystąpień.
+  protected readonly findingKinds = computed(() => {
+    const kinds = new Map<string, { code: string; title: string; count: number }>();
+    for (const f of this.findings()) {
+      const kind = kinds.get(f.code);
+      if (kind) kind.count++;
+      else kinds.set(f.code, { code: f.code, title: f.title, count: 1 });
+    }
+    return [...kinds.values()].sort((a, b) => a.title.localeCompare(b.title, 'pl'));
+  });
   protected readonly filterCriticality = signal<ResultCriticality | ''>('');
   protected readonly filterState = signal<'all' | 'open' | 'verified'>('all');
-  protected readonly filterActive = computed(() => this.filterText().trim() !== '' || this.filterCriticality() !== '' || this.filterState() !== 'all');
+  protected readonly filterActive = computed(
+    () => this.filterText().trim() !== '' || this.filterKind() !== '' || this.filterCriticality() !== '' || this.filterState() !== 'all',
+  );
 
   // Lista po filtrach, w kolejności wyniku; stronicowanie i „Poprzedni / Następny” chodzą po niej.
   protected readonly visibleFindings = computed(() => {
     const all = this.findings();
     if (!this.filterActive()) return all;
     const words = this.filterText().toLocaleLowerCase('pl').split(/\s+/).filter(Boolean);
+    const kind = this.filterKind();
     const level = this.filterCriticality();
     const state = this.filterState();
     const verified = this.verified();
     return all.filter((f) => {
+      if (kind !== '' && f.code !== kind) return false;
       if (level !== '' && f.criticality !== level) return false;
       if (state !== 'all' && verified.has(f.index) !== (state === 'verified')) return false;
       if (words.length === 0) return true;
@@ -622,6 +638,11 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.page.set(1);
   }
 
+  protected setFilterKind(value: string): void {
+    this.filterKind.set(value);
+    this.page.set(1);
+  }
+
   protected setFilterCriticality(value: string): void {
     this.filterCriticality.set(RESULT_CRITICALITY_ORDER.find((level) => level === value) ?? '');
     this.page.set(1);
@@ -634,6 +655,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   protected clearFilters(): void {
     this.filterText.set('');
+    this.filterKind.set('');
     this.filterCriticality.set('');
     this.filterState.set('all');
     this.page.set(1);

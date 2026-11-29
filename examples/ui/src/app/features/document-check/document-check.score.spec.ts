@@ -311,6 +311,22 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     expect(q<HTMLInputElement>('filter-text')!.value).toBe('');
     expect(shown().length).toBe(4);
 
+    // Rodzaj zgłoszenia: lista rodzajów z wyniku, alfabetycznie, z liczbą wystąpień.
+    expect(Array.from(q('filter-kind')!.querySelectorAll('option')).map((o) => text(o))).toEqual([
+      'Rodzaj: wszystkie',
+      'Brak tytułu dokumentu (1)',
+      'Marginesy inne niż wymagane (1)',
+      'Pusty nagłówek (1)',
+      'Zalecane sprawdzenie ręczne (1)',
+    ]);
+    set('filter-kind', 'INVALID_MARGINS', 'change');
+    expect(shown()).toEqual(['INVALID_MARGINS']);
+    expect(text(q('filter-status'))).toBe('Pokazano 1 z 4. Wyczyść filtry');
+    q('filter-clear')!.click();
+    fixture.detectChanges();
+    expect(q<HTMLSelectElement>('filter-kind')!.value).toBe('');
+    expect(shown().length).toBe(4);
+
     // Krytyczność.
     set('filter-criticality', 'high', 'change');
     expect(shown()).toEqual(['EMPTY_HEADING']);
