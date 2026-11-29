@@ -407,13 +407,33 @@
   margin: 0.75rem 0 0.25rem;
 }
 
-// Wyszukiwanie i filtry nad listą zgłoszeń.
+// Wiersz nad listą zgłoszeń: stan filtrów po lewej (gdy działają), przycisk „Filtry…” po prawej.
+.filter-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+
+  .filter-status {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .filter-toggle {
+    margin-left: auto;
+  }
+}
+
+// Wyszukiwanie i filtry nad listą zgłoszeń (po otwarciu przyciskiem).
 .findings-filter {
   flex: none;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  padding: 0.25rem 0 0.5rem;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--line);
 
   input[type='search'],
@@ -437,12 +457,6 @@
   .filter-row {
     display: flex;
     gap: 0.4rem;
-  }
-
-  .filter-status {
-    margin: 0;
-    font-size: 0.85rem;
-    color: var(--muted);
   }
 }
 

@@ -281,9 +281,20 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
       http.match(() => true);
     };
 
-    // Filtry stoją nad listą; bez filtrów nie ma wiersza „Pokazano…”, a paska postępu nie ma wcale.
+    // Filtry są schowane pod przyciskiem „Filtry…” nad listą i pokazują się na żądanie.
+    const toggle = q<HTMLButtonElement>('filter-toggle')!;
+    expect(text(toggle)).toBe('Filtry…');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-controls')).toBe('findings-filter');
+    expect(q('findings-filter')).toBeNull();
+    toggle.click();
+    fixture.detectChanges();
+    expect(text(toggle)).toBe('Ukryj filtry');
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(q('findings-filter')!.id).toBe('findings-filter');
     expect(q('findings-filter')!.getAttribute('role')).toBe('search');
     expect(q('findings-filter')!.nextElementSibling).toBe(q('findings-list'));
+    // Bez filtrów nie ma wiersza „Pokazano…”, a paska postępu nie ma wcale.
     expect(q('filter-status')).toBeNull();
     expect(q('review-progress')).toBeNull();
     expect(Array.from(q('filter-criticality')!.querySelectorAll('option')).map((o) => text(o))).toEqual([
@@ -350,6 +361,23 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     // Filtry łączą się ze sobą.
     set('filter-criticality', 'low', 'change');
     expect(shown()).toEqual([]);
+
+    // Schowanie filtrów ich nie wyłącza: stan „Pokazano…” z „Wyczyść filtry” zostaje widoczny, a wybór wraca po otwarciu.
+    toggle.click();
+    fixture.detectChanges();
+    expect(q('findings-filter')).toBeNull();
+    expect(shown()).toEqual([]);
+    expect(text(q('filter-status'))).toBe('Pokazano 0 z 4. Wyczyść filtry');
+    toggle.click();
+    fixture.detectChanges();
+    expect(q<HTMLSelectElement>('filter-criticality')!.value).toBe('low');
+    expect(q<HTMLSelectElement>('filter-state')!.value).toBe('verified');
+    toggle.click();
+    fixture.detectChanges();
+    q('filter-clear')!.click();
+    fixture.detectChanges();
+    expect(q('filter-status')).toBeNull();
+    expect(shown().length).toBe(4);
   });
 
   it('Excel: no automatically evaluated criteria → "brak danych", and the verdict stays the library sentence', () => {

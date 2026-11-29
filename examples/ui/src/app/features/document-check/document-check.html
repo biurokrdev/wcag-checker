@@ -574,9 +574,22 @@
       } @else {
       <div role="tabpanel" id="report-panel-findings" aria-labelledby="report-tab-findings" tabindex="0" [hidden]="tab() !== 'findings'" class="findings" data-testid="panel-findings">
         <nav class="findings-list" aria-label="Wystąpienia">
-          <!-- Wyszukiwanie i filtry listy: tekst (tytuł, komunikat, kod, fragment, miejsce), rodzaj zgłoszenia,
-               krytyczność, stan weryfikacji. -->
-          <div class="findings-filter" role="search" aria-label="Filtrowanie zgłoszeń" data-testid="findings-filter">
+          <!-- Wyszukiwanie i filtry listy są schowane pod przyciskiem „Filtry…” (pokazywane na żądanie): tekst (tytuł,
+               komunikat, kod, fragment, miejsce), rodzaj zgłoszenia, krytyczność, stan weryfikacji. Gdy filtr działa,
+               wiersz „Pokazano X z N” z „Wyczyść filtry” jest widoczny także przy schowanych filtrach. -->
+          <div class="filter-bar">
+            @if (filterActive()) {
+              <p class="filter-status" role="status" data-testid="filter-status">
+                Pokazano {{ visibleFindings().length }} z {{ findings().length }}.
+                <button type="button" class="link" (click)="clearFilters()" data-testid="filter-clear">Wyczyść filtry</button>
+              </p>
+            }
+            <button type="button" class="secondary small filter-toggle" [attr.aria-expanded]="filtersOpen()" aria-controls="findings-filter" (click)="filtersOpen.set(!filtersOpen())" data-testid="filter-toggle">
+              {{ filtersOpen() ? 'Ukryj filtry' : 'Filtry…' }}
+            </button>
+          </div>
+          @if (filtersOpen()) {
+          <div class="findings-filter" id="findings-filter" role="search" aria-label="Filtrowanie zgłoszeń" data-testid="findings-filter">
             <input type="search" placeholder="Szukaj w zgłoszeniach…" aria-label="Szukaj w zgłoszeniach" [value]="filterText()" (input)="setFilterText($any($event.target).value)" data-testid="filter-text" />
             <select aria-label="Rodzaj zgłoszenia" (change)="setFilterKind($any($event.target).value)" data-testid="filter-kind">
               <option value="" [selected]="filterKind() === ''">Rodzaj: wszystkie</option>
@@ -597,13 +610,8 @@
                 <option value="verified" [selected]="filterState() === 'verified'">Zweryfikowane</option>
               </select>
             </div>
-            @if (filterActive()) {
-              <p class="filter-status" role="status" data-testid="filter-status">
-                Pokazano {{ visibleFindings().length }} z {{ findings().length }}.
-                <button type="button" class="link" (click)="clearFilters()" data-testid="filter-clear">Wyczyść filtry</button>
-              </p>
-            }
           </div>
+          }
           @if (pageCount() > 1) {
             <div class="pager pager-top" data-testid="pager">
               <button type="button" class="secondary small" (click)="goToPage(page() - 1); list.scrollTop = 0" [disabled]="page() === 1" data-testid="pager-prev">‹ Poprzednia</button>
