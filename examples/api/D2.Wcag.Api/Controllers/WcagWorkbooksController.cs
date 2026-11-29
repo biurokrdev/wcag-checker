@@ -42,6 +42,14 @@ public sealed class WcagWorkbooksController(IWorkbookAuditService service) : Con
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     public ActionResult<WorkbookCriteriaResponse> Criteria([FromQuery] string? version) => Ok(service.Criteria(version));
 
+    // Wskaźnik i liczniki krytyczności z odhaczonymi pytaniami checklisty i bez zgłoszeń zweryfikowanych (ciało opcjonalne).
+    [HttpPost("reports/{reportId}/score")]
+    [ProducesResponseType(typeof(Reports.AdjustedScoreResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public ActionResult<Reports.AdjustedScoreResponse> Score(
+        string reportId, [FromBody(EmptyBodyBehavior = EmptyBodyBehavior.Allow)] ExportWorkbookReportRequest? request)
+        => Ok(service.Score(reportId, request));
+
     // Raport do pobrania: docx (domyślnie) albo pdf. Ciało JSON jest opcjonalne: lista odhaczonych pozycji checklisty.
     [HttpPost("reports/{reportId}/export")]
     [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK)]

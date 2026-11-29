@@ -228,6 +228,8 @@ export interface XlsxCriteriaCatalog {
 export interface XlsxExportRequest {
   // Identyfikatory pozycji checklisty odhaczonych przez człowieka.
   checkedManual: string[];
+  // Indeksy zgłoszeń oznaczonych jako zweryfikowane (pomijane, gdy nie ma żadnego).
+  verified?: number[];
 }
 
 export interface XlsxReportFile {

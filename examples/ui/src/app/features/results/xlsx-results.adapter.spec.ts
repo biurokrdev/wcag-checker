@@ -39,11 +39,9 @@ describe('xlsxResultsViewModel', () => {
     expect(xlsxResultsViewModel(emptyWorkbookResult()).summary.verdict.tone).toBe('neutral');
   });
 
-  it('offers docx and pdf export, comments as coming soon and "Zakończ" like Word', () => {
+  it('offers the docx export and "Zakończ" – without the pdf export and the coming-soon comment export', () => {
     expect(xlsxResultsViewModel(workbookResult()).actions).toEqual([
       { id: 'export-docx', label: 'Pobierz raport (docx)', available: true },
-      { id: 'export-pdf', label: 'Pobierz raport (pdf)', available: true },
-      { id: 'export-comments', label: 'Pobierz z komentarzami', available: false, comingSoon: true },
       { id: 'finish', label: 'Zakończ', available: true },
     ]);
   });

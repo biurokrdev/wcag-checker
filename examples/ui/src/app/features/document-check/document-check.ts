@@ -73,7 +73,7 @@ import { RESULT_CRITICALITY_LABEL, RESULT_CRITICALITY_ORDER, RESULT_CRITICALITY_
 import { wordResultsViewModel } from '../results/word-results.adapter';
 import { XLSX_RESULT_SEVERITY, xlsxResultsViewModel } from '../results/xlsx-results.adapter';
 
-export type ReportTab = 'summary' | 'standards' | 'findings' | 'hierarchy';
+export type ReportTab = 'summary' | 'standards' | 'checklist' | 'findings' | 'hierarchy';
 
 // Próba sprawdzenia pliku: plik wybrany przez użytkownika, jego kopia w pamięci (po udanym odczycie), typ i liczba podejść.
 interface PendingUpload {
@@ -92,8 +92,8 @@ class FileProblem extends Error {
   }
 }
 
-// Kolejność zakładek raportu (strzałki, Home/End) – ta sama dla Worda i Excela.
-export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findings', 'hierarchy'];
+// Kolejność zakładek raportu (strzałki, Home/End); „Checklista” (pytania do oceny ręcznej) jest tylko w raporcie Excela.
+export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'checklist', 'findings', 'hierarchy'];
 
 // Identyfikator zakładki „Kryteria WCAG 2.1” na liście standardów (obok kluczy standardów z wyniku).
 export const WCAG_CRITERIA_TAB = 'wcag-criteria';
@@ -271,7 +271,10 @@ export class DocumentCheck implements OnInit, OnDestroy {
       return wordResultsViewModel(adjusted ? { ...r, score: adjusted.score ?? null, criticality: adjusted.criticality } : r);
     }
     const x = this.xlsxResult();
-    return x ? xlsxResultsViewModel(x) : null;
+    if (!x) return null;
+    // Excel: wskaźnik z odhaczonymi pytaniami checklisty i bez zgłoszeń zweryfikowanych (przeliczony przez usługę).
+    const adjusted = this.adjustedScore();
+    return xlsxResultsViewModel(adjusted ? { ...x, score: adjusted.score ?? null, criticality: adjusted.criticality } : x);
   });
 
   protected readonly findings = computed(() => this.vm()?.findings ?? []);
@@ -343,7 +346,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     });
   });
 
-  private readonly reportTabs = computed(() => REPORT_TABS);
+  private readonly reportTabs = computed(() => REPORT_TABS.filter((t) => t !== 'checklist' || this.xlsxResult() !== null));
 
   protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.visibleFindings().length / DocumentCheck.PAGE_SIZE)));
 
@@ -782,18 +785,35 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.refreshScore();
   }
 
-  // Zweryfikowane zgłoszenie nie liczy się już jako błąd ani ostrzeżenie: usługa przelicza wskaźnik i liczniki
-  // krytyczności bez takich wystąpień (tylko raport Word; bez zweryfikowanych zostaje wskaźnik z wyniku).
+  // Odhaczenie pytania checklisty (Excel): stan idzie do raportu i do wskaźnika.
+  protected setCheckedManual(checked: ReadonlySet<string>): void {
+    this.checkedManual.set(checked);
+    this.refreshScore();
+  }
+
+  protected readonly checkedManualCount = computed(() => (this.xlsxResult()?.manualChecks ?? []).filter((c) => this.checkedManual().has(c.id)).length);
+
+  // Praca człowieka zmienia wskaźnik: zweryfikowane zgłoszenie nie liczy się już jako błąd ani ostrzeżenie, a w Excelu
+  // kryterium, którego wszystkie pytania checklisty odhaczono, liczy się jako spełnione. Przelicza to usługa; bez
+  // weryfikacji i odhaczeń zostaje wskaźnik z wyniku.
   private refreshScore(): void {
     this.scoreRequest?.unsubscribe();
     this.scoreRequest = null;
-    const reportId = this.result()?.reportId;
     const verified = this.verifiedList();
-    if (!reportId || verified.length === 0) {
+    const x = this.xlsxResult();
+    let request: Observable<AdjustedScore> | null = null;
+    if (x?.reportId) {
+      const checkedManual = x.manualChecks.filter((c) => this.checkedManual().has(c.id)).map((c) => c.id);
+      if (checkedManual.length > 0 || verified.length > 0) request = this.workbooks.score(x.reportId, { checkedManual, ...(verified.length > 0 ? { verified } : {}) });
+    } else {
+      const reportId = this.result()?.reportId;
+      if (reportId && verified.length > 0) request = this.api.score(reportId, verified);
+    }
+    if (!request) {
       this.adjustedScore.set(null);
       return;
     }
-    this.scoreRequest = this.api.score(reportId, verified).subscribe({
+    this.scoreRequest = request.subscribe({
       next: (adjusted) => this.adjustedScore.set(adjusted),
       // Raport wygasł albo usługa nie odpowiada: zostaje ostatni znany wskaźnik.
       error: () => undefined,
@@ -836,7 +856,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.liveMessage.set('');
     this.exportRequest?.unsubscribe();
     this.exportRequest = this.workbooks
-      .export(x.reportId, format, { checkedManual }, x.file.fileName)
+      .export(x.reportId, format, { checkedManual, ...(this.verifiedList().length > 0 ? { verified: this.verifiedList() } : {}) }, x.file.fileName)
       .pipe(finalize(() => this.exporting.set(null)))
       .subscribe({
         next: (file) => {
@@ -1040,8 +1060,10 @@ export class DocumentCheck implements OnInit, OnDestroy {
   }
 
   private showWorkbookResult(r: XlsxValidationResult): void {
+    this.adjustedScore.set(null);
     this.xlsxResult.set(r);
     this.verified.set(this.restoreVerified(r.reportId ?? null));
+    this.refreshScore();
     // Wynik ogłasza fokus przeniesiony na nagłówek raportu – drugi komunikat w regionie live dublowałby to
     // ogłoszenie, więc region jest tylko czyszczony.
     this.liveMessage.set('');

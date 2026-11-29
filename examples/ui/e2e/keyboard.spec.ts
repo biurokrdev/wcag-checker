@@ -22,16 +22,18 @@ for (const f of files) {
       await expect(tab(page, 'summary')).toHaveAttribute('tabindex', '0');
       await expect(tab(page, 'findings')).toHaveAttribute('tabindex', '-1');
 
-      // Word i Excel mają te same cztery zakładki.
-      const word = true;
-      const steps: [string, 'summary' | 'standards' | 'findings' | 'hierarchy'][] = [
-        ...(word ? ([['ArrowRight', 'standards']] as [string, 'standards'][]) : []),
+      // Excel ma między „Standardami” a „Zgłoszeniami” jeszcze zakładkę „Checklista”.
+      const excel = f.format === 'xlsx';
+      const steps: [string, 'summary' | 'standards' | 'checklist' | 'findings' | 'hierarchy'][] = [
+        ['ArrowRight', 'standards'],
+        ...(excel ? ([['ArrowRight', 'checklist']] as [string, 'checklist'][]) : []),
         ['ArrowRight', 'findings'],
         ['ArrowRight', 'hierarchy'],
         ['ArrowRight', 'summary'],
         ['ArrowLeft', 'hierarchy'],
         ['ArrowLeft', 'findings'],
-        ...(word ? ([['ArrowLeft', 'standards']] as [string, 'standards'][]) : []),
+        ...(excel ? ([['ArrowLeft', 'checklist']] as [string, 'checklist'][]) : []),
+        ['ArrowLeft', 'standards'],
         ['Home', 'summary'],
         ['End', 'hierarchy'],
         ['Home', 'summary'],

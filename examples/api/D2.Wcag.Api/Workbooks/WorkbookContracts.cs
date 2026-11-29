@@ -22,11 +22,15 @@ public sealed class CheckWorkbookRequest
     public string? WcagVersion { get; set; }
 }
 
-// JSON do eksportu raportu (ciało opcjonalne): identyfikatory pozycji checklisty odhaczonych przez człowieka.
+// JSON do eksportu raportu i do przeliczenia wskaźnika (ciało opcjonalne): identyfikatory pozycji checklisty odhaczonych
+// przez człowieka i indeksy zgłoszeń oznaczonych jako zweryfikowane.
 public sealed class ExportWorkbookReportRequest
 {
     [MaxLength(5000)]
     public List<string>? CheckedManual { get; set; }
+
+    [MaxLength(100000)]
+    public List<int>? Verified { get; set; }
 }
 
 public sealed record WorkbookFileDto(string FileName, long SizeBytes, OfficePackageKind Format, string FormatName);

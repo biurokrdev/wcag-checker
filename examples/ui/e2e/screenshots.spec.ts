@@ -13,7 +13,7 @@ for (const f of [
   test(`zrzuty zakładek: ${f.file}`, async ({ page }) => {
     await uploadSample(page, { file: f.file });
     for (const t of REPORT_TABS) {
-
+      if (t === 'checklist' && (await tab(page, t).count()) === 0) continue; // „Checklista” jest tylko w raporcie Excela
       await tab(page, t).click();
       await settle(page);
       await page.mouse.move(0, 0);

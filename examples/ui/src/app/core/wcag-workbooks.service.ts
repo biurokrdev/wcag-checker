@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, from, map, switchMap, throwError } from 'rxjs';
 import { WcagVersion } from './file-types';
 import { errorMessage, errorMessageAsync, messageText } from './user-messages';
+import { AdjustedScore } from './wcag-documents.service';
 import { XlsxCriteriaCatalog, XlsxExportRequest, XlsxReportFile, XlsxReportFormat, XlsxValidationResult } from './xlsx-models';
 
 // Klient REST dla api/wcag-workbooks (audyt dostępności skoroszytów Excel). Wywołania idą przez proxy (/api).
@@ -26,6 +27,12 @@ export class WcagWorkbooksService {
   }
 
   // Raport do pobrania (docx albo pdf) z wyniku trzymanego w pamięci API, z listą odhaczonych pozycji checklisty.
+  // Wskaźnik i liczniki krytyczności z odhaczonymi pytaniami checklisty (kryterium z kompletem odhaczeń liczy się
+  // jako spełnione) i bez zgłoszeń oznaczonych jako zweryfikowane.
+  score(reportId: string, body: XlsxExportRequest): Observable<AdjustedScore> {
+    return this.http.post<AdjustedScore>(`${WcagWorkbooksService.BASE}/reports/${encodeURIComponent(reportId)}/score`, body);
+  }
+
   // Nazwa pliku pochodzi z nagłówka Content-Disposition; gdy go nie ma – z nazwy sprawdzonego pliku (original).
   // Błąd strumienia to Error z komunikatem po polsku, gotowym do pokazania.
   export(reportId: string, format: XlsxReportFormat, body: XlsxExportRequest, original = ''): Observable<XlsxReportFile> {

@@ -57,7 +57,7 @@ for (const f of files) {
   test(`axe: ${f.name} (${f.file}) – każda zakładka bez naruszeń`, async ({ page }, info) => {
     await uploadSample(page, { file: f.file });
     for (const t of REPORT_TABS) {
-
+      if (t === 'checklist' && (await tab(page, t).count()) === 0) continue; // „Checklista” jest tylko w raporcie Excela
       await tab(page, t).click();
       await settle(page);
       const violations = await axe(page);

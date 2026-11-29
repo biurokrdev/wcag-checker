@@ -331,6 +331,11 @@
       @if (result() || xlsxResult()) {
         <button type="button" role="tab" id="report-tab-standards" aria-controls="report-panel-standards" [attr.aria-selected]="tab() === 'standards'" [tabindex]="tab() === 'standards' ? 0 : -1" [class.active]="tab() === 'standards'" (click)="showTab('standards')" data-testid="tab-standards">Standardy</button>
       }
+      @if (xlsxResult(); as x) {
+        <button type="button" role="tab" id="report-tab-checklist" aria-controls="report-panel-checklist" [attr.aria-selected]="tab() === 'checklist'" [tabindex]="tab() === 'checklist' ? 0 : -1" [class.active]="tab() === 'checklist'" (click)="showTab('checklist')" data-testid="tab-checklist">
+          Checklista ({{ checkedManualCount() }} z {{ x.manualChecks.length }})
+        </button>
+      }
       <button type="button" role="tab" id="report-tab-findings" aria-controls="report-panel-findings" [attr.aria-selected]="tab() === 'findings'" [tabindex]="tab() === 'findings' ? 0 : -1" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
         Zgłoszenia (@if (verifiedCount() > 0) {<span data-testid="verified-count">{{ findings().length - verifiedCount() }} z {{ findings().length }}</span>} @else {{{ findings().length }}})
       </button>
@@ -533,10 +538,6 @@
                 <h4 class="section-bar">Stan kryteriów <span class="muted">({{ xlsxCriteriaSummary() }})</span></h4>
                 <app-xlsx-criteria [result]="x" data-testid="xlsx-criteria" />
               </div>
-              <div class="section static" data-section="checklist">
-                <h4 class="section-bar">Checklista oceny ręcznej <span class="muted">({{ x.manualChecks.length }})</span></h4>
-                <app-xlsx-checklist [items]="x.manualChecks" [checked]="checkedManual()" (checkedChange)="checkedManual.set($event)" data-testid="xlsx-checklist" />
-              </div>
             </div>
           </details>
           }
@@ -548,6 +549,19 @@
         </div>
       }
       </div>
+    </div>
+    }
+
+    <!-- Checklista oceny ręcznej (tylko Excel): pytania, na które musi odpowiedzieć człowiek. Odhaczone pytania wchodzą
+         do wskaźnika – kryterium z kompletem odhaczeń liczy się jako spełnione. -->
+    @if (xlsxResult(); as x) {
+    <div role="tabpanel" id="report-panel-checklist" aria-labelledby="report-tab-checklist" tabindex="0" [hidden]="tab() !== 'checklist'" [style]="xlsxCssVars" data-testid="panel-checklist">
+      <section class="standard-block checklist-block">
+        <h3 class="standard-bar">Checklista oceny ręcznej</h3>
+        <div class="standard-body">
+          <app-xlsx-checklist [items]="x.manualChecks" [checked]="checkedManual()" (checkedChange)="setCheckedManual($event)" data-testid="xlsx-checklist" />
+        </div>
+      </section>
     </div>
     }
 

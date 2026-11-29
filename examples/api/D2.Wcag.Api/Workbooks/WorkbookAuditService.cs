@@ -21,6 +21,12 @@ public interface IWorkbookAuditService
     WorkbookCriteriaResponse Criteria(string? wcagVersion);
 
     ExportedWorkbookReport Export(string reportId, ExportWorkbookReportRequest? request, string format);
+
+    /// <summary>
+    /// Wskaźnik i liczniki krytyczności z uwzględnieniem odhaczonych pytań checklisty (kryterium z kompletem odhaczeń
+    /// liczy się jako spełnione) i zgłoszeń oznaczonych jako zweryfikowane (nie liczą się jako błąd ani ostrzeżenie).
+    /// </summary>
+    Reports.AdjustedScoreResponse Score(string reportId, ExportWorkbookReportRequest? request);
 }
 
 // Audyt dostępności skoroszytów Excel: rozpoznanie pliku po zawartości (OfficePackage), audyt (IWcagXlsxAuditor z AddD2WcagXlsx),
@@ -90,8 +96,10 @@ public sealed class WorkbookAuditService(
     public ExportedWorkbookReport Export(string reportId, ExportWorkbookReportRequest? request, string format)
     {
         var report = reports.Get(reportId);
-        var known = report.Response.ManualChecks.Select(c => c.Id).ToHashSet(StringComparer.Ordinal);
-        var checkedManual = (request?.CheckedManual ?? []).Where(known.Contains).ToHashSet(StringComparer.Ordinal);
+        var checkedManual = WorkbookVerifiedScore.ValidChecks(report.Response, request?.CheckedManual);
+        var verified = Reports.VerifiedScore.Valid(request?.Verified, report.Response.Findings.Count);
+        // Wskaźnik w raporcie jest taki jak na ekranie: z odhaczonymi pytaniami checklisty, bez zweryfikowanych zgłoszeń.
+        report = report with { Response = WorkbookVerifiedScore.Adjusted(report.Response, checkedManual, verified) };
 
         var normalized = (format ?? "").Trim().ToLowerInvariant();
         if (normalized is not ("docx" or "pdf"))
@@ -100,12 +108,19 @@ public sealed class WorkbookAuditService(
         }
 
         var institution = corporate?.Value.Institution;
-        var docx = WorkbookReportDocxWriter.Write(report, checkedManual, institution);
+        var docx = WorkbookReportDocxWriter.Write(report, (HashSet<string>)checkedManual, institution);
         var baseName = Path.GetFileNameWithoutExtension(report.Response.File.FileName) + "_raport";
         return normalized == "docx"
             ? new ExportedWorkbookReport(baseName + ".docx", DocxContentType, docx)
             : new ExportedWorkbookReport(baseName + ".pdf", "application/pdf",
                 ReportPdfWriter.FromDocx(docx, WorkbookReportDocxWriter.Title(report.Response, institution), null));
+    }
+
+    public Reports.AdjustedScoreResponse Score(string reportId, ExportWorkbookReportRequest? request)
+    {
+        var report = reports.Get(reportId).Response;
+        return WorkbookVerifiedScore.Apply(
+            report, WorkbookVerifiedScore.ValidChecks(report, request?.CheckedManual), Reports.VerifiedScore.Valid(request?.Verified, report.Findings.Count));
     }
 
     private static string TooLargeMessage => $"Plik jest za duży. Dopuszczalny rozmiar to {WordDocument.MaxSizeBytes / (1024 * 1024)} MB.";

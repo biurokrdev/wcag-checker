@@ -67,10 +67,10 @@ export const XLSX_SCORE_LABELS: ResultScoreLabels = {
   ],
 };
 
+// Nagłówek raportu Excela ma tylko to, co działa i co ma też Word: raport DOCX i „Zakończ”. Raport PDF (usługa go
+// nadal wystawia) i zapowiedź „Pobierz z komentarzami” nie są pokazywane.
 const XLSX_ACTIONS: ResultAction[] = [
   { id: 'export-docx', label: 'Pobierz raport (docx)', available: true },
-  { id: 'export-pdf', label: 'Pobierz raport (pdf)', available: true },
-  { id: 'export-comments', label: 'Pobierz z komentarzami', available: false, comingSoon: true },
   { id: 'finish', label: 'Zakończ', available: true },
 ];
 

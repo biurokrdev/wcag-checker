@@ -18,8 +18,9 @@ export const WORD_STANDARDS = ['wcag/2.1', 'firmowy/2.0', 'style/1.0', 'hierarch
 export const IMPLIED_WORD_STANDARDS: readonly string[] = ['style/1.0', 'hierarchia/1.0'];
 
 // Zakładki raportu – te same dla Worda i Excela.
-export type ReportTab = 'summary' | 'standards' | 'findings' | 'hierarchy';
-export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findings', 'hierarchy'];
+// „checklist” (pytania do oceny ręcznej) ma tylko raport Excela.
+export type ReportTab = 'summary' | 'standards' | 'checklist' | 'findings' | 'hierarchy';
+export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'checklist', 'findings', 'hierarchy'];
 
 export interface ManifestIssue {
   code: string;
@@ -188,6 +189,7 @@ export function panel(page: Page, t: ReportTab): Locator {
 
 export async function expectActiveTab(page: Page, t: ReportTab): Promise<void> {
   for (const other of REPORT_TABS) {
+    if (other === 'checklist' && (await tab(page, other).count()) === 0) continue;
     await expect(tab(page, other)).toHaveAttribute('aria-selected', String(other === t));
     if (other === t) await expect(panel(page, other)).toBeVisible();
     else await expect(panel(page, other)).toBeHidden();

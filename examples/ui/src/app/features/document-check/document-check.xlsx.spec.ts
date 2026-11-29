@@ -49,6 +49,9 @@ describe('DocumentCheck – Excel audit', () => {
   });
 
   afterEach(() => {
+    // Odhaczenie pytania checklisty i weryfikacja zgłoszenia przeliczają wskaźnik w usłudze – testy, które tego nie
+    // sprawdzają, nie muszą odpowiadać na to zapytanie.
+    http.match((r) => r.url.endsWith('/score'));
     http.verify();
     document.body.replaceChildren();
     vi.restoreAllMocks();
@@ -244,11 +247,11 @@ describe('DocumentCheck – Excel audit', () => {
 
   // ------------------------------------------------------------ zakładki i lista zgłoszeń
 
-  it('renders the same four WAI-ARIA tabs as Word, with the arrow keys', () => {
+  it('renders the Word tabs plus the checklist tab, with the arrow keys', () => {
     const { fixture, q, text, audit } = render();
     audit();
     const tabs = Array.from(q('tab-summary')!.parentElement!.querySelectorAll<HTMLElement>('[role="tab"]'));
-    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Standardy', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
+    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Standardy', 'Checklista (0 z 2)', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
     expect(q('tab-summary')!.getAttribute('aria-selected')).toBe('true');
     expect(q('panel-summary')!.hidden).toBe(false);
     expect(q('panel-standards')!.hidden).toBe(true);
@@ -262,6 +265,9 @@ describe('DocumentCheck – Excel audit', () => {
     right();
     expect(document.activeElement).toBe(q('tab-standards'));
     expect(q('panel-standards')!.hidden).toBe(false);
+    right();
+    expect(document.activeElement).toBe(q('tab-checklist'));
+    expect(q('panel-checklist')!.hidden).toBe(false);
     right();
     expect(q('tab-findings')!.getAttribute('aria-selected')).toBe('true');
     expect(document.activeElement).toBe(q('tab-findings'));
@@ -393,20 +399,15 @@ describe('DocumentCheck – Excel audit', () => {
 
   // ------------------------------------------------------------ akcje w nagłówku
 
-  it('shows docx and pdf export, a disabled "Pobierz z komentarzami" described as coming soon and "Zakończ"', () => {
+  it('shows only the docx export and "Zakończ" – no pdf export and no coming-soon comment export', () => {
     const { el, q, text, audit } = render();
     audit();
     const actions = Array.from(q('export')!.querySelectorAll('button')).map((b) => text(b));
-    expect(actions).toEqual(['Pobierz raport (docx)', 'Pobierz raport (pdf)', 'Pobierz z komentarzami', 'Zakończ']);
+    expect(actions).toEqual(['Pobierz raport (docx)', 'Zakończ']);
+    expect(q('export-pdf')).toBeNull();
+    expect(q('export-comments')).toBeNull();
+    expect(q('export-comments-soon')).toBeNull();
     expect(el.querySelector('app-comment-export-button')).toBeNull();
-
-    const comments = q<HTMLButtonElement>('export-comments')!;
-    expect(comments.disabled).toBe(true);
-    // Stan ogłaszany czytnikowi przez opis (aria-describedby), nie tylko podpowiedź.
-    const describedBy = comments.getAttribute('aria-describedby')!;
-    expect(text(el.querySelector(`#${describedBy}`))).toBe('Dostępne niebawem');
-    expect(q('export-comments-soon')!.id).toBe(describedBy);
-    expect(comments.getAttribute('title')).toBeNull();
   });
 
   it('downloads the docx report with the checked checklist items and announces it', () => {
@@ -421,21 +422,29 @@ describe('DocumentCheck – Excel audit', () => {
     expect(request.request.params.get('format')).toBe('docx');
     expect(request.request.body).toEqual({ checkedManual: ['XL-CONTRAST:Sprzedaż!A1:C3'] });
     expect(text(q('export-docx'))).toBe('Przygotowanie raportu…');
-    expect(q<HTMLButtonElement>('export-pdf')!.disabled).toBe(true);
+    expect(q<HTMLButtonElement>('export-docx')!.disabled).toBe(true);
 
     request.flush(new Blob(['PK']), { headers: new HttpHeaders({ 'Content-Disposition': 'attachment; filename=budzet_raport.docx' }) });
     fixture.detectChanges();
     expect(saved).toEqual(['budzet_raport.docx']);
     expect(live()).toBe('Pobrano raport budzet_raport.docx.');
-    expect(q<HTMLButtonElement>('export-pdf')!.disabled).toBe(false);
+    expect(q<HTMLButtonElement>('export-docx')!.disabled).toBe(false);
   });
 
-  it('keeps the checklist state across tab switches and sends it with the pdf export (name from the workbook)', () => {
+  it('keeps the checklist state across tab switches, shows it on the tab and sends it with the export (name from the workbook)', () => {
     const { fixture, q, all, text, audit, showTab } = render();
     audit();
     all<HTMLInputElement>('xlsx-check-box')[0].click();
     fixture.detectChanges();
     expect(text(q('xlsx-checklist-count'))).toBe('Odhaczono 1 z 2.');
+    // Checklista ma własną zakładkę z licznikiem odhaczonych pytań, a odhaczenie przelicza wskaźnik w usłudze.
+    expect(text(q('tab-checklist'))).toBe('Checklista (1 z 2)');
+    expect(q('panel-checklist')!.contains(q('xlsx-checklist'))).toBe(true);
+    expect(q('panel-standards')!.contains(q('xlsx-checklist'))).toBe(false);
+    const score = http.expectOne('/api/wcag-workbooks/reports/rep-1/score');
+    expect(score.request.body).toEqual({ checkedManual: ['manual-1.3.1'] });
+    score.flush({ verified: 0, criticality: { critical: 0, high: 0, medium: 0, low: 0 } });
+    fixture.detectChanges();
 
     showTab('findings');
     showTab('hierarchy');
@@ -443,21 +452,21 @@ describe('DocumentCheck – Excel audit', () => {
     expect(all<HTMLInputElement>('xlsx-check-box').map((b) => b.checked)).toEqual([true, false]);
     expect(text(q('xlsx-checklist-count'))).toBe('Odhaczono 1 z 2.');
 
-    q('export-pdf')!.click();
+    q('export-docx')!.click();
     fixture.detectChanges();
-    expect(text(q('export-pdf'))).toBe('Przygotowanie raportu…');
+    expect(text(q('export-docx'))).toBe('Przygotowanie raportu…');
     const request = http.expectOne((r) => r.url === EXPORT('rep-1'));
-    expect(request.request.params.get('format')).toBe('pdf');
+    expect(request.request.params.get('format')).toBe('docx');
     expect(request.request.body).toEqual({ checkedManual: ['manual-1.3.1'] });
-    request.flush(new Blob(['%PDF']));
+    request.flush(new Blob(['PK']));
     fixture.detectChanges();
-    expect(saved).toEqual(['budzet_raport.pdf']);
+    expect(saved).toEqual(['budzet_raport.docx']);
   });
 
   it('shows an export error where Word shows it', async () => {
     const { fixture, q, text, audit } = render();
     audit();
-    q('export-pdf')!.click();
+    q('export-docx')!.click();
     http.expectOne((r) => r.url === EXPORT('rep-1')).flush(new Blob(['{}']), { status: 404, statusText: 'Not Found' });
     await vi.waitFor(() => {
       fixture.detectChanges();
@@ -466,14 +475,13 @@ describe('DocumentCheck – Excel audit', () => {
       );
     });
     expect(q('export-error')!.getAttribute('role')).toBe('alert');
-    expect(q<HTMLButtonElement>('export-pdf')!.disabled).toBe(false);
+    expect(q<HTMLButtonElement>('export-docx')!.disabled).toBe(false);
   });
 
   it('cannot export a result without a report id', () => {
     const { q, audit } = render();
     audit(workbookResult({ reportId: undefined }));
     expect(q<HTMLButtonElement>('export-docx')!.disabled).toBe(true);
-    expect(q<HTMLButtonElement>('export-pdf')!.disabled).toBe(true);
   });
 
   // ------------------------------------------------------------ podsumowanie
@@ -501,7 +509,9 @@ describe('DocumentCheck – Excel audit', () => {
     for (const b of blocks) expect(b.querySelector(':scope > .standard-body > .section.static')).toBeTruthy();
     expect(panel.querySelector('details.section')).toBeNull();
     const sections = Array.from(panel.querySelectorAll<HTMLElement>('.section.static > h4.section-bar')).map((s) => text(s));
-    expect(sections).toEqual(['Zgłoszenia według wagi (5)', 'Stan kryteriów (niespełnione: 1, brak wykrytych problemów: 1, do oceny ręcznej: 2, nie dotyczy: 1, zależy od programu – nie oceniano: 1)', 'Checklista oceny ręcznej (2)']);
+    expect(sections).toEqual(['Zgłoszenia według wagi (5)', 'Stan kryteriów (niespełnione: 1, brak wykrytych problemów: 1, do oceny ręcznej: 2, nie dotyczy: 1, zależy od programu – nie oceniano: 1)']);
+    // Checklista ma własną zakładkę (blok „Checklista oceny ręcznej”), nie jest już sekcją kryteriów.
+    expect(text(q('panel-checklist')!.querySelector('h3.standard-bar'))).toBe('Checklista oceny ręcznej');
 
     const counts = Array.from(q('xlsx-counts')!.querySelectorAll('tbody tr')).map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => text(td)).join(': '));
     expect(counts).toEqual(['Błędy: 1', 'Ostrzeżenia: 1', 'Do weryfikacji: 1', 'Informacje: 1', 'Pozycje checklisty: 2']);
