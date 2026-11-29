@@ -26,6 +26,14 @@
   line-height: 1.45;
   white-space: nowrap;
 
+  // Skrót literowy: stała szerokość, żeby tytuły zgłoszeń na liście stały równo; kursor zapowiada podpowiedź.
+  &.short {
+    min-width: 1.5rem;
+    padding: 0 0.3rem;
+    text-align: center;
+    cursor: help;
+  }
+
   &[data-criticality='critical'] {
     background: var(--sc-critical-bg);
     border-color: var(--sc-critical-bg);

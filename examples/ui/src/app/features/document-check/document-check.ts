@@ -71,7 +71,7 @@ import { resultCriticality } from '../../core/results-score';
 import { wordResultsViewModel } from '../results/word-results.adapter';
 import { XLSX_RESULT_SEVERITY, xlsxResultsViewModel } from '../results/xlsx-results.adapter';
 
-export type ReportTab = 'summary' | 'findings' | 'hierarchy';
+export type ReportTab = 'summary' | 'standards' | 'findings' | 'hierarchy';
 
 // Próba sprawdzenia pliku: plik wybrany przez użytkownika, jego kopia w pamięci (po udanym odczycie), typ i liczba podejść.
 interface PendingUpload {
@@ -90,8 +90,11 @@ class FileProblem extends Error {
   }
 }
 
-// Kolejność zakładek raportu (strzałki, Home/End).
-export const REPORT_TABS: readonly ReportTab[] = ['summary', 'findings', 'hierarchy'];
+// Kolejność zakładek raportu (strzałki, Home/End); „Standardy” ma tylko raport Word.
+export const REPORT_TABS: readonly ReportTab[] = ['summary', 'standards', 'findings', 'hierarchy'];
+
+// Identyfikator zakładki „Kryteria WCAG 2.1” na liście standardów (obok kluczy standardów z wyniku).
+export const WCAG_CRITERIA_TAB = 'wcag-criteria';
 
 // Nad standardami sekcja „Typ pliku” (app-file-type-picker): Word działa jak dotąd, Excel ma własny standard
 // (WCAG + wybór wersji) i własne teksty pola pliku, PDF jest niedostępny. Wybory są pamiętane osobno dla typu.
@@ -107,11 +110,11 @@ export const REPORT_TABS: readonly ReportTab[] = ['summary', 'findings', 'hierar
 // (wzorzec WAI-ARIA Tabs: strzałki, Home/End, roving tabindex). Raport renderuje wspólny ResultsViewModel
 // (core/results-view-model.ts) budowany adapterem formatu – Word i Excel używają tych samych bloków szablonu.
 // „Podsumowanie”: bloki standardów z zwijanymi sekcjami i tabelą Status | Kontrola | Szczegóły, raport kryteriów WCAG.
-// „Wyniki walidacji”: po lewej lista wystąpień (każde osobno, po 30 na stronę), po prawej opis, weryfikacja ręczna
+// „Zgłoszenia”: po lewej lista wystąpień (każde osobno, po 30 na stronę), po prawej opis, weryfikacja ręczna
 // i podgląd strony z zaznaczeniem dociągany po kliknięciu. Raport do pobrania jako DOCX ze stanem weryfikacji.
 // „Hierarchia dokumentu”: app-hierarchy-panel (Word: drzewo treści, Excel: struktura skoroszytu, stany puste) i podgląd
 // wskazanego miejsca; zakładka jest zawsze. Nawigacja między zakładkami przenosi fokus i ogłasza zmianę w regionie live:
-// „Pokaż w wynikach walidacji” (z drzewa) → showFindingFromHierarchy, „Pokaż w hierarchii” (ze szczegółów) → showInHierarchy.
+// „Pokaż w zgłoszeniach” (z drzewa) → showFindingFromHierarchy, „Pokaż w hierarchii” (ze szczegółów) → showInHierarchy.
 @Component({
   selector: 'app-document-check',
   imports: [HierarchyPanel, CommentExportButton, FileTypePicker, XlsxCriteria, XlsxChecklist, ScoreBlock, CriticalityBadge, Notice],
@@ -275,6 +278,16 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   protected readonly verifiedCount = computed(() => this.findings().filter((f) => this.verified().has(f.index)).length);
 
+  // Licznik na zakładce „Zgłoszenia” maleje z każdym „Zweryfikowany”: „do przejrzenia 1680 z 1681”, na końcu „przejrzane wszystkie 1681”.
+  protected readonly remainingLabel = computed(() => {
+    const all = this.findings().length;
+    const left = all - this.verifiedCount();
+    return left === 0 ? `przejrzane wszystkie ${all}` : `do przejrzenia ${left} z ${all}`;
+  });
+
+  // Zakładki raportu dla bieżącego wyniku: Excel nie ma „Standardów”.
+  private readonly reportTabs = computed(() => REPORT_TABS.filter((t) => t !== 'standards' || this.result() !== null));
+
   protected readonly pageCount = computed(() => Math.max(1, Math.ceil(this.findings().length / DocumentCheck.PAGE_SIZE)));
 
   protected readonly pageFindings = computed(() => {
@@ -295,6 +308,17 @@ export class DocumentCheck implements OnInit, OnDestroy {
     }
     return groups;
   });
+
+  // Zakładka „Standardy”: jeden standard naraz; po standardach z wyniku stoi macierz „Kryteria WCAG 2.1”, gdy jest.
+  protected readonly wcagCriteriaTab = WCAG_CRITERIA_TAB;
+  protected readonly standardTab = signal<string | null>(null);
+  protected readonly standardTabs = computed(() => {
+    const tabs = this.summaryByStandard().map((g) => ({ id: g.standard, name: g.name }));
+    if (this.result()?.wcag) tabs.push({ id: WCAG_CRITERIA_TAB, name: 'Kryteria WCAG 2.1' });
+    return tabs;
+  });
+  protected readonly activeStandardIndex = computed(() => Math.max(0, this.standardTabs().findIndex((t) => t.id === this.standardTab())));
+  protected readonly activeStandard = computed(() => this.standardTabs()[this.activeStandardIndex()]?.id ?? null);
 
   // Excel, „Podsumowanie”: liczby zgłoszeń według wagi (odznaki jak na liście zgłoszeń).
   protected readonly xlsxCounts = computed(() => {
@@ -404,7 +428,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   // ------------------------------------------------------------ raport
 
-  // Wejście w „Wyniki walidacji” bez zaznaczenia wybiera pierwszą pozycję, żeby panel szczegółów nie był pusty.
+  // Wejście w „Zgłoszenia” bez zaznaczenia wybiera pierwszą pozycję, żeby panel szczegółów nie był pusty.
   protected showTab(tab: ReportTab): void {
     this.tab.set(tab);
     if (tab !== 'hierarchy') this.closeLocation();
@@ -417,27 +441,43 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   // Klawiatura listy zakładek (WAI-ARIA Tabs, aktywacja automatyczna): ←/→ cyklicznie, Home/End skrajne.
   protected onTabKey(event: KeyboardEvent): void {
-    const current = REPORT_TABS.indexOf(this.tab());
+    const tabs = this.reportTabs();
+    const next = DocumentCheck.nextTab(event, tabs.indexOf(this.tab()), tabs.length);
+    if (next === null) return;
+    this.showTab(tabs[next]);
+    this.focusTab(tabs[next]);
+  }
+
+  // Ta sama klawiatura dla listy standardów w zakładce „Standardy”.
+  protected onStandardKey(event: KeyboardEvent): void {
+    const tabs = this.standardTabs();
+    const next = DocumentCheck.nextTab(event, this.activeStandardIndex(), tabs.length);
+    if (next === null) return;
+    this.standardTab.set(tabs[next].id);
+    this.host.nativeElement.querySelector<HTMLElement>(`#standard-tab-${next}`)?.focus();
+  }
+
+  // Indeks zakładki po naciśnięciu klawisza (←/→ cyklicznie, Home/End skrajne) albo null dla innych klawiszy.
+  private static nextTab(event: KeyboardEvent, current: number, count: number): number | null {
     let next: number;
     switch (event.key) {
       case 'ArrowRight':
-        next = (current + 1) % REPORT_TABS.length;
+        next = (current + 1) % count;
         break;
       case 'ArrowLeft':
-        next = (current - 1 + REPORT_TABS.length) % REPORT_TABS.length;
+        next = (current - 1 + count) % count;
         break;
       case 'Home':
         next = 0;
         break;
       case 'End':
-        next = REPORT_TABS.length - 1;
+        next = count - 1;
         break;
       default:
-        return;
+        return null;
     }
     event.preventDefault();
-    this.showTab(REPORT_TABS[next]);
-    this.focusTab(REPORT_TABS[next]);
+    return next;
   }
 
   // Fokus na przycisku zakładki (przyciski są zawsze w DOM).
@@ -473,7 +513,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
       });
   }
 
-  // „Pokaż w wynikach walidacji” z zakładki hierarchii: zakładka wyników, właściwa strona listy, zaznaczone wystąpienie;
+  // „Pokaż w zgłoszeniach” z zakładki hierarchii: zakładka wyników, właściwa strona listy, zaznaczone wystąpienie;
   // po renderze fokus na pozycji listy, a region live ogłasza, co pokazano.
   protected showFindingFromHierarchy(index: number): void {
     const finding = this.findings()[index];
@@ -507,7 +547,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
 
   // Wybór węzła drzewa treści Word: podgląd samego miejsca pod drzewem (zakładka hierarchii zostaje otwarta).
   protected previewPlace(key: string): void {
-    // Podgląd miejsca ma tylko Word (API dokumentów); Excel nawiguje wyłącznie przyciskiem „Pokaż w wynikach walidacji”.
+    // Podgląd miejsca ma tylko Word (API dokumentów); Excel nawiguje wyłącznie przyciskiem „Pokaż w zgłoszeniach”.
     if (this.vm()?.format !== 'docx') return;
     this.locationRequest?.unsubscribe();
     this.tab.set('hierarchy');
@@ -919,6 +959,7 @@ export class DocumentCheck implements OnInit, OnDestroy {
     this.xlsxResult.set(null);
     this.galleryResult.set(null);
     this.tab.set('summary');
+    this.standardTab.set(null);
     this.page.set(1);
     this.selectedFinding.set(null);
     this.preview.set(null);

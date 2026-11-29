@@ -86,7 +86,7 @@ describe('HierarchyPanel', () => {
   // ---- Word
 
   describe('Word', () => {
-    it('ok: heading, content tree and its "Pokaż w wynikach walidacji" / place preview outputs', async () => {
+    it('ok: heading, content tree and its "Pokaż w zgłoszeniach" / place preview outputs', async () => {
       const { el, q, row, click, shown, previewed } = render('docx', hierarchy({ issues: [{ findingIndex: 0, code: 'HIER-SKIP', title: 'x', locationRef: 'body:Paragraph:0' }] }), { word: true });
 
       expect(el.querySelector('h3')!.textContent).toBe('Hierarchia treści');
@@ -152,14 +152,14 @@ describe('HierarchyPanel', () => {
       expect(await axeViolations(el)).toEqual([]);
     });
 
-    it('node detail lists its findings with "Pokaż w wynikach walidacji"', () => {
+    it('node detail lists its findings with "Pokaż w zgłoszeniach"', () => {
       const { q, row, click, shown } = render('xlsx', excel(), { excelFindings: true });
 
       click(row('Obraz 1'));
       const detail = q('tree-detail')!;
       expect(detail.textContent).toContain('obraz Obraz 1');
       expect(detail.textContent).toContain('Błąd: Brak tekstu alternatywnego');
-      expect(q('tree-detail-finding')!.textContent).toContain('Pokaż w wynikach walidacji');
+      expect(q('tree-detail-finding')!.textContent).toContain('Pokaż w zgłoszeniach');
       click(q('tree-detail-finding')!);
       expect(shown).toEqual([0]);
     });

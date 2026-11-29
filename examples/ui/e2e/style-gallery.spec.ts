@@ -130,5 +130,7 @@ test('Word: sprawdzanie z ustawieniami – inny tytuł to błąd, brak tekstu w 
   const footer = body.findings.filter((f) => f.code === 'FOOTER_TEXT_MISSING');
   expect(footer).toHaveLength(1);
   expect(footer[0].severity).toBe('Warning');
-  await expect(page.locator('[data-testid="panel-summary"]')).toContainText('Tytuł zgodny z podanym w ustawieniach');
+  await page.getByTestId('tab-standards').click();
+  await page.locator('[data-standard-tab="firmowy/2.0"]').click();
+  await expect(page.locator('[data-testid="panel-standards"]')).toContainText('Tytuł zgodny z podanym w ustawieniach');
 });

@@ -2,7 +2,7 @@ import { Page, expect, test } from '@playwright/test';
 import { EXCEL_FILE_BAD, WORD_FILE_BAD, expectActiveTab, hasHierarchyRef, openFinding, tab, uploadSample } from './helpers';
 
 // Klawiatura raportu: lista zakładek (WAI-ARIA Tabs) i nawigacja z fokusem między „Hierarchią dokumentu”
-// a „Wynikami walidacji” w obie strony.
+// a „Zgłoszeniami” w obie strony.
 
 const files = [
   { name: 'Word', file: WORD_FILE_BAD, format: 'docx' as const },
@@ -22,12 +22,16 @@ for (const f of files) {
       await expect(tab(page, 'summary')).toHaveAttribute('tabindex', '0');
       await expect(tab(page, 'findings')).toHaveAttribute('tabindex', '-1');
 
-      const steps: [string, 'summary' | 'findings' | 'hierarchy'][] = [
+      // Word ma między „Podsumowaniem” a „Zgłoszeniami” zakładkę „Standardy”.
+      const word = f.format === 'docx';
+      const steps: [string, 'summary' | 'standards' | 'findings' | 'hierarchy'][] = [
+        ...(word ? ([['ArrowRight', 'standards']] as [string, 'standards'][]) : []),
         ['ArrowRight', 'findings'],
         ['ArrowRight', 'hierarchy'],
         ['ArrowRight', 'summary'],
         ['ArrowLeft', 'hierarchy'],
         ['ArrowLeft', 'findings'],
+        ...(word ? ([['ArrowLeft', 'standards']] as [string, 'standards'][]) : []),
         ['Home', 'summary'],
         ['End', 'hierarchy'],
         ['Home', 'summary'],
@@ -44,7 +48,7 @@ for (const f of files) {
       await expect(page.getByTestId('panel-summary')).toBeFocused();
     });
 
-    test('„Pokaż w wynikach walidacji” z hierarchii przenosi fokus na pozycję listy', async ({ page }) => {
+    test('„Pokaż w zgłoszeniach” z hierarchii przenosi fokus na pozycję listy', async ({ page }) => {
       await uploadSample(page, { file: f.file });
       await tab(page, 'hierarchy').click();
       await page.getByTestId('tree-only-problems').check();

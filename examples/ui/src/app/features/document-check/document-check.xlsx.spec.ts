@@ -248,7 +248,10 @@ describe('DocumentCheck – Excel audit', () => {
     const { fixture, el, q, text, audit } = render();
     audit();
     const tabs = Array.from(el.querySelectorAll<HTMLElement>('[role="tab"]'));
-    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Wyniki walidacji (5)', 'Hierarchia dokumentu']);
+    expect(tabs.map((t) => text(t))).toEqual(['Podsumowanie', 'Zgłoszenia (5)', 'Hierarchia dokumentu']);
+    // Zakładka „Standardy” jest tylko w raporcie Word.
+    expect(q('tab-standards')).toBeNull();
+    expect(q('panel-standards')).toBeNull();
     expect(q('tab-summary')!.getAttribute('aria-selected')).toBe('true');
     expect(q('panel-summary')!.hidden).toBe(false);
     expect(q('panel-findings')!.hidden).toBe(true);
@@ -370,7 +373,8 @@ describe('DocumentCheck – Excel audit', () => {
     expect(button.getAttribute('aria-pressed')).toBe('true');
     expect(text(button)).toBe('✓ Zweryfikowany');
     expect(text(q('verified-state'))).toBe('zweryfikowano ręcznie');
-    expect(text(q('verified-count'))).toBe(', zweryfikowane 1');
+    expect(text(q('verified-count'))).toBe('do przejrzenia 4 z 5');
+    expect(text(q('tab-findings'))).toBe('Zgłoszenia (do przejrzenia 4 z 5)');
     expect(q('finding-0')!.getAttribute('data-verified')).toBe('true');
     expect(JSON.parse(localStorage.getItem('wcag-verified:rep-1')!)).toEqual([0]);
 
@@ -379,7 +383,7 @@ describe('DocumentCheck – Excel audit', () => {
     fixture.detectChanges();
     const again = render();
     again.audit();
-    expect(again.text(again.q('verified-count'))).toBe(', zweryfikowane 1');
+    expect(again.text(again.q('verified-count'))).toBe('do przejrzenia 4 z 5');
   });
 
   // ------------------------------------------------------------ akcje w nagłówku

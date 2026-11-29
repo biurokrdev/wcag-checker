@@ -63,7 +63,7 @@ function preview(): FindingPreview {
   };
 }
 
-// Raport Excel ma wyglądać i działać jak raport Word: w panelu „Wyniki walidacji” te same klasy komponentów i te same
+// Raport Excel ma wyglądać i działać jak raport Word: w panelu „Zgłoszenia” te same klasy komponentów i te same
 // data-testid (wiersze listy, bloki panelu szczegółów). Różnice dopuszczone wyłącznie tam, gdzie różnią się dane:
 const EXCEL_ONLY = [
   // odznaka typu sprawdzenia przy tytule i fakt „Typ sprawdzenia” (Word nie ma typu sprawdzenia),

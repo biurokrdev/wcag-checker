@@ -58,7 +58,7 @@ const STATE_ICON: Record<NodeState, string> = { ok: '✓', warning: '!', error: 
 // (także fragmentu tekstu w tym akapicie) należy do ostatniego węzła o numerze akapitu ≤ n – dzięki temu zgłoszenia
 // z akapitów zwiniętych w grupę trafiają do tej grupy. Zgłoszenia tabel i komórek trafiają do węzła tabeli.
 //
-// Nawigacja: kliknięcie węzła pokazuje jego opis i emituje `locate` (podgląd miejsca); przycisk „Pokaż w wynikach walidacji”
+// Nawigacja: kliknięcie węzła pokazuje jego opis i emituje `locate` (podgląd miejsca); przycisk „Pokaż w zgłoszeniach”
 // przy zgłoszeniu emituje `showFinding` z indeksem wystąpienia. `reveal(key)` – odwrotny kierunek: rozwija gałąź, zaznacza
 // węzeł dla klucza miejsca zgłoszenia i przenosi na niego fokus.
 //
@@ -88,7 +88,7 @@ export class ContentTree {
   // Klucz miejsca w dokumencie (jak FindingLocation.key), które użytkownik chce zobaczyć.
   readonly locate = output<string>();
 
-  // Indeks wystąpienia (Finding.index) do pokazania w „Wynikach walidacji”.
+  // Indeks wystąpienia (Finding.index) do pokazania w „Zgłoszeniach”.
   readonly showFinding = output<number>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -292,7 +292,7 @@ export class ContentTree {
     const outside = this.marking().outside;
     return outside === 0
       ? null
-      : `${plural(outside, 'zgłoszenie dotyczy', 'zgłoszenia dotyczą', 'zgłoszeń dotyczy')} całego dokumentu, nagłówków stron, stopek, obrazów albo łączy – są w „Wynikach walidacji”, nie w drzewie.`;
+      : `${plural(outside, 'zgłoszenie dotyczy', 'zgłoszenia dotyczą', 'zgłoszeń dotyczy')} całego dokumentu, nagłówków stron, stopek, obrazów albo łączy – są w „Zgłoszeniach”, nie w drzewie.`;
   }
 
   // ---- akcje

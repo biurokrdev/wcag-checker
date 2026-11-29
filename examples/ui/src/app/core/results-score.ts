@@ -15,6 +15,14 @@ export const RESULT_CRITICALITY_LABEL: Record<ResultCriticality, string> = {
   low: 'niski',
 };
 
+// Skrót na odznace (lista zgłoszeń, kontrole standardów); pełna nazwa jest w podpowiedzi po najechaniu.
+export const RESULT_CRITICALITY_SHORT: Record<ResultCriticality, string> = {
+  critical: 'C',
+  high: 'H',
+  medium: 'M',
+  low: 'L',
+};
+
 const CRITICALITY: Record<Criticality, ResultCriticality> = { Critical: 'critical', High: 'high', Medium: 'medium', Low: 'low' };
 
 // Starsze API nie podaje krytyczności – wtedy null i odznaka nie jest rysowana.

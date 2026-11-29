@@ -24,9 +24,10 @@ test('Word zgodny jako dokument finalny: ten sam wynik co dla szablonu, rodzaj w
   // Standard 2.0 sam sprawdza pozostałości szablonu – zestaw „dokument finalny” nie jest dołączany.
   expect(api.standards!.map((s) => s.key)).toEqual([...WORD_STANDARDS]);
 
-  // Podsumowanie: sekcja „Dokument finalny” zamiast „Warianty i oznaczenia”.
-  await tab(page, 'summary').click();
-  const summary = page.getByTestId('panel-summary');
+  // Standardy → standard pism 2.0: sekcja „Dokument finalny” zamiast „Warianty i oznaczenia”.
+  await tab(page, 'standards').click();
+  await page.locator('[data-standard-tab="firmowy/2.0"]').click();
+  const summary = page.getByTestId('panel-standards');
   await expect(summary.locator('summary.section-bar', { hasText: 'Dokument finalny' })).toHaveCount(1);
   await expect(summary.locator('summary.section-bar', { hasText: 'Warianty i oznaczenia' })).toHaveCount(0);
 
@@ -73,9 +74,10 @@ test('Szablon pisma 2.0: jako szablon poprawny, jako dokument finalny – błęd
   await expect(detail.getByTestId('finding-status')).toHaveText('WYMAGANE');
   await expect(detail).toContainText('Zastąp go właściwą wartością');
 
-  // Podsumowanie: wiersze sekcji „Dokument finalny” ze statusem błędu.
-  await tab(page, 'summary').click();
-  const section = page.getByTestId('panel-summary').locator('details', { has: page.locator('summary.section-bar', { hasText: 'Dokument finalny' }) });
+  // Standardy → standard pism 2.0: wiersze sekcji „Dokument finalny” ze statusem błędu.
+  await tab(page, 'standards').click();
+  await page.locator('[data-standard-tab="firmowy/2.0"]').click();
+  const section = page.getByTestId('panel-standards').locator('details', { has: page.locator('summary.section-bar', { hasText: 'Dokument finalny' }) });
   await expect(section).toHaveCount(1);
   await expect(section).toContainText('Bez niewypełnionych zapisów zmiennych');
   await expect(section).toContainText('Bez napisu WZÓR');
@@ -88,7 +90,11 @@ test('Dokument finalny bez standardu 2.0: dołączany zestaw „Dokument finalny
   expect(api.standards!.map((s) => s.key)).toEqual(['wcag/2.1', 'hierarchia/1.0', 'dokument-finalny/1.0']);
   await expect(page.getByTestId('standards-line')).toContainText('Dokument finalny: pozostałości szablonu');
   expect(sorted(new Set(api.findings.filter((f) => f.code.startsWith('FIN-')).map((f) => f.code)))).toEqual(LEFTOVER_CODES);
-  await expect(page.locator('[data-testid="panel-summary"] .standard-block[data-standard="dokument-finalny/1.0"]')).toBeVisible();
+  // Zestaw ma własną zakładkę na liście standardów w zakładce „Standardy”.
+  await page.getByTestId('tab-standards').click();
+  await page.locator('[data-standard-tab="dokument-finalny/1.0"]').click();
+  await expect(page.locator('[data-testid="panel-standards"] .standard-block[data-standard="dokument-finalny/1.0"]')).toBeVisible();
+  await expect(page.locator('[data-testid="panel-standards"] .standard-block')).toHaveCount(1);
 });
 
 test('Sekcja „Rodzaj dokumentu”: klawiatura, widoczny fokus, nazwa i opis, axe bez naruszeń (z kontrastem)', async ({ page }) => {

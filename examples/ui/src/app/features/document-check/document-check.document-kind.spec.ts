@@ -311,7 +311,11 @@ describe('DocumentCheck – document kind (template / final)', () => {
 
     // Panele zakładek są w DOM od razu (nieaktywne mają atrybut hidden): lista wyników zawiera pozostałość szablonu.
     expect(el.querySelector('#report-panel-findings')!.textContent).toContain('Niewypełniony zapis zmienny w dokumencie finalnym');
-    expect(el.querySelector('#report-panel-summary')!.textContent).toContain('Bez napisu WZÓR');
+    // Kontrole standardów są w zakładce „Standardy”, każdy standard osobno.
+    el.querySelector<HTMLElement>('[data-standard-tab="dokument-finalny/1.0"]')!.click();
+    fixture.detectChanges();
+    expect(el.querySelector('#report-panel-standards')!.textContent).toContain('Bez napisu WZÓR');
+    expect(el.querySelector('#report-panel-summary')!.textContent).not.toContain('Bez napisu WZÓR');
   });
 
   // ------------------------------------------------------------ axe

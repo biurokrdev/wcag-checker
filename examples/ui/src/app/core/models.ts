@@ -289,7 +289,7 @@ export interface SummarySection {
   rows: SummaryRow[];
 }
 
-// ---- Wyniki walidacji: każde wystąpienie osobno, z podglądem dociąganym po kliknięciu.
+// ---- Zgłoszenia: każde wystąpienie osobno, z podglądem dociąganym po kliknięciu.
 
 export type LocationKind = 'Document' | 'Paragraph' | 'Run' | 'Table' | 'TableCell' | 'Drawing' | 'Hyperlink';
 

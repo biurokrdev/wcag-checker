@@ -44,7 +44,7 @@ const KIND_LABEL: Record<string, string> = {
 // Drzewo struktury skoroszytu (Excel) w zakładce „Hierarchia dokumentu”. Ten sam wzorzec WAI-ARIA co drzewo treści Word
 // (app-content-tree): spłaszczona lista widocznych węzłów, roving tabindex, strzałki/Home/End, w prawo/w lewo rozwija
 // i zwija; stan węzła znakiem i tekstem (nie samym kolorem); filtr „Pokaż tylko problemy”, rozwiń/zwiń wszystko.
-// Wybór węzła pokazuje opis i zgłoszenia z przyciskiem „Pokaż w wynikach walidacji” (output showFinding).
+// Wybór węzła pokazuje opis i zgłoszenia z przyciskiem „Pokaż w zgłoszeniach” (output showFinding).
 @Component({
   selector: 'app-workbook-tree',
   templateUrl: './workbook-tree.html',

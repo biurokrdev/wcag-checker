@@ -345,8 +345,11 @@
          Wszystkie panele są w DOM (aria-controls zawsze wskazuje istniejący element); nieaktywne mają atrybut hidden. -->
     <div class="tabs" role="tablist" aria-label="Raport" (keydown)="onTabKey($event)">
       <button type="button" role="tab" id="report-tab-summary" aria-controls="report-panel-summary" [attr.aria-selected]="tab() === 'summary'" [tabindex]="tab() === 'summary' ? 0 : -1" [class.active]="tab() === 'summary'" (click)="showTab('summary')" data-testid="tab-summary">Podsumowanie</button>
+      @if (result()) {
+        <button type="button" role="tab" id="report-tab-standards" aria-controls="report-panel-standards" [attr.aria-selected]="tab() === 'standards'" [tabindex]="tab() === 'standards' ? 0 : -1" [class.active]="tab() === 'standards'" (click)="showTab('standards')" data-testid="tab-standards">Standardy</button>
+      }
       <button type="button" role="tab" id="report-tab-findings" aria-controls="report-panel-findings" [attr.aria-selected]="tab() === 'findings'" [tabindex]="tab() === 'findings' ? 0 : -1" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
-        Wyniki walidacji ({{ findings().length }}@if (verifiedCount() > 0) {<span data-testid="verified-count">, zweryfikowane {{ verifiedCount() }}</span>})
+        Zgłoszenia (@if (verifiedCount() > 0) {<span data-testid="verified-count">{{ remainingLabel() }}</span>} @else {{{ findings().length }}})
       </button>
       <button type="button" role="tab" id="report-tab-hierarchy" aria-controls="report-panel-hierarchy" [attr.aria-selected]="tab() === 'hierarchy'" [tabindex]="tab() === 'hierarchy' ? 0 : -1" [class.active]="tab() === 'hierarchy'" (click)="showTab('hierarchy')" data-testid="tab-hierarchy">
         Hierarchia dokumentu@if (hierarchyCount(); as count) {<span data-testid="hierarchy-count"> ({{ count }})</span>}
@@ -396,11 +399,19 @@
     }
     </div>
 
-    <div role="tabpanel" id="report-panel-summary" aria-labelledby="report-tab-summary" tabindex="0" [hidden]="tab() !== 'summary'" data-testid="panel-summary">
-      <!-- Wskaźnik automatyczny i liczniki krytyczności – ten sam blok dla Word i Excel; nic nie rysuje, gdy API ich nie podało. -->
-      <app-score-block [score]="vm.summary.score" [counts]="vm.summary.criticalityCounts" />
+    <!-- Standardy (tylko Word): kontrole każdego standardu w osobnej zakładce – jeden standard naraz, bez przewijania
+         przez wszystkie. Druga lista zakładek (WAI-ARIA Tabs) wybiera standard; panel pokazuje wybrany. -->
+    @if (result()) {
+    <div role="tabpanel" id="report-panel-standards" aria-labelledby="report-tab-standards" tabindex="0" [hidden]="tab() !== 'standards'" data-testid="panel-standards">
+      <div class="subtabs" role="tablist" aria-label="Standard" (keydown)="onStandardKey($event)" data-testid="standard-tabs">
+        @for (s of standardTabs(); track s.id; let i = $index) {
+          <button type="button" role="tab" [id]="'standard-tab-' + i" aria-controls="standard-panel" [attr.aria-selected]="activeStandard() === s.id" [tabindex]="activeStandard() === s.id ? 0 : -1" [class.active]="activeStandard() === s.id" (click)="standardTab.set(s.id)" [attr.data-standard-tab]="s.id">{{ s.name }}</button>
+        }
+      </div>
+      <div role="tabpanel" id="standard-panel" [attr.aria-labelledby]="'standard-tab-' + activeStandardIndex()" data-testid="standard-panel">
       @if (result(); as r) {
         @for (group of summaryByStandard(); track group.standard) {
+          @if (activeStandard() === group.standard) {
           <section class="standard-block" [attr.data-standard]="group.standard">
             <h3 class="standard-bar">{{ group.name }}</h3>
             <div class="standard-body">
@@ -434,10 +445,12 @@
               }
             </div>
           </section>
+          }
         }
 
         @if (r.wcag; as w) {
-          <section class="standard-block">
+          @if (activeStandard() === wcagCriteriaTab) {
+          <section class="standard-block" data-standard="wcag-criteria">
             <h3 class="standard-bar">Kryteria WCAG 2.1</h3>
             <div class="standard-body">
               <details class="section" data-testid="wcag-report">
@@ -474,9 +487,16 @@
               </details>
             </div>
           </section>
+          }
         }
       }
+      </div>
+    </div>
+    }
 
+    <div role="tabpanel" id="report-panel-summary" aria-labelledby="report-tab-summary" tabindex="0" [hidden]="tab() !== 'summary'" data-testid="panel-summary">
+      <!-- Wskaźnik automatyczny i liczniki krytyczności – ten sam blok dla Word i Excel; nic nie rysuje, gdy API ich nie podało. -->
+      <app-score-block [score]="vm.summary.score" [counts]="vm.summary.criticalityCounts" />
       @if (xlsxResult(); as x) {
         <!-- Excel: własne sekcje Podsumowania w tej samej oprawie co bloki standardów Word (pasek bloku, zwijane sekcje).
              Kolory macierzy kryteriów, checklisty i komunikatów – zmienne --xr-* z xlsx-results.colors.ts. -->
@@ -554,6 +574,10 @@
       } @else {
       <div role="tabpanel" id="report-panel-findings" aria-labelledby="report-tab-findings" tabindex="0" [hidden]="tab() !== 'findings'" class="findings" data-testid="panel-findings">
         <nav class="findings-list" aria-label="Wystąpienia">
+          <div class="review-progress" data-testid="review-progress">
+            <span id="review-progress-label">Przejrzano {{ verifiedCount() }} z {{ findings().length }}</span>
+            <progress aria-labelledby="review-progress-label" [value]="verifiedCount()" [max]="findings().length"></progress>
+          </div>
           @if (pageCount() > 1) {
             <div class="pager pager-top" data-testid="pager">
               <button type="button" class="secondary small" (click)="goToPage(page() - 1); list.scrollTop = 0" [disabled]="page() === 1" data-testid="pager-prev">‹ Poprzednia</button>

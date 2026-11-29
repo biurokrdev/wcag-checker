@@ -199,9 +199,13 @@ describe('CriticalityBadge', () => {
     const badge = render(level);
 
     expect(badge.getAttribute('data-criticality')).toBe(level);
-    // Pełny tekst dla czytnika ekranu; przedrostek ukryty wzrokowo w wariancie krótkim.
-    expect(badge.textContent).toBe(`krytyczność: ${label}`);
-    expect(badge.querySelector('span')!.classList).toContain('visually-hidden');
+    // Widać skrót (pierwsza litera angielskiej nazwy poziomu); pełny tekst słyszy czytnik ekranu, a podpowiedź
+    // po najechaniu podaje pełną nazwę.
+    const letter = level[0].toUpperCase();
+    expect(badge.textContent).toBe(`${letter} krytyczność: ${label}`);
+    expect(badge.querySelector('[aria-hidden="true"]')!.textContent).toBe(letter);
+    expect(badge.querySelector('.visually-hidden')!.textContent).toBe(` krytyczność: ${label}`);
+    expect(badge.classList).toContain('short');
     expect(badge.getAttribute('title')).toBe(`Krytyczność: ${label}`);
   });
 

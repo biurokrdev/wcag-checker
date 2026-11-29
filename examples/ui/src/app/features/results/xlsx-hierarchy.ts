@@ -4,7 +4,7 @@ import { XlsxFinding, XlsxStructure, XlsxStructureSheet, XlsxValidationResult, p
 // Zakładka „Hierarchia dokumentu” dla Excela: struktura skoroszytu z odpowiedzi API (pole „structure”): Skoroszyt →
 // Arkusze (w kolejności, ukryte opisane tekstem) → Tabele, wykresy, obrazy/kształty, kontrolki; obok Nazwane zakresy.
 // Klucze węzłów to klucze lokalizacji API (XlsxLocation.Key), więc zgłoszenie trafia do węzła po location.key.
-// Zgłoszenia komórek i zakresów nie są problemami struktury – arkusz podaje tylko ich liczbę (są w „Wynikach walidacji”).
+// Zgłoszenia komórek i zakresów nie są problemami struktury – arkusz podaje tylko ich liczbę (są w „Zgłoszeniach”).
 // Adapter Excel (xlsx-results.adapter.ts) woła xlsxHierarchy(result, findings) i xlsxHierarchyRef(finding).
 
 // Klucz lokalizacji „Skoroszyt” (XlsxLocation.Workbook().Key) – korzeń drzewa.

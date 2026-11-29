@@ -12,7 +12,7 @@ import { WorkbookTree } from './workbook-tree';
 //  - 'empty'        – pusty stan z ikoną i tekstem (Word: brak nagłówków i struktury; Excel: brak danych struktury),
 //  - 'error'        – komunikat i szczegóły techniczne w <details>.
 // Teksty stanów są zwykłym tekstem w panelu: panel zakładki ma tabindex=0, więc czytnik czyta je po wejściu w zakładkę.
-// Nawigacja: showFinding (indeks wystąpienia) – „Pokaż w wynikach walidacji”; previewPlace (klucz miejsca Word) – wybór
+// Nawigacja: showFinding (indeks wystąpienia) – „Pokaż w zgłoszeniach”; previewPlace (klucz miejsca Word) – wybór
 // węzła drzewa treści; reveal(ref) – „Pokaż w hierarchii” z wyników (rozwija, zaznacza i ustawia fokus na węźle).
 @Component({
   selector: 'app-hierarchy-panel',

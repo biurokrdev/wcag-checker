@@ -375,6 +375,51 @@
   }
 }
 
+// Lista standardów w zakładce „Standardy”: zakładki drugiego poziomu jako pigułki, zawijane przy wąskim oknie.
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+
+  button {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-weight: 500;
+
+    &:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--indigo);
+    }
+
+    &.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+  }
+}
+
+// Postęp przeglądu nad listą zgłoszeń: rośnie z każdym „Zweryfikowany”.
+.review-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+
+  progress {
+    flex: 1;
+    min-width: 3rem;
+    height: 0.5rem;
+    accent-color: var(--indigo);
+  }
+}
+
 // Panele zakładek są zawsze w DOM; nieaktywny ma atrybut hidden, który musi wygrać z display: grid (.findings).
 [role='tabpanel'] {
   &[hidden] {
@@ -517,7 +562,7 @@
   font-size: 0.93rem;
 }
 
-// ---- Wyniki walidacji: lista jako wiersze (numer, waga, kod, fragment); po prawej szczegóły i podgląd.
+// ---- Zgłoszenia: lista jako wiersze (numer, waga, kod, fragment); po prawej szczegóły i podgląd.
 .no-findings {
   background: var(--surface);
   border: 1px solid var(--line);

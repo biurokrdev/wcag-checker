@@ -34,7 +34,7 @@
         <span class="crit-counts-label" [id]="headingId + '-crit'">Zgłoszenia według krytyczności:</span>&ngsp;
         <ul [attr.aria-labelledby]="headingId + '-crit'">
           @for (level of levels; track level) {
-            <li [attr.data-criticality]="level"><app-criticality-badge [level]="level" />&ngsp;<span class="count">{{ c[level] }}</span></li>
+            <li [attr.data-criticality]="level"><app-criticality-badge [level]="level" [full]="true" />&ngsp;<span class="count">{{ c[level] }}</span></li>
           }
         </ul>
       </div>

@@ -360,9 +360,9 @@ describe('ContentTree', () => {
     expect(detail.textContent).toContain('Komunikat HIER-FAKE');
     expect(row('Powyżej jest pusty nagłówek poziomu 3.').getAttribute('aria-selected')).toBe('true');
 
-    // „Pokaż w wynikach walidacji” prowadzi do tego wystąpienia (zwinięty akapit 8), nie do początku grupy.
+    // „Pokaż w zgłoszeniach” prowadzi do tego wystąpienia (zwinięty akapit 8), nie do początku grupy.
     const button = q('tree-detail-finding')!;
-    expect(button.textContent).toContain('Pokaż w wynikach walidacji');
+    expect(button.textContent).toContain('Pokaż w zgłoszeniach');
     expect(button.textContent).toContain('błąd: Etykieta HIER-FAKE');
     click(button);
     expect(shown).toEqual([4]);

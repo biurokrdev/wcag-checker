@@ -176,7 +176,7 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
 
     const panel = q('panel-summary')!;
     const block = q('score-block')!;
-    // Blok jest pierwszym elementem zakładki „Podsumowanie”, przed blokami standardów.
+    // Blok jest pierwszym elementem zakładki „Podsumowanie”; kontrole standardów są w zakładce „Standardy”.
     expect(panel.firstElementChild!.tagName.toLowerCase()).toBe('app-score-block');
     expect(panel.contains(block)).toBe(true);
     expect(text(q('score-label'))).toBe('Wskaźnik zgodności z wybranymi standardami (automatyczny)');
@@ -191,25 +191,29 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
       'krytyczność: średni 1',
       'krytyczność: niski 1',
     ]);
-    // Werdykt i tabela podsumowania zostają bez zmian.
+    // Werdykt i tabela kontroli zostają bez zmian (tabela – w zakładce „Standardy”).
     expect(text(q('summary'))).toBe('Wynik: niepoprawny. 2 błędy, 1 ostrzeżenie, 1 informacja.');
-    expect(panel.querySelector('[data-check="title"]')!.getAttribute('data-status')).toBe('Error');
+    expect(panel.querySelector('.standard-block')).toBeNull();
+    expect(q('panel-standards')!.querySelector('[data-check="title"]')!.getAttribute('data-status')).toBe('Error');
   });
 
   it('Word: criticality badge in the summary details, in every list row and in the detail panel – always as text', () => {
     const { q, all, text, word, showTab, pick } = render();
     word();
 
-    const detail = q('panel-summary')!.querySelector('[data-code="TITLE_MISSING"]')!;
-    expect(text(detail)).toBe('krytyczność: krytyczny Brak tytułu dokumentu – Dokument nie ma tytułu.');
+    // Odznaka pokazuje skrót (C, H, M, L); pełna nazwa jest w podpowiedzi i w tekście dla czytnika ekranu.
+    const detail = q('panel-standards')!.querySelector('[data-code="TITLE_MISSING"]')!;
+    expect(text(detail)).toBe('C krytyczność: krytyczny Brak tytułu dokumentu – Dokument nie ma tytułu.');
 
     showTab('findings');
     const badges = all('finding-criticality');
-    expect(badges.map((b) => text(b))).toEqual(['krytyczność: krytyczny', 'krytyczność: wysoki', 'krytyczność: średni', 'krytyczność: niski']);
+    expect(badges.map((b) => text(b))).toEqual(['C krytyczność: krytyczny', 'H krytyczność: wysoki', 'M krytyczność: średni', 'L krytyczność: niski']);
+    expect(badges.map((b) => b.querySelector('.crit')!.getAttribute('title'))).toEqual(['Krytyczność: krytyczny', 'Krytyczność: wysoki', 'Krytyczność: średni', 'Krytyczność: niski']);
+    expect(badges.map((b) => b.querySelector('.crit > [aria-hidden="true"]')!.textContent)).toEqual(['C', 'H', 'M', 'L']);
     expect(badges.map((b) => b.querySelector('.crit')!.getAttribute('data-criticality'))).toEqual(['critical', 'high', 'medium', 'low']);
     // Odznaka stoi obok wagi; kolejność listy jak w odpowiedzi API.
-    expect(text(q('finding-0'))).toContain('błąd krytyczność: krytyczny Brak tytułu dokumentu');
-    expect(text(q('finding-1'))).toContain('błąd krytyczność: wysoki Pusty nagłówek');
+    expect(text(q('finding-0'))).toContain('błąd C krytyczność: krytyczny Brak tytułu dokumentu');
+    expect(text(q('finding-1'))).toContain('błąd H krytyczność: wysoki Pusty nagłówek');
     expect(all('finding-criticality').length).toBe(4);
     expect(all('finding-criticality').map((b) => b.closest('button')!.getAttribute('data-testid'))).toEqual(['finding-0', 'finding-1', 'finding-2', 'finding-3']);
 
@@ -227,6 +231,7 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
 
     expect(q('score-block')).toBeNull();
     expect(q('panel-summary')!.querySelector('app-criticality-badge')).toBeNull();
+    expect(q('panel-standards')!.querySelector('app-criticality-badge')).toBeNull();
     showTab('findings');
     expect(all('finding-criticality')).toEqual([]);
     expect(q('finding-0')).not.toBeNull();
@@ -250,7 +255,7 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     expect(text(q('xlsx-disclaimer'))).toContain('Wynik automatyczny nie potwierdza zgodności z WCAG.');
 
     showTab('findings');
-    expect(all('finding-criticality').map((b) => text(b))).toEqual(['krytyczność: krytyczny', 'krytyczność: wysoki', 'krytyczność: średni', 'krytyczność: niski']);
+    expect(all('finding-criticality').map((b) => text(b))).toEqual(['C krytyczność: krytyczny', 'H krytyczność: wysoki', 'M krytyczność: średni', 'L krytyczność: niski']);
     pick(0);
     expect(text(q('finding-detail-criticality'))).toBe('krytyczność: krytyczny');
 

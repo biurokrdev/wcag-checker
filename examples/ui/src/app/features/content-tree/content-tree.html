@@ -106,7 +106,7 @@
               @for (f of marks(s).findings; track f.index) {
                 <li>
                   <b>{{ findingLabel(f) }}</b> – {{ f.message }}
-                  <button type="button" class="link" (click)="showFinding.emit(f.index)" data-testid="tree-detail-finding">Pokaż w wynikach walidacji<span class="visually-hidden">: {{ findingLabel(f) }}</span></button>
+                  <button type="button" class="link" (click)="showFinding.emit(f.index)" data-testid="tree-detail-finding">Pokaż w zgłoszeniach<span class="visually-hidden">: {{ findingLabel(f) }}</span></button>
                 </li>
               }
             </ul>

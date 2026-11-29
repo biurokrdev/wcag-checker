@@ -23,7 +23,7 @@ import {
 } from './helpers';
 
 // Raport dla czterech plików przykładowych: zakładka „Podsumowanie” domyślnie (z blokiem wskaźnika automatycznego
-// i zastrzeżeniem), „Wyniki walidacji (N)” z kodami równymi manifestowi (*.expected.json) i odznakami krytyczności oraz
+// i zastrzeżeniem), „Zgłoszenia (N)” z kodami równymi manifestowi (*.expected.json) i odznakami krytyczności oraz
 // „Hierarchia dokumentu” z drzewem i licznikiem problemów.
 
 interface Case {
@@ -42,7 +42,7 @@ const cases: Case[] = [
 ];
 
 for (const c of cases) {
-  test(`${c.title} (${c.file}): Podsumowanie, Wyniki walidacji, Hierarchia`, async ({ page }) => {
+  test(`${c.title} (${c.file}): Podsumowanie, Zgłoszenia, Hierarchia`, async ({ page }) => {
     const isWord = c.file.endsWith('.docx');
     const m = manifest(c.file);
     const api = await uploadSample(page, isWord ? { file: c.file, standards: WORD_STANDARDS } : { file: c.file, wcagVersion: c.wcagVersion });
@@ -50,7 +50,19 @@ for (const c of cases) {
     // 1. Podsumowanie – aktywne po wczytaniu.
     await expectActiveTab(page, 'summary');
     if (isWord) {
-      await expect(page.locator('[data-testid="panel-summary"] .standard-block').first()).toBeVisible();
+      // Kontrole standardów: zakładka „Standardy”, jeden standard naraz – tyle zakładek, ile standardów, plus kryteria WCAG.
+      await expect(page.locator('[data-testid="panel-summary"] .standard-block')).toHaveCount(0);
+      await page.getByTestId('tab-standards').click();
+      await expectActiveTab(page, 'standards');
+      const standardTabs = page.locator('[data-testid="standard-tabs"] [role="tab"]');
+      const withChecks = new Set(api.summaryTable!.map((s) => s.standard));
+      await expect(standardTabs).toHaveText([...api.standards!.filter((s) => withChecks.has(s.key)).map((s) => s.name), 'Kryteria WCAG 2.1']);
+      for (let i = 0; i < (await standardTabs.count()); i++) {
+        await standardTabs.nth(i).click();
+        await expect(standardTabs.nth(i)).toHaveAttribute('aria-selected', 'true');
+        await expect(page.locator('[data-testid="panel-standards"] .standard-block')).toHaveCount(1);
+      }
+      await page.getByTestId('tab-summary').click();
     } else {
       await expect(page.getByTestId('xlsx-summary')).toBeVisible();
       await expect(page.locator('[data-testid="xlsx-summary"] .standard-bar').nth(1)).toHaveText(`Kryteria WCAG ${c.wcagVersion}`);
@@ -107,9 +119,9 @@ for (const c of cases) {
     await expect(page.getByTestId('score-breakdown')).toContainText(`Policzono ${isWord ? 'kontroli' : 'kryteriów'}: ${score.totals.counted}`);
     await expect(page.getByTestId('score-breakdown')).toContainText(`pominięto: ${score.totals.excluded}`);
 
-    // 2. Wyniki walidacji (N): N = liczba wystąpień, kody ze wszystkich stron listy = manifest.
+    // 2. Zgłoszenia (N): N = liczba wystąpień, kody ze wszystkich stron listy = manifest.
     const n = api.findings.length;
-    await expect(tab(page, 'findings')).toHaveText(new RegExp(`^\\s*Wyniki walidacji \\(${n}\\)\\s*$`));
+    await expect(tab(page, 'findings')).toHaveText(new RegExp(`^\\s*Zgłoszenia \\(${n}\\)\\s*$`));
     const expected = isWord ? expectedWordCodes(m, WORD_STANDARDS) : expectedExcelCodes(m, c.wcagVersion!);
     const { codes, indices } = await collectFindings(page);
     await expectActiveTab(page, 'findings');
@@ -129,7 +141,10 @@ for (const c of cases) {
     }
     if (n > 0) {
       const first = api.findings[0];
-      await expect(page.getByTestId('finding-0').getByTestId('finding-criticality')).toHaveText(`krytyczność: ${first.criticalityLabel}`);
+      // Na liście skrót (C, H, M, L) z pełną nazwą w podpowiedzi; w szczegółach pełna nazwa.
+      const badge = page.getByTestId('finding-0').getByTestId('finding-criticality');
+      await expect(badge).toHaveText(`${first.criticality[0]} krytyczność: ${first.criticalityLabel}`);
+      await expect(badge.locator('.crit')).toHaveAttribute('title', `Krytyczność: ${first.criticalityLabel}`);
       await page.getByTestId('finding-0').click();
       await expect(page.getByTestId('finding-detail-criticality')).toHaveText(`krytyczność: ${first.criticalityLabel}`);
     }

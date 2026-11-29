@@ -297,13 +297,27 @@ describe('DocumentCheck', () => {
     expect(q('file-input')).toBeNull();
   });
 
-  it('summary tab lists the checks per standard and section with statuses and details', () => {
-    const { q, validated } = render();
+  it('standards tab shows one standard at a time, with its checks per section, statuses and details', () => {
+    const { fixture, q, validated } = render();
     validated();
 
-    const panel = q('panel-summary')!;
-    const blocks = panel.querySelectorAll('.standard-block[data-standard]');
-    expect(blocks.length).toBe(2);
+    // „Podsumowanie” nie ma już bloków standardów – są w zakładce „Standardy”, każdy pod własną zakładką.
+    expect(q('panel-summary')!.querySelector('.standard-block')).toBeNull();
+    const panel = q('panel-standards')!;
+    const subtabs = Array.from(q('standard-tabs')!.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    expect(q('standard-tabs')!.getAttribute('role')).toBe('tablist');
+    expect(subtabs.map((t) => t.getAttribute('data-standard-tab'))).toEqual(['wcag/2.1', 'firmowy/1.9', 'wcag-criteria']);
+    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
+    expect(subtabs.map((t) => t.tabIndex)).toEqual([0, -1, -1]);
+    expect(subtabs[2].textContent).toBe('Kryteria WCAG 2.1');
+    expect(q('standard-panel')!.getAttribute('aria-labelledby')).toBe(subtabs[0].id);
+    const pick = (index: number) => {
+      subtabs[index].click();
+      fixture.detectChanges();
+    };
+
+    let blocks = panel.querySelectorAll('.standard-block[data-standard]');
+    expect(blocks.length).toBe(1);
     expect(blocks[0].getAttribute('data-standard')).toBe('wcag/2.1');
     expect(blocks[0].querySelectorAll('details.section').length).toBe(2);
     expect(blocks[0].querySelectorAll('details.section[open]').length).toBe(2);
@@ -317,8 +331,34 @@ describe('DocumentCheck', () => {
     expect(title.textContent).toContain('Dokument nie ma tytułu.');
     expect(panel.querySelector('[data-check="language"]')!.textContent).toContain('Zatwierdzono');
     expect(panel.querySelector('[data-check="manual-1.4.1"]')!.textContent).toContain('Ręczna weryfikacja');
+    expect(panel.querySelector('[data-check="margins"]')).toBeNull();
+    expect(q('wcag-report')).toBeNull();
+
+    pick(1);
+    blocks = panel.querySelectorAll('.standard-block[data-standard]');
+    expect(blocks.length).toBe(1);
+    expect(blocks[0].getAttribute('data-standard')).toBe('firmowy/1.9');
+    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['false', 'true', 'false']);
+    expect(q('standard-panel')!.getAttribute('aria-labelledby')).toBe(subtabs[1].id);
     expect(panel.querySelector('[data-check="margins"]')!.textContent).toContain('Ostrzeżenie');
+    expect(panel.querySelector('[data-check="title"]')).toBeNull();
+
+    pick(2);
     expect(q('wcag-report')!.textContent).toContain('1 niespełnione');
+
+    // Klawiatura listy standardów: ←/→ cyklicznie, Home/End, fokus na wybranym standardzie.
+    const key = (k: string) => {
+      (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+    subtabs[2].focus();
+    key('ArrowRight');
+    expect(document.activeElement).toBe(subtabs[0]);
+    expect(panel.querySelector('.standard-block')!.getAttribute('data-standard')).toBe('wcag/2.1');
+    key('End');
+    expect(document.activeElement).toBe(subtabs[2]);
+    key('ArrowLeft');
+    expect(document.activeElement).toBe(subtabs[1]);
     expect(q('fix-panel')).toBeNull();
     expect(q('next-button')).toBeTruthy();
   });
@@ -382,7 +422,11 @@ describe('DocumentCheck', () => {
     expect(q('verify-button')!.textContent).toContain('✓ Zweryfikowany');
     expect(q('verify-button')!.getAttribute('aria-pressed')).toBe('true');
     expect(q('finding-1')!.getAttribute('data-verified')).toBe('true');
-    expect(q('verified-count')!.textContent).toContain('1');
+    // Licznik na zakładce maleje, a nad listą rośnie postęp przeglądu.
+    expect(q('tab-findings')!.textContent!.trim()).toBe('Zgłoszenia (do przejrzenia 2 z 3)');
+    expect(q('review-progress')!.textContent!.trim()).toBe('Przejrzano 1 z 3');
+    expect(q('review-progress')!.querySelector('progress')!.value).toBe(1);
+    expect(q('review-progress')!.querySelector('progress')!.max).toBe(3);
     expect(q('result')!.textContent).toContain('Zweryfikowane ręcznie: 1 z 3');
 
     click('export-docx');
@@ -571,7 +615,7 @@ describe('DocumentCheck', () => {
     const { fixture, q, validated } = render();
     validated();
 
-    expect(q('wcag-report')).toBeTruthy();
+    expect(q('standard-tabs')!.querySelector('[data-standard-tab="wcag-criteria"]')).toBeTruthy();
     expect((fixture.nativeElement as HTMLElement).querySelectorAll('[data-testid="outline"]').length).toBe(1);
     expect(q('panel-summary')!.contains(q('outline'))).toBe(false);
     expect(q('panel-hierarchy')!.contains(q('outline'))).toBe(true);
@@ -583,9 +627,10 @@ describe('DocumentCheck', () => {
 
     const tabs = Array.from(q('tab-summary')!.parentElement!.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
     expect(q('tab-summary')!.parentElement!.getAttribute('role')).toBe('tablist');
-    expect(tabs.map((t) => t.textContent!.trim().split(' (')[0])).toEqual(['Podsumowanie', 'Wyniki walidacji', 'Hierarchia dokumentu']);
-    expect(tabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
-    expect(tabs.map((t) => t.tabIndex)).toEqual([0, -1, -1]);
+    expect(tabs.map((t) => t.textContent!.trim().split(' (')[0])).toEqual(['Podsumowanie', 'Standardy', 'Zgłoszenia', 'Hierarchia dokumentu']);
+    expect(q('tab-findings')!.textContent!.trim()).toBe('Zgłoszenia (3)');
+    expect(tabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false', 'false']);
+    expect(tabs.map((t) => t.tabIndex)).toEqual([0, -1, -1, -1]);
     for (const tab of tabs) {
       const panel = document.getElementById(tab.getAttribute('aria-controls')!)!;
       expect(panel.getAttribute('role')).toBe('tabpanel');
@@ -600,12 +645,15 @@ describe('DocumentCheck', () => {
     const key = (k: string) => {
       (document.activeElement as HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
       fixture.detectChanges();
-      // Wejście w „Wyniki walidacji” dociąga podgląd pierwszego wystąpienia.
+      // Wejście w „Zgłoszenia” dociąga podgląd pierwszego wystąpienia.
       http.match((r) => r.url.includes('/preview')).forEach((r) => r.flush(preview()));
       fixture.detectChanges();
     };
 
     q('tab-summary')!.focus();
+    key('ArrowRight');
+    expect(document.activeElement).toBe(q('tab-standards'));
+    expect(q('panel-standards')!.hidden).toBe(false);
     key('ArrowRight');
     expect(document.activeElement).toBe(q('tab-findings'));
     expect(q('panel-findings')!.hidden).toBe(false);
@@ -824,7 +872,7 @@ describe('DocumentCheck', () => {
       expect(q('tree-detail')!.textContent).toContain('Akapit 7 (pierwszy z 2 w grupie)');
     });
 
-    it('"Pokaż w wynikach walidacji" opens the finding on its page, focuses it and announces it', async () => {
+    it('"Pokaż w zgłoszeniach" opens the finding on its page, focuses it and announces it', async () => {
       const { fixture, q, click, validated } = render();
       validated(hierarchyValidation());
       click('tab-hierarchy');
