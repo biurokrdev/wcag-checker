@@ -147,7 +147,6 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly issueLabel = issueLabel;
   protected readonly resultCriticality = resultCriticality;
   protected readonly comingSoonLabel = COMING_SOON_LABEL;
-  protected readonly xlsxDisclaimer = XLSX_DISCLAIMER;
   // Kolory sekcji Excela w „Podsumowaniu” (macierz kryteriów, checklista, komunikaty, zastrzeżenie) jako zmienne --xr-*.
   protected readonly xlsxCssVars = XLSX_RESULTS_CSS_VARS;
   // Kolory strefy pliku poza ścieżką Word (kontrast tekstu, obramowania i fokusu) jako zmienne CSS --dc-*; Word zostaje bez zmian.
@@ -375,7 +374,12 @@ export class DocumentCheck implements OnInit, OnDestroy {
   // Zakładka „Standardy”: jeden standard naraz; po standardach z wyniku stoi macierz „Kryteria WCAG 2.1”, gdy jest.
   protected readonly xlsxWorkbookTab = XLSX_WORKBOOK_TAB;
   protected readonly xlsxCriteriaTab = XLSX_CRITERIA_TAB;
-  protected readonly xlsxWorkbookName = computed(() => `WCAG ${this.xlsxResult()?.profile.wcagVersion ?? ''} – zgłoszenia`);
+  protected readonly xlsxWorkbookName = 'Uwagi o skoroszycie';
+  // Blok „Uwagi o skoroszycie” jest tylko wtedy, gdy skoroszyt jest pusty albo ma makra.
+  protected readonly xlsxHasNotes = computed(() => {
+    const workbook = this.xlsxResult()?.workbook;
+    return !!workbook && (workbook.isEmpty || workbook.hasMacros);
+  });
   protected readonly xlsxCriteriaName = computed(() => `WCAG ${this.xlsxResult()?.profile.wcagVersion ?? ''} – kryteria`);
   protected readonly wcagCriteriaTab = WCAG_CRITERIA_TAB;
   protected readonly wcagCriteriaName = WCAG_CRITERIA_NAME;
@@ -383,9 +387,10 @@ export class DocumentCheck implements OnInit, OnDestroy {
   protected readonly standardTabs = computed(() => {
     const tabs = this.summaryByStandard().map((g) => ({ id: g.standard, name: g.name }));
     if (this.result()?.wcag) tabs.push({ id: WCAG_CRITERIA_TAB, name: WCAG_CRITERIA_NAME });
-    // Excel: te same dwa widoki co w Wordzie – zgłoszenia skoroszytu i macierz kryteriów z checklistą.
+    // Excel: macierz kryteriów, a przed nią uwagi o skoroszycie – tylko gdy są.
     if (this.xlsxResult()) {
-      tabs.push({ id: XLSX_WORKBOOK_TAB, name: this.xlsxWorkbookName() }, { id: XLSX_CRITERIA_TAB, name: this.xlsxCriteriaName() });
+      if (this.xlsxHasNotes()) tabs.push({ id: XLSX_WORKBOOK_TAB, name: this.xlsxWorkbookName });
+      tabs.push({ id: XLSX_CRITERIA_TAB, name: this.xlsxCriteriaName() });
     }
     if (tabs.length > 1) tabs.unshift({ id: ALL_STANDARDS_TAB, name: 'Wszystkie' });
     return tabs;
@@ -398,13 +403,6 @@ export class DocumentCheck implements OnInit, OnDestroy {
     const active = this.activeStandard();
     return active === id || active === ALL_STANDARDS_TAB;
   }
-
-  // Excel, „Podsumowanie”: liczby zgłoszeń według wagi (odznaki jak na liście zgłoszeń).
-  protected readonly xlsxCounts = computed(() => {
-    const counts = this.vm()?.summary.counts;
-    if (!counts || !this.xlsxResult()) return [];
-    return XLSX_SEVERITIES.map((s) => ({ severity: XLSX_RESULT_SEVERITY[s], label: XLSX_SEVERITY_PLURAL[s], count: counts[XLSX_RESULT_SEVERITY[s]] }));
-  });
 
   // Excel: liczby kryteriów według stanu w pasku sekcji „Stan kryteriów” (jak liczby w paskach sekcji Word).
   protected readonly xlsxCriteriaSummary = computed(() => {

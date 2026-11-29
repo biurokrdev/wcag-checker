@@ -484,47 +484,26 @@
         <!-- Excel: te same bloki co w raporcie Word (pasek zwija blok, sekcje w środku zawsze rozwinięte), wybierane
              tą samą listą zakładek. Kolory macierzy kryteriów, checklisty i komunikatów – zmienne --xr-* z xlsx-results.colors.ts. -->
         <div class="xlsx-summary" [style]="xlsxCssVars" data-testid="xlsx-summary">
-          @if (standardShown(xlsxWorkbookTab)) {
+          <!-- Uwagi o skoroszycie (pusty, z makrami) – blok jest tylko wtedy, gdy jest o czym powiedzieć. Liczby zgłoszeń
+               według wagi są w nagłówku raportu, więc nie mają tu osobnej tabeli. -->
+          @if (xlsxHasNotes() && standardShown(xlsxWorkbookTab)) {
           <details class="standard-block" open data-standard="xlsx-workbook">
-            <summary class="standard-bar"><h3>{{ xlsxWorkbookName() }}</h3></summary>
+            <summary class="standard-bar"><h3>{{ xlsxWorkbookName }}</h3></summary>
             <div class="standard-body">
-              @if (x.workbook.isEmpty || x.workbook.hasMacros) {
-                <div class="section static" data-section="notices">
-                  <h4 class="section-bar">Uwagi o skoroszycie</h4>
-                  @if (x.workbook.isEmpty) {
-                    <p class="xlsx-notice" data-testid="xlsx-empty">
-                      <span class="mark" aria-hidden="true">i</span>
-                      <b>Skoroszyt jest pusty.</b> Nie zawiera treści do oceny – kryteria zależne od treści mają stan „Nie dotyczy”.
-                    </p>
-                  }
-                  @if (x.workbook.hasMacros) {
-                    <p class="xlsx-notice" data-testid="xlsx-macros">
-                      <span class="mark" aria-hidden="true">i</span>
-                      <b>Skoroszyt zawiera makra.</b> Makr nie uruchomiono i nie oceniano; formularze i okna tworzone przez makra
-                      wymagają oceny ręcznej.
-                    </p>
-                  }
-                </div>
-              }
-              <div class="section static" data-section="counts" data-testid="xlsx-counts">
-                <h4 class="section-bar">Zgłoszenia według wagi <span class="muted">({{ vm.findings.length }})</span></h4>
-                <table class="checks">
-                  <thead>
-                    <tr><th class="col-status">Waga</th><th>Liczba</th></tr>
-                  </thead>
-                  <tbody>
-                    @for (c of xlsxCounts(); track c.severity) {
-                      <tr [attr.data-severity]="c.severity">
-                        <td><span [class]="severityClass(c.severity)">{{ c.label }}</span></td>
-                        <td>{{ c.count }}</td>
-                      </tr>
-                    }
-                    <tr data-severity="manual">
-                      <td>Pozycje checklisty</td>
-                      <td>{{ x.counts.manualChecks }}</td>
-                    </tr>
-                  </tbody>
-                </table>
+              <div class="section static" data-section="notices">
+                @if (x.workbook.isEmpty) {
+                  <p class="xlsx-notice" data-testid="xlsx-empty">
+                    <span class="mark" aria-hidden="true">i</span>
+                    <b>Skoroszyt jest pusty.</b> Nie zawiera treści do oceny – kryteria zależne od treści mają stan „Nie dotyczy”.
+                  </p>
+                }
+                @if (x.workbook.hasMacros) {
+                  <p class="xlsx-notice" data-testid="xlsx-macros">
+                    <span class="mark" aria-hidden="true">i</span>
+                    <b>Skoroszyt zawiera makra.</b> Makr nie uruchomiono i nie oceniano; formularze i okna tworzone przez makra
+                    wymagają oceny ręcznej.
+                  </p>
+                }
               </div>
             </div>
           </details>
@@ -541,11 +520,6 @@
             </div>
           </details>
           }
-
-          <p class="xlsx-disclaimer" data-testid="xlsx-disclaimer">
-            <b>{{ xlsxDisclaimer }}.</b> Raport z automatycznej analizy pliku; nie zastępuje audytu dostępności ani testów
-            z technologiami wspomagającymi.
-          </p>
         </div>
       }
       </div>

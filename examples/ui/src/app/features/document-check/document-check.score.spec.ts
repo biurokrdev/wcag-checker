@@ -253,7 +253,7 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     expect(text(q('score-breakdown'))).toContain('Policzono kryteriów: 3');
     // Zdanie podsumowania i dotychczasowe zastrzeżenie Excela bez zmian.
     expect(text(q('disclaimer-line'))).toBe('Wynik automatyczny nie potwierdza zgodności z WCAG');
-    expect(text(q('xlsx-disclaimer'))).toContain('Wynik automatyczny nie potwierdza zgodności z WCAG.');
+    expect(q('xlsx-disclaimer')).toBeNull();
 
     showTab('findings');
     expect(all('finding-criticality').map((b) => text(b))).toEqual(['C krytyczność: krytyczny', 'H krytyczność: wysoki', 'M krytyczność: średni', 'L krytyczność: niski']);

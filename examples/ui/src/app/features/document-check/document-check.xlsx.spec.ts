@@ -486,41 +486,32 @@ describe('DocumentCheck – Excel audit', () => {
 
   // ------------------------------------------------------------ podsumowanie
 
-  it('shows the Excel sections in the standards tab like Word: a tab per block, collapsible blocks, always-open sections', () => {
-    const { fixture, el, q, text, audit } = render();
+  it('shows the criteria matrix in the standards tab like Word; notes about the workbook get a block only when there are any', () => {
+    const { el, q, text, audit } = render();
     audit();
-    // „Podsumowanie” ma sam wskaźnik; bloki są w zakładce „Standardy”, wybierane tą samą listą zakładek co w Wordzie.
+    // „Podsumowanie” ma sam wskaźnik; macierz kryteriów jest w zakładce „Standardy”, w takim samym bloku jak w Wordzie.
     expect(q('panel-summary')!.querySelector('.standard-block')).toBeNull();
     const panel = q('panel-standards')!;
+    // Zwykły skoroszyt: jedna zakładka (bez „Wszystkie”, bo nie ma z czego wybierać) i jeden blok.
     const subtabs = Array.from(q('standard-tabs')!.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    expect(subtabs.map((t) => text(t))).toEqual(['Wszystkie', 'WCAG 2.2 – zgłoszenia', 'WCAG 2.2 – kryteria']);
-    expect(subtabs.map((t) => t.getAttribute('aria-selected'))).toEqual(['true', 'false', 'false']);
-    const shown = () => Array.from(panel.querySelectorAll<HTMLElement>('details.standard-block')).map((b) => b.getAttribute('data-standard'));
-    subtabs[2].click();
-    fixture.detectChanges();
-    expect(shown()).toEqual(['xlsx-criteria']);
-    subtabs[0].click();
-    fixture.detectChanges();
-    expect(shown()).toEqual(['xlsx-workbook', 'xlsx-criteria']);
-
+    expect(subtabs.map((t) => text(t))).toEqual(['WCAG 2.2 – kryteria']);
     const blocks = Array.from(panel.querySelectorAll<HTMLDetailsElement>('details.standard-block'));
-    expect(blocks.map((b) => text(b.querySelector(':scope > summary.standard-bar > h3')))).toEqual(['WCAG 2.2 – zgłoszenia', 'WCAG 2.2 – kryteria']);
+    expect(blocks.map((b) => b.getAttribute('data-standard'))).toEqual(['xlsx-criteria']);
+    expect(blocks.map((b) => text(b.querySelector(':scope > summary.standard-bar > h3')))).toEqual(['WCAG 2.2 – kryteria']);
     expect(blocks.every((b) => b.open)).toBe(true);
-    for (const b of blocks) expect(b.querySelector(':scope > .standard-body > .section.static')).toBeTruthy();
     expect(panel.querySelector('details.section')).toBeNull();
     const sections = Array.from(panel.querySelectorAll<HTMLElement>('.section.static > h4.section-bar')).map((s) => text(s));
-    expect(sections).toEqual(['Zgłoszenia według wagi (5)', 'Stan kryteriów (niespełnione: 1, brak wykrytych problemów: 1, do oceny ręcznej: 2, nie dotyczy: 1, zależy od programu – nie oceniano: 1)']);
+    expect(sections).toEqual(['Stan kryteriów (niespełnione: 1, brak wykrytych problemów: 1, do oceny ręcznej: 2, nie dotyczy: 1, zależy od programu – nie oceniano: 1)']);
+    // Tabeli „Zgłoszenia według wagi” nie ma – te liczby są w nagłówku raportu.
+    expect(q('xlsx-counts')).toBeNull();
+    expect(text(q('counts-line'))).toContain('błędy: 1 · ostrzeżenia: 1');
     // Checklista ma własną zakładkę (blok „Checklista oceny ręcznej”), nie jest już sekcją kryteriów.
     expect(text(q('panel-checklist')!.querySelector('h3.standard-bar'))).toBe('Checklista oceny ręcznej');
-
-    const counts = Array.from(q('xlsx-counts')!.querySelectorAll('tbody tr')).map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => text(td)).join(': '));
-    expect(counts).toEqual(['Błędy: 1', 'Ostrzeżenia: 1', 'Do weryfikacji: 1', 'Informacje: 1', 'Pozycje checklisty: 2']);
-    expect(q('xlsx-counts')!.querySelector('[data-severity="needs-review"] span')!.className).toBe('status-manual');
 
     const rows = Array.from(q('xlsx-criteria-table')!.querySelectorAll('tbody tr'));
     expect(rows.map((r) => r.getAttribute('data-criterion'))).toEqual(['1.1.1', '1.3.1', '1.4.3', '1.4.4', '1.4.10', '2.4.1']);
     expect(q('xlsx-checklist')!.querySelectorAll('[data-testid="xlsx-check"]')).toHaveLength(2);
-    expect(text(q('xlsx-disclaimer'))).toContain('Wynik automatyczny nie potwierdza zgodności z WCAG.');
+    expect(q('xlsx-disclaimer')).toBeNull();
     // Kolory sekcji Excela jako zmienne --xr-* na kontenerze.
     const container = q('xlsx-summary')!;
     for (const [key, value] of Object.entries(XLSX_RESULTS_COLORS)) expect(container.style.getPropertyValue(xlsxResultsCssName(key))).toBe(value);
