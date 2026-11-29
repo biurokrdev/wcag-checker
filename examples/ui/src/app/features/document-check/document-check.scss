@@ -407,27 +407,21 @@
   margin: 0.75rem 0 0.25rem;
 }
 
-// Wiersz nad listą zgłoszeń: stan filtrów po lewej (gdy działają), przycisk „Filtry…” po prawej.
-.filter-bar {
+// Nagłówek listy zgłoszeń (oprawa jak „Szczegóły”): tytuł po lewej, stan filtrów po prawej (gdy działają).
+.list-head {
   flex: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.25rem 0 0.5rem;
-  border-bottom: 1px solid var(--line);
+  // Ta sama wysokość co nagłówek „Szczegóły” z przyciskami, żeby pomarańczowe linie obu paneli stały równo.
+  min-height: 2.35rem;
+  margin-top: 0.4rem;
 
   .filter-status {
     margin: 0;
     font-size: 0.85rem;
     color: var(--muted);
   }
-
-  .filter-toggle {
-    margin-left: auto;
-  }
 }
 
-// Wyszukiwanie i filtry nad listą zgłoszeń (po otwarciu przyciskiem).
+// Wyszukiwanie i filtry nad listą zgłoszeń.
 .findings-filter {
   flex: none;
   display: flex;
@@ -580,17 +574,9 @@
 }
 
 // ---- Szczegóły zgłoszenia nowych reguł: instrukcja naprawy i tabela właściwości.
+// „Jak naprawić”: zwykła sekcja szczegółów, w tym samym stylu co „Opis” i „Informacje” (bez tła i paska).
 .fix {
-  margin: 0 0 0.8rem;
-  padding: 0.6rem 0.9rem;
-  background: var(--surface-2);
-  border-left: 4px solid var(--orange);
-  border-radius: 0 6px 6px 0;
-
-  h5 {
-    margin: 0 0 0.25rem;
-    font-size: 0.95rem;
-  }
+  margin: 0 0 0.6rem;
 
   p {
     margin: 0;
@@ -661,12 +647,14 @@
   .finding {
     width: 100%;
     display: grid;
-    grid-template-columns: 2.4rem auto auto auto auto auto;
+    // Stałe kolumny numeru, wagi i krytyczności: odznaka i tytuł zaczynają się w każdym wierszu w tym samym miejscu,
+    // niezależnie od długości słowa wagi („błąd” / „ostrzeżenie”) i liczby wierszy tytułu.
+    grid-template-columns: 2.4rem 5.9rem 1.5rem minmax(0, 1fr) auto auto;
+    align-items: start;
     grid-template-areas:
       'nr severity crit code occ check'
       'nr snippet snippet snippet snippet snippet';
-    column-gap: 0.6rem;
-    justify-content: start;
+    column-gap: 0.5rem;
     text-align: left;
     font-weight: 400;
     padding: 0.45rem 0.5rem 0.45rem 0.3rem;
@@ -707,7 +695,9 @@
     // (starsze API) nie przesuwał ich w wolną kolumnę.
     app-criticality-badge {
       grid-area: crit;
-      align-self: center;
+      // W pierwszym wierszu tytułu (nie w połowie wysokości zawiniętego tytułu).
+      align-self: start;
+      margin-top: 0.1rem;
     }
 
     > span:nth-child(2) {
@@ -743,6 +733,16 @@
   &.pager-top {
     border-bottom: 1px solid var(--line);
   }
+}
+
+// Etykieta sekcji w szczegółach zgłoszenia (wygląd jak „Jak naprawić”).
+.section-label {
+  margin: 0.7rem 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.preview > .section-label {
+  margin-top: 0;
 }
 
 .finding-detail {

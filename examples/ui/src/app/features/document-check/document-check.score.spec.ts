@@ -219,7 +219,8 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
 
     pick(1);
     expect(text(q('finding-detail-criticality'))).toBe('krytyczność: wysoki');
-    expect(q('finding-detail-criticality')!.querySelector('.visually-hidden')).toBeNull();
+    // W szczegółach widać samą nazwę poziomu; przedrostek „krytyczność:” słyszy tylko czytnik ekranu.
+    expect(q('finding-detail-criticality')!.querySelector('.visually-hidden')!.textContent).toBe('krytyczność: ');
   });
 
   it('Word: an older API without criticality and score renders the report as before (no block, no badges)', () => {
@@ -281,17 +282,11 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
       http.match(() => true);
     };
 
-    // Filtry są schowane pod przyciskiem „Filtry…” nad listą i pokazują się na żądanie.
-    const toggle = q<HTMLButtonElement>('filter-toggle')!;
-    expect(text(toggle)).toBe('Filtry…');
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(toggle.getAttribute('aria-controls')).toBe('findings-filter');
-    expect(q('findings-filter')).toBeNull();
-    toggle.click();
-    fixture.detectChanges();
-    expect(text(toggle)).toBe('Ukryj filtry');
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(q('findings-filter')!.id).toBe('findings-filter');
+    // Filtry są zawsze widoczne, pod nagłówkiem „Lista zgłoszeń”.
+    expect(q('filter-toggle')).toBeNull();
+    expect(text(q('findings-list-title'))).toBe('Lista zgłoszeń');
+    expect(q('findings-list-title')!.tagName).toBe('H3');
+    expect(q('findings-list-title')!.parentElement!.nextElementSibling).toBe(q('findings-filter'));
     expect(q('findings-filter')!.getAttribute('role')).toBe('search');
     expect(q('findings-filter')!.nextElementSibling).toBe(q('findings-list'));
     // Bez filtrów nie ma wiersza „Pokazano…”, a paska postępu nie ma wcale.
@@ -345,6 +340,8 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
 
     // Stan weryfikacji: zweryfikowane zgłoszenie znika z „Do przejrzenia”, a licznik zakładki maleje.
     pick(0);
+    // Sekcje szczegółów mają proste etykiety („Jak naprawić” i „Podgląd” dochodzą, gdy zgłoszenie je ma).
+    expect(Array.from(q('finding-detail')!.querySelectorAll('h5')).map((h) => text(h))).toEqual(['Opis', 'Informacje']);
     q('verify-button')!.click();
     fixture.detectChanges();
     expect(text(q('tab-findings'))).toBe('Zgłoszenia (3 z 4)');
@@ -361,19 +358,7 @@ describe('DocumentCheck – criticality badges and the automatic score', () => {
     // Filtry łączą się ze sobą.
     set('filter-criticality', 'low', 'change');
     expect(shown()).toEqual([]);
-
-    // Schowanie filtrów ich nie wyłącza: stan „Pokazano…” z „Wyczyść filtry” zostaje widoczny, a wybór wraca po otwarciu.
-    toggle.click();
-    fixture.detectChanges();
-    expect(q('findings-filter')).toBeNull();
-    expect(shown()).toEqual([]);
     expect(text(q('filter-status'))).toBe('Pokazano 0 z 4. Wyczyść filtry');
-    toggle.click();
-    fixture.detectChanges();
-    expect(q<HTMLSelectElement>('filter-criticality')!.value).toBe('low');
-    expect(q<HTMLSelectElement>('filter-state')!.value).toBe('verified');
-    toggle.click();
-    fixture.detectChanges();
     q('filter-clear')!.click();
     fixture.detectChanges();
     expect(q('filter-status')).toBeNull();
