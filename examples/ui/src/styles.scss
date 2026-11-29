@@ -1,23 +1,23 @@
-/* Styl jak w produkcyjnym walidatorze: jasne tło, pomarańczowy cienki tytuł, indygo etykiety i łącza,
-   szare paski sekcji, tabele z pomarańczową linią pod nagłówkami, status jako kolorowe słowo.
-   Sekcje to białe karty z cienką ramką i zaokrągleniem; pomarańcz jest akcentem, nie kolorem tekstu. */
+/* Jasne, chłodne tło, białe karty z cienką ramką i zaokrągleniem, jeden kolor akcentu (indygo) dla przycisków,
+   łączy, zaznaczeń i linii pod nagłówkami; status jako kolorowe słowo. Kolory stanów (błąd, ostrzeżenie, informacja,
+   poprawnie) są osobne i nie pełnią roli akcentu. */
 :root {
-  --ink: #333;
-  --muted: #666;
-  --line: #e2e2e2;
-  --line-strong: #c4c4c4;
-  --page: #f4f4f4;
+  --ink: #1f2933;
+  --muted: #5b6673;
+  --line: #e3e8ee;
+  --line-strong: #c3ccd6;
+  --page: #f5f7fa;
   --surface: #fff;
-  --surface-2: #ececec;
-  --orange: #ff6200;
-  --orange-soft: #ff8a3d;
-  --indigo: #524fb7;
-  --indigo-dark: #443f9f;
+  --surface-2: #eef1f5;
+  --accent: #4338ca;
+  --accent-soft: #6366f1;
+  --indigo: #4338ca;
+  --indigo-dark: #3730a3;
   --ok: #1b7a3c;
   --bad: #c1281f;
   --warn: #9a6200;
   --info: #2d5f9a;
-  --select-bg: #fff4ea;
+  --select-bg: #eef2ff;
 }
 
 * {
@@ -51,7 +51,7 @@ button {
   font-weight: 600;
   padding: 0.5rem 1.1rem;
   border: 1px solid var(--indigo);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--indigo);
   color: #fff;
   cursor: pointer;
@@ -69,7 +69,7 @@ button {
     color: var(--indigo);
 
     &:hover:not(:disabled) {
-      background: #efeef8;
+      background: #eef2ff;
     }
   }
 
@@ -116,7 +116,7 @@ input,
 a,
 summary {
   &:focus-visible {
-    outline: 2px solid var(--orange);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
@@ -141,7 +141,7 @@ table {
   th {
     font-weight: 600;
     color: var(--ink);
-    border-bottom: 2px solid var(--orange);
+    border-bottom: 2px solid var(--accent);
   }
 }
 

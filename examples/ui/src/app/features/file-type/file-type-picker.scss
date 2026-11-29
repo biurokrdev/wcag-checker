@@ -17,10 +17,13 @@
   margin: 0 0 0.55rem;
 }
 
+// Ten sam wygląd co .field-label pozostałych sekcji ekranu.
 .title {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--ftp-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ftp-legend);
   margin: 0;
 }
 
@@ -41,7 +44,7 @@
   display: flex;
   flex-direction: column;
   border: 2px solid var(--ftp-tile-border);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--ftp-tile);
   color: var(--ftp-text);
   transition: border-color 120ms ease;

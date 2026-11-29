@@ -154,8 +154,8 @@ describe('DocumentCheck – Excel audit', () => {
 
     chooseType('xlsx');
     expect(panel().classList).toContain('upload-accessible');
-    expect(panel().style.getPropertyValue('--dc-drop-text')).toBe('#333333');
-    expect(panel().style.getPropertyValue('--dc-focus')).toBe('#524fb7');
+    expect(panel().style.getPropertyValue('--dc-drop-text')).toBe('#1f2933');
+    expect(panel().style.getPropertyValue('--dc-focus')).toBe('#4338ca');
 
     chooseType('docx');
     expect(panel().getAttribute('class')).toBe('panel-soft');

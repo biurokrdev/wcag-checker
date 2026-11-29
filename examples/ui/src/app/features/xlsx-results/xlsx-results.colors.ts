@@ -4,20 +4,20 @@
 // app-xlsx-checklist dziedziczą zmienne) korzystają wyłącznie z nich, a test kontrastu (xlsx-results.colors.spec.ts)
 // liczy współczynniki z tych samych wartości. Nagłówek, zakładki i lista zgłoszeń mają style raportu Word.
 // page, panel, surface, text i accent powtarzają globalne --page, --surface-2, --surface, --ink i --indigo
-// (src/styles.scss). Globalnego --muted (#777) i pomarańczowego fokusu widok nie używa – mają za niski kontrast
+// (src/styles.scss). Globalnego --muted (#6b7280) i pomarańczowego fokusu widok nie używa – mają za niski kontrast
 // na szarym panelu.
 export const XLSX_RESULTS_COLORS = {
   // Tło strony: nagłówek raportu, nagłówki sekcji, stopka.
-  page: '#f4f4f4',
+  page: '#f5f7fa',
   // Szary panel sekcji (przełączniki, legenda, checklista).
-  panel: '#ececec',
+  panel: '#eef1f5',
   // Białe karty zgłoszeń, tabele i pozycje checklisty.
   surface: '#ffffff',
-  text: '#333333',
+  text: '#1f2933',
   // Tekst pomocniczy (typ kontroli, kod reguły, liczniki) – zamiast globalnego --muted.
-  textSoft: '#595959',
+  textSoft: '#4b5563',
   // Nagłówki, łącza, wskaźnik fokusu, status „do weryfikacji” / „do oceny ręcznej”.
-  accent: '#524fb7',
+  accent: '#4338ca',
   // Błąd / „Niespełnione”.
   error: '#c1281f',
   // Ostrzeżenie – tylko na białym tle.
@@ -27,14 +27,14 @@ export const XLSX_RESULTS_COLORS = {
   // „Brak wykrytych problemów” i „Nie dotyczy”: neutralna szarość, celowo nie zieleń.
   neutral: '#4a4a4a',
   // Obramowanie kart, tabel i pól (elementy interfejsu – próg 3:1).
-  border: '#6b6b6b',
+  border: '#64748b',
   // Etykieta „zależy od oprogramowania” i dobra praktyka.
-  chip: '#efeef8',
+  chip: '#eef2ff',
   // Informacja (pusty skoroszyt, makra).
   notice: '#e9f0f8',
   noticeBorder: '#5b7fa8',
   // Stopka z zastrzeżeniem.
-  footer: '#333333',
+  footer: '#1f2933',
   onFooter: '#ffffff',
 } as const;
 

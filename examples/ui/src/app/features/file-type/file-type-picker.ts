@@ -16,6 +16,7 @@ let nextId = 0;
     '[style.--ftp-page]': 'colors.page',
     '[style.--ftp-panel]': 'colors.panel',
     '[style.--ftp-text]': 'colors.text',
+    '[style.--ftp-legend]': 'colors.legend',
     '[style.--ftp-accent]': 'colors.accent',
     '[style.--ftp-on-accent]': 'colors.onAccent',
     '[style.--ftp-tile]': 'colors.tile',

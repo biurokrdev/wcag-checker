@@ -5,25 +5,27 @@
 // przy zmianie tych tokenów trzeba je tu zaktualizować ręcznie. Globalnych tokenów sekcja nie zmienia.
 export const FILE_TYPE_PICKER_COLORS = {
   // Tło strony, na którym leży legenda.
-  page: '#f4f4f4',
+  page: '#f5f7fa',
   // Tło pod kafelkami: kafelki leżą wprost na tle strony.
-  panel: '#f4f4f4',
+  panel: '#f5f7fa',
   // Tekst kafelków i odznaki (także kafelka niedostępnego – bez przygaszania).
-  text: '#333333',
-  // Legenda, obramowanie zaznaczonego kafelka, znacznik ✓, wskaźnik fokusu.
-  accent: '#524fb7',
+  text: '#1f2933',
+  // Legenda sekcji: drobna etykieta wersalikami, jak pozostałe etykiety sekcji (powtarza globalne --muted).
+  legend: '#5b6673',
+  // Obramowanie zaznaczonego kafelka, znacznik ✓, wskaźnik fokusu.
+  accent: '#4338ca',
   // Znak ✓ na tle akcentu.
   onAccent: '#ffffff',
   // Kafelek dostępny, niezaznaczony.
   tile: '#ffffff',
   // Obramowanie kafelka niezaznaczonego i niedostępnego oraz pustego znacznika.
-  tileBorder: '#6b6b6b',
+  tileBorder: '#64748b',
   // Tło kafelka zaznaczonego.
-  tileSelected: '#efeef8',
+  tileSelected: '#eef2ff',
   // Tło kafelka niedostępnego („wyszarzenie” tłem i przerywanym obramowaniem, nie kolorem tekstu).
-  tileUnavailable: '#dcdcdc',
+  tileUnavailable: '#d8dee6',
   // Odznaka „Dostępne niebawem”.
-  badge: '#333333',
+  badge: '#1f2933',
   onBadge: '#ffffff',
 } as const;
 
@@ -32,7 +34,7 @@ export type FileTypePickerColor = keyof typeof FILE_TYPE_PICKER_COLORS;
 // Pary pierwszy plan / tło faktycznie użyte w arkuszu stylów, z progiem WCAG:
 // 4,5 – tekst (SC 1.4.3), 3 – obramowania, znaczniki i fokus (SC 1.4.11, 2.4.7/2.4.11).
 export const FILE_TYPE_PICKER_CONTRAST_PAIRS: readonly { what: string; fg: FileTypePickerColor; bg: FileTypePickerColor; min: 4.5 | 3 }[] = [
-  { what: 'legenda na tle strony', fg: 'accent', bg: 'page', min: 4.5 },
+  { what: 'legenda na tle strony', fg: 'legend', bg: 'page', min: 4.5 },
   { what: 'tekst kafelka niezaznaczonego', fg: 'text', bg: 'tile', min: 4.5 },
   { what: 'tekst kafelka zaznaczonego', fg: 'text', bg: 'tileSelected', min: 4.5 },
   { what: 'tekst kafelka niedostępnego (PDF)', fg: 'text', bg: 'tileUnavailable', min: 4.5 },

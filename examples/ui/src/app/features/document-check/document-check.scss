@@ -1,18 +1,17 @@
-// Ekran wczytania: pomarańczowy cienki tytuł, indygo etykiety pól, białe karty sekcji. Na szerokim ekranie dwie kolumny:
+// Ekran wczytania: tytuł na białej belce z paskiem akcentu, drobne etykiety sekcji wersalikami, białe karty sekcji. Na szerokim ekranie dwie kolumny:
 // po lewej ustawienia (standardy, rodzaj dokumentu), po prawej duża strefa pliku. Układ robi sam arkusz stylów –
 // struktura strony się nie zmienia (bramka regresji ścieżki Word porównuje DOM sekcji znak po znaku).
 .page-title {
-  font-size: 2rem;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  color: var(--orange);
-  // Tytuł stoi na białej belce: pomarańcz ma na niej 3:1 (duży tekst), na szarym tle strony tylko 2,7:1.
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
   margin: 0 0 1.75rem;
-  padding: 0.9rem 1.25rem 1rem;
+  padding: 1rem 1.25rem 1.05rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 5px solid var(--orange);
-  border-radius: 10px;
+  border-left: 5px solid var(--accent);
+  border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 
   .version {
@@ -89,17 +88,20 @@
   }
 }
 
+// Etykieta sekcji: drobna, wersalikami, w stonowanym kolorze – porządkuje stronę, nie konkuruje z treścią kart.
 .field-label {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
   margin: 0 0 0.55rem;
 }
 
 .panel-soft {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   padding: 1.1rem 1.25rem 1.2rem;
   margin: 0 0 1.5rem;
@@ -128,7 +130,7 @@
   cursor: pointer;
 
   &:hover {
-    background: #f7f7fb;
+    background: #f5f7ff;
   }
 
   input {
@@ -165,10 +167,10 @@
   gap: 0.9rem;
   min-height: 13rem;
   padding: 1.5rem 1rem;
-  border: 2px dashed #6b6b6b;
-  border-radius: 10px;
+  border: 2px dashed #64748b;
+  border-radius: 12px;
   color: var(--ink);
-  background: #fafafa;
+  background: #f8fafc;
   text-align: center;
   transition:
     background-color 120ms ease,
@@ -185,14 +187,14 @@
     width: 3.75rem;
     height: 3.75rem;
     border-radius: 50%;
-    background: #fff1e8;
-    color: var(--orange);
+    background: #eef2ff;
+    color: var(--accent);
     font-size: 2rem;
     line-height: 1;
   }
 
   &.active {
-    background: #efeef8;
+    background: #eef2ff;
     border-color: var(--indigo);
     border-style: solid;
   }
@@ -265,7 +267,7 @@
     width: 0.9rem;
     height: 0.9rem;
     border: 2px solid var(--line);
-    border-top-color: var(--orange);
+    border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 0.9s linear infinite;
   }
@@ -283,7 +285,7 @@
   padding: 1.1rem 1.25rem 0.9rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 }
 
@@ -370,7 +372,7 @@
 
     &.active {
       color: var(--ink);
-      border-bottom-color: var(--orange);
+      border-bottom-color: var(--accent);
     }
   }
 }
@@ -490,7 +492,7 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--orange);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
@@ -503,7 +505,7 @@
   background: var(--surface);
   margin: 0 0 1.25rem;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   overflow: hidden;
 }
@@ -515,7 +517,7 @@
   padding: 0.8rem 1.25rem 0.8rem 1rem;
   background: var(--surface);
   color: var(--ink);
-  border-left: 5px solid var(--orange);
+  border-left: 5px solid var(--accent);
   border-bottom: 1px solid var(--line);
 }
 
@@ -666,7 +668,7 @@ details.standard-block:not([open]) > summary.standard-bar {
 .no-findings {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 2rem 1.25rem;
   text-align: center;
 
@@ -693,7 +695,7 @@ details.standard-block:not([open]) > summary.standard-bar {
 .findings-list {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   padding: 0.5rem 0.75rem;
   position: sticky;
@@ -747,7 +749,7 @@ details.standard-block:not([open]) > summary.standard-bar {
 
     &.selected {
       background: var(--select-bg);
-      border-left-color: var(--orange);
+      border-left-color: var(--accent);
     }
 
     &.verified {
@@ -823,7 +825,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   padding: 0.9rem 1.1rem 1.1rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
   min-height: 10rem;
 
@@ -877,7 +879,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--orange);
+  border-bottom: 2px solid var(--accent);
 
   h3 {
     margin: 0;
@@ -910,7 +912,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   .original img {
     max-height: 320px;
     width: auto;
-    border-color: var(--orange);
+    border-color: var(--accent);
   }
 }
 
@@ -973,7 +975,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   // Wybór pokazuje samo pole (natywne radio), a kafelek dodatkowo tłem i obramowaniem.
   &:has(input:checked) {
     border-color: var(--indigo);
-    background: #efeef8;
+    background: #eef2ff;
     box-shadow: inset 0 0 0 1px var(--indigo);
     font-weight: 600;
   }
@@ -990,7 +992,7 @@ details.standard-block:not([open]) > summary.standard-bar {
 .document-kind-hint {
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
-  color: #555;
+  color: #4b5563;
 }
 
 // ---- Ustawienia (Word): odstępstwa od domyślnych schowane pod przyciskiem przy nagłówku „Co zrobić z plikiem”.
@@ -1053,7 +1055,7 @@ details.standard-block:not([open]) > summary.standard-bar {
 
 .setting-hint {
   font-size: 0.88rem;
-  color: #555;
+  color: #4b5563;
 }
 
 .setting-options {
@@ -1084,7 +1086,7 @@ details.standard-block:not([open]) > summary.standard-bar {
   cursor: pointer;
 
   &:hover {
-    background: #f7f7fb;
+    background: #f5f7ff;
   }
 
   input {
@@ -1171,7 +1173,7 @@ details.standard-block:not([open]) > summary.standard-bar {
 }
 
 // Akcja jeszcze nieobsługiwana dla formatu: zablokowany przycisk i odznaka „Dostępne niebawem” (opis przycisku
-// przez aria-describedby). Kolory odznaki jak w kafelku PDF sekcji „Typ pliku” (#fff na #333, 12,6:1).
+// przez aria-describedby). Kolory odznaki jak w kafelku PDF sekcji „Typ pliku” (#fff na #1f2933, 12,6:1).
 .coming-soon-action {
   display: inline-flex;
   align-items: center;
