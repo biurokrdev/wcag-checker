@@ -1,4 +1,5 @@
 import { Component, ElementRef, Injector, afterNextRender, computed, inject, input, linkedSignal, output, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { Finding, OutlineEntry, SEVERITY_LABEL, StructureNode, issueLabel } from '../../core/models';
 
 // Stan węzła liczony ze zgłoszeń: błąd, gdy jest choć jedno zgłoszenie o wadze „błąd”; ostrzeżenie, gdy są tylko
@@ -66,6 +67,7 @@ const STATE_ICON: Record<NodeState, string> = { ok: '✓', warning: '!', error: 
 // renderowana porcjami po PAGE wierszy – „Rozwiń wszystko” na kilku tysiącach węzłów nie tworzy ich naraz w DOM.
 @Component({
   selector: 'app-content-tree',
+  imports: [NgTemplateOutlet],
   templateUrl: './content-tree.html',
   styleUrl: './content-tree.scss',
 })

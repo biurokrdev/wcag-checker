@@ -175,10 +175,7 @@
 }
 
 .node-detail {
-  margin: 0.8rem 1rem 0;
-  padding: 0.6rem 0.9rem;
-  background: var(--surface-2);
-  border-left: 4px solid var(--orange);
+  margin: 0;
 
   p {
     margin: 0 0 0.3rem;
@@ -196,4 +193,59 @@
       margin: 0.15rem 0;
     }
   }
+}
+
+// Dwie kolumny jak w „Zgłoszeniach”: drzewo po lewej, szczegóły wybranego elementu po prawej (przyklejone do okna),
+// żeby przy długim drzewie nie trzeba było przewijać na sam dół.
+.tree-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding: 0 1rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tree-main {
+  min-width: 0;
+
+  .empty {
+    margin: 0.4rem 0 0;
+  }
+}
+
+.tree-side {
+  min-width: 0;
+  position: sticky;
+  top: 0.5rem;
+  max-height: calc(100vh - 1rem);
+  overflow-y: auto;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.9rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  @media (max-width: 900px) {
+    position: static;
+    max-height: none;
+  }
+}
+
+.side-title {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.05rem;
+  border-bottom: 2px solid var(--orange);
+}
+
+.side-empty {
+  margin: 0;
+}
+
+// Bez drzewa (sama lista nagłówków) podgląd miejsca stoi pod listą.
+.outline-slot {
+  margin: 0 1rem;
 }

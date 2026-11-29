@@ -1,4 +1,7 @@
 <!-- Drzewo treści Word w zakładce „Hierarchia dokumentu” (nagłówek zakładki daje app-hierarchy-panel). -->
+<!-- Treść wstawiana przez ekran (podgląd miejsca): jedno gniazdo, rysowane w kolumnie szczegółów albo – gdy drzewa
+     nie ma – pod listą nagłówków. -->
+<ng-template #slot><ng-content /></ng-template>
 <div class="content-tree" data-testid="content-tree">
   @if (tree().all.length === 0) {
     <!-- Brak drzewa treści (pusty dokument albo API bez drzewa): lista nagłówków z wyniku. -->
@@ -12,6 +15,7 @@
         }
       </ol>
     }
+    <div class="outline-slot"><ng-container [ngTemplateOutlet]="slot" /></div>
   } @else {
     <p class="muted summary-line" data-testid="tree-summary">{{ summary() }}</p>
 
@@ -35,9 +39,12 @@
     </div>
 
     @if (outsideSummary(); as outside) {
-      <p class="muted" data-testid="tree-outside">{{ outside }}</p>
+      <p class="muted summary-line" data-testid="tree-outside">{{ outside }}</p>
     }
 
+    <!-- Drzewo po lewej, szczegóły wybranego elementu (i podgląd miejsca, wstawiany przez ekran) po prawej. -->
+    <div class="tree-layout">
+    <div class="tree-main">
     @if (visible().length === 0) {
       <p class="muted empty" data-testid="tree-no-problems">Żaden węzeł drzewa nie ma błędów ani ostrzeżeń.</p>
     } @else {
@@ -91,7 +98,13 @@
         </p>
       }
     }
+    </div>
 
+    <aside class="tree-side" aria-labelledby="tree-side-title" data-testid="tree-side">
+    <h4 class="side-title" id="tree-side-title">Szczegóły</h4>
+    @if (!selected()) {
+      <p class="muted side-empty" data-testid="tree-side-empty">Wybierz element drzewa, aby zobaczyć jego opis, zgłoszenia i miejsce w dokumencie.</p>
+    }
     <div aria-live="polite">
       @if (selected(); as s) {
         <div class="node-detail" data-testid="tree-detail">
@@ -113,6 +126,9 @@
           }
         </div>
       }
+    </div>
+    <ng-container [ngTemplateOutlet]="slot" />
+    </aside>
     </div>
   }
 </div>

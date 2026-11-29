@@ -366,8 +366,8 @@
       [wordFindings]="wordFindings()"
       (showFinding)="showFindingFromHierarchy($event)"
       (previewPlace)="previewPlace($event)"
-    />
-
+    >
+    <!-- Podgląd miejsca: w kolumnie szczegółów obok drzewa (projekcja treści przez panel do drzewa). -->
     @if (locationKey()) {
       <section class="location-preview" data-testid="location-preview" aria-label="Podgląd miejsca w dokumencie">
         <div class="detail-head">
@@ -397,6 +397,7 @@
         }
       </section>
     }
+    </app-hierarchy-panel>
     </div>
 
     <!-- Standardy (tylko Word): kontrole każdego standardu w osobnej zakładce – jeden standard naraz, bez przewijania
