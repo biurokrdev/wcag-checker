@@ -174,7 +174,7 @@ Błędy techniczne to `ProblemDetails` z polskim tytułem; nigdy nie udają wyni
   "counts": { "errors": 6, "warnings": 6, "infos": 1 },
   "issues": [
     { "code": "IMAGE_MISSING_ALT_TEXT", "severity": "Error", "category": "Images", "message": "Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego.", "standard": "wcag/2.1", "fixable": true },
-    { "code": "INVALID_HYPERLINK", "severity": "Error", "category": "Hyperlinks", "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.example.org”.", "standard": "wcag/2.1", "fixable": false },
+    { "code": "INVALID_HYPERLINK", "severity": "Error", "category": "Hyperlinks", "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.example.org”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).", "standard": "wcag/2.1", "fixable": false },
     { "code": "INVALID_MARGINS", "severity": "Warning", "category": "Quality", "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.", "standard": "firmowy/1.9", "fixable": true },
     { "code": "MANUAL_CHECK_SUGGESTED", "severity": "Info", "category": "Document", "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie …", "standard": "wcag/2.1", "fixable": false }
   ],
