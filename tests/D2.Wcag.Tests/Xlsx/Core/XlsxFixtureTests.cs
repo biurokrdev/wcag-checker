@@ -4,7 +4,7 @@ using D2.Wcag.Xlsx;
 namespace D2.Wcag.Tests.Xlsx.Core;
 
 // Fixtury XLSX: pliki w tests/fixtures/xlsx są commitowane i muszą odpowiadać generatorowi (tests/D2.Wcag.Fixtures/Xlsx).
-// Regeneracja: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Xlsx_Fixtures (eng/update-xlsx-fixtures.ps1).
+// Regeneracja: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Xlsx_Fixtures.
 public class XlsxFixtureTests
 {
     public static IEnumerable<object[]> Names() => XlsxFixtureCatalog.All.Select(f => new object[] { f.Name });
@@ -28,9 +28,9 @@ public class XlsxFixtureTests
             return;
         }
 
-        Assert.True(File.Exists(path), $"Brak pliku tests/fixtures/xlsx/{fileName}; uruchom eng/update-xlsx-fixtures.ps1.");
+        Assert.True(File.Exists(path), $"Brak pliku tests/fixtures/xlsx/{fileName}; odtwórz: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Fixtures.");
         var difference = Difference(FixtureXlsx.Parts(File.ReadAllBytes(path)), FixtureXlsx.Parts(generated));
-        Assert.True(difference is null, $"tests/fixtures/xlsx/{fileName} nie odpowiada generatorowi ({difference}); uruchom eng/update-xlsx-fixtures.ps1.");
+        Assert.True(difference is null, $"tests/fixtures/xlsx/{fileName} nie odpowiada generatorowi ({difference}); odtwórz: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Fixtures.");
     }
 
     [Theory]

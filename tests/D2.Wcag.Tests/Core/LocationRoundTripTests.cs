@@ -100,7 +100,7 @@ public class LocationRoundTripTests
         Assert.IsType<Drawing>(docx.Resolve("header/0:Drawing:0"));
     }
 
-    // Założenie z docs/contracts.md pkt 10: akapity z mc:Choice i mc:Fallback są liczone oba (osobne numery),
+    // Założenie: akapity z mc:Choice i mc:Fallback są liczone oba (osobne numery),
     // a run pola tekstowego należy do akapitu zagnieżdżonego, więc numery runów akapitu zewnętrznego mają lukę.
     [Fact]
     public void AlternateContent_CountsBothChoiceAndFallbackParagraphs_WithStableKeys()

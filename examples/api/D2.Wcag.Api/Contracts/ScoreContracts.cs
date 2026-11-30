@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 namespace D2.Wcag.Api.Contracts;
 
 // Krytyczność zgłoszeń i wskaźnik automatyczny – kontrakty wspólne dla dokumentów Word (api/wcag-documents)
-// i skoroszytów Excel (api/wcag-workbooks). Reguły i tabela wyjątków: docs/criticality.md.
+// i skoroszytów Excel (api/wcag-workbooks).
 
 /// <summary>Liczba zgłoszeń na każdym poziomie krytyczności (Word: zgłoszenia jak w „counts”; Excel: zgłoszenia z listy).</summary>
 public sealed record CriticalityCountsDto(int Critical, int High, int Medium, int Low)

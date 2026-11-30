@@ -17,7 +17,7 @@ public class ResolvedModelTests
 
     // ------------------------------------------------------------ kolory motywu
 
-    // Założenie z docs/contracts.md: tint/shade przez jasność HSL. Wartości oczekiwane to kolory, które Word zapisuje
+    // Założenie: tint/shade przez jasność HSL. Wartości oczekiwane to kolory, które Word zapisuje
     // w w:val dla palety Office (accent1 = 4472C4): „jaśniejszy 40%” (tint 99), „jaśniejszy 80%” (tint 33),
     // „jaśniejszy 60%” (tint 66), „ciemniejszy 25%” (shade BF), „ciemniejszy 50%” (shade 80).
     [Theory]

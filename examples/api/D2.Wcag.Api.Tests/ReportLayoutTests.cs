@@ -13,7 +13,7 @@ using static D2.Wcag.Api.Tests.Workbooks.WorkbookTestData;
 
 namespace D2.Wcag.Api.Tests;
 
-// Wspólny układ raportów do pobrania (docs/raport-uklad.md): kolejność rozdziałów, kompletność (żadne miejsce zgłoszenia
+// Wspólny układ raportów do pobrania: kolejność rozdziałów, kompletność (żadne miejsce zgłoszenia
 // nie ginie), sformułowania, budowa tabel i samokontrola – raport przechodzi walidator biblioteki dla wcag/2.1,
 // hierarchia/1.0, style/1.0 i firmowy/2.0 (poza regułami wariantów, które reagują na cytaty z nawiasami kwadratowymi).
 public partial class ReportLayoutTests : IClassFixture<DefaultApiTestHost>

@@ -56,7 +56,7 @@ export interface XlsxFinding {
   moreCount: number;
   // Etykieta zgłoszenia spoza WCAG z API („dobra praktyka, nie wymóg WCAG” / „informacja, poza WCAG”); komunikat jej nie powtarza.
   categoryLabel?: string;
-  // Krytyczność (docs/criticality.md); starsze API jej nie podaje.
+  // Krytyczność; starsze API jej nie podaje.
   criticality?: Criticality;
   criticalityLabel?: string;
 }

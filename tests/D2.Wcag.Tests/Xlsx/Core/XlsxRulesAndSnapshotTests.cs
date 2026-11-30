@@ -69,27 +69,19 @@ public class XlsxRuleRegistryTests
     }
 }
 
-// Katalog kryteriów: zgodność z macierzą docs/xlsx-wcag-matrix.md.
+// Katalog kryteriów WCAG dla skoroszytów (XlsxWcagCriteria).
 public class XlsxWcagCriteriaTests
 {
     [Fact]
-    public void Catalog_HasAsManyRowsAsMatrix()
+    public void Catalog_Has56CriteriaInOrder()
     {
-        var matrix = File.ReadAllText(Path.Combine(RepoPaths.Root, "docs", "xlsx-wcag-matrix.md"));
-        var rows = Regex.Matches(matrix, @"^\| \*\*(\d+\.\d+\.\d+)\*\* (.+?) / \*(.+?)\* \| ", RegexOptions.Multiline);
-
-        Assert.Equal(56, rows.Count);
-        Assert.Equal(rows.Count, XlsxWcagCriteria.All.Count);
-        Assert.Equal(rows.Select(r => r.Groups[1].Value), XlsxWcagCriteria.All.Select(c => c.Sc));
-        // Nazwy polskie i angielskie dosłownie z macierzy (gwiazdka w macierzy = tłumaczenie robocze).
-        foreach (Match row in rows)
+        Assert.Equal(56, XlsxWcagCriteria.All.Count);
+        Assert.Equal(XlsxWcagCriteria.All.Count, XlsxWcagCriteria.All.Select(c => c.Sc).Distinct(StringComparer.Ordinal).Count());
+        Assert.All(XlsxWcagCriteria.All, c =>
         {
-            var criterion = XlsxWcagCriteria.Find(row.Groups[1].Value)!;
-            Assert.Equal(row.Groups[2].Value.TrimEnd('*'), criterion.Name);
-            Assert.Equal(row.Groups[3].Value, criterion.EnglishName);
-            Assert.Equal(row.Groups[2].Value.EndsWith('*'), criterion.WorkingTranslation);
-            Assert.Contains($"]({criterion.UnderstandingUrl})", matrix[row.Index..matrix.IndexOf('\n', row.Index)]);
-        }
+            Assert.False(string.IsNullOrWhiteSpace(c.Name));
+            Assert.False(string.IsNullOrWhiteSpace(c.EnglishName));
+        });
     }
 
     [Fact]

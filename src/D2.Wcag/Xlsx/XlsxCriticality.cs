@@ -3,7 +3,7 @@ namespace D2.Wcag.Xlsx;
 /// <summary>
 /// Krytyczność zgłoszeń skoroszytu Excel. Domyślnie WYNIKA Z DANYCH zgłoszenia (<see cref="Default"/>): waga i poziom
 /// powiązanych kryteriów WCAG. Odstępstwa są w jednej tabeli <see cref="Exceptions"/> (kod → krytyczność + powód)
-/// i dotyczą wyłącznie zgłoszeń o wadze błędu. Pełna tabela dla wszystkich kodów: <c>docs/criticality.md</c>.
+/// i dotyczą wyłącznie zgłoszeń o wadze błędu.
 /// </summary>
 public static class XlsxCriticalities
 {

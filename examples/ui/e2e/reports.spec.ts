@@ -127,7 +127,7 @@ for (const c of cases) {
     } else {
       expect(score.value!).toBeLessThan(100);
       expect(score.totals.failed).toBeGreaterThan(0);
-      // Przykład z docs/criticality.md: arkusz niezgodny, WCAG 2.2 → 10,5 z 33 → 32.
+      // Przykład: arkusz niezgodny, WCAG 2.2 → 10,5 z 33 → 32.
       if (!isWord && c.wcagVersion === '2.2') expect(score.value).toBe(32);
     }
     await page.getByTestId('score-how').locator('summary').click();

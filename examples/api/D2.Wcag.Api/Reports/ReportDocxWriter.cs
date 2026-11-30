@@ -10,7 +10,7 @@ namespace D2.Wcag.Api.Reports;
 /// <param name="Institution">Nazwa instytucji w tytule i autorze pakietu (wymaganie standardu pism 2.0); null = domyślna.</param>
 public sealed record ReportExportOptions(IReadOnlySet<int> Verified, bool IncludePreviews, string? Reviewer, int MaxPreviews = 1000, string? Institution = null);
 
-// Raport z automatycznej analizy dokumentu Word jako DOCX. Układ wspólny z raportem Excel (docs/raport-uklad.md):
+// Raport z automatycznej analizy dokumentu Word jako DOCX. Układ wspólny z raportem Excel:
 // strona 1 – wynik, wskaźnik z zastrzeżeniem, dane pliku, liczby i lista „co poprawić najpierw”; dalej karty zgłoszeń
 // według krytyczności (jedna karta = jeden problem ze wszystkimi miejscami), pozycje do sprawdzenia przez człowieka,
 // wynik według wymagań, zgłoszenia według miejsca i załączniki. Raport nie stwierdza zgodności ani poprawności,

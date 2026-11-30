@@ -2,7 +2,7 @@ namespace D2.Wcag.Fixtures;
 
 /// <summary>
 /// Wszystkie fixtury: nazwa (plik <c>tests/fixtures/{Name}.docx</c>) i generator. Pliki są commitowane; test
-/// <c>Fixtures_AreUpToDate</c> pilnuje zgodności z generatorem, a <c>eng/update-fixtures.ps1</c> je odtwarza.
+/// <c>Fixtures_AreUpToDate</c> pilnuje zgodności z generatorem.
 /// </summary>
 public static class FixtureCatalog
 {

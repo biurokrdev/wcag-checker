@@ -5,7 +5,7 @@ using static D2.Wcag.Fixtures.FixtureDocx;
 
 namespace D2.Wcag.Fixtures;
 
-// „audit20-gaps”: luki standardu firmowy/2.0 (agent A2), wg docs/contracts.md pkt 1, Case 2. Każdy punkt ma przypadek,
+// „audit20-gaps”: luki standardu firmowy/2.0 (agent A2). Każdy punkt ma przypadek,
 // który ma dać zgłoszenie (+), i przypadek poprawny, który zgłoszenia dać nie może (–).
 //  1. Dane rejestrowe (sekcja 2 i stopka sekcji 5):
 //     – blok w stylu „Dane rejestrowe” (SUN Me 8 pt #696969, interlinia 1,5), także w stopce Worda;

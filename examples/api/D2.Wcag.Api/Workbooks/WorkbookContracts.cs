@@ -115,7 +115,7 @@ public sealed record WorkbookFindingDto(
     // Pomijana dla zgłoszeń powiązanych z kryterium.
     [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? CategoryLabel = null)
 {
-    // Krytyczność: Critical / High / Medium / Low (reguły i wyjątki: docs/criticality.md).
+    // Krytyczność: Critical / High / Medium / Low.
     public IssueCriticality Criticality { get; init; }
 
     // „krytyczny”, „wysoki”, „średni”, „niski”.
@@ -303,7 +303,7 @@ public sealed record WorkbookStructureNameDto(
     bool Hidden,
     string Key);
 
-// Wiersz katalogu kryteriów (bez pliku): zastosowanie do arkusza wg macierzy docs/xlsx-wcag-matrix.md.
+// Wiersz katalogu kryteriów (bez pliku): zastosowanie do arkusza wg macierzy kryteriów.
 public sealed record WorkbookCatalogCriterionDto(
     string Sc,
     string Name,

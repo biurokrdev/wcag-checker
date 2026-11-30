@@ -3,7 +3,7 @@ using D2.Wcag.Xlsx;
 
 namespace D2.Wcag.Tests.Core;
 
-// Przykłady rachunku z docs/criticality.md na plikach z samples/ – liczby w dokumencie nie mogą rozjechać się z kodem.
+// Przykłady rachunku wskaźnika na plikach z samples/ – pilnują, że liczby nie zmieniają się niezauważenie.
 public class ScoreExamplesTests
 {
     private static byte[] Sample(string name) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "samples", name));

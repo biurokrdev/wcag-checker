@@ -8,7 +8,7 @@ using static D2.Wcag.Api.Reports.ReportSections;
 
 namespace D2.Wcag.Api.Workbooks;
 
-// Raport z automatycznej analizy skoroszytu jako DOCX, w układzie wspólnym z raportem Word (docs/raport-uklad.md):
+// Raport z automatycznej analizy skoroszytu jako DOCX, w układzie wspólnym z raportem Word:
 // strona 1 – zdanie podsumowania z biblioteki, zastrzeżenie, wskaźnik, dane pliku, liczby i „co poprawić najpierw”;
 // dalej karty zgłoszeń według krytyczności, checklista oceny ręcznej, wynik według kryteriów, zgłoszenia według
 // arkusza i załączniki (pełna macierz kryteriów, metoda, legenda z indeksem kodów reguł). Raport nigdy nie stwierdza

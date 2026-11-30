@@ -1,5 +1,5 @@
 // Krytyczność zgłoszeń i wskaźnik automatyczny – pola odpowiedzi API wspólne dla Word (api/wcag-documents)
-// i Excel (api/wcag-workbooks). Reguły, tabela wyjątków i wzór: docs/criticality.md.
+// i Excel (api/wcag-workbooks).
 
 export type Criticality = 'Critical' | 'High' | 'Medium' | 'Low';
 

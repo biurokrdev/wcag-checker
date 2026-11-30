@@ -26,7 +26,7 @@ public enum CheckStatus
 
 public sealed record SummaryDetailDto(string Code, string Label, string Message, int Occurrences, IssueSeverity Severity)
 {
-    /// <summary>Krytyczność zgłoszenia (krytyczny / wysoki / średni / niski) – docs/criticality.md.</summary>
+    /// <summary>Krytyczność zgłoszenia (krytyczny / wysoki / średni / niski).</summary>
     public IssueCriticality Criticality { get; init; }
 
     public string CriticalityLabel => Criticalities.Label(Criticality);
@@ -92,7 +92,7 @@ public sealed record FindingDto(
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? StatusLabel { get; init; }
 
-    /// <summary>Krytyczność względem standardu: Critical / High / Medium / Low (reguły i wyjątki: docs/criticality.md).</summary>
+    /// <summary>Krytyczność względem standardu: Critical / High / Medium / Low.</summary>
     public IssueCriticality Criticality { get; init; }
 
     /// <summary>„krytyczny”, „wysoki”, „średni”, „niski”.</summary>

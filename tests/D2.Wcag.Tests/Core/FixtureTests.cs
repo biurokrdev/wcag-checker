@@ -4,7 +4,7 @@ using D2.Wcag.Fixtures;
 namespace D2.Wcag.Tests.Core;
 
 // Fixtury DOCX: pliki w tests/fixtures są commitowane i muszą odpowiadać generatorowi (tests/D2.Wcag.Fixtures).
-// Regeneracja: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Fixtures (eng/update-fixtures.ps1).
+// Regeneracja: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Fixtures.
 public class FixtureTests
 {
     public static IEnumerable<object[]> Names() => FixtureCatalog.All.Select(f => new object[] { f.Name });
@@ -27,9 +27,9 @@ public class FixtureTests
             return;
         }
 
-        Assert.True(File.Exists(path), $"Brak pliku tests/fixtures/{name}.docx; uruchom eng/update-fixtures.ps1.");
+        Assert.True(File.Exists(path), $"Brak pliku tests/fixtures/{name}.docx; odtwórz: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Fixtures.");
         var difference = Difference(FixtureDocx.Parts(File.ReadAllBytes(path)), FixtureDocx.Parts(generated));
-        Assert.True(difference is null, $"tests/fixtures/{name}.docx nie odpowiada generatorowi ({difference}); uruchom eng/update-fixtures.ps1.");
+        Assert.True(difference is null, $"tests/fixtures/{name}.docx nie odpowiada generatorowi ({difference}); odtwórz: UPDATE_FIXTURES=1 dotnet test tests/D2.Wcag.Tests --filter Fixtures.");
     }
 
     [Theory]

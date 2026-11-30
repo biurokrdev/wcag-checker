@@ -16,7 +16,7 @@ public enum XlsxCriterionApplicability
     NotApplicable,
 }
 
-/// <summary>Wiersz katalogu kryteriów – przepisany z <c>docs/xlsx-wcag-matrix.md</c> (pkt 2.3, 6.1–6.4).</summary>
+/// <summary>Wiersz katalogu kryteriów.</summary>
 /// <param name="Sc">Numer kryterium, np. „1.4.3”.</param>
 /// <param name="Name">Polska nazwa (autoryzowane tłumaczenie WCAG 2.1; dla kryteriów nowych w 2.2 tłumaczenie robocze).</param>
 /// <param name="EnglishName">Nazwa oryginalna.</param>
@@ -67,7 +67,7 @@ public sealed record XlsxCriterion(string Sc, string Name, string EnglishName, s
 
 /// <summary>
 /// Katalog kryteriów sukcesu WCAG poziomu A i AA dla arkuszy: 55 kryteriów WCAG 2.2 oraz 4.1.1 (tylko profil 2.1) –
-/// razem 56 wierszy; profil 2.1 ma 50. Treść przepisana z macierzy <c>docs/xlsx-wcag-matrix.md</c>; interpretacja dla
+/// razem 56 wierszy; profil 2.1 ma 50. Interpretacja dla
 /// dokumentów nie-webowych wg noty informacyjnej W3C WCAG2ICT (11.12.2025).
 /// </summary>
 public static class XlsxWcagCriteria

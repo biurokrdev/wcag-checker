@@ -333,7 +333,7 @@ export interface Finding {
   fix?: string | null;
   scope?: IssueScope | null;
   details?: FindingDetail[] | null;
-  // Krytyczność względem standardu (docs/criticality.md); starsze API jej nie podaje.
+  // Krytyczność względem standardu; starsze API jej nie podaje.
   criticality?: Criticality;
   criticalityLabel?: string;
 }

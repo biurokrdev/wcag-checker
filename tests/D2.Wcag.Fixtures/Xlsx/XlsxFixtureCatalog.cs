@@ -2,7 +2,7 @@ namespace D2.Wcag.Fixtures.Xlsx;
 
 /// <summary>
 /// Fixtury XLSX: nazwa, rozszerzenie (plik <c>tests/fixtures/xlsx/{Name}{Extension}</c>) i generator. Pliki są commitowane;
-/// test <c>Xlsx_Fixtures_AreUpToDate</c> pilnuje zgodności z generatorem, a <c>eng/update-xlsx-fixtures.ps1</c> je odtwarza.
+/// test <c>Xlsx_Fixtures_AreUpToDate</c> pilnuje zgodności z generatorem.
 /// </summary>
 public static class XlsxFixtureCatalog
 {

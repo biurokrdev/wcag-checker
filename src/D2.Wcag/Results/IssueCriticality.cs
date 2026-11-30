@@ -97,7 +97,7 @@ public sealed record CriticalityCounts(int Critical, int High, int Medium, int L
 /// wymagania w specyfikacji i poziom kryteriów WCAG przypisanych do kodu. Odstępstwa są w jednej tabeli
 /// <see cref="Exceptions"/> (kod → krytyczność + powód) i dotyczą wyłącznie zgłoszeń o wadze błędu: ostrzeżenie ma
 /// zawsze poziom średni, informacja – niski, a błąd nigdy nie schodzi poniżej wysokiego. Pełna tabela dla wszystkich
-/// kodów: <c>docs/criticality.md</c> (generowana z tego pliku i pilnowana testem).
+/// kodów wynika z tego pliku.
 /// </summary>
 public static class IssueCriticalities
 {

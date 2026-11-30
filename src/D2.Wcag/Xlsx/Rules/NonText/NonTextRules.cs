@@ -3,8 +3,8 @@ using D2.Wcag.Xlsx.Criteria;
 namespace D2.Wcag.Xlsx.Rules.NonText;
 
 /// <summary>
-/// Reguły grupy „treści nietekstowe, łącza, kontrolki, formularze” (X2). Powiązania z kryteriami i typy kontroli wg
-/// <c>docs/xlsx-wcag-matrix.md</c> (rozdz. 3.4 i 4); progi i wzorce w <see cref="NonTextOptions"/>.
+/// Reguły grupy „treści nietekstowe, łącza, kontrolki, formularze” (X2). Powiązania z kryteriami i typy kontroli są
+/// w deskryptorach reguł; progi i wzorce w <see cref="NonTextOptions"/>.
 /// </summary>
 internal static class NonTextRules
 {

@@ -188,7 +188,7 @@ Console.WriteLine(WcagDocumentKinds.Label(result.DocumentKind));   // „dokumen
 
 Pozostałości wykrywa standard `firmowy/2.0`; gdy nie ma go w profilu, walidator sam dołącza zestaw `dokument-finalny/1.0` („Dokument finalny: pozostałości szablonu”, widoczny w `result.Standards`), więc rodzaj dokumentu działa przy każdym zestawie standardów. Własny standard rozróżnia rodzaje przez `RulesFor(kind)` i `ChecksFor(kind)`.
 
-Przykładowa aplikacja: pole formularza `documentKind` = `template` | `final` w `POST /api/wcag-documents/validate` (i `fix`), w odpowiedzi `documentKind`, w eksporcie raportu wiersz „Rodzaj dokumentu” w tabeli „Sprawdzany plik” (zawsze; bez pola w żądaniu: „szablon”), w kopii z komentarzami wiersz „Rodzaj dokumentu: …”; na ekranie sekcja „Rodzaj dokumentu” w formularzu Word. Szczegóły, reguły wykrywania i decyzje: [docs/contracts.md](docs/contracts.md), pkt 12.
+Przykładowa aplikacja: pole formularza `documentKind` = `template` | `final` w `POST /api/wcag-documents/validate` (i `fix`), w odpowiedzi `documentKind`, w eksporcie raportu wiersz „Rodzaj dokumentu” w tabeli „Sprawdzany plik” (zawsze; bez pola w żądaniu: „szablon”), w kopii z komentarzami wiersz „Rodzaj dokumentu: …”; na ekranie sekcja „Rodzaj dokumentu” w formularzu Word.
 
 ## Galeria stylów i hierarchia treści
 
@@ -339,8 +339,8 @@ Console.WriteLine(AutomaticScore.Disclaimer);
 ```
 
 Wskaźnik **nie potwierdza zgodności**: zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny
-ręcznej, a wskaźnik nie ma progu zaliczenia. Reguły, pełna tabela „kod → krytyczność”, wzór i przykłady rachunku:
-[docs/criticality.md](docs/criticality.md).
+ręcznej, a wskaźnik nie ma progu zaliczenia. Tabele „kod → krytyczność” i wagi są w kodzie: `IssueCriticalities`
+(Word) i `XlsxCriticalities` (Excel).
 
 ### Wystąpienia
 
@@ -489,7 +489,6 @@ wcag-checker/
 │  └─ DependencyInjection/             AddD2Wcag, AddDocumentStandard
 ├─ tests/D2.Wcag.Tests/                xUnit; minimalne DOCX generowane w kodzie (DocxBuilder) + pliki z Worda z samples/
 ├─ tests/D2.Wcag.Fixtures/             generator fixtur; tests/fixtures/*.docx (wynik generatora), tests/snapshots/ (wzorce wyników)
-├─ eng/update-fixtures.ps1             regeneracja fixtur
 ├─ samples/                            dokumenty do prób, D2.Wcag.Console, TemplateGenerator (wzorcowy szablon 2.0; patrz samples/README.md)
 └─ examples/                           przykładowa aplikacja: API .NET i ekran Angular (examples/README.md)
 ```
@@ -505,7 +504,7 @@ cd examples/ui && npm test                    # ekran
 Fixtury to pięć dokumentów budowanych w kodzie (`tests/D2.Wcag.Fixtures`: `clean`, `direct-formatting`, `hierarchy-broken`, `audit20-gaps`, `edge`) i zapisanych jako binaria w `tests/fixtures/*.docx`; test `Fixtures_AreUpToDate` porównuje plik z generatorem część po części. Po zmianie generatora:
 
 ```
-$env:UPDATE_FIXTURES = '1'; dotnet test tests/D2.Wcag.Tests --filter Fixtures    # albo: eng/update-fixtures.ps1 (PowerShell 5.1 i 7)
+$env:UPDATE_FIXTURES = '1'; dotnet test tests/D2.Wcag.Tests --filter Fixtures
 ```
 
 Snapshoty (`tests/snapshots`, bez dodatkowych bibliotek – `tests/Shared/Snapshot.cs`) utrwalają wyniki dla 3 plików z `samples/` i 5 fixtur w profilach `wcag`, `firmowy19`, `firmowy20`, `wcag+firmowy19`, `wcag+firmowy20`, `style`, `hierarchia`: `lib/{dokument}__{profil}.json` (wynik biblioteki), `lib/{dokument}.structure.json` (drzewo treści), `lib/*.comments.txt` (komentarze eksportu), `api/*.validate.json` (odpowiedź API), `api/*.report.txt` (raport DOCX jako tekst i liczba stron PDF), `api/standards.json`. Rozbieżność kończy test błędem i zapisuje obok plik `*.received.*` (ignorowany przez git). Celową zmianę akceptuje się tak:

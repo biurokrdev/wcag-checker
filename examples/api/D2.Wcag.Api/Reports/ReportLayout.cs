@@ -13,7 +13,7 @@ namespace D2.Wcag.Api.Reports;
 /// <summary>Fragment akapitu: tekst zwykły albo wyróżniony stylem znakowym „Pogrubienie”.</summary>
 internal readonly record struct Part(string Text, bool Strong = false);
 
-// Wspólny układ raportów do pobrania (Word i Excel) – opis w docs/raport-uklad.md. Dokument ma wygląd standardu pism
+// Wspólny układ raportów do pobrania (Word i Excel). Dokument ma wygląd standardu pism
 // firmowych 2.0 (czcionki, marginesy 12,7 mm, interlinia 1,2, typografia nagłówków, tabele 1 pt, stopka „Strona: X z Y.
 // Tytuł”) i jest zbudowany tak, żeby sam przechodził walidator biblioteki: nagłówki i wyróżnienia przez style,
 // prawdziwe listy, tabele z wierszem nagłówka, podpisem i opisem, obrazy z tekstem alternatywnym, język pl-PL.

@@ -5,7 +5,7 @@ namespace D2.Wcag.Xlsx.Rules.Structure;
 /// <summary>
 /// Progi, pewności i listy wzorców reguł grupy „struktura, nawigacja, metadane” – jedyne miejsce, w którym się je zmienia.
 /// Pewność (0–1) decyduje o wadze: od <see cref="XlsxAuditProfile.HeuristicWarningThreshold"/> (domyślnie 0,8) zgłoszenie jest
-/// ostrzeżeniem, poniżej – pozycją „do weryfikacji”. Powiązania z kryteriami wg <c>docs/xlsx-wcag-matrix.md</c>, rozdz. 4.
+/// ostrzeżeniem, poniżej – pozycją „do weryfikacji”. Powiązania z kryteriami są w deskryptorach reguł.
 /// </summary>
 internal static class StructureOptions
 {
