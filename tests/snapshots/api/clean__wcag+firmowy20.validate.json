@@ -1,0 +1,1802 @@
+{
+  "status": "Valid",
+  "summary": "Dokument spełnia wszystkie automatycznie sprawdzane wymagania (1 informacja).",
+  "standards": [
+    {
+      "key": "wcag/2.1",
+      "id": "wcag",
+      "version": "2.1",
+      "name": "WCAG 2.1 AA (dokument Word)",
+      "confirmed": true,
+      "note": null
+    },
+    {
+      "key": "firmowy/2.0",
+      "id": "firmowy",
+      "version": "2.0",
+      "name": "Standard pism firmowych 2.0",
+      "confirmed": true,
+      "note": ""
+    }
+  ],
+  "document": {
+    "fileName": "clean.docx",
+    "title": "Wzór pisma firmowego. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 30,
+    "headings": 7,
+    "tables": 1,
+    "images": 0
+  },
+  "counts": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 1
+  },
+  "issues": [
+    {
+      "code": "MANUAL_CHECK_SUGGESTED",
+      "label": "Zalecane sprawdzenie ręczne",
+      "severity": "Info",
+      "category": "Document",
+      "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+      "standard": "wcag/2.1",
+      "fixable": false,
+      "criticality": "Low"
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "text": "Wzór pisma firmowego"
+    },
+    {
+      "level": 2,
+      "text": "Dane umowy"
+    },
+    {
+      "level": 2,
+      "text": "Wykaz opłat"
+    },
+    {
+      "level": 2,
+      "text": "Warunki promocji"
+    },
+    {
+      "level": 3,
+      "text": "Dokumenty do pobrania"
+    },
+    {
+      "level": 4,
+      "text": "Kontakt"
+    },
+    {
+      "level": 5,
+      "text": "Podpis"
+    }
+  ],
+  "wcag": {
+    "summary": "3 kryteria spełnione, 0 niespełnionych, 15 do przeglądu ręcznego.",
+    "passed": 3,
+    "failed": 0,
+    "needsReview": 15,
+    "notChecked": 0,
+    "noFailures": true,
+    "criteria": [
+      {
+        "id": "1.1.1",
+        "name": "Treść nietekstowa",
+        "level": "A",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "IMAGE_MISSING_ALT_TEXT",
+          "IMAGE_ALT_TEXT_PLACEHOLDER"
+        ],
+        "note": "Automat sprawdza, czy każda grafika (DrawingML, VML, także w nagłówkach, stopkach i przypisach) ma tekst alternatywny albo jest oznaczona jako dekoracyjna i czy opis nie jest tymczasowy. Czy opis oddaje treść obrazu, ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "1.3.1",
+        "name": "Informacje i relacje",
+        "level": "A",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "EMPTY_HEADING",
+          "HEADING_LEVEL_SKIPPED",
+          "HEADING_TOO_LONG",
+          "FAKE_HEADING",
+          "CONTENT_BEFORE_HEADING",
+          "LIST_MISSING_SEMANTIC",
+          "TABLE_MISSING_HEADERS",
+          "TABLE_HEADER_CELL_EMPTY",
+          "TABLE_STRUCTURE_INVALID",
+          "TABLE_IRREGULAR",
+          "TABLE_MERGED_CELLS",
+          "TABLE_CAPTION_MISSING",
+          "NESTED_TABLE",
+          "TABLE_LAYOUT_SUSPECTED",
+          "MANUAL_TABS",
+          "REPEATED_BLANKS",
+          "UNSTRUCTURED_CONTENT",
+          "DOCUMENT_MISSING_SECTIONS"
+        ],
+        "note": "Nagłówki jako style (także fałszywe nagłówki rozpoznawane po formatowaniu efektywnym), listy jako listy, tabele danych z wierszem nagłówkowym, tabele układu wskazane osobno, bez układu robionego tabulatorami i pustymi akapitami. Czy hierarchia nagłówków odpowiada treści, ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "1.3.2",
+        "name": "Zrozumiała kolejność",
+        "level": "A",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "FLOATING_ELEMENTS_PRESENT",
+          "UNCLEAR_READING_ORDER"
+        ],
+        "note": "Automat wskazuje elementy pływające, pola tekstowe i tabele z opływaniem, których miejsce w kolejności odczytu nie wynika z treści, oraz brak nagłówków. Sam porządek treści ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "1.3.3",
+        "name": "Właściwości zmysłowe",
+        "level": "A",
+        "coverage": "Manual",
+        "status": "NeedsReview",
+        "codes": [],
+        "note": "Odwołania typu „zielone pole po prawej” wymagają lektury.",
+        "issues": []
+      },
+      {
+        "id": "1.4.1",
+        "name": "Użycie koloru",
+        "level": "A",
+        "coverage": "Manual",
+        "status": "NeedsReview",
+        "codes": [],
+        "note": "Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "1.4.3",
+        "name": "Kontrast (minimum)",
+        "level": "AA",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "HIDDEN_TEXT_LOW_CONTRAST",
+          "TEXT_LOW_CONTRAST"
+        ],
+        "note": "Automat liczy kontrast dla kolorów wynikających z pliku (kolor czcionki ze stylu albo bezpośredni, cieniowanie tekstu, akapitu i komórki, wyróżnienie). Kolory motywu bez wartości, tekst na obrazach i grafiki ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "1.4.5",
+        "name": "Obrazy tekstu",
+        "level": "AA",
+        "coverage": "Manual",
+        "status": "NeedsReview",
+        "codes": [],
+        "note": "Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "1.4.8",
+        "name": "Prezentacja wizualna (zalecenie)",
+        "level": "AAA",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "JUSTIFIED_TEXT"
+        ],
+        "note": "Wyjustowanie tekstu zgłaszane jako informacja; poziom AAA, nie wpływa na wynik.",
+        "issues": []
+      },
+      {
+        "id": "1.4.10",
+        "name": "Dopasowanie do ekranu",
+        "level": "AA",
+        "coverage": "Manual",
+        "status": "NeedsReview",
+        "codes": [],
+        "note": "Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek.",
+        "issues": []
+      },
+      {
+        "id": "2.4.2",
+        "name": "Tytuł strony",
+        "level": "A",
+        "coverage": "Automatic",
+        "status": "Passed",
+        "codes": [
+          "TITLE_MISSING",
+          "TITLE_GENERIC"
+        ],
+        "note": "Tytuł w metadanych, inny niż nazwa domyślna albo nazwa pliku.",
+        "issues": []
+      },
+      {
+        "id": "2.4.4",
+        "name": "Cel łącza (w kontekście)",
+        "level": "A",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "INVALID_HYPERLINK",
+          "HYPERLINK_AMBIGUOUS"
+        ],
+        "note": "Automat wykrywa łącza bez celu, bez tekstu, z samym adresem, z tekstem w rodzaju „tutaj” i ten sam tekst prowadzący do różnych miejsc. Czy tekst łącza opisuje cel, ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "2.4.5",
+        "name": "Wiele dróg",
+        "level": "AA",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "TOC_MISSING",
+          "FOOTER_MISSING",
+          "PAGE_NUMBERS_MISSING"
+        ],
+        "note": "Spis treści w długim dokumencie i numery stron.",
+        "issues": []
+      },
+      {
+        "id": "2.4.6",
+        "name": "Nagłówki i etykiety",
+        "level": "AA",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "EMPTY_HEADING",
+          "HEADING_TOO_LONG",
+          "FORM_FIELD_LABEL_MISSING"
+        ],
+        "note": "Nagłówki istnieją, nie są puste ani nadmiernie długie; pola formularza mają etykiety. Czy opisują treść, ocenia człowiek.",
+        "issues": []
+      },
+      {
+        "id": "3.1.1",
+        "name": "Język strony",
+        "level": "A",
+        "coverage": "Automatic",
+        "status": "Passed",
+        "codes": [
+          "LANGUAGE_MISSING",
+          "LANGUAGE_INVALID"
+        ],
+        "note": "Język dokumentu ustawiony (właściwości pakietu albo domyślne ustawienia stylów) i zapisany jako kod języka.",
+        "issues": []
+      },
+      {
+        "id": "3.1.2",
+        "name": "Język części",
+        "level": "AA",
+        "coverage": "Manual",
+        "status": "NeedsReview",
+        "codes": [],
+        "note": "Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu.",
+        "issues": []
+      },
+      {
+        "id": "3.3.2",
+        "name": "Etykiety lub instrukcje",
+        "level": "A",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "FORM_FIELD_LABEL_MISSING"
+        ],
+        "note": "Pola FORMTEXT i formanty zawartości mają tekst etykiety albo tytuł.",
+        "issues": []
+      },
+      {
+        "id": "4.1.1",
+        "name": "Poprawność kodu",
+        "level": "A",
+        "coverage": "Automatic",
+        "status": "Passed",
+        "codes": [
+          "INVALID_DOCUMENT"
+        ],
+        "note": "Pakiet DOCX otwiera się i ma część główną.",
+        "issues": []
+      },
+      {
+        "id": "4.1.2",
+        "name": "Nazwa, rola, wartość",
+        "level": "A",
+        "coverage": "Partial",
+        "status": "NeedsReview",
+        "codes": [
+          "FORM_FIELD_LABEL_MISSING"
+        ],
+        "note": "Formanty mają nazwę (etykietę albo tytuł); rola i wartość wynikają z typu formantu w Wordzie.",
+        "issues": []
+      }
+    ]
+  },
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Dokument",
+      "rows": [
+        {
+          "id": "file",
+          "name": "Poprawność pliku DOCX",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "title",
+          "name": "Tytuł dokumentu w metadanych",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "author",
+          "name": "Autor w metadanych",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "language",
+          "name": "Język dokumentu",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "final",
+          "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "sections",
+          "name": "Sekcje i ustawienia strony",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "page-numbers",
+          "name": "Numer strony w stopce albo nagłówku",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "toc",
+          "name": "Spis treści w długim dokumencie",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Struktura",
+      "rows": [
+        {
+          "id": "headings",
+          "name": "Hierarchia nagłówków",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "fake-headings",
+          "name": "Nagłówki jako style, nie formatowanie",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "reading-order",
+          "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "content",
+          "name": "Treść strukturalna",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "blanks",
+          "name": "Układ bez tabulatorów i pustych znaków",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "lists",
+          "name": "Listy jako listy",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Tekst",
+      "rows": [
+        {
+          "id": "contrast",
+          "name": "Kontrast tekstu z tłem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "caps",
+          "name": "Tekst bez długich ciągów wielkich liter",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "justified",
+          "name": "Wyrównanie do lewej (zalecenie)",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Obrazy",
+      "rows": [
+        {
+          "id": "alt",
+          "name": "Tekst alternatywny obrazów",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Tabele",
+      "rows": [
+        {
+          "id": "table-headers",
+          "name": "Wiersz nagłówkowy tabel",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "table-structure",
+          "name": "Regularna siatka bez scaleń",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "table-caption",
+          "name": "Podpis tabeli",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "table-layout",
+          "name": "Bez tabel zagnieżdżonych i tabel układu",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Łącza",
+      "rows": [
+        {
+          "id": "links",
+          "name": "Opisowe i jednoznaczne łącza",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Formularze",
+      "rows": [
+        {
+          "id": "forms",
+          "name": "Etykiety pól formularza",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Weryfikacja ręczna",
+      "rows": [
+        {
+          "id": "manual-1.3.3",
+          "name": "1.3.3 Właściwości zmysłowe",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Odwołania typu „zielone pole po prawej” wymagają lektury."
+        },
+        {
+          "id": "manual-1.4.1",
+          "name": "1.4.1 Użycie koloru",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek."
+        },
+        {
+          "id": "manual-1.4.5",
+          "name": "1.4.5 Obrazy tekstu",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek."
+        },
+        {
+          "id": "manual-1.4.10",
+          "name": "1.4.10 Dopasowanie do ekranu",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek."
+        },
+        {
+          "id": "manual-3.1.2",
+          "name": "3.1.2 Język części",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu."
+        },
+        {
+          "id": "manual-alt",
+          "name": "Treść tekstów alternatywnych",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Czy opisy obrazów oddają ich treść i funkcję."
+        },
+        {
+          "id": "manual-links",
+          "name": "Sens tekstów łączy",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Czy tekst każdego łącza mówi, dokąd prowadzi."
+        },
+        {
+          "id": "manual-order",
+          "name": "Logiczna kolejność treści",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających."
+        }
+      ]
+    },
+    {
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "section": "Inne",
+      "rows": [
+        {
+          "id": "MANUAL_CHECK_SUGGESTED",
+          "name": "Zalecane sprawdzenie ręczne",
+          "status": "Info",
+          "details": [
+            {
+              "code": "MANUAL_CHECK_SUGGESTED",
+              "label": "Zalecane sprawdzenie ręczne",
+              "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+              "occurrences": 1,
+              "severity": "Info",
+              "criticality": "Low",
+              "criticalityLabel": "niski"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Format strony i ustawienia bazowe",
+      "rows": [
+        {
+          "id": "g01",
+          "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g04",
+          "name": "Wyrównanie do lewej, bez justowania",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "fonts",
+          "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "line",
+          "name": "Interlinia 1,2",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Paleta kolorów",
+      "rows": [
+        {
+          "id": "g02",
+          "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Typografia",
+      "rows": [
+        {
+          "id": "g03",
+          "name": "Style H1–H5 zgodne z tabelą typografii",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "body",
+          "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "links",
+          "name": "Łącza #7724FF z podkreśleniem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g05",
+          "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g07",
+          "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Spis treści i listy",
+      "rows": [
+        {
+          "id": "g06",
+          "name": "Automatyczny spis treści powyżej 9 stron",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "toc-heading",
+          "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "lists",
+          "name": "Punktory #FF6200/#000000, numery pogrubione",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Tabele",
+      "rows": [
+        {
+          "id": "g08",
+          "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g09",
+          "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "table-title",
+          "name": "Tytuł i opis tabeli w tekście alternatywnym",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Grafika",
+      "rows": [
+        {
+          "id": "g10",
+          "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Stopka i metadane",
+      "rows": [
+        {
+          "id": "g11",
+          "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "registration",
+          "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g12",
+          "name": "Title „[Tytuł]. Bank”, Author = bank",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g13",
+          "name": "Język dokumentu ustawiony",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Warianty i oznaczenia",
+      "rows": [
+        {
+          "id": "g14",
+          "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g16",
+          "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Weryfikacja ręczna",
+      "rows": [
+        {
+          "id": "manual-g07",
+          "name": "Hierarchia tagów w wygenerowanym PDF",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie."
+        },
+        {
+          "id": "manual-g10",
+          "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć."
+        },
+        {
+          "id": "manual-g13",
+          "name": "Znaczniki językowe fragmentów w innym języku",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo."
+        },
+        {
+          "id": "manual-g15",
+          "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności."
+        },
+        {
+          "id": "manual-layout",
+          "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie."
+        },
+        {
+          "id": "manual-signatures",
+          "name": "Pola podpisów, separatory i kontrolki formularza",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "MANUAL_CHECK_SUGGESTED",
+      "label": "Zalecane sprawdzenie ręczne",
+      "severity": "Info",
+      "category": "Document",
+      "standard": "wcag/2.1",
+      "standardName": "WCAG 2.1 AA (dokument Word)",
+      "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": ""
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Low",
+      "criticalityLabel": "niski"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Wzór pisma firmowego",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "To jest wzorcowy szablon pisma. Każdy element ma styl zgodny…",
+          "count": 2,
+          "children": [],
+          "key": "body:Paragraph:1",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Dane umowy",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Umowa nr <numer umowy> z dnia <data zawarcia umowy> obowiązu…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:4",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:3",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Wykaz opłat",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Opłaty i prowizje w złotych.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:6",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 4 × 2",
+              "count": 4,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj opłaty",
+                  "count": 8,
+                  "children": [],
+                  "key": "body:Paragraph:7",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "4 × 2",
+              "styleName": "Tabela standardowa"
+            }
+          ],
+          "key": "body:Paragraph:5",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Warunki promocji",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Aby skorzystać z promocji, należy spełnić warunki:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:16",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "mieć aktywne konto osobiste,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:17",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "zalogować się do bankowości internetowej,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:18",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "zaakceptować regulamin promocji.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:19",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:17",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Kolejność działań:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:20",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Złóż wniosek w aplikacji.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:21",
+                  "level": 0,
+                  "label": "1)",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Potwierdź dane kodem SMS.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:22",
+                  "level": 0,
+                  "label": "2)",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Odbierz potwierdzenie na adres e-mail.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:23",
+                  "level": 0,
+                  "label": "3)",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:21",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Heading",
+              "text": "Dokumenty do pobrania",
+              "count": 1,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Pełne warunki opisuje Regulamin promocji (PDF).",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:25",
+                  "styleName": "Normalny"
+                },
+                {
+                  "kind": "Heading",
+                  "text": "Kontakt",
+                  "count": 1,
+                  "children": [
+                    {
+                      "kind": "Paragraphs",
+                      "text": "W razie pytań skontaktuj się z doradcą w oddziale albo przez…",
+                      "count": 1,
+                      "children": [],
+                      "key": "body:Paragraph:27",
+                      "styleName": "Normalny"
+                    },
+                    {
+                      "kind": "Heading",
+                      "text": "Podpis",
+                      "count": 1,
+                      "children": [
+                        {
+                          "kind": "Paragraphs",
+                          "text": "Z poważaniem, <imię i nazwisko pracownika>.",
+                          "count": 1,
+                          "children": [],
+                          "key": "body:Paragraph:29",
+                          "styleName": "Normalny"
+                        }
+                      ],
+                      "key": "body:Paragraph:28",
+                      "level": 5,
+                      "styleName": "Nagłówek 5"
+                    }
+                  ],
+                  "key": "body:Paragraph:26",
+                  "level": 4,
+                  "styleName": "Nagłówek 4"
+                }
+              ],
+              "key": "body:Paragraph:24",
+              "level": 3,
+              "styleName": "Nagłówek 3"
+            }
+          ],
+          "key": "body:Paragraph:15",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 100,
+    "valueText": "100 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 47,
+      "passed": 47,
+      "warned": 0,
+      "failed": 0,
+      "excluded": 14,
+      "weightTotal": 133,
+      "weightEarned": 133
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 100,
+        "valueText": "100 na 100",
+        "totals": {
+          "counted": 24,
+          "passed": 24,
+          "warned": 0,
+          "failed": 0,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 65
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "weight": 1,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Low",
+            "criticalityLabel": "niski"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      },
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 100,
+        "valueText": "100 na 100",
+        "totals": {
+          "counted": 23,
+          "passed": 23,
+          "warned": 0,
+          "failed": 0,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 68
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g04",
+            "name": "Wyrównanie do lewej, bez justowania",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g02",
+            "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g03",
+            "name": "Style H1–H5 zgodne z tabelą typografii",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g05",
+            "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g06",
+            "name": "Automatyczny spis treści powyżej 9 stron",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g07",
+            "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g08",
+            "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g09",
+            "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g10",
+            "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g11",
+            "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g12",
+            "name": "Title „[Tytuł]. Bank”, Author = bank",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g13",
+            "name": "Język dokumentu ustawiony",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g14",
+            "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g16",
+            "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "manual-g07",
+            "name": "Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g10",
+            "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g13",
+            "name": "Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g15",
+            "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+// Kolory wyłącznie ze zmiennych --sc-* (score.colors.ts); kontrast liczy score.colors.spec.ts.
+:host {
+  display: inline-block;
+  flex: none;
+}
+
+// Przedrostek „krytyczność: ” tylko dla czytników ekranu (wariant krótki); styl lokalny, bo klasa nie jest globalna.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.crit {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+
+  // Skrót literowy: stała szerokość, żeby tytuły zgłoszeń na liście stały równo; kursor zapowiada podpowiedź.
+  &.short {
+    min-width: 1.5rem;
+    padding: 0 0.3rem;
+    text-align: center;
+    cursor: help;
+  }
+
+  &[data-criticality='critical'] {
+    background: var(--sc-critical-bg);
+    border-color: var(--sc-critical-bg);
+    color: var(--sc-critical-text);
+  }
+
+  &[data-criticality='high'] {
+    background: var(--sc-high-bg);
+    border-color: var(--sc-high-text);
+    color: var(--sc-high-text);
+  }
+
+  &[data-criticality='medium'] {
+    background: var(--sc-medium-bg);
+    border-color: var(--sc-medium-text);
+    color: var(--sc-medium-text);
+  }
+
+  &[data-criticality='low'] {
+    background: var(--sc-low-bg);
+    border-color: var(--sc-low-text);
+    color: var(--sc-low-text);
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "status": "Invalid",
+  "summary": "1 błąd, 1 ostrzeżenie.",
+  "standards": [
+    {
+      "key": "firmowy/1.9",
+      "id": "firmowy",
+      "version": "1.9",
+      "name": "Standard pism firmowych 1.9",
+      "confirmed": true,
+      "note": null
+    }
+  ],
+  "document": {
+    "fileName": "szablon_pisma_2.0.docx",
+    "title": "Wzór pisma firmowego. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 30,
+    "headings": 7,
+    "tables": 1,
+    "images": 0
+  },
+  "counts": {
+    "errors": 1,
+    "warnings": 1,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "code": "TITLE_PHRASE_MISSING",
+      "label": "Tytuł bez wymaganej nazwy instytucji",
+      "severity": "Error",
+      "category": "Metadata",
+      "message": "Tytuł „Wzór pisma firmowego. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "High"
+    },
+    {
+      "code": "AUTHOR_PHRASE_MISSING",
+      "label": "Autor bez wymaganej nazwy instytucji",
+      "severity": "Warning",
+      "category": "Metadata",
+      "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "Medium"
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "text": "Wzór pisma firmowego"
+    },
+    {
+      "level": 2,
+      "text": "Dane umowy"
+    },
+    {
+      "level": 2,
+      "text": "Wykaz opłat"
+    },
+    {
+      "level": 2,
+      "text": "Warunki promocji"
+    },
+    {
+      "level": 3,
+      "text": "Dokumenty do pobrania"
+    },
+    {
+      "level": 4,
+      "text": "Kontakt"
+    },
+    {
+      "level": 5,
+      "text": "Podpis"
+    }
+  ],
+  "wcag": null,
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "section": "Standard pism firmowych 1.9",
+      "rows": [
+        {
+          "id": "phrase",
+          "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+          "status": "Error",
+          "details": [
+            {
+              "code": "TITLE_PHRASE_MISSING",
+              "label": "Tytuł bez wymaganej nazwy instytucji",
+              "message": "Tytuł „Wzór pisma firmowego. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "AUTHOR_PHRASE_MISSING",
+              "label": "Autor bez wymaganej nazwy instytucji",
+              "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "margins",
+          "name": "Marginesy 36 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "TITLE_PHRASE_MISSING",
+      "label": "Tytuł bez wymaganej nazwy instytucji",
+      "severity": "Error",
+      "category": "Metadata",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Tytuł „Wzór pisma firmowego. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(metadane dokumentu)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
+    },
+    {
+      "index": 1,
+      "code": "AUTHOR_PHRASE_MISSING",
+      "label": "Autor bez wymaganej nazwy instytucji",
+      "severity": "Warning",
+      "category": "Metadata",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(metadane dokumentu)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Wzór pisma firmowego",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "To jest wzorcowy szablon pisma. Każdy element ma styl zgodny…",
+          "count": 2,
+          "children": [],
+          "key": "body:Paragraph:1",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Dane umowy",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Umowa nr <numer umowy> z dnia <data zawarcia umowy> obowiązu…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:4",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:3",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Wykaz opłat",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Opłaty i prowizje w złotych.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:6",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 4 × 2",
+              "count": 4,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj opłaty",
+                  "count": 8,
+                  "children": [],
+                  "key": "body:Paragraph:7",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "4 × 2",
+              "styleName": "Tabela standardowa"
+            }
+          ],
+          "key": "body:Paragraph:5",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Warunki promocji",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Aby skorzystać z promocji, należy spełnić warunki:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:16",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "mieć aktywne konto osobiste,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:17",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "zalogować się do bankowości internetowej,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:18",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "zaakceptować regulamin promocji.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:19",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:17",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Kolejność działań:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:20",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Złóż wniosek w aplikacji.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:21",
+                  "level": 0,
+                  "label": "1)",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Potwierdź dane kodem SMS.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:22",
+                  "level": 0,
+                  "label": "2)",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Odbierz potwierdzenie na adres e-mail.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:23",
+                  "level": 0,
+                  "label": "3)",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:21",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Heading",
+              "text": "Dokumenty do pobrania",
+              "count": 1,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Pełne warunki opisuje Regulamin promocji (PDF).",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:25",
+                  "styleName": "Normalny"
+                },
+                {
+                  "kind": "Heading",
+                  "text": "Kontakt",
+                  "count": 1,
+                  "children": [
+                    {
+                      "kind": "Paragraphs",
+                      "text": "W razie pytań skontaktuj się z doradcą w oddziale albo przez…",
+                      "count": 1,
+                      "children": [],
+                      "key": "body:Paragraph:27",
+                      "styleName": "Normalny"
+                    },
+                    {
+                      "kind": "Heading",
+                      "text": "Podpis",
+                      "count": 1,
+                      "children": [
+                        {
+                          "kind": "Paragraphs",
+                          "text": "Z poważaniem, <imię i nazwisko pracownika>.",
+                          "count": 1,
+                          "children": [],
+                          "key": "body:Paragraph:29",
+                          "styleName": "Normalny"
+                        }
+                      ],
+                      "key": "body:Paragraph:28",
+                      "level": 5,
+                      "styleName": "Nagłówek 5"
+                    }
+                  ],
+                  "key": "body:Paragraph:26",
+                  "level": 4,
+                  "styleName": "Nagłówek 4"
+                }
+              ],
+              "key": "body:Paragraph:24",
+              "level": 3,
+              "styleName": "Nagłówek 3"
+            }
+          ],
+          "key": "body:Paragraph:15",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 40,
+    "valueText": "40 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 2,
+      "passed": 1,
+      "warned": 0,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 2
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 40,
+        "valueText": "40 na 100",
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
+}

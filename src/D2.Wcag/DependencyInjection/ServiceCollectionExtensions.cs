@@ -10,7 +10,7 @@ public static class ServiceCollectionExtensions
 {
     /// <summary>
     /// Rejestruje <see cref="StandardCatalog"/> (wbudowane standardy plus wszystkie zarejestrowane <see cref="IDocumentStandard"/>),
-    /// <see cref="IWcagDocxValidator"/> i <see cref="IWcagDocxFixer"/> jako singletony z profilem z <see cref="IOptions{WcagValidationProfile}"/>.
+    /// <see cref="IWcagDocxValidator"/>, <see cref="IWcagDocxFixer"/> i <see cref="IWcagStyleGalleryWriter"/> jako singletony z profilem z <see cref="IOptions{WcagValidationProfile}"/>.
     /// Profil można ustawić tutaj (<paramref name="configure"/>) albo zbindować z konfiguracji:
     /// <c>services.Configure&lt;WcagValidationProfile&gt;(configuration.GetSection("Wcag"))</c>. Istniejących rejestracji nie nadpisuje.
     /// </summary>
@@ -27,6 +27,7 @@ public static class ServiceCollectionExtensions
         services.TryAddSingleton(sp => StandardCatalog.Default.With(sp.GetServices<IDocumentStandard>()));
         services.TryAddSingleton<IWcagDocxValidator>(sp => new WcagDocxValidator(Profile(sp), sp.GetRequiredService<StandardCatalog>()));
         services.TryAddSingleton<IWcagDocxFixer>(sp => new WcagDocxFixer(Profile(sp), sp.GetRequiredService<StandardCatalog>()));
+        services.TryAddSingleton<IWcagStyleGalleryWriter, WcagStyleGalleryWriter>();
         return services;
     }
 

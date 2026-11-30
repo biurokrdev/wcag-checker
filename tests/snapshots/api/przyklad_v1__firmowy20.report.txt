@@ -1,0 +1,349 @@
+Tytuł: Raport z automatycznej analizy: przyklad_v1.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „przyklad_v1.docx”
+W skrócie
+Kontrole automatyczne wykryły 21 problemów (błędy: 17, ostrzeżenia: 4) i przekazały 1 informację – razem 22 zgłoszenia w 69 miejscach.
+Najpierw popraw problemy krytyczne (2) i wysokie (15). Człowiek musi jeszcze sprawdzić 6 pozycji – rozdział „Do sprawdzenia przez człowieka”.
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 53 na 100.
+Policzono 23 z 29 kontroli; 6 wymaga sprawdzenia przez człowieka.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | przyklad_v1.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | Standard pism firmowych 2.0 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 69 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | błąd | 2 | 2 |
+| wysoki | błąd | 15 | 49 |
+| średni | ostrzeżenie | 4 | 17 |
+| niski | informacja | 1 | 1 |
+| Razem | – | 22 | 69 |
+
+Co poprawić w pierwszej kolejności
+Tabela bez wiersza nagłówkowego – tabela 1 (zgłoszenie nr 10, poziom krytyczny).
+Brak tytułu dokumentu – cały dokument (metadane dokumentu) (zgłoszenie nr 15, poziom krytyczny).
+Wyrównanie w tabeli niezgodne ze standardem – komórka tabeli bez tekstu i 3 inne miejsca (zgłoszenie nr 1–4, poziom wysoki).
+Krawędzie tabeli inne niż 1 pt czarne – tabela 1 (zgłoszenie nr 5, poziom wysoki).
+Pusta komórka tabeli – komórka tabeli: „(pusta komórka)” i 3 inne miejsca (zgłoszenie nr 6–9, poziom wysoki).
+Pozostałe zgłoszenia (17) opisuje rozdział „Zgłoszenia”.
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Krytyczne (2)
+Nr 10. Tabela bez wiersza nagłówkowego
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; kryterium WCAG 1.3.1 Informacje i relacje (A); status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka).
+Gdzie: tabela 1.
+Jak naprawić: 3 kroki.
+Zaznacz pierwszy wiersz tabeli.
+Układ (karta narzędzi tabeli) → Powtórz wiersze nagłówka.
+Albo: prawy przycisk myszy → Właściwości tabeli → Wiersz → Powtórz jako wiersz nagłówka na początku każdej strony → OK.
+Nr 15. Brak tytułu dokumentu
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; kryterium WCAG 2.4.2 Tytuł strony (A); status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).
+Gdzie: cały dokument (metadane dokumentu).
+Jak naprawić: 2 kroki.
+Plik → Informacje → Właściwości → pole Tytuł.
+Wpisz tytuł w postaci „[Tytuł dokumentu]. Example Company S. A.”.
+Wysokie (15)
+Nr 1–4. Wyrównanie w tabeli niezgodne ze standardem
+Krytyczność: wysoki. Waga: błąd. Miejsc: 4. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1: 4 komórki nie są wyrównane do lewej i do środka w pionie.
+Gdzie: 4 miejsca.
+Nr 1 – komórka tabeli bez tekstu.
+Nr 2 – komórka tabeli bez tekstu.
+Nr 3 – komórka tabeli bez tekstu.
+Nr 4 – komórka tabeli bez tekstu.
+Jak naprawić: 2 kroki.
+Zaznacz wskazane komórki.
+Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku).
+Nr 5. Krawędzie tabeli inne niż 1 pt czarne
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1 nie ma wszystkich krawędzi 1 pt w kolorze #000000.
+Gdzie: tabela 1.
+Jak naprawić: 4 kroki.
+Zaznacz tabelę albo wskazane komórki.
+Projekt tabeli → Obramowania → Obramowanie i cieniowanie.
+Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt.
+Zastosuj do: Tabela (albo Komórka) → OK.
+Nr 6–9. Pusta komórka tabeli
+Krytyczność: wysoki. Waga: błąd. Miejsc: 4. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1: 4 puste komórki; wpisz „Brak danych”, „0” albo inną wartość słowną.
+Gdzie: 4 miejsca.
+Nr 6 – komórka tabeli: „(pusta komórka)”.
+Nr 7 – komórka tabeli: „(pusta komórka)”.
+Nr 8 – komórka tabeli: „(pusta komórka)”.
+Nr 9 – komórka tabeli: „(pusta komórka)”.
+Jak naprawić: 2 kroki.
+Kliknij pustą komórkę.
+Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki.
+Nr 11. Wiersz tabeli może dzielić się między strony
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1: 2 wiersze mogą dzielić się między strony (brak „Nie dziel wiersza między stronami”).
+Gdzie: tabela 1.
+Jak naprawić: 3 kroki.
+Zaznacz całą tabelę.
+Prawy przycisk myszy → Właściwości tabeli → Wiersz.
+Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK.
+Nr 12. Łącze w niewłaściwym stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 1 fragment łącza nie ma stylu łącza: kolor #7724FF z podkreśleniem.
+Gdzie: fragment tekstu: „www.dupeczki.pl (kolor #0563C1)”.
+Jak naprawić: 3 kroki.
+Zaznacz łącze.
+Usuń formatowanie ręczne skrótem Ctrl+Spacja albo wybierz Narzędzia główne → Style → „Hiperłącze”.
+Styl „Hiperłącze” ma mieć kolor 7724FF i podkreślenie pojedyncze (prawy przycisk myszy na stylu → Modyfikuj).
+Nr 13. Stopka bez tytułu dokumentu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.
+Gdzie: akapit w stopce: „(stopka)”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z
+Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc.
+Nr 14. Autor inny niż nazwa banku
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: Autor „Krzysztof Rybka” ma być zastąpiony nazwą banku „Example Company S. A.”.
+Gdzie: cały dokument (metadane dokumentu).
+Jak naprawić: 3 kroki.
+Plik → Informacje → Powiązane osoby → Autor.
+Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę).
+Wpisz „Example Company S. A.”.
+Nr 16, 17. Rozmiar tekstu podstawowego spoza standardu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 2 fragmenty tekstu podstawowego mają rozmiar spoza standardu; wymagane 10 pt (dopuszczalnie 12 albo 14 pt).
+Gdzie: 2 miejsca.
+Nr 16 – fragment tekstu: „Jebać TEKOM (28 pt)”.
+Nr 17 – fragment tekstu: „Kutas boko też jest spoko (28 pt)”.
+Jak naprawić: 3 kroki.
+Zaznacz fragment.
+Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10.
+Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa.
+Nr 18–31. Niedozwolona rodzina czcionki
+Krytyczność: wysoki. Waga: błąd. Miejsc: 14. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: 14 fragmentów tekstu ma czcionkę spoza standardu (Calibri Light, Arial, Calibri); tekst: SUN Me, H1: SUN Display.
+Gdzie: 14 miejsc.
+Nr 18 – fragment tekstu: „Jebać TEKOM (Calibri Light, oczekiwano SUN Me)”.
+Nr 19 – fragment tekstu: „Lubię (Arial, oczekiwano SUN Me)”.
+Nr 20 – fragment tekstu: „pierdolić głupoty (Arial, oczekiwano SUN Me)”.
+Nr 21 – fragment tekstu: „Kutas boko też jest spoko (Calibri Light, oczekiwano SUN Me)”.
+Nr 22 – fragment tekstu: „Jestem sobie dokumentem i mam wszystko w… (Arial, oczekiwano SUN Me)”.
+Nr 23 – fragment tekstu: „Lubię jak mi żona ssie kutango. (Arial, oczekiwano SUN Me)”.
+Nr 24 – fragment tekstu: „www.dupeczki.pl (Calibri, oczekiwano SUN Me)”.
+Nr 25 – fragment tekstu: „Kobieta (Calibri, oczekiwano SUN Me)”.
+Nr 26 – fragment tekstu: „Robi mi (Calibri, oczekiwano SUN Me)”.
+Nr 27 – fragment tekstu: „Laskę (Calibri, oczekiwano SUN Me)”.
+Nr 28 – fragment tekstu: „Śniadanie (Calibri, oczekiwano SUN Me)”.
+Nr 29 – fragment tekstu: „Kawkę (Calibri, oczekiwano SUN Me)”.
+Nr 30 – fragment tekstu: „Pierdoli (Calibri, oczekiwano SUN Me)”.
+Nr 31 – fragment tekstu: „głupoty (Calibri, oczekiwano SUN Me)”.
+Jak naprawić: 3 kroki.
+Zaznacz fragment.
+Usuń formatowanie ręczne skrótem Ctrl+Spacja, żeby czcionkę nadał styl.
+Jeśli zła czcionka jest w stylu: Narzędzia główne → Style → prawy przycisk myszy na stylu → Modyfikuj → czcionka SUN Me (dla stylu „Nagłówek 1”: SUN Display) → OK.
+Nr 32, 33. Stopka niezgodna ze stylem
+Krytyczność: wysoki. Waga: błąd. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.
+Gdzie: 2 miejsca.
+Nr 32 – fragment tekstu w stopce: „PAGE \* MERGEFORMAT (Calibri, 12 pt, #000000)”.
+Nr 33 – fragment tekstu w stopce: „2 (Calibri, 12 pt, #000000)”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”.
+Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj).
+Nr 34. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines górny ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 35. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines dolny ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 36. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines lewy ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 37. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines prawy ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 38–51. Interlinia inna niż 1,2
+Krytyczność: wysoki. Waga: błąd. Miejsc: 14. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: 14 akapitów ma interlinię inną niż wymagane 1,2 (wielokrotna, w:line=288).
+Gdzie: 14 miejsc.
+Nr 38 – akapit: „Jebać TEKOM (interlinia 1)”.
+Nr 39 – akapit: „Lubię pierdolić głupoty (interlinia 1,2)”.
+Nr 40 – akapit: „Kutas boko też jest spoko (interlinia 1)”.
+Nr 41 – akapit: „Jestem sobie dokumentem i mam wszystko w… (interlinia 1,2)”.
+Nr 42 – akapit: „Lubię jak mi żona ssie kutango. (interlinia 1,2)”.
+Nr 43 – akapit: „www.dupeczki.pl (interlinia 1,2)”.
+Nr 44 – akapit: „Kobieta (interlinia 1,2)”.
+Nr 45 – akapit: „Robi mi (interlinia 1,2)”.
+Nr 46 – akapit: „Laskę (interlinia 1,2)”.
+Nr 47 – akapit: „Śniadanie (interlinia 1,2)”.
+Nr 48 – akapit: „Kawkę (interlinia 1,2)”.
+Nr 49 – akapit: „Pierdoli (interlinia 1,2)”.
+Nr 50 – akapit: „głupoty (interlinia 1,2)”.
+Nr 51 – akapit w stopce: „PAGE \* MERGEFORMAT2 (interlinia 1)”.
+Jak naprawić: 3 kroki.
+Zaznacz akapit.
+Narzędzia główne → Akapit (strzałka w rogu grupy) → Interlinia: Wielokrotne, Co: 1,2 → OK.
+Najlepiej ustaw to w stylu: prawy przycisk myszy na stylu → Modyfikuj → Format → Akapit.
+Średnie (4)
+Nr 52. Logo lub symbol niezgodny z guidebookiem
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 1 logo lub symbol graficzny jest niezgodny z rozdz. 5 guidebooka (tekst alternatywny, wymiary).
+Gdzie: Obraz 1: tekst alternatywny „Logo Google” zamiast „Example Company S. A. logo”; rozmiar 84 × 34,5 mm zamiast 44 × 10 mm.
+Jak naprawić: 3 kroki.
+Prawy przycisk myszy na grafice → Wyświetl tekst alternatywny.
+Wpisz „Example Company S. A. logo” (logo poziome) albo „Symbol graficzny Example Company S. A.” (identyfikator graficzny).
+Formatowanie obrazu → Rozmiar: logo 4,4 cm × 1 cm, symbol 2,2 cm × 2,2 cm.
+Nr 53. Tabela bez tytułu w tekście alternatywnym
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: Tabela 1 nie ma tytułu w tekście alternatywnym (Właściwości tabeli → Tekst alternatywny → Tytuł); decyzja biznesowa.
+Gdzie: tabela 1.
+Jak naprawić: 2 kroki.
+Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny.
+W polu Tytuł wpisz krótką nazwę tabeli → OK.
+Nr 54–65. Rozmiar tekstu podstawowego spoza standardu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 12. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 12 fragmentów tekstu jest powiększonych do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.
+Gdzie: 12 miejsc.
+Nr 54 – fragment tekstu: „Lubię (12 pt)”.
+Nr 55 – fragment tekstu: „pierdolić głupoty (12 pt)”.
+Nr 56 – fragment tekstu: „Jestem sobie dokumentem i mam wszystko w… (12 pt)”.
+Nr 57 – fragment tekstu: „Lubię jak mi żona ssie kutango. (12 pt)”.
+Nr 58 – fragment tekstu: „www.dupeczki.pl (12 pt)”.
+Nr 59 – fragment tekstu: „Kobieta (12 pt)”.
+Nr 60 – fragment tekstu: „Robi mi (12 pt)”.
+Nr 61 – fragment tekstu: „Laskę (12 pt)”.
+Nr 62 – fragment tekstu: „Śniadanie (12 pt)”.
+Nr 63 – fragment tekstu: „Kawkę (12 pt)”.
+Nr 64 – fragment tekstu: „Pierdoli (12 pt)”.
+Nr 65 – fragment tekstu: „głupoty (12 pt)”.
+Jak naprawić: 3 kroki.
+Zaznacz fragment.
+Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10.
+Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa.
+Nr 66–68. Kolor tekstu spoza palety
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 3. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 3 fragmenty tekstu mają kolor spoza dozwolonej palety (#ED7D31, #0563C1); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.
+Gdzie: 3 miejsca.
+Nr 66 – fragment tekstu: „Jebać TEKOM (#ED7D31)”.
+Nr 67 – fragment tekstu: „Kutas boko też jest spoko (#ED7D31)”.
+Nr 68 – fragment tekstu: „www.dupeczki.pl (#0563C1)”.
+Jak naprawić: 3 kroki.
+Zaznacz fragment.
+Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK.
+Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl.
+Niskie (1)
+Nr 69. Tabela bez opisu w tekście alternatywnym
+Krytyczność: niski. Waga: informacja. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: Tabela 1 nie ma opisu w tekście alternatywnym (dłuższego od tytułu); guidebook go rekomenduje.
+Gdzie: tabela 1.
+Jak naprawić: 2 kroki.
+Prawy przycisk myszy na tabeli → Właściwości tabeli → Tekst alternatywny.
+W polu Opis napisz, co tabela przedstawia (dłużej niż w tytule) → OK.
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 69. W kartach mają dopisek „sprawdzono ręcznie”.
+Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
+Tabela 3. Pozycje do sprawdzenia przez człowieka
+| Nr | Co sprawdzić | Wskazówka | Wymaganie |
+| 1 | Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
+| 2 | Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
+| 3 | Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
+| 4 | Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
+| 5 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. | Standard pism firmowych 2.0 |
+| 6 | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. | Standard pism firmowych 2.0 |
+
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+Standard pism firmowych 2.0
+Kontrole ze zgłoszeniami: 12; bez uwag z kontroli automatycznej: 11; do sprawdzenia przez człowieka: 6.
+Tabela 4. Kontrole ze zgłoszeniami – Standard pism firmowych 2.0
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Format strony i ustawienia bazowe | A4 210 × 297 mm, marginesy 12,7 mm | błąd | nr 34–37 |
+| Format strony i ustawienia bazowe | Czcionka SUN Me (H1: SUN Display), grubość osobno | błąd | nr 18–31 |
+| Format strony i ustawienia bazowe | Interlinia 1,2 | błąd | nr 38–51 |
+| Paleta kolorów | Kolory tylko z palety, użyte zgodnie z przeznaczeniem | ostrzeżenie | nr 66–68 |
+| Typografia | Tekst podstawowy 10 pt (12/14 pt warunkowo) | błąd | nr 16, 17, 54–65 |
+| Typografia | Łącza #7724FF z podkreśleniem | błąd | nr 12 |
+| Tabele | Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | błąd | nr 6–11 |
+| Tabele | Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | błąd | nr 1–5 |
+| Tabele | Tytuł i opis tabeli w tekście alternatywnym | ostrzeżenie | nr 53, 69 |
+| Grafika | Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka | ostrzeżenie | nr 52 |
+| Stopka i metadane | Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | błąd | nr 13, 32, 33 |
+| Stopka i metadane | Title „[Tytuł]. Bank”, Author = bank | błąd | nr 14, 15 |
+
+Zgłoszenia według miejsca
+Tabela 5. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| komórka tabeli | 8 | nr 1–4, 6–9 |
+| tabela | 5 | nr 5, 10, 11, 53, 69 |
+| fragment tekstu | 32 | nr 12, 16–31, 54–68 |
+| akapit w stopce | 2 | nr 13, 51 |
+| cały dokument | 6 | nr 14, 15, 34–37 |
+| fragment tekstu w stopce | 2 | nr 32, 33 |
+| akapit | 13 | nr 38–50 |
+| obraz | 1 | nr 52 |
+
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+Standard pism firmowych 2.0 (11): Wyrównanie do lewej, bez justowania; Style H1–H5 zgodne z tabelą typografii; Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; Hierarchia nagłówków: start od H1, bez przeskoków; Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Punktory #FF6200/#000000, numery pogrubione; Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5; Język dokumentu ustawiony; Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika; Napis WZÓR na każdej stronie, SUN Me Bold 28 pt.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „brak”, autor „Krzysztof Rybka”, język pl-PL; akapity: 13, nagłówki: 0, tabele: 1, obrazy: 2.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 2, wysoki: 15, średni: 4, niski: 1.
+Tabela 6. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Standard pism firmowych 2.0 | 53 na 100 | 23 | bez wykrytych problemów: 11 ¶ z ostrzeżeniem: 3 ¶ z błędem: 9 ¶ pominięte (ręczne): 6 | 36 z 68 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 23 (bez wykrytych problemów: 11, z ostrzeżeniem: 3, z błędem: 9); pominięto: 6 (weryfikacja ręczna). Suma wag: 36 z 68.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 12

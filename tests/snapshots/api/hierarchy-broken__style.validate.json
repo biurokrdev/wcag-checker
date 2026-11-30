@@ -1,0 +1,708 @@
+{
+  "status": "Invalid",
+  "summary": "2 błędy.",
+  "standards": [
+    {
+      "key": "style/1.0",
+      "id": "style",
+      "version": "1.0",
+      "name": "Formatowanie z Galerii stylów",
+      "confirmed": true,
+      "note": null
+    }
+  ],
+  "document": {
+    "fileName": "hierarchy-broken.docx",
+    "title": "Hierarchia treści. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 44,
+    "headings": 11,
+    "tables": 1,
+    "images": 0
+  },
+  "counts": {
+    "errors": 2,
+    "warnings": 0,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "code": "STY-FAKE-HEADING",
+      "label": "Akapit udaje nagłówek",
+      "severity": "Error",
+      "category": "Headings",
+      "message": "Akapit „Postanowienia ogólne” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 4.",
+      "standard": "style/1.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 4” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "criticality": "High"
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "label": "Formatowanie ręczne inne niż w stylu",
+      "severity": "Error",
+      "category": "Text",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: poziom konspektu (poziom 3, w stylu: tekst podstawowy).",
+      "standard": "style/1.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "criticality": "High"
+    }
+  ],
+  "outline": [
+    {
+      "level": 2,
+      "text": "Zakres dokumentu"
+    },
+    {
+      "level": 4,
+      "text": "Szczegóły zakresu"
+    },
+    {
+      "level": 3,
+      "text": "Nagłówek z poziomu konspektu"
+    },
+    {
+      "level": 3,
+      "text": "Ten nagłówek jest zdecydowanie za długi, ponieważ zawiera całe zdanie opisujące zawartość sekcji zamiast krótkiego tytuł…"
+    },
+    {
+      "level": 3,
+      "text": "Nagłówek w komórce"
+    },
+    {
+      "level": 1,
+      "text": "Część główna"
+    },
+    {
+      "level": 2,
+      "text": "Podsumowanie"
+    },
+    {
+      "level": 1,
+      "text": "Załączniki"
+    },
+    {
+      "level": 1,
+      "text": "Zasady numeracji"
+    },
+    {
+      "level": 2,
+      "text": "Numer zgodny z poziomem"
+    },
+    {
+      "level": 2,
+      "text": "Numer z niewłaściwego poziomu"
+    }
+  ],
+  "wcag": null,
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "style/1.0",
+      "standardName": "Formatowanie z Galerii stylów",
+      "section": "Formatowanie bezpośrednie",
+      "rows": [
+        {
+          "id": "sty-override",
+          "name": "Brak formatowania ręcznego innego niż w stylu",
+          "status": "Error",
+          "details": [
+            {
+              "code": "STY-DIRECT-OVERRIDE",
+              "label": "Formatowanie ręczne inne niż w stylu",
+              "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: poziom konspektu (poziom 3, w stylu: tekst podstawowy).",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "sty-redundant",
+          "name": "Brak formatowania ręcznego powtarzającego styl",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "style/1.0",
+      "standardName": "Formatowanie z Galerii stylów",
+      "section": "Style",
+      "rows": [
+        {
+          "id": "sty-fake-heading",
+          "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+          "status": "Error",
+          "details": [
+            {
+              "code": "STY-FAKE-HEADING",
+              "label": "Akapit udaje nagłówek",
+              "message": "Akapit „Postanowienia ogólne” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 4.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "sty-gallery",
+          "name": "Użyte style są w Galerii stylów",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "sty-duplicate",
+          "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "STY-FAKE-HEADING",
+      "label": "Akapit udaje nagłówek",
+      "severity": "Error",
+      "category": "Headings",
+      "standard": "style/1.0",
+      "standardName": "Formatowanie z Galerii stylów",
+      "message": "Akapit „Postanowienia ogólne” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 4.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:8",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 8,
+        "subIndex": null,
+        "snippet": "Postanowienia ogólne"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 4” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "label": "styl akapitu",
+          "actual": "Normalny",
+          "expected": "Nagłówek 4",
+          "source": null
+        },
+        {
+          "property": "b",
+          "label": "pogrubienie",
+          "actual": "tak",
+          "expected": null,
+          "source": "wygląd nagłówka"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "code": "STY-DIRECT-OVERRIDE",
+      "label": "Formatowanie ręczne inne niż w stylu",
+      "severity": "Error",
+      "category": "Text",
+      "standard": "style/1.0",
+      "standardName": "Formatowanie z Galerii stylów",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: poziom konspektu (poziom 3, w stylu: tekst podstawowy).",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:10",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 10,
+        "subIndex": null,
+        "snippet": "Nagłówek z poziomu konspektu"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.outlineLvl",
+          "label": "poziom konspektu",
+          "actual": "poziom 3",
+          "expected": "tekst podstawowy",
+          "source": "akapit"
+        }
+      ]
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Paragraphs",
+      "text": "Hierarchia treści",
+      "count": 1,
+      "children": [],
+      "key": "body:Paragraph:0",
+      "styleName": "Tytuł"
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Ten akapit stoi przed pierwszym nagłówkiem dokumentu.",
+      "count": 1,
+      "children": [],
+      "key": "body:Paragraph:1",
+      "styleName": "Normalny"
+    },
+    {
+      "kind": "Heading",
+      "text": "Zakres dokumentu",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Dokument zaczyna się od nagłówka poziomu 2, bo nagłówka pozi…",
+          "count": 1,
+          "children": [],
+          "key": "body:Paragraph:3",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Szczegóły zakresu",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Ten nagłówek przeskakuje z poziomu 2 od razu na poziom 4.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:5",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:4",
+          "level": 4,
+          "styleName": "Nagłówek 4"
+        },
+        {
+          "kind": "Heading",
+          "text": "",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Powyżej jest pusty nagłówek poziomu 3.",
+              "count": 3,
+              "children": [],
+              "key": "body:Paragraph:7",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:6",
+          "level": 3,
+          "styleName": "Nagłówek 3"
+        },
+        {
+          "kind": "Heading",
+          "text": "Nagłówek z poziomu konspektu",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit powyżej jest nagłówkiem tylko przez poziom konspektu…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:11",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:10",
+          "level": 3,
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Ten nagłówek jest zdecydowanie za długi, ponieważ zawiera ca…",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Lista wielopoziomowa z przeskokiem poziomu:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:13",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "count": 4,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja poziomu pierwszego,",
+                  "count": 1,
+                  "children": [
+                    {
+                      "kind": "ListItem",
+                      "text": "pozycja poziomu drugiego,",
+                      "count": 1,
+                      "children": [],
+                      "key": "body:Paragraph:15",
+                      "level": 1,
+                      "label": "–",
+                      "styleName": "Akapit z listą"
+                    }
+                  ],
+                  "key": "body:Paragraph:14",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "druga pozycja poziomu pierwszego,",
+                  "count": 1,
+                  "children": [
+                    {
+                      "kind": "ListItem",
+                      "text": "pozycja od razu na poziomie trzecim.",
+                      "count": 1,
+                      "children": [],
+                      "key": "body:Paragraph:17",
+                      "level": 2,
+                      "label": "–",
+                      "styleName": "Akapit z listą"
+                    }
+                  ],
+                  "key": "body:Paragraph:16",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:14",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Lista numerowana ze stylu akapitu:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:18",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Pierwszy krok.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:19",
+                  "level": 0,
+                  "label": "1.",
+                  "styleName": "Lista numerowana"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Drugi krok.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:20",
+                  "level": 0,
+                  "label": "2.",
+                  "styleName": "Lista numerowana"
+                }
+              ],
+              "key": "body:Paragraph:19",
+              "styleName": "Lista numerowana"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Lista zrobiona ręcznie:",
+              "count": 5,
+              "children": [],
+              "key": "body:Paragraph:21",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Pozycja",
+                  "count": 5,
+                  "children": [],
+                  "key": "body:Paragraph:26",
+                  "styleName": "Normalny"
+                },
+                {
+                  "kind": "Heading",
+                  "text": "Nagłówek w komórce",
+                  "count": 1,
+                  "children": [
+                    {
+                      "kind": "Paragraphs",
+                      "text": "Opis drugiej pozycji",
+                      "count": 1,
+                      "children": [],
+                      "key": "body:Paragraph:32",
+                      "styleName": "Normalny"
+                    }
+                  ],
+                  "key": "body:Paragraph:31",
+                  "level": 3,
+                  "styleName": "Nagłówek 3"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "3 × 2",
+              "styleName": "Tabela standardowa"
+            }
+          ],
+          "key": "body:Paragraph:12",
+          "level": 3,
+          "styleName": "Nagłówek 3"
+        }
+      ],
+      "key": "body:Paragraph:2",
+      "level": 2,
+      "styleName": "Nagłówek 2"
+    },
+    {
+      "kind": "Heading",
+      "text": "Część główna",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Nagłówek poziomu 1 pojawia się dopiero tutaj.",
+          "count": 1,
+          "children": [],
+          "key": "body:Paragraph:34",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Podsumowanie",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Treść podsumowania.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:36",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:35",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:33",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    },
+    {
+      "kind": "Heading",
+      "text": "Załączniki",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Lista załączników jest pusta.",
+          "count": 1,
+          "children": [],
+          "key": "body:Paragraph:38",
+          "styleName": "Normalny"
+        }
+      ],
+      "key": "body:Paragraph:37",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    },
+    {
+      "kind": "Heading",
+      "text": "Zasady numeracji",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Nagłówki tej części numeruje lista wielopoziomowa.",
+          "count": 1,
+          "children": [],
+          "key": "body:Paragraph:40",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Numer zgodny z poziomem",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Nagłówek poziomu 2 ma numer z drugiego poziomu listy.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:42",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:41",
+          "level": 2,
+          "label": "1.1.",
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Numer z niewłaściwego poziomu",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Ten nagłówek poziomu 2 dostał numer z trzeciego poziomu list…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:44",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:43",
+          "level": 2,
+          "label": "1.1.1.",
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:39",
+      "level": 1,
+      "label": "1.",
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 2,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 50,
+    "valueText": "50 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 5,
+      "passed": 3,
+      "warned": 0,
+      "failed": 2,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 6
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 50,
+        "valueText": "50 na 100",
+        "totals": {
+          "counted": 5,
+          "passed": 3,
+          "warned": 0,
+          "failed": 2,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 6
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
+}

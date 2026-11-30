@@ -40,7 +40,9 @@ public sealed class WcagDocxFixer : IWcagDocxFixer
         }
 
         var codes = before.Issues.Select(i => i.Code).ToHashSet(StringComparer.Ordinal);
-        var fixes = standards.SelectMany(s => s.Fixes).Where(f => f.Codes.Any(codes.Contains)).ToList();
+        var fixes = standards.SelectMany(s => s.Fixes)
+            .Where(f => f.Codes.Any(codes.Contains) && (options.Codes is null || f.Codes.Any(options.Codes.Contains)))
+            .ToList();
         if (fixes.Count == 0)
         {
             return new WcagFixResult(docx, [], before, before);
@@ -52,6 +54,7 @@ public sealed class WcagDocxFixer : IWcagDocxFixer
             Title = options.Title,
             Author = options.Author,
             Language = string.IsNullOrWhiteSpace(options.Language) ? profile.DefaultLanguage : options.Language,
+            Codes = options.Codes,
         };
 
         var applied = new List<AppliedFix>();

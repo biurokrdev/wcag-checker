@@ -1,0 +1,226 @@
+{
+  "outcome": "Invalid",
+  "summary": "1 błąd.",
+  "standards": [
+    {
+      "key": "style/1.0",
+      "id": "style",
+      "version": "1.0",
+      "name": "Formatowanie z Galerii stylów",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "title": "Przypadki brzegowe. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 21,
+    "headings": 3,
+    "tables": 1,
+    "images": 1
+  },
+  "outline": [
+    {
+      "level": 1,
+      "text": "Przypadki brzegowe"
+    },
+    {
+      "level": 2,
+      "text": "Tabela ze stylem tabeli"
+    },
+    {
+      "level": 2,
+      "text": "Druga sekcja"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Przypadki brzegowe",
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma fragment z istniejącym komentarzem recenzenta.",
+          "key": "body:Paragraph:1",
+          "count": 6,
+          "styleName": "Normalny",
+          "children": []
+        },
+        {
+          "kind": "Heading",
+          "text": "Tabela ze stylem tabeli",
+          "key": "body:Paragraph:9",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Terminy.",
+              "key": "body:Paragraph:10",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "key": "body:Table:0",
+              "count": 3,
+              "label": "3 × 2",
+              "styleName": "Tabela brzegowa",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Etap",
+                  "key": "body:Paragraph:11",
+                  "count": 6,
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Ostatni akapit pierwszej sekcji.",
+              "key": "body:Paragraph:17",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Druga sekcja",
+          "key": "body:Paragraph:18",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Druga sekcja ma własną stopkę domyślną. Szczegóły: Regulamin…",
+              "key": "body:Paragraph:19",
+              "count": 2,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: kolor czcionki (#8EAADB, w stylu: #000000), kolor czcionki (#2F5496, w stylu: #000000).",
+      "locations": [
+        {
+          "key": "body:Paragraph:3",
+          "snippet": "Kolor motywu: rozjaśniony akcent i przyc…"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "color",
+          "actual": "8EAADB",
+          "expected": "000000",
+          "source": "tekst: „rozjaśniony akcent”"
+        },
+        {
+          "property": "color",
+          "actual": "2F5496",
+          "expected": "000000",
+          "source": "tekst: „przyciemniony akcent”"
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 75,
+    "totals": {
+      "counted": 5,
+      "passed": 4,
+      "warned": 0,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 9,
+      "value": 75
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 75,
+        "totals": {
+          "counted": 5,
+          "passed": 4,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 9,
+          "value": 75
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          }
+        ]
+      }
+    ]
+  }
+}

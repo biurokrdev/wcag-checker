@@ -16,28 +16,42 @@ public sealed class DocumentCheckService(
     IWcagDocxFixer fixer,
     StandardCatalog catalog,
     IReportStore reports,
-    IOptions<WcagValidationProfile> defaultProfile) : IDocumentCheckService
+    IOptions<WcagValidationProfile> defaultProfile,
+    IOptions<CorporateStandard20Options>? corporate = null,
+    IOptions<StandardSelectionOptions>? selection = null,
+    D2.Wcag.Api.Prepare.InstitutionTools? institutions = null) : IDocumentCheckService
 {
-    public StandardsResponse Standards() => new(
-        catalog.Infos.Select(StandardDto.From).ToList(),
-        [.. defaultProfile.Value.EffectiveStandards]);
+    private readonly StandardSelectionOptions _selection = selection?.Value ?? new StandardSelectionOptions { Enabled = false };
 
-    public ValidationResponse Validate(WordDocument document, IReadOnlyList<string>? standards)
+    // Lista wyboru: bez standardów ukrytych (Wcag:Selection:Hidden) – także wśród domyślnych. Standardy dołączane same
+    // (Wcag:Selection:Implied) dochodzą dopiero przy sprawdzaniu.
+    public StandardsResponse Standards() => new(
+        catalog.Infos.Where(i => !_selection.IsHidden(i.Key)).Select(StandardDto.From).ToList(),
+        [.. defaultProfile.Value.EffectiveStandards.Where(key => !_selection.IsHidden(key))]);
+
+    public ValidationResponse Validate(
+        WordDocument document, IReadOnlyList<string>? standards, WcagDocumentKind? documentKind = null, string? institution = null,
+        string? expectedTitle = null, string? expectedFooterText = null)
     {
-        var profile = Profile(standards);
-        var result = validator.Validate(document.Content, profile);
+        var profile = Profile(standards, documentKind);
+        // Ustawienia z żądania: standard pism firmowych 2.0 sprawdza tytuł i autora z podaną nazwą firmy (zamiast nazwy
+        // z konfiguracji) oraz – gdy je podano – oczekiwany tytuł i tekst stopki.
+        var (ownValidator, ownFixer, ownCatalog) = institutions?.For(institution, expectedTitle, expectedFooterText) is { } own
+            ? (own.Validator, own.Fixer, own.Catalog)
+            : (validator, fixer, catalog);
+        var result = ownValidator.Validate(document.Content, profile);
         if (!result.IsDocumentReadable)
         {
             throw new UnreadableDocumentException(result.Summary);
         }
 
-        var response = ValidationResponse.From(result, document.FileName, fixer.FixableCodes(profile), catalog);
+        var response = ValidationResponse.From(result, document.FileName, ownFixer.FixableCodes(profile), ownCatalog, documentKind);
         return reports.Save(document.FileName, document.Content, response).Response;
     }
 
-    public FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language)
+    public FixResponse Fix(WordDocument document, IReadOnlyList<string>? standards, string? title, string? author, string? language, WcagDocumentKind? documentKind = null)
     {
-        var profile = Profile(standards);
+        var profile = Profile(standards, documentKind);
         var result = fixer.Fix(document.Content, profile, new WcagFixOptions
         {
             FileName = document.FileName,
@@ -52,8 +66,8 @@ public sealed class DocumentCheckService(
         }
 
         var fixable = fixer.FixableCodes(profile);
-        var before = ValidationResponse.From(result.Before, document.FileName, fixable, catalog);
-        var after = ValidationResponse.From(result.After, document.FixedFileName, fixable, catalog);
+        var before = ValidationResponse.From(result.Before, document.FileName, fixable, catalog, documentKind);
+        var after = ValidationResponse.From(result.After, document.FixedFileName, fixable, catalog, documentKind);
         before = reports.Save(document.FileName, document.Content, before).Response;
         after = reports.Save(document.FixedFileName, result.Document, after).Response;
 
@@ -75,8 +89,40 @@ public sealed class DocumentCheckService(
         }
 
         var finding = report.Findings[findingIndex];
-        var location = finding.Location is { } l ? new IssueLocation(l.Kind, l.Story, l.Index, l.SubIndex, l.Snippet) : null;
+        return Preview(report, finding.Location?.ToLocation());
+    }
 
+    public FindingPreviewDto PreviewLocation(string reportId, string key)
+    {
+        var report = reports.Get(reportId);
+        if (!IssueLocation.TryParseKey(key, out _, out var kind, out _, out _))
+        {
+            throw new InvalidLocationException($"„{key}” nie jest kluczem miejsca w dokumencie (np. body:Paragraph:12).");
+        }
+
+        if (kind == LocationKind.Document)
+        {
+            return Preview(report, IssueLocation.Document());
+        }
+
+        // Klucz rozwiązywany na tych samych bajtach, które walidowano; opis miejsca (snippet) z samego elementu.
+        IssueLocation? location;
+        using (var package = DocumentFormat.OpenXml.Packaging.WordprocessingDocument.Open(new MemoryStream(report.Document, writable: false), false))
+        {
+            var document = new DocxDocument(package);
+            location = document.Resolve(key) is { } element ? document.Locate(element) : null;
+        }
+
+        if (location is null)
+        {
+            throw new InvalidLocationException($"W dokumencie nie ma elementu o kluczu „{key}”.");
+        }
+
+        return Preview(report, location);
+    }
+
+    private static FindingPreviewDto Preview(StoredReport report, IssueLocation? location)
+    {
         using var renderer = new SchematicDocxRenderer(report.Document);
         var preview = IssuePreviewRenderer.Render(renderer, location);
         var original = location is { Kind: LocationKind.Drawing } ? renderer.OriginalImageOf(location.Key) : null;
@@ -89,24 +135,40 @@ public sealed class DocumentCheckService(
     public ExportedReport Export(string reportId, ExportReportRequest request, string format)
     {
         var report = reports.Get(reportId);
+        var verified = VerifiedScore.Valid(request.Verified, report.Findings.Count);
         var options = new ReportExportOptions(
-            (request.Verified ?? []).Where(i => i >= 0 && i < report.Findings.Count).ToHashSet(),
+            verified,
             request.IncludePreviews,
-            request.Reviewer);
-        var docx = ReportDocxWriter.Write(report, options);
+            request.Reviewer,
+            Institution: corporate?.Value.Institution);
+        // Wskaźnik w raporcie nie liczy zgłoszeń zweryfikowanych ręcznie – tak samo jak na ekranie.
+        var docx = ReportDocxWriter.Write(report with { Response = VerifiedScore.Adjusted(report.Response, verified) }, options);
         var baseName = Path.GetFileNameWithoutExtension(report.FileName) + "_raport";
 
         return format.Trim().ToLowerInvariant() switch
         {
             "docx" => new ExportedReport(baseName + ".docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", docx),
-            "pdf" => new ExportedReport(baseName + ".pdf", "application/pdf", ReportPdfWriter.FromDocx(docx, $"Raport walidacji: {report.FileName}", request.Reviewer)),
+            "pdf" => new ExportedReport(baseName + ".pdf", "application/pdf", ReportPdfWriter.FromDocx(docx, ReportDocxWriter.Title(report.FileName, options.Institution), request.Reviewer)),
             _ => throw new DocumentRejectedException($"Nieznany format raportu „{format}”; dostępne: docx, pdf."),
         };
     }
 
-    private WcagValidationProfile? Profile(IReadOnlyList<string>? standards)
+    public AdjustedScoreResponse Score(string reportId, IReadOnlyList<int>? verified)
     {
-        var keys = standards?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
-        return keys.Length == 0 ? null : defaultProfile.Value.WithStandards(keys);
+        var report = reports.Get(reportId);
+        return VerifiedScore.Apply(report.Response, VerifiedScore.Valid(verified, report.Findings.Count));
+    }
+
+    // Profil na jedno wywołanie tylko wtedy, gdy żądanie coś zmienia (standardy albo rodzaj dokumentu); inaczej domyślny.
+    // Wybrane standardy (z żądania albo domyślne) są uzupełniane o dołączane same – np. „Formatowanie z Galerii stylów”
+    // przy standardzie pism firmowych i „Hierarchia treści” przy standardzie firmowym albo WCAG.
+    private WcagValidationProfile? Profile(IReadOnlyList<string>? standards, WcagDocumentKind? documentKind)
+    {
+        var requested = standards?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
+        var selected = requested.Length == 0 ? defaultProfile.Value.EffectiveStandards : requested;
+        var expanded = _selection.Expand(selected);
+        var keys = expanded.Count == selected.Count ? requested : [.. expanded];
+        var profile = keys.Length == 0 ? null : defaultProfile.Value.WithStandards(keys);
+        return documentKind is { } kind ? (profile ?? defaultProfile.Value).WithDocumentKind(kind) : profile;
     }
 }

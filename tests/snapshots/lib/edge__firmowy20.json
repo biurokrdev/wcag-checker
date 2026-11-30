@@ -1,0 +1,430 @@
+{
+  "outcome": "Invalid",
+  "summary": "1 błąd, 3 ostrzeżenia.",
+  "standards": [
+    {
+      "key": "firmowy/2.0",
+      "id": "firmowy",
+      "version": "2.0",
+      "name": "Standard pism firmowych 2.0",
+      "confirmed": true,
+      "note": ""
+    }
+  ],
+  "document": {
+    "title": "Przypadki brzegowe. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 21,
+    "headings": 3,
+    "tables": 1,
+    "images": 1
+  },
+  "outline": [
+    {
+      "level": 1,
+      "text": "Przypadki brzegowe"
+    },
+    {
+      "level": 2,
+      "text": "Tabela ze stylem tabeli"
+    },
+    {
+      "level": 2,
+      "text": "Druga sekcja"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Przypadki brzegowe",
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma fragment z istniejącym komentarzem recenzenta.",
+          "key": "body:Paragraph:1",
+          "count": 6,
+          "styleName": "Normalny",
+          "children": []
+        },
+        {
+          "kind": "Heading",
+          "text": "Tabela ze stylem tabeli",
+          "key": "body:Paragraph:9",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Terminy.",
+              "key": "body:Paragraph:10",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "key": "body:Table:0",
+              "count": 3,
+              "label": "3 × 2",
+              "styleName": "Tabela brzegowa",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Etap",
+                  "key": "body:Paragraph:11",
+                  "count": 6,
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Ostatni akapit pierwszej sekcji.",
+              "key": "body:Paragraph:17",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Druga sekcja",
+          "key": "body:Paragraph:18",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Druga sekcja ma własną stopkę domyślną. Szczegóły: Regulamin…",
+              "key": "body:Paragraph:19",
+              "count": 2,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "message": "Brak pola numeru strony (PAGE) w treści stopki (sekcja 1, strona: pierwsza); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.",
+      "locations": [
+        {
+          "key": "footer/1:Paragraph:0",
+          "snippet": "Stopka pierwszej strony"
+        }
+      ],
+      "status": "Required",
+      "title": "Brak pola numeru strony w stopce",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.",
+      "scope": "HeaderFooter"
+    },
+    {
+      "code": "F20-FOOTER-FORMAT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "message": "Stopka ma postać „Stopka stron parzystych: X” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
+      "locations": [
+        {
+          "key": "footer/2:Paragraph:0",
+          "snippet": "Stopka stron parzystych: 2"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Stopka w innej postaci niż „Strona: X z Y. Tytuł”",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
+      "scope": "HeaderFooter"
+    },
+    {
+      "code": "F20-FOOTER-FORMAT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "message": "Stopka ma postać „Sekcja 2. Strona: X. Przypadki brzegowe” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
+      "locations": [
+        {
+          "key": "footer/3:Paragraph:0",
+          "snippet": "Sekcja 2. Strona: 3. Przypadki brzegowe"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Stopka w innej postaci niż „Strona: X z Y. Tytuł”",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
+      "scope": "HeaderFooter"
+    },
+    {
+      "code": "TEXT_COLOR_NOT_ALLOWED",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "message": "2 fragmenty tekstu mają kolor spoza dozwolonej palety (#8EAADB, #2F5496); dozwolone: #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020.",
+      "locations": [
+        {
+          "key": "body:Run:3:1",
+          "snippet": "rozjaśniony akcent (#8EAADB)"
+        },
+        {
+          "key": "body:Run:3:3",
+          "snippet": "przyciemniony akcent (#2F5496)"
+        }
+      ],
+      "fix": "1. Zaznacz fragment. 2. Narzędzia główne → Kolor czcionki → Więcej kolorów → Niestandardowy → wpisz kod koloru z palety (dla zwykłego tekstu 000000) → OK. 3. Albo usuń kolor nadany ręcznie skrótem Ctrl+Spacja, żeby kolor nadał styl."
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 94,
+    "totals": {
+      "counted": 23,
+      "passed": 21,
+      "warned": 1,
+      "failed": 1,
+      "excluded": 6,
+      "weightTotal": 68,
+      "weightEarned": 64,
+      "value": 94
+    },
+    "parts": [
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 94,
+        "totals": {
+          "counted": 23,
+          "passed": 21,
+          "warned": 1,
+          "failed": 1,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 64,
+          "value": 94
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g04",
+            "name": "Wyrównanie do lewej, bez justowania",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g02",
+            "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "g03",
+            "name": "Style H1–H5 zgodne z tabelą typografii",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g05",
+            "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g06",
+            "name": "Automatyczny spis treści powyżej 9 stron",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g07",
+            "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g08",
+            "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g09",
+            "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g10",
+            "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g11",
+            "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g12",
+            "name": "Title „[Tytuł]. Bank”, Author = bank",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g13",
+            "name": "Język dokumentu ustawiony",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g14",
+            "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g16",
+            "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-g07",
+            "name": "Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g10",
+            "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g13",
+            "name": "Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g15",
+            "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  }
+}

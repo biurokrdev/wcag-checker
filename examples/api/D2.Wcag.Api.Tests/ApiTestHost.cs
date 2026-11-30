@@ -14,8 +14,13 @@ public class ApiTestHost(params (string Key, string Value)[] settings) : WebAppl
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
+        // Zasady wyboru standardów z appsettings.json (ukryte i dołączane same) są w testach wyłączone, żeby wynik
+        // zależał tylko od standardów podanych w teście; test tych zasad włącza je ustawieniem Wcag:Selection:Enabled.
         builder.ConfigureAppConfiguration((_, config) =>
-            config.AddInMemoryCollection(settings.Select(s => new KeyValuePair<string, string?>(s.Key, s.Value))));
+            config.AddInMemoryCollection(settings
+                .Prepend((Key: "Wcag:Selection:Enabled", Value: "false"))
+                .GroupBy(s => s.Key)
+                .Select(g => new KeyValuePair<string, string?>(g.Key, g.Last().Value))));
     }
 
     public static byte[] Sample(string name) => File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "samples", name));

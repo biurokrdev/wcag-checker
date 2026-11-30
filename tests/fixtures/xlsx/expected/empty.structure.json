@@ -1,0 +1,10 @@
+{
+  "fixture": "empty",
+  "group": "structure",
+  "wcagVersion": "2.2",
+  "findings": [
+    { "code": "XL-TITLE", "severity": "Error", "location": "Skoroszyt" },
+    { "code": "XL-LANG", "severity": "NeedsReview", "location": "Skoroszyt" }
+  ],
+  "manualChecks": []
+}

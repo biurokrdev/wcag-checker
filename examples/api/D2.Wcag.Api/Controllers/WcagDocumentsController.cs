@@ -1,3 +1,4 @@
+using D2.Wcag.Api.Reports;
 using D2.Wcag.Api.Contracts;
 using D2.Wcag.Api.Documents;
 using D2.Wcag.Api.Validation;
@@ -37,7 +38,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<ActionResult<ValidationResponse>> Validate([FromForm] CheckDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        return Ok(service.Validate(document, request.Standards));
+        return Ok(service.Validate(document, request.Standards, DocumentKindField.Parse(request.DocumentKind), request.Institution, request.Title, request.FooterText));
     }
 
     [HttpPost("fix")]
@@ -50,7 +51,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<ActionResult<FixResponse>> Fix([FromForm] FixDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        return Ok(service.Fix(document, request.Standards, request.Title, request.Author, request.Language));
+        return Ok(service.Fix(document, request.Standards, request.Title, request.Author, request.Language, DocumentKindField.Parse(request.DocumentKind)));
     }
 
     // Podgląd jednego wystąpienia (pozycja z findings[]) z raportu trzymanego w pamięci API: obrazy jako data URI, nic nie jest zapisywane.
@@ -59,6 +60,13 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
     public ActionResult<FindingPreviewDto> Preview(string reportId, int index) => Ok(service.Preview(reportId, index));
+
+    // Podgląd dowolnego miejsca dokumentu po kluczu (np. body:Paragraph:12): węzeł drzewa treści nie musi mieć zgłoszenia.
+    [HttpGet("reports/{reportId}/locations/preview")]
+    [ProducesResponseType(typeof(FindingPreviewDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public ActionResult<FindingPreviewDto> PreviewLocation(string reportId, [FromQuery] string? key) => Ok(service.PreviewLocation(reportId, key ?? ""));
 
     // Raport do pobrania: docx (domyślnie) albo pdf; w treści JSON lista wystąpień oznaczonych jako zweryfikowane.
     [HttpPost("reports/{reportId}/export")]
@@ -72,6 +80,14 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
         return File(exported.Content, exported.ContentType, exported.FileName);
     }
 
+    // Wskaźnik i liczniki krytyczności bez wystąpień oznaczonych jako zweryfikowane (lista w treści JSON, opcjonalna).
+    [HttpPost("reports/{reportId}/score")]
+    [ProducesResponseType(typeof(AdjustedScoreResponse), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
+    public ActionResult<AdjustedScoreResponse> Score(
+        string reportId, [FromBody(EmptyBodyBehavior = Microsoft.AspNetCore.Mvc.ModelBinding.EmptyBodyBehavior.Allow)] VerifiedFindingsRequest? request)
+        => Ok(service.Score(reportId, request?.Verified));
+
     // Wariant dla integracji: od razu poprawiony plik, liczba napraw w nagłówku X-Applied-Fixes.
     [HttpPost("fix/file")]
     [Consumes("multipart/form-data")]
@@ -84,7 +100,7 @@ public sealed class WcagDocumentsController(IDocumentCheckService service) : Con
     public async Task<IActionResult> FixFile([FromForm] FixDocumentRequest request, CancellationToken ct)
     {
         var document = await ReadAsync(request.File!, ct);
-        var result = service.Fix(document, request.Standards, request.Title, request.Author, request.Language);
+        var result = service.Fix(document, request.Standards, request.Title, request.Author, request.Language, DocumentKindField.Parse(request.DocumentKind));
         Response.Headers["X-Applied-Fixes"] = result.Applied.Count.ToString();
         return File(Convert.FromBase64String(result.DocumentBase64), DocxContentType, result.FileName);
     }

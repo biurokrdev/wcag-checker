@@ -1,0 +1,15 @@
+#0 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Wzór pisma firmowego”
+    Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
+    Tytuł bez wymaganej nazwy instytucji  ·  błąd  ·  poziom krytyczności: wysoki  ·  kod TITLE_PHRASE_MISSING
+    Problem: Tytuł „Wzór pisma firmowego. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
+
+#1 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Wzór pisma firmowego”
+    Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
+    Autor bez wymaganej nazwy instytucji  ·  ostrzeżenie  ·  poziom krytyczności: średni  ·  kod AUTHOR_PHRASE_MISSING
+    Problem: Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
+
+#2 [Audytor szablonów / AS / 2025-01-15T10:30:00Z] akapit 0: „Wzór pisma firmowego”
+    Uwaga do całego dokumentu (dokument i metadane) – nie dotyczy tylko tego akapitu.
+    Zalecane sprawdzenie ręczne  ·  informacja  ·  poziom krytyczności: niski  ·  kod MANUAL_CHECK_SUGGESTED
+    Problem: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
+

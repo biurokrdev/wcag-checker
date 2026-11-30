@@ -1,0 +1,522 @@
+{
+  "outcome": "Valid",
+  "summary": "Dokument spełnia wszystkie automatycznie sprawdzane wymagania.",
+  "standards": [
+    {
+      "key": "firmowy/2.0",
+      "id": "firmowy",
+      "version": "2.0",
+      "name": "Standard pism firmowych 2.0",
+      "confirmed": true,
+      "note": ""
+    }
+  ],
+  "document": {
+    "title": "Wzór pisma firmowego. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 30,
+    "headings": 7,
+    "tables": 1,
+    "images": 0
+  },
+  "outline": [
+    {
+      "level": 1,
+      "text": "Wzór pisma firmowego"
+    },
+    {
+      "level": 2,
+      "text": "Dane umowy"
+    },
+    {
+      "level": 2,
+      "text": "Wykaz opłat"
+    },
+    {
+      "level": 2,
+      "text": "Warunki promocji"
+    },
+    {
+      "level": 3,
+      "text": "Dokumenty do pobrania"
+    },
+    {
+      "level": 4,
+      "text": "Kontakt"
+    },
+    {
+      "level": 5,
+      "text": "Podpis"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Wzór pisma firmowego",
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "To jest wzorcowy szablon pisma. Każdy element ma styl zgodny…",
+          "key": "body:Paragraph:1",
+          "count": 2,
+          "styleName": "Normalny",
+          "children": []
+        },
+        {
+          "kind": "Heading",
+          "text": "Dane umowy",
+          "key": "body:Paragraph:3",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Umowa nr <numer umowy> z dnia <data zawarcia umowy> obowiązu…",
+              "key": "body:Paragraph:4",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Wykaz opłat",
+          "key": "body:Paragraph:5",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Opłaty i prowizje w złotych.",
+              "key": "body:Paragraph:6",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 4 × 2",
+              "key": "body:Table:0",
+              "count": 4,
+              "label": "4 × 2",
+              "styleName": "Tabela standardowa",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj opłaty",
+                  "key": "body:Paragraph:7",
+                  "count": 8,
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Warunki promocji",
+          "key": "body:Paragraph:15",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Aby skorzystać z promocji, należy spełnić warunki:",
+              "key": "body:Paragraph:16",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "key": "body:Paragraph:17",
+              "count": 3,
+              "styleName": "Akapit z listą",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "mieć aktywne konto osobiste,",
+                  "key": "body:Paragraph:17",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "zalogować się do bankowości internetowej,",
+                  "key": "body:Paragraph:18",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "zaakceptować regulamin promocji.",
+                  "key": "body:Paragraph:19",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Kolejność działań:",
+              "key": "body:Paragraph:20",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "key": "body:Paragraph:21",
+              "count": 3,
+              "styleName": "Akapit z listą",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Złóż wniosek w aplikacji.",
+                  "key": "body:Paragraph:21",
+                  "level": 0,
+                  "count": 1,
+                  "label": "1)",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Potwierdź dane kodem SMS.",
+                  "key": "body:Paragraph:22",
+                  "level": 0,
+                  "count": 1,
+                  "label": "2)",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Odbierz potwierdzenie na adres e-mail.",
+                  "key": "body:Paragraph:23",
+                  "level": 0,
+                  "count": 1,
+                  "label": "3)",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Heading",
+              "text": "Dokumenty do pobrania",
+              "key": "body:Paragraph:24",
+              "level": 3,
+              "count": 1,
+              "styleName": "Nagłówek 3",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Pełne warunki opisuje Regulamin promocji (PDF).",
+                  "key": "body:Paragraph:25",
+                  "count": 1,
+                  "styleName": "Normalny",
+                  "children": []
+                },
+                {
+                  "kind": "Heading",
+                  "text": "Kontakt",
+                  "key": "body:Paragraph:26",
+                  "level": 4,
+                  "count": 1,
+                  "styleName": "Nagłówek 4",
+                  "children": [
+                    {
+                      "kind": "Paragraphs",
+                      "text": "W razie pytań skontaktuj się z doradcą w oddziale albo przez…",
+                      "key": "body:Paragraph:27",
+                      "count": 1,
+                      "styleName": "Normalny",
+                      "children": []
+                    },
+                    {
+                      "kind": "Heading",
+                      "text": "Podpis",
+                      "key": "body:Paragraph:28",
+                      "level": 5,
+                      "count": 1,
+                      "styleName": "Nagłówek 5",
+                      "children": [
+                        {
+                          "kind": "Paragraphs",
+                          "text": "Z poważaniem, <imię i nazwisko pracownika>.",
+                          "key": "body:Paragraph:29",
+                          "count": 1,
+                          "styleName": "Normalny",
+                          "children": []
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 100,
+    "totals": {
+      "counted": 23,
+      "passed": 23,
+      "warned": 0,
+      "failed": 0,
+      "excluded": 6,
+      "weightTotal": 68,
+      "weightEarned": 68,
+      "value": 100
+    },
+    "parts": [
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 100,
+        "totals": {
+          "counted": 23,
+          "passed": 23,
+          "warned": 0,
+          "failed": 0,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 68,
+          "value": 100
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g04",
+            "name": "Wyrównanie do lewej, bez justowania",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g02",
+            "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g03",
+            "name": "Style H1–H5 zgodne z tabelą typografii",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g05",
+            "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g06",
+            "name": "Automatyczny spis treści powyżej 9 stron",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g07",
+            "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g08",
+            "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g09",
+            "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g10",
+            "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g11",
+            "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g12",
+            "name": "Title „[Tytuł]. Bank”, Author = bank",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g13",
+            "name": "Język dokumentu ustawiony",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g14",
+            "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "g16",
+            "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-g07",
+            "name": "Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g10",
+            "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g13",
+            "name": "Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-g15",
+            "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  }
+}

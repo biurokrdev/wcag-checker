@@ -1,0 +1,259 @@
+// Drzewo struktury skoroszytu: ten sam wygląd co drzewo treści Word (content-tree.scss) – płaska lista wierszy z wcięciem,
+// stan węzła znakiem, tekstem i paskiem z lewej (nie samym kolorem).
+:host {
+  display: block;
+}
+
+.empty {
+  margin: 0.4rem 1rem 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin: 0.7rem 1rem 0.5rem;
+
+  .filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.tree {
+  margin: 0.4rem 0 0.4rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.node {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  cursor: pointer;
+
+  &:hover {
+    background: #fafafa;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: -2px;
+  }
+
+  &.state-warning,
+  &.state-review {
+    border-left-color: var(--warn);
+  }
+
+  &.state-error {
+    border-left-color: var(--bad);
+  }
+
+  &.selected {
+    background: var(--select-bg);
+  }
+
+  .toggle {
+    display: inline-block;
+    width: 1.1rem;
+    flex: none;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    user-select: none;
+
+    &:not(.none):hover {
+      color: var(--ink);
+    }
+  }
+
+  .state {
+    display: inline-block;
+    width: 1.1rem;
+    flex: none;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .badge {
+    flex: none;
+    min-width: 1.6rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--muted);
+
+    &.heading {
+      color: var(--indigo);
+    }
+  }
+
+  .text {
+    flex: 1 1 14rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    &.blank {
+      color: var(--bad);
+      font-style: italic;
+    }
+  }
+
+  .meta {
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  .inside {
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+}
+
+.state-ok {
+  color: var(--ok);
+}
+
+.state-warning,
+.state-review {
+  color: var(--warn);
+}
+
+.state-none {
+  color: var(--muted);
+}
+
+.state-error {
+  color: var(--bad);
+}
+
+// Kolor stanu dotyczy znaku i dopisków, nie całego wiersza.
+.node.state-warning,
+.node.state-review,
+.node.state-none,
+.node.state-error {
+  color: var(--ink);
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 1rem 0;
+}
+
+.node-detail {
+  margin: 0;
+
+  p {
+    margin: 0 0 0.3rem;
+  }
+
+  .fragment {
+    overflow-wrap: anywhere;
+  }
+
+  .plain {
+    margin: 0.3rem 0 0;
+    padding-left: 1.1rem;
+
+    li {
+      margin: 0.15rem 0;
+    }
+  }
+}
+
+// Dwie kolumny jak w „Zgłoszeniach”: drzewo po lewej, szczegóły wybranego elementu po prawej (przyklejone do okna),
+// żeby przy długim drzewie nie trzeba było przewijać na sam dół.
+.tree-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  padding: 0 1rem;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tree-main {
+  min-width: 0;
+
+  .empty {
+    margin: 0.4rem 0 0;
+  }
+}
+
+.tree-side {
+  min-width: 0;
+  position: sticky;
+  top: 0.5rem;
+  max-height: calc(100vh - 1rem - var(--footer-height));
+  overflow-y: auto;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.9rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  @media (max-width: 900px) {
+    position: static;
+    max-height: none;
+  }
+}
+
+.side-title {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 1.05rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.side-empty {
+  margin: 0;
+}
+
+// Dwa panele (karty) obok siebie: lewy z nagłówkiem, filtrem i drzewem, prawy ze szczegółami.
+.tree-layout {
+  padding: 0;
+}
+
+.tree-main {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
+  padding: 0.25rem 0 0.75rem;
+  overflow: hidden;
+
+  .empty {
+    margin: 0.4rem 1rem 0;
+  }
+}
+
+.tree-side {
+  margin-top: 0;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
+  padding: 0.9rem 1.1rem 1.1rem;
+}

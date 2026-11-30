@@ -1,0 +1,840 @@
+{
+  "status": "Valid",
+  "summary": "1 ostrzeżenie.",
+  "standards": [
+    {
+      "key": "firmowy/2.0",
+      "id": "firmowy",
+      "version": "2.0",
+      "name": "Standard pism firmowych 2.0",
+      "confirmed": true,
+      "note": ""
+    }
+  ],
+  "document": {
+    "fileName": "direct-formatting.docx",
+    "title": "Formatowanie bezpośrednie. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 22,
+    "headings": 4,
+    "tables": 1,
+    "images": 0
+  },
+  "counts": {
+    "errors": 0,
+    "warnings": 1,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "code": "BODY_TEXT_SIZE_MISMATCH",
+      "label": "Rozmiar tekstu podstawowego spoza standardu",
+      "severity": "Warning",
+      "category": "Quality",
+      "message": "1 fragment tekstu jest powiększony do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa.",
+      "criticality": "Medium"
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "text": "Formatowanie bezpośrednie"
+    },
+    {
+      "level": 2,
+      "text": "Akapity"
+    },
+    {
+      "level": 2,
+      "text": "Style znakowe"
+    },
+    {
+      "level": 2,
+      "text": "Lista i tabela"
+    }
+  ],
+  "wcag": null,
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Format strony i ustawienia bazowe",
+      "rows": [
+        {
+          "id": "g01",
+          "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g04",
+          "name": "Wyrównanie do lewej, bez justowania",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "fonts",
+          "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "line",
+          "name": "Interlinia 1,2",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Paleta kolorów",
+      "rows": [
+        {
+          "id": "g02",
+          "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Typografia",
+      "rows": [
+        {
+          "id": "g03",
+          "name": "Style H1–H5 zgodne z tabelą typografii",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "body",
+          "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+          "status": "Warning",
+          "details": [
+            {
+              "code": "BODY_TEXT_SIZE_MISMATCH",
+              "label": "Rozmiar tekstu podstawowego spoza standardu",
+              "message": "1 fragment tekstu jest powiększony do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "links",
+          "name": "Łącza #7724FF z podkreśleniem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g05",
+          "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g07",
+          "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Spis treści i listy",
+      "rows": [
+        {
+          "id": "g06",
+          "name": "Automatyczny spis treści powyżej 9 stron",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "toc-heading",
+          "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "lists",
+          "name": "Punktory #FF6200/#000000, numery pogrubione",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Tabele",
+      "rows": [
+        {
+          "id": "g08",
+          "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g09",
+          "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "table-title",
+          "name": "Tytuł i opis tabeli w tekście alternatywnym",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Grafika",
+      "rows": [
+        {
+          "id": "g10",
+          "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Stopka i metadane",
+      "rows": [
+        {
+          "id": "g11",
+          "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "registration",
+          "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g12",
+          "name": "Title „[Tytuł]. Bank”, Author = bank",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g13",
+          "name": "Język dokumentu ustawiony",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Warianty i oznaczenia",
+      "rows": [
+        {
+          "id": "g14",
+          "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g16",
+          "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Weryfikacja ręczna",
+      "rows": [
+        {
+          "id": "manual-g07",
+          "name": "Hierarchia tagów w wygenerowanym PDF",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie."
+        },
+        {
+          "id": "manual-g10",
+          "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć."
+        },
+        {
+          "id": "manual-g13",
+          "name": "Znaczniki językowe fragmentów w innym języku",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo."
+        },
+        {
+          "id": "manual-g15",
+          "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności."
+        },
+        {
+          "id": "manual-layout",
+          "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie."
+        },
+        {
+          "id": "manual-signatures",
+          "name": "Pola podpisów, separatory i kontrolki formularza",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "BODY_TEXT_SIZE_MISMATCH",
+      "label": "Rozmiar tekstu podstawowego spoza standardu",
+      "severity": "Warning",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "1 fragment tekstu jest powiększony do 12 albo 14 pt; dopuszczalne tylko z potrzeby biznesowej.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Run:7:0",
+        "kind": "Run",
+        "story": "body",
+        "index": 7,
+        "subIndex": 0,
+        "snippet": "Warunki dodatkowe (14 pt)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
+      "fix": "1. Zaznacz fragment. 2. Usuń formatowanie ręczne skrótem Ctrl+Spacja albo ustaw Narzędzia główne → Rozmiar czcionki: 10. 3. Rozmiar 12 albo 14 pt zostaw tylko tam, gdzie wymaga tego potrzeba biznesowa."
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Formatowanie bezpośrednie",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma rozmiar i czcionkę nadane ręcznie, choć są tak…",
+          "count": 3,
+          "children": [],
+          "key": "body:Paragraph:1",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Akapity",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit wyśrodkowany, z odstępami i wcięciem ustawionymi ręcz…",
+              "count": 4,
+              "children": [],
+              "key": "body:Paragraph:5",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit we własnym stylu, którego nie ma w Galerii stylów.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:9",
+              "styleName": "Mój styl"
+            }
+          ],
+          "key": "body:Paragraph:4",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Style znakowe",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Styl znakowy z ręcznym wyłączeniem pogrubienia: niepogrubion…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:11",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit pogrubiony stylem, a to słowo odwrócone przez drugi s…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:12",
+              "styleName": "Mocny"
+            }
+          ],
+          "key": "body:Paragraph:10",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Lista i tabela",
+          "count": 1,
+          "children": [
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja listy 1 z ręcznym wcięciem,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:14",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Normalny"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja listy 2 z ręcznym wcięciem,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:15",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Paragraph:14",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Formatowanie w komórkach.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:16",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 2 × 2",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Element",
+                  "count": 4,
+                  "children": [],
+                  "key": "body:Paragraph:17",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "2 × 2",
+              "styleName": "Tabela standardowa"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Koniec dokumentu.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:21",
+              "styleName": "Normalny1"
+            }
+          ],
+          "key": "body:Paragraph:13",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 98,
+    "valueText": "98 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 23,
+      "passed": 22,
+      "warned": 1,
+      "failed": 0,
+      "excluded": 6,
+      "weightTotal": 68,
+      "weightEarned": 66.5
+    },
+    "parts": [
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 98,
+        "valueText": "98 na 100",
+        "totals": {
+          "counted": 23,
+          "passed": 22,
+          "warned": 1,
+          "failed": 0,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 66.5
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g04",
+            "name": "Wyrównanie do lewej, bez justowania",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g02",
+            "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g03",
+            "name": "Style H1–H5 zgodne z tabelą typografii",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "weight": 3,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g05",
+            "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g06",
+            "name": "Automatyczny spis treści powyżej 9 stron",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g07",
+            "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g08",
+            "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g09",
+            "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g10",
+            "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g11",
+            "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g12",
+            "name": "Title „[Tytuł]. Bank”, Author = bank",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g13",
+            "name": "Język dokumentu ustawiony",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g14",
+            "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g16",
+            "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "manual-g07",
+            "name": "Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g10",
+            "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g13",
+            "name": "Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g15",
+            "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      }
+    ]
+  }
+}

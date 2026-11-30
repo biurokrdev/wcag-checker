@@ -77,6 +77,8 @@ public static class IssueLabels
         [IssueCodes.TableTitleMissing] = "Tabela bez tytułu w tekście alternatywnym",
         [IssueCodes.TitleSuffixInvalid] = "Tytuł bez dopisku z nazwą banku",
         [IssueCodes.AuthorNotInstitution] = "Autor inny niż nazwa banku",
+        [IssueCodes.TitleNotExpected] = "Tytuł inny niż podany w ustawieniach",
+        [IssueCodes.FooterTextMissing] = "Stopka bez tekstu podanego w ustawieniach",
         [IssueCodes.VariantMarkerUnbalanced] = "Niedomknięty lub przecięty wariant",
         [IssueCodes.VariantMarkerColorMismatch] = "Znacznik wariantu w złym kolorze",
         [IssueCodes.VariableColorMismatch] = "Zapis zmienny w złym kolorze",

@@ -1,0 +1,289 @@
+{
+  "outcome": "Valid",
+  "summary": "5 ostrzeżeń.",
+  "standards": [
+    {
+      "key": "firmowy/1.9",
+      "id": "firmowy",
+      "version": "1.9",
+      "name": "Standard pism firmowych 1.9",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "author": "Krzysztof Rybka",
+    "language": "pl-PL",
+    "paragraphs": 13,
+    "headings": 0,
+    "tables": 1,
+    "images": 2
+  },
+  "outline": [],
+  "structure": [
+    {
+      "kind": "Paragraphs",
+      "text": "Jebać TEKOM",
+      "key": "body:Paragraph:0",
+      "count": 1,
+      "styleName": "Header1",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Lubię pierdolić głupoty",
+      "key": "body:Paragraph:1",
+      "count": 1,
+      "styleName": "Text",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Kutas boko też jest spoko",
+      "key": "body:Paragraph:2",
+      "count": 1,
+      "styleName": "Header1",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Jestem sobie dokumentem i mam wszystko w piździe.",
+      "key": "body:Paragraph:3",
+      "count": 2,
+      "styleName": "Text",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "www.dupeczki.pl",
+      "key": "body:Paragraph:6",
+      "count": 1,
+      "styleName": "Normalny",
+      "children": []
+    },
+    {
+      "kind": "List",
+      "text": "Lista punktowana",
+      "key": "body:Paragraph:7",
+      "count": 7,
+      "styleName": "Akapit z listą",
+      "children": [
+        {
+          "kind": "ListItem",
+          "text": "Kobieta",
+          "key": "body:Paragraph:7",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": [
+            {
+              "kind": "ListItem",
+              "text": "Robi mi",
+              "key": "body:Paragraph:8",
+              "level": 1,
+              "count": 1,
+              "label": "o",
+              "styleName": "Akapit z listą",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Laskę",
+                  "key": "body:Paragraph:9",
+                  "level": 2,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "ListItem",
+          "text": "Śniadanie",
+          "key": "body:Paragraph:10",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "Kawkę",
+          "key": "body:Paragraph:11",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "Pierdoli",
+          "key": "body:Paragraph:12",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "głupoty",
+          "key": "body:Paragraph:13",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "Heading",
+      "text": "",
+      "key": "body:Paragraph:14",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Table",
+          "text": "Tabela 2 × 2",
+          "key": "body:Table:0",
+          "count": 2,
+          "label": "2 × 2",
+          "styleName": "Tabela - Siatka",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "AUTHOR_PHRASE_MISSING",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Metadata",
+      "standard": "firmowy/1.9",
+      "message": "Autor „Krzysztof Rybka” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(metadane dokumentu)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 5,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 50,
+    "totals": {
+      "counted": 2,
+      "passed": 0,
+      "warned": 2,
+      "failed": 0,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 2.5,
+      "value": 50
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 50,
+        "totals": {
+          "counted": 2,
+          "passed": 0,
+          "warned": 2,
+          "failed": 0,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2.5,
+          "value": 50
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Warned"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,449 @@
+{
+  "outcome": "Invalid",
+  "summary": "2 błędy, 2 ostrzeżenia, 1 informacja.",
+  "standards": [
+    {
+      "key": "wcag/2.1",
+      "id": "wcag",
+      "version": "2.1",
+      "name": "WCAG 2.1 AA (dokument Word)",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "title": "Przypadki brzegowe. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 21,
+    "headings": 3,
+    "tables": 1,
+    "images": 1
+  },
+  "outline": [
+    {
+      "level": 1,
+      "text": "Przypadki brzegowe"
+    },
+    {
+      "level": 2,
+      "text": "Tabela ze stylem tabeli"
+    },
+    {
+      "level": 2,
+      "text": "Druga sekcja"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Przypadki brzegowe",
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma fragment z istniejącym komentarzem recenzenta.",
+          "key": "body:Paragraph:1",
+          "count": 6,
+          "styleName": "Normalny",
+          "children": []
+        },
+        {
+          "kind": "Heading",
+          "text": "Tabela ze stylem tabeli",
+          "key": "body:Paragraph:9",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Terminy.",
+              "key": "body:Paragraph:10",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "key": "body:Table:0",
+              "count": 3,
+              "label": "3 × 2",
+              "styleName": "Tabela brzegowa",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Etap",
+                  "key": "body:Paragraph:11",
+                  "count": 6,
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Ostatni akapit pierwszej sekcji.",
+              "key": "body:Paragraph:17",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Druga sekcja",
+          "key": "body:Paragraph:18",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Druga sekcja ma własną stopkę domyślną. Szczegóły: Regulamin…",
+              "key": "body:Paragraph:19",
+              "count": 2,
+              "styleName": "Normalny",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "IMAGE_MISSING_ALT_TEXT",
+      "severity": "Error",
+      "criticality": "Critical",
+      "category": "Images",
+      "standard": "wcag/2.1",
+      "message": "Obraz nr 2 (obiekt VML) nie ma tekstu alternatywnego.",
+      "locations": [
+        {
+          "key": "body:Run:6:1",
+          "snippet": "(obiekt VML)"
+        }
+      ]
+    },
+    {
+      "code": "TEXT_LOW_CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "wcag/2.1",
+      "message": "1 fragment tekstu ma za mały kontrast z tłem (najgorszy 2,4:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „rozjaśniony akcent”.",
+      "locations": [
+        {
+          "key": "body:Run:3:1",
+          "snippet": "rozjaśniony akcent (2,4:1)"
+        }
+      ]
+    },
+    {
+      "code": "COMMENTS_PRESENT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Document",
+      "standard": "wcag/2.1",
+      "message": "Dokument zawiera 1 komentarz; usuń je przed publikacją.",
+      "locations": [
+        {
+          "key": "body:Paragraph:1",
+          "snippet": "(komentarz)"
+        }
+      ]
+    },
+    {
+      "code": "FLOATING_ELEMENTS_PRESENT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "wcag/2.1",
+      "message": "Dokument zawiera 1 element pływający, 2 pola tekstowe; ich położenie w kolejności odczytu nie wynika z treści.",
+      "locations": [
+        {
+          "key": "body:Drawing:0",
+          "snippet": "(element pływający)"
+        },
+        {
+          "key": "body:Run:6:1",
+          "snippet": "(pole tekstowe)"
+        }
+      ]
+    },
+    {
+      "code": "MANUAL_CHECK_SUGGESTED",
+      "severity": "Info",
+      "criticality": "Low",
+      "category": "Document",
+      "standard": "wcag/2.1",
+      "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": ""
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 1,
+    "high": 1,
+    "medium": 2,
+    "low": 1
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 85,
+    "totals": {
+      "counted": 24,
+      "passed": 20,
+      "warned": 2,
+      "failed": 2,
+      "excluded": 8,
+      "weightTotal": 65,
+      "weightEarned": 55,
+      "value": 85
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 85,
+        "totals": {
+          "counted": 24,
+          "passed": 20,
+          "warned": 2,
+          "failed": 2,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 55,
+          "value": 85
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  }
+}

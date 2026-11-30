@@ -1,0 +1,97 @@
+Tytuł: Raport z automatycznej analizy: direct-formatting.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „direct-formatting.docx”
+W skrócie
+Kontrole automatyczne wykryły 2 problemy w 2 miejscach (błędy: 1, ostrzeżenia: 1, informacje: 0).
+Najpierw popraw problemy krytyczne (0) i wysokie (1).
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 40 na 100.
+Policzono 2 z 2 kontroli.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | direct-formatting.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | Standard pism firmowych 1.9 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 2 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | – | 0 | 0 |
+| wysoki | błąd | 1 | 1 |
+| średni | ostrzeżenie | 1 | 1 |
+| niski | – | 0 | 0 |
+| Razem | – | 2 | 2 |
+
+Co poprawić w pierwszej kolejności
+Tytuł bez wymaganej nazwy instytucji – cały dokument (metadane dokumentu) (zgłoszenie nr 1, poziom wysoki).
+Autor bez wymaganej nazwy instytucji – cały dokument (metadane dokumentu) (zgłoszenie nr 2, poziom średni).
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Wysokie (1)
+Nr 1. Tytuł bez wymaganej nazwy instytucji
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Tytuł „Formatowanie bezpośrednie. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
+Gdzie: cały dokument (metadane dokumentu).
+Średnie (1)
+Nr 2. Autor bez wymaganej nazwy instytucji
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 1.9.
+Co jest nie tak: Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.
+Gdzie: cały dokument (metadane dokumentu).
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 2. W kartach mają dopisek „sprawdzono ręcznie”.
+Wybrane standardy nie mają pozycji, które ocenia wyłącznie człowiek.
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+Standard pism firmowych 1.9
+Kontrole ze zgłoszeniami: 1; bez uwag z kontroli automatycznej: 1; do sprawdzenia przez człowieka: 0.
+Tabela 3. Kontrole ze zgłoszeniami – Standard pism firmowych 1.9
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Standard pism firmowych 1.9 | Fraza „SUN Example Company S. A.” w tytule i autorze | błąd | nr 1, 2 |
+
+Zgłoszenia według miejsca
+Tabela 4. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| cały dokument | 2 | nr 1, 2 |
+
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+Standard pism firmowych 1.9 (1): Marginesy 36 pt.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Formatowanie bezpośrednie. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 22, nagłówki: 4, tabele: 1, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 1, średni: 1, niski: 0.
+Tabela 5. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Standard pism firmowych 1.9 | 40 na 100 | 2 | bez wykrytych problemów: 1 ¶ z ostrzeżeniem: 0 ¶ z błędem: 1 ¶ pominięte (ręczne): 0 | 2 z 5 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 2 (bez wykrytych problemów: 1, z ostrzeżeniem: 0, z błędem: 1); pominięto: 0 (weryfikacja ręczna). Suma wag: 2 z 5.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 4

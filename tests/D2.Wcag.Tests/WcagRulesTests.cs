@@ -247,6 +247,8 @@ public class WcagRulesTests
         {
             IssueCodes.TitlePhraseMissing, IssueCodes.AuthorPhraseMissing, IssueCodes.MarginsMissing, IssueCodes.InvalidMargins,
             IssueCodes.PageFormatNotA4, IssueCodes.UnexpectedFont, IssueCodes.FontTooSmall, IssueCodes.TextColorNotAllowed,
+            // standard pism 2.0 z wartościami oczekiwanymi z ustawień (kontrole dochodzą tylko wtedy, gdy je podano)
+            IssueCodes.TitleNotExpected, IssueCodes.FooterTextMissing,
         };
         var corporateChecks = StandardCatalog.Default.All.Where(s => s.Id == CorporateStandard.StandardId).SelectMany(s => s.Checks).SelectMany(c => c.Codes);
         var wcagCodes = allCodes.Except(corporate).Except(corporateChecks).Except([IssueCodes.ManualCheckSuggested, IssueCodes.AuthorMissing, IssueCodes.CapsTextPresent, IssueCodes.TrackedChangesPresent, IssueCodes.CommentsPresent]).ToHashSet();

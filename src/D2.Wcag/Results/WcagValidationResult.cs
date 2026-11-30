@@ -49,8 +49,14 @@ public sealed class WcagValidationResult
         IReadOnlyList<StandardInfo> standards,
         IReadOnlyList<WcagIssue> issues,
         IReadOnlyList<OutlineEntry> outline,
-        DocumentInfo? document)
+        DocumentInfo? document,
+        IReadOnlyList<StructureNode>? structure = null,
+        AutomaticScore? score = null,
+        WcagDocumentKind documentKind = WcagDocumentKind.Template)
     {
+        Score = score;
+        DocumentKind = documentKind;
+        Structure = structure ?? [];
         IsDocumentReadable = isDocumentReadable;
         Standards = standards;
         Issues = issues;
@@ -58,17 +64,24 @@ public sealed class WcagValidationResult
         Document = document;
     }
 
-    internal static WcagValidationResult Unreadable(string reason, IReadOnlyList<StandardInfo> standards) => new(
+    internal static WcagValidationResult Unreadable(string reason, IReadOnlyList<StandardInfo> standards, WcagDocumentKind documentKind = WcagDocumentKind.Template) => new(
         isDocumentReadable: false,
         standards,
         issues: [new WcagIssue(IssueCodes.InvalidDocument, IssueSeverity.Error, IssueCategory.Document, reason)],
         outline: [],
-        document: null);
+        document: null,
+        documentKind: documentKind);
 
     /// <summary><c>false</c>, gdy pliku nie da się otworzyć jako DOCX; jedynym zgłoszeniem jest wtedy <see cref="IssueCodes.InvalidDocument"/>.</summary>
     public bool IsDocumentReadable { get; }
 
-    /// <summary>Standardy, według których sprawdzono dokument, w kolejności stosowania.</summary>
+    /// <summary>Rodzaj dokumentu, dla którego wykonano sprawdzenie (z profilu): szablon albo dokument finalny.</summary>
+    public WcagDocumentKind DocumentKind { get; }
+
+    /// <summary>
+    /// Standardy, według których sprawdzono dokument, w kolejności stosowania. Dla dokumentu finalnego może tu dojść
+    /// <see cref="FinalDocumentStandard"/> (pozostałości szablonu), gdy nie sprawdza ich żaden wybrany standard.
+    /// </summary>
     public IReadOnlyList<StandardInfo> Standards { get; }
 
     /// <summary>Niepoprawny, gdy jest choć jeden błąd. Ostrzeżenia i informacje nie zmieniają wyniku.</summary>
@@ -85,11 +98,23 @@ public sealed class WcagValidationResult
 
     public IEnumerable<WcagIssue> Infos => Issues.Where(i => i.Severity == IssueSeverity.Info);
 
+    /// <summary>Liczba zgłoszeń na każdym poziomie krytyczności.</summary>
+    public CriticalityCounts CriticalityCounts => CriticalityCounts.Of(Issues.Select(i => i.Criticality));
+
+    /// <summary>
+    /// Wskaźnik automatyczny 0–100 (łączny i dla każdego standardu) z rozbiciem; <c>null</c>, gdy dokumentu nie dało się
+    /// odczytać. Nie jest stopniem zgodności – patrz <see cref="AutomaticScore.Disclaimer"/>.
+    /// </summary>
+    public AutomaticScore? Score { get; }
+
     /// <summary>Zgłoszenia jednego standardu (po kluczu „id/wersja”).</summary>
     public IEnumerable<WcagIssue> For(string standardKey) => Issues.Where(i => string.Equals(i.Standard, standardKey, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Nagłówki dokumentu w kolejności występowania.</summary>
     public IReadOnlyList<OutlineEntry> Outline { get; }
+
+    /// <summary>Drzewo treści dokumentu (nagłówki, grupy akapitów, listy, tabele); puste, gdy dokumentu nie dało się odczytać.</summary>
+    public IReadOnlyList<StructureNode> Structure { get; }
 
     /// <summary>Metadane i liczniki; <c>null</c>, gdy dokumentu nie dało się odczytać.</summary>
     public DocumentInfo? Document { get; }

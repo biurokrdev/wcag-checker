@@ -1,0 +1,714 @@
+{
+  "documentKind": "Final",
+  "result": {
+    "outcome": "Invalid",
+    "summary": "3 błędy, 1 informacja.",
+    "standards": [
+      {
+        "key": "wcag/2.1",
+        "id": "wcag",
+        "version": "2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "confirmed": true
+      },
+      {
+        "key": "dokument-finalny/1.0",
+        "id": "dokument-finalny",
+        "version": "1.0",
+        "name": "Dokument finalny: pozostałości szablonu",
+        "confirmed": true,
+        "note": "Dołączany samoczynnie, gdy sprawdzany plik oznaczono jako dokument finalny."
+      }
+    ],
+    "document": {
+      "title": "Wzór pisma firmowego. Example Company S. A.",
+      "author": "Example Company S. A.",
+      "language": "pl-PL",
+      "paragraphs": 30,
+      "headings": 7,
+      "tables": 1,
+      "images": 0
+    },
+    "outline": [
+      {
+        "level": 1,
+        "text": "Wzór pisma firmowego"
+      },
+      {
+        "level": 2,
+        "text": "Dane umowy"
+      },
+      {
+        "level": 2,
+        "text": "Wykaz opłat"
+      },
+      {
+        "level": 2,
+        "text": "Warunki promocji"
+      },
+      {
+        "level": 3,
+        "text": "Dokumenty do pobrania"
+      },
+      {
+        "level": 4,
+        "text": "Kontakt"
+      },
+      {
+        "level": 5,
+        "text": "Podpis"
+      }
+    ],
+    "structure": [
+      {
+        "kind": "Heading",
+        "text": "Wzór pisma firmowego",
+        "key": "body:Paragraph:0",
+        "level": 1,
+        "count": 1,
+        "styleName": "Nagłówek 1",
+        "children": [
+          {
+            "kind": "Paragraphs",
+            "text": "To jest wzorcowy szablon pisma. Każdy element ma styl zgodny…",
+            "key": "body:Paragraph:1",
+            "count": 2,
+            "styleName": "Normalny",
+            "children": []
+          },
+          {
+            "kind": "Heading",
+            "text": "Dane umowy",
+            "key": "body:Paragraph:3",
+            "level": 2,
+            "count": 1,
+            "styleName": "Nagłówek 2",
+            "children": [
+              {
+                "kind": "Paragraphs",
+                "text": "Umowa nr <numer umowy> z dnia <data zawarcia umowy> obowiązu…",
+                "key": "body:Paragraph:4",
+                "count": 1,
+                "styleName": "Normalny",
+                "children": []
+              }
+            ]
+          },
+          {
+            "kind": "Heading",
+            "text": "Wykaz opłat",
+            "key": "body:Paragraph:5",
+            "level": 2,
+            "count": 1,
+            "styleName": "Nagłówek 2",
+            "children": [
+              {
+                "kind": "Paragraphs",
+                "text": "Tabela 1. Opłaty i prowizje w złotych.",
+                "key": "body:Paragraph:6",
+                "count": 1,
+                "styleName": "Normalny",
+                "children": []
+              },
+              {
+                "kind": "Table",
+                "text": "Tabela 4 × 2",
+                "key": "body:Table:0",
+                "count": 4,
+                "label": "4 × 2",
+                "styleName": "Tabela standardowa",
+                "children": [
+                  {
+                    "kind": "Paragraphs",
+                    "text": "Rodzaj opłaty",
+                    "key": "body:Paragraph:7",
+                    "count": 8,
+                    "styleName": "Normalny",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "Heading",
+            "text": "Warunki promocji",
+            "key": "body:Paragraph:15",
+            "level": 2,
+            "count": 1,
+            "styleName": "Nagłówek 2",
+            "children": [
+              {
+                "kind": "Paragraphs",
+                "text": "Aby skorzystać z promocji, należy spełnić warunki:",
+                "key": "body:Paragraph:16",
+                "count": 1,
+                "styleName": "Normalny",
+                "children": []
+              },
+              {
+                "kind": "List",
+                "text": "Lista punktowana",
+                "key": "body:Paragraph:17",
+                "count": 3,
+                "styleName": "Akapit z listą",
+                "children": [
+                  {
+                    "kind": "ListItem",
+                    "text": "mieć aktywne konto osobiste,",
+                    "key": "body:Paragraph:17",
+                    "level": 0,
+                    "count": 1,
+                    "label": "•",
+                    "styleName": "Akapit z listą",
+                    "children": []
+                  },
+                  {
+                    "kind": "ListItem",
+                    "text": "zalogować się do bankowości internetowej,",
+                    "key": "body:Paragraph:18",
+                    "level": 0,
+                    "count": 1,
+                    "label": "•",
+                    "styleName": "Akapit z listą",
+                    "children": []
+                  },
+                  {
+                    "kind": "ListItem",
+                    "text": "zaakceptować regulamin promocji.",
+                    "key": "body:Paragraph:19",
+                    "level": 0,
+                    "count": 1,
+                    "label": "•",
+                    "styleName": "Akapit z listą",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "kind": "Paragraphs",
+                "text": "Kolejność działań:",
+                "key": "body:Paragraph:20",
+                "count": 1,
+                "styleName": "Normalny",
+                "children": []
+              },
+              {
+                "kind": "List",
+                "text": "Lista numerowana",
+                "key": "body:Paragraph:21",
+                "count": 3,
+                "styleName": "Akapit z listą",
+                "children": [
+                  {
+                    "kind": "ListItem",
+                    "text": "Złóż wniosek w aplikacji.",
+                    "key": "body:Paragraph:21",
+                    "level": 0,
+                    "count": 1,
+                    "label": "1)",
+                    "styleName": "Akapit z listą",
+                    "children": []
+                  },
+                  {
+                    "kind": "ListItem",
+                    "text": "Potwierdź dane kodem SMS.",
+                    "key": "body:Paragraph:22",
+                    "level": 0,
+                    "count": 1,
+                    "label": "2)",
+                    "styleName": "Akapit z listą",
+                    "children": []
+                  },
+                  {
+                    "kind": "ListItem",
+                    "text": "Odbierz potwierdzenie na adres e-mail.",
+                    "key": "body:Paragraph:23",
+                    "level": 0,
+                    "count": 1,
+                    "label": "3)",
+                    "styleName": "Akapit z listą",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "kind": "Heading",
+                "text": "Dokumenty do pobrania",
+                "key": "body:Paragraph:24",
+                "level": 3,
+                "count": 1,
+                "styleName": "Nagłówek 3",
+                "children": [
+                  {
+                    "kind": "Paragraphs",
+                    "text": "Pełne warunki opisuje Regulamin promocji (PDF).",
+                    "key": "body:Paragraph:25",
+                    "count": 1,
+                    "styleName": "Normalny",
+                    "children": []
+                  },
+                  {
+                    "kind": "Heading",
+                    "text": "Kontakt",
+                    "key": "body:Paragraph:26",
+                    "level": 4,
+                    "count": 1,
+                    "styleName": "Nagłówek 4",
+                    "children": [
+                      {
+                        "kind": "Paragraphs",
+                        "text": "W razie pytań skontaktuj się z doradcą w oddziale albo przez…",
+                        "key": "body:Paragraph:27",
+                        "count": 1,
+                        "styleName": "Normalny",
+                        "children": []
+                      },
+                      {
+                        "kind": "Heading",
+                        "text": "Podpis",
+                        "key": "body:Paragraph:28",
+                        "level": 5,
+                        "count": 1,
+                        "styleName": "Nagłówek 5",
+                        "children": [
+                          {
+                            "kind": "Paragraphs",
+                            "text": "Z poważaniem, <imię i nazwisko pracownika>.",
+                            "key": "body:Paragraph:29",
+                            "count": 1,
+                            "styleName": "Normalny",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "issues": [
+      {
+        "code": "FIN-VARIABLE",
+        "severity": "Error",
+        "criticality": "Critical",
+        "category": "Text",
+        "standard": "dokument-finalny/1.0",
+        "message": "Dokument finalny zawiera 5 niewypełnionych zapisów zmiennych (<…>); w gotowym piśmie każdy zapis zmienny jest zastąpiony wartością.",
+        "locations": [
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "<imię i nazwisko>",
+            "range": {
+              "start": 56,
+              "length": 17
+            }
+          },
+          {
+            "key": "body:Paragraph:4",
+            "snippet": "<numer umowy>",
+            "range": {
+              "start": 9,
+              "length": 13
+            }
+          },
+          {
+            "key": "body:Paragraph:4",
+            "snippet": "<data zawarcia umowy>",
+            "range": {
+              "start": 30,
+              "length": 21
+            }
+          },
+          {
+            "key": "body:Paragraph:4",
+            "snippet": "<waluta>",
+            "range": {
+              "start": 105,
+              "length": 8
+            }
+          },
+          {
+            "key": "body:Paragraph:29",
+            "snippet": "<imię i nazwisko pracownika>",
+            "range": {
+              "start": 14,
+              "length": 28
+            }
+          }
+        ],
+        "status": "Required",
+        "title": "Niewypełniony zapis zmienny w dokumencie finalnym",
+        "fix": "1. Odszukaj wskazany zapis zmienny (<…>). 2. Zastąp go właściwą wartością razem z nawiasami ostrymi, np. „<imię i nazwisko>” → „Anna Nowak”. 3. Wstawionej wartości nadaj kolor zwykłego tekstu. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
+        "scope": "Range"
+      },
+      {
+        "code": "FIN-VARIANT-MARKER",
+        "severity": "Error",
+        "criticality": "Critical",
+        "category": "Text",
+        "standard": "dokument-finalny/1.0",
+        "message": "Dokument finalny zawiera 3 znaczniki wariantów ([wariant N], [koniec wariantu N], [lub]); w gotowym piśmie zostaje tylko jeden, wybrany wariant treści, bez znaczników.",
+        "locations": [
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "[wariant 1]",
+            "range": {
+              "start": 9,
+              "length": 11
+            }
+          },
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "[lub]",
+            "range": {
+              "start": 26,
+              "length": 5
+            }
+          },
+          {
+            "key": "body:Paragraph:2",
+            "snippet": "[koniec wariantu 1]",
+            "range": {
+              "start": 36,
+              "length": 19
+            }
+          }
+        ],
+        "status": "Required",
+        "title": "Znacznik wariantu w dokumencie finalnym",
+        "fix": "1. Odszukaj wskazany znacznik ([wariant N], [koniec wariantu N] albo [lub]). 2. Zostaw tylko ten wariant treści, który dotyczy adresata, a pozostałe warianty usuń razem z ich treścią. 3. Usuń same znaczniki. 4. Jeśli to jednak szablon, sprawdź plik jako „Szablon”.",
+        "scope": "Range"
+      },
+      {
+        "code": "FIN-SAMPLE-MARK",
+        "severity": "Error",
+        "criticality": "Critical",
+        "category": "Quality",
+        "standard": "dokument-finalny/1.0",
+        "message": "Dokument finalny zawiera napis WZÓR; oznacza on wzór dokumentu, więc w gotowym piśmie nie może go być.",
+        "locations": [
+          {
+            "key": "header/0:Paragraph:1",
+            "snippet": "WZÓR"
+          }
+        ],
+        "status": "Required",
+        "title": "Napis WZÓR w dokumencie finalnym",
+        "fix": "1. Odszukaj napis WZÓR: w treści albo w nagłówku strony (Wstawianie → Nagłówek → Edytuj nagłówek), a znak wodny w Projektowanie → Znak wodny. 2. Usuń napis; znak wodny usuń poleceniem Projektowanie → Znak wodny → Usuń znak wodny. 3. Sprawdź nagłówek pierwszej strony i stron parzystych, jeśli dokument ich używa. 4. Jeśli to jednak wzór dokumentu, sprawdź plik jako „Szablon”.",
+        "scope": "Paragraph"
+      },
+      {
+        "code": "MANUAL_CHECK_SUGGESTED",
+        "severity": "Info",
+        "criticality": "Low",
+        "category": "Document",
+        "standard": "wcag/2.1",
+        "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+        "locations": [
+          {
+            "key": "body:Document:0",
+            "snippet": ""
+          }
+        ]
+      }
+    ],
+    "criticalityCounts": {
+      "critical": 3,
+      "high": 0,
+      "medium": 0,
+      "low": 1
+    },
+    "score": {
+      "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+      "value": 84,
+      "totals": {
+        "counted": 27,
+        "passed": 24,
+        "warned": 0,
+        "failed": 3,
+        "excluded": 8,
+        "weightTotal": 77,
+        "weightEarned": 65,
+        "value": 84
+      },
+      "parts": [
+        {
+          "key": "wcag/2.1",
+          "name": "WCAG 2.1 AA (dokument Word)",
+          "value": 100,
+          "totals": {
+            "counted": 24,
+            "passed": 24,
+            "warned": 0,
+            "failed": 0,
+            "excluded": 8,
+            "weightTotal": 65,
+            "weightEarned": 65,
+            "value": 100
+          },
+          "items": [
+            {
+              "id": "file",
+              "name": "Poprawność pliku DOCX",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "title",
+              "name": "Tytuł dokumentu w metadanych",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "author",
+              "name": "Autor w metadanych",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "language",
+              "name": "Język dokumentu",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "final",
+              "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "sections",
+              "name": "Sekcje i ustawienia strony",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "page-numbers",
+              "name": "Numer strony w stopce albo nagłówku",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "toc",
+              "name": "Spis treści w długim dokumencie",
+              "criticality": "Low",
+              "weight": 1,
+              "outcome": "Passed"
+            },
+            {
+              "id": "headings",
+              "name": "Hierarchia nagłówków",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "fake-headings",
+              "name": "Nagłówki jako style, nie formatowanie",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "reading-order",
+              "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "content",
+              "name": "Treść strukturalna",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "blanks",
+              "name": "Układ bez tabulatorów i pustych znaków",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "lists",
+              "name": "Listy jako listy",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "contrast",
+              "name": "Kontrast tekstu z tłem",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "caps",
+              "name": "Tekst bez długich ciągów wielkich liter",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "justified",
+              "name": "Wyrównanie do lewej (zalecenie)",
+              "criticality": "Low",
+              "weight": 1,
+              "outcome": "Passed"
+            },
+            {
+              "id": "alt",
+              "name": "Tekst alternatywny obrazów",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "table-headers",
+              "name": "Wiersz nagłówkowy tabel",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "table-structure",
+              "name": "Regularna siatka bez scaleń",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Passed"
+            },
+            {
+              "id": "table-caption",
+              "name": "Podpis tabeli",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "table-layout",
+              "name": "Bez tabel zagnieżdżonych i tabel układu",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "links",
+              "name": "Opisowe i jednoznaczne łącza",
+              "criticality": "High",
+              "weight": 3,
+              "outcome": "Passed"
+            },
+            {
+              "id": "forms",
+              "name": "Etykiety pól formularza",
+              "criticality": "Medium",
+              "weight": 2,
+              "outcome": "Passed"
+            },
+            {
+              "id": "manual-1.3.3",
+              "name": "1.3.3 Właściwości zmysłowe",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-1.4.1",
+              "name": "1.4.1 Użycie koloru",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-1.4.5",
+              "name": "1.4.5 Obrazy tekstu",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-1.4.10",
+              "name": "1.4.10 Dopasowanie do ekranu",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-3.1.2",
+              "name": "3.1.2 Język części",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-alt",
+              "name": "Treść tekstów alternatywnych",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-links",
+              "name": "Sens tekstów łączy",
+              "weight": 0,
+              "outcome": "Excluded"
+            },
+            {
+              "id": "manual-order",
+              "name": "Logiczna kolejność treści",
+              "weight": 0,
+              "outcome": "Excluded"
+            }
+          ]
+        },
+        {
+          "key": "dokument-finalny/1.0",
+          "name": "Dokument finalny: pozostałości szablonu",
+          "value": 0,
+          "totals": {
+            "counted": 3,
+            "passed": 0,
+            "warned": 0,
+            "failed": 3,
+            "excluded": 0,
+            "weightTotal": 12,
+            "weightEarned": 0,
+            "value": 0
+          },
+          "items": [
+            {
+              "id": "final-variants",
+              "name": "Bez znaczników wariantów ([wariant N], [koniec wariantu N], [lub])",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Failed"
+            },
+            {
+              "id": "final-variables",
+              "name": "Bez niewypełnionych zapisów zmiennych (<…>)",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Failed"
+            },
+            {
+              "id": "final-sample-mark",
+              "name": "Bez napisu WZÓR",
+              "criticality": "Critical",
+              "weight": 4,
+              "outcome": "Failed"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

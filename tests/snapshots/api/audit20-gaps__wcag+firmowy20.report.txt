@@ -1,0 +1,381 @@
+Tytuł: Raport z automatycznej analizy: audit20-gaps.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „audit20-gaps.docx”
+W skrócie
+Kontrole automatyczne wykryły 25 problemów (błędy: 21, ostrzeżenia: 4) i przekazały 1 informację – razem 26 zgłoszeń w 31 miejscach.
+Najpierw popraw problemy krytyczne (1) i wysokie (20). Człowiek musi jeszcze sprawdzić 24 pozycje – rozdział „Do sprawdzenia przez człowieka”.
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 73 na 100.
+Policzono 47 z 61 kontroli; 14 wymaga sprawdzenia przez człowieka.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | audit20-gaps.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | WCAG 2.1 AA (dokument Word); Standard pism firmowych 2.0 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 31 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | błąd | 1 | 1 |
+| wysoki | błąd | 20 | 24 |
+| średni | ostrzeżenie | 4 | 5 |
+| niski | informacja | 1 | 1 |
+| Razem | – | 26 | 31 |
+
+Co poprawić w pierwszej kolejności
+Brak tytułu dokumentu – cały dokument (metadane dokumentu) (zgłoszenie nr 16, poziom krytyczny).
+Pominięty poziom nagłówka – akapit: „Listy z nadpisaniami” (zgłoszenie nr 1, poziom wysoki).
+Wyrównanie w tabeli niezgodne ze standardem – komórka tabeli: „1,5%” i 1 inne miejsce (zgłoszenie nr 2, 3, poziom wysoki).
+Krawędzie tabeli inne niż 1 pt czarne – komórka tabeli: „0 zł (krawędzie: górna 0,5 pt #FF0000, lewa 0,5 pt #FF0000, dolna 0,5 pt #FF0000, prawa 0,5 pt #FF0000)” (zgłoszenie nr 4, poziom wysoki).
+Pusta komórka tabeli – komórka tabeli: „(pusta komórka)” (zgłoszenie nr 5, poziom wysoki).
+Pozostałe zgłoszenia (21) opisuje rozdział „Zgłoszenia”.
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Krytyczne (1)
+Nr 16. Brak tytułu dokumentu
+Krytyczność: krytyczny. Waga: błąd. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word); kryterium WCAG 2.4.2 Tytuł strony (A).
+Co jest nie tak: Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).
+Gdzie: cały dokument (metadane dokumentu).
+Wysokie (20)
+Nr 1. Pominięty poziom nagłówka
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; kryterium WCAG 1.3.1 Informacje i relacje (A); status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.
+Gdzie: akapit: „Listy z nadpisaniami”.
+Jak naprawić: 4 kroki.
+Kliknij nagłówek.
+Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”).
+Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”.
+Kolejność poziomów sprawdź w Widok → Okienko nawigacji.
+Nr 2, 3. Wyrównanie w tabeli niezgodne ze standardem
+Krytyczność: wysoki. Waga: błąd. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.
+Gdzie: 2 miejsca.
+Nr 2 – komórka tabeli: „1,5%”.
+Nr 3 – komórka tabeli: „0,5%”.
+Jak naprawić: 2 kroki.
+Zaznacz wskazane komórki.
+Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku).
+Nr 4. Krawędzie tabeli inne niż 1 pt czarne
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli).
+Gdzie: komórka tabeli: „0 zł (krawędzie: górna 0,5 pt #FF0000, lewa 0,5 pt #FF0000, dolna 0,5 pt #FF0000, prawa 0,5 pt #FF0000)”.
+Jak naprawić: 4 kroki.
+Zaznacz tabelę albo wskazane komórki.
+Projekt tabeli → Obramowania → Obramowanie i cieniowanie.
+Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt.
+Zastosuj do: Tabela (albo Komórka) → OK.
+Nr 5. Pusta komórka tabeli
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną.
+Gdzie: komórka tabeli: „(pusta komórka)”.
+Jak naprawić: 2 kroki.
+Kliknij pustą komórkę.
+Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki.
+Nr 6. Nagłówek tabeli bez pogrubienia
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 2: 1 komórka nagłówka nie jest pogrubiona.
+Gdzie: komórka tabeli: „Stawka”.
+Jak naprawić: 3 kroki.
+Zaznacz wiersz nagłówka tabeli.
+Narzędzia główne → Pogrubienie (Ctrl+B).
+Jeśli pogrubienie ma dawać styl tabeli: Projekt tabeli → zaznacz „Wiersz nagłówka” i sprawdź, że komórka nie ma wyłączonego pogrubienia.
+Nr 7. Wiersz tabeli może dzielić się między strony
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”).
+Gdzie: tabela 1.
+Jak naprawić: 3 kroki.
+Zaznacz całą tabelę.
+Prawy przycisk myszy → Właściwości tabeli → Wiersz.
+Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK.
+Nr 8, 9. Punktor w niedozwolonym kolorze
+Krytyczność: wysoki. Waga: błąd. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.
+Gdzie: 2 miejsca.
+Nr 8 – akapit: „pozycja z zielonym punktorem, (punktor #00AA00)”.
+Nr 9 – akapit: „druga pozycja z zielonym punktorem. (punktor #00AA00)”.
+Jak naprawić: 3 kroki.
+Kliknij pozycję listy.
+Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka.
+Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK.
+Nr 10, 11. Alternatywa z ukośnikiem zamiast [lub]
+Krytyczność: wysoki. Waga: błąd. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: 2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.
+Gdzie: 2 miejsca.
+Nr 10 – akapit: „Pani/Pan”.
+Nr 11 – akapit: „PLN / EUR”.
+Jak naprawić: 3 kroki.
+Usuń ukośnik między alternatywami.
+Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”.
+Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066).
+Nr 12. Brak stopki
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”).
+Gdzie: akapit: „Luki audytu 2.0”.
+Jak naprawić: 5 kroków.
+Wstawianie → Stopka → Edytuj stopkę.
+Nadaj akapitowi styl „Stopka” (SUN Me 8 pt, #696969, interlinia 1,2).
+Wpisz „Strona: ”, wstaw pole numeru strony (Wstawianie → Szybkie części → Pole → Page), wpisz „ z ”, wstaw pole NumPages, a po nim „. ” i tytuł dokumentu.
+Jeśli stopki brakuje tylko w jednej sekcji, włącz w niej Nagłówek i stopka → Połącz z poprzednim.
+Zamknij stopkę klawiszem Esc.
+Nr 13. Brak pola numeru strony w stopce
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.
+Gdzie: akapit w stopce: „Dokument wewnętrzny”.
+Jak naprawić: 4 kroki.
+Kliknij dwukrotnie stopkę.
+Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer).
+Numer wpisany z klawiatury usuń – ma go zastąpić pole.
+Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.
+Nr 14. Stopka bez tytułu dokumentu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.
+Gdzie: akapit w stopce: „(stopka)”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z
+Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc.
+Nr 15. Brak autora dokumentu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dokument nie ma autora w metadanych.
+Gdzie: cały dokument (metadane dokumentu).
+Jak naprawić: 3 kroki.
+Plik → Informacje → Powiązane osoby → Autor.
+Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę).
+Wpisz „Example Company S. A.”.
+Nr 17. Dane rejestrowe w niewłaściwym formacie
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.
+rozmiar czcionki: jest „9 pt”, powinno być „8 pt” (źródło: formatowanie bezpośrednie).
+pogrubienie: jest „tak”, powinno być „nie” (źródło: formatowanie bezpośrednie).
+Gdzie: akapit: „Example Company S. A., oddział w Krakowi…”.
+Jak naprawić: 4 kroki.
+Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy).
+Narzędzia główne → Style → wybierz styl „Dane rejestrowe”.
+Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5.
+Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).
+Nr 18. Dane rejestrowe w niewłaściwym formacie
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.
+rozmiar czcionki: jest „10 pt”, powinno być „8 pt” (źródło: ustawienia domyślne dokumentu).
+kolor czcionki: jest „#000000”, powinno być „#696969” (źródło: ustawienia domyślne dokumentu).
+interlinia: jest „14,4 pt”, powinno być „18 pt” (źródło: ustawienia domyślne dokumentu).
+Gdzie: akapit: „Example Company S. A., Sąd Rejonowy dla…”.
+Jak naprawić: 4 kroki.
+Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy).
+Narzędzia główne → Style → wybierz styl „Dane rejestrowe”.
+Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5.
+Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).
+Nr 19, 20. Stopka niezgodna ze stylem
+Krytyczność: wysoki. Waga: błąd. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.
+Gdzie: 2 miejsca.
+Nr 19 – fragment tekstu w stopce: „Strona: (Arial, pogrubienie)”.
+Nr 20 – fragment tekstu w stopce: „3 (Arial, pogrubienie)”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”.
+Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj).
+Nr 21. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines górny ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 22. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines dolny ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 23. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines lewy ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 24. Marginesy inne niż wymagane
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Margines prawy ma 70,9 pt, a wymagane jest 36 pt.
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 3 kroki.
+Układ → Marginesy → Marginesy niestandardowe.
+W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm.
+Zastosuj do: Cały dokument → OK.
+Nr 25. Strona inna niż A4
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm).
+Gdzie: cały dokument (ustawienia strony).
+Jak naprawić: 2 kroki.
+Układ → Rozmiar → A4 (21 cm × 29,7 cm).
+Gdy dokument ma kilka sekcji: Układ → Rozmiar → Więcej rozmiarów papieru → Zastosuj do: Cały dokument → OK.
+Średnie (4)
+Nr 26. Pominięty poziom nagłówka
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word); kryterium WCAG 1.3.1 Informacje i relacje (A).
+Co jest nie tak: Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.
+Gdzie: akapit: „Listy z nadpisaniami”.
+Nr 27, 28. Numer listy bez pogrubienia
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 2. Wymaganie: Standard pism firmowych 2.0.
+Co jest nie tak: 2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.
+Gdzie: 2 miejsca.
+Nr 27 – akapit: „Pierwszy krok z numerem bez pogrubienia.”.
+Nr 28 – akapit: „Drugi krok z numerem bez pogrubienia.”.
+Jak naprawić: 3 kroki.
+Kliknij pozycję listy.
+Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka.
+Styl czcionki: Pogrubienie → OK.
+Nr 29. Stopka w innej postaci niż „Strona: X z Y. Tytuł”
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Standard pism firmowych 2.0; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.
+Gdzie: akapit w stopce: „PAGE 4 / 5 – Luki audytu 2.0”.
+Jak naprawić: 3 kroki.
+Kliknij dwukrotnie stopkę.
+Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z
+Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).
+Nr 30. Brak autora dokumentu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word).
+Co jest nie tak: Dokument nie ma autora w metadanych.
+Gdzie: cały dokument (metadane dokumentu).
+Niskie (1)
+Nr 31. Zalecane sprawdzenie ręczne
+Krytyczność: niski. Waga: informacja. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word).
+Co jest nie tak: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
+Gdzie: cały dokument.
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 31. W kartach mają dopisek „sprawdzono ręcznie”.
+Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
+Tabela 3. Pozycje do sprawdzenia przez człowieka
+| Nr | Co sprawdzić | Wskazówka | Wymaganie |
+| 1 | 1.3.3 Właściwości zmysłowe | Odwołania typu „zielone pole po prawej” wymagają lektury. | WCAG 2.1 AA (dokument Word) |
+| 2 | 1.4.1 Użycie koloru | Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 3 | 1.4.5 Obrazy tekstu | Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 4 | 1.4.10 Dopasowanie do ekranu | Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek. | WCAG 2.1 AA (dokument Word) |
+| 5 | 3.1.2 Język części | Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu. | WCAG 2.1 AA (dokument Word) |
+| 6 | Treść tekstów alternatywnych | Czy opisy obrazów oddają ich treść i funkcję. | WCAG 2.1 AA (dokument Word) |
+| 7 | Sens tekstów łączy | Czy tekst każdego łącza mówi, dokąd prowadzi. | WCAG 2.1 AA (dokument Word) |
+| 8 | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. | WCAG 2.1 AA (dokument Word) |
+| 9 | Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
+| 10 | Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
+| 11 | Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
+| 12 | Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
+| 13 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. | Standard pism firmowych 2.0 |
+| 14 | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. | Standard pism firmowych 2.0 |
+| 15 | Kryterium 1.1.1 Treść nietekstowa (A) | Automat sprawdza, czy każda grafika (DrawingML, VML, także w nagłówkach, stopkach i przypisach) ma tekst alternatywny albo jest oznaczona jako dekoracyjna i czy opis nie jest tymczasowy. Czy opis oddaje treść obrazu, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 16 | Kryterium 1.3.1 Informacje i relacje (A) | Nagłówki jako style (także fałszywe nagłówki rozpoznawane po formatowaniu efektywnym), listy jako listy, tabele danych z wierszem nagłówkowym, tabele układu wskazane osobno, bez układu robionego tabulatorami i pustymi akapitami. Czy hierarchia nagłówków odpowiada treści, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 17 | Kryterium 1.3.2 Zrozumiała kolejność (A) | Automat wskazuje elementy pływające, pola tekstowe i tabele z opływaniem, których miejsce w kolejności odczytu nie wynika z treści, oraz brak nagłówków. Sam porządek treści ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 18 | Kryterium 1.4.3 Kontrast (minimum) (AA) | Automat liczy kontrast dla kolorów wynikających z pliku (kolor czcionki ze stylu albo bezpośredni, cieniowanie tekstu, akapitu i komórki, wyróżnienie). Kolory motywu bez wartości, tekst na obrazach i grafiki ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 19 | Kryterium 1.4.8 Prezentacja wizualna (zalecenie) (AAA) | Wyjustowanie tekstu zgłaszane jako informacja; poziom AAA, nie wpływa na wynik. | WCAG 2.1 AA (dokument Word) |
+| 20 | Kryterium 2.4.4 Cel łącza (w kontekście) (A) | Automat wykrywa łącza bez celu, bez tekstu, z samym adresem, z tekstem w rodzaju „tutaj” i ten sam tekst prowadzący do różnych miejsc. Czy tekst łącza opisuje cel, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 21 | Kryterium 2.4.5 Wiele dróg (AA) | Spis treści w długim dokumencie i numery stron. | WCAG 2.1 AA (dokument Word) |
+| 22 | Kryterium 2.4.6 Nagłówki i etykiety (AA) | Nagłówki istnieją, nie są puste ani nadmiernie długie; pola formularza mają etykiety. Czy opisują treść, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 23 | Kryterium 3.3.2 Etykiety lub instrukcje (A) | Pola FORMTEXT i formanty zawartości mają tekst etykiety albo tytuł. | WCAG 2.1 AA (dokument Word) |
+| 24 | Kryterium 4.1.2 Nazwa, rola, wartość (A) | Formanty mają nazwę (etykietę albo tytuł); rola i wartość wynikają z typu formantu w Wordzie. | WCAG 2.1 AA (dokument Word) |
+
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+WCAG 2.1 AA (dokument Word)
+Kontrole ze zgłoszeniami: 4; bez uwag z kontroli automatycznej: 21; do sprawdzenia przez człowieka: 8.
+Tabela 4. Kontrole ze zgłoszeniami – WCAG 2.1 AA (dokument Word)
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Dokument | Tytuł dokumentu w metadanych | błąd | nr 16 |
+| Dokument | Autor w metadanych | ostrzeżenie | nr 30 |
+| Struktura | Hierarchia nagłówków | ostrzeżenie | nr 26 |
+| Inne | Zalecane sprawdzenie ręczne | informacja | nr 31 |
+
+Standard pism firmowych 2.0
+Kontrole ze zgłoszeniami: 9; bez uwag z kontroli automatycznej: 14; do sprawdzenia przez człowieka: 6.
+Tabela 5. Kontrole ze zgłoszeniami – Standard pism firmowych 2.0
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Format strony i ustawienia bazowe | A4 210 × 297 mm, marginesy 12,7 mm | błąd | nr 21–25 |
+| Typografia | Hierarchia nagłówków: start od H1, bez przeskoków | błąd | nr 1 |
+| Spis treści i listy | Punktory #FF6200/#000000, numery pogrubione | błąd | nr 8, 9, 27, 28 |
+| Tabele | Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne | błąd | nr 5, 7 |
+| Tabele | Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie | błąd | nr 2–4, 6 |
+| Stopka i metadane | Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej | błąd | nr 12–14, 19, 20, 29 |
+| Stopka i metadane | Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5 | błąd | nr 17, 18 |
+| Stopka i metadane | Title „[Tytuł]. Bank”, Author = bank | błąd | nr 15 |
+| Warianty i oznaczenia | Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika | błąd | nr 10, 11 |
+
+Kryteria WCAG 2.1
+Niespełnione: 1; do sprawdzenia przez człowieka: 15; bez uwag z kontroli automatycznej: 2; niesprawdzone: 0. „Bez uwag z kontroli automatycznej” znaczy tylko, że narzędzie nic nie zgłosiło.
+Tabela 6. Stan kryteriów WCAG 2.1
+| Kryterium | Poziom | Zakres kontroli | Stan | Zgłoszenia i uwagi |
+| 1.1.1 Treść nietekstowa | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.3.1 Informacje i relacje | A | częściowo | do sprawdzenia przez człowieka | nr 26 |
+| 1.3.2 Zrozumiała kolejność | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.3.3 Właściwości zmysłowe | A | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.1 Użycie koloru | A | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.3 Kontrast (minimum) | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.5 Obrazy tekstu | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.8 Prezentacja wizualna (zalecenie) | AAA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.10 Dopasowanie do ekranu | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.2 Tytuł strony | A | automatycznie | niespełnione | nr 16 |
+| 2.4.4 Cel łącza (w kontekście) | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.5 Wiele dróg | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.6 Nagłówki i etykiety | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 3.1.1 Język strony | A | automatycznie | bez uwag z kontroli automatycznej | Język dokumentu ustawiony (właściwości pakietu albo domyślne ustawienia stylów) i zapisany jako kod języka. |
+| 3.1.2 Język części | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 3.3.2 Etykiety lub instrukcje | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 4.1.1 Poprawność kodu | A | automatycznie | bez uwag z kontroli automatycznej | Pakiet DOCX otwiera się i ma część główną. |
+| 4.1.2 Nazwa, rola, wartość | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+
+Zgłoszenia według miejsca
+Tabela 7. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| akapit | 11 | nr 1, 8–12, 17, 18, 26–28 |
+| komórka tabeli | 5 | nr 2–6 |
+| tabela | 1 | nr 7 |
+| akapit w stopce | 3 | nr 13, 14, 29 |
+| cały dokument | 9 | nr 15, 16, 21–25, 30, 31 |
+| fragment tekstu w stopce | 2 | nr 19, 20 |
+
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+WCAG 2.1 AA (dokument Word) (21): Poprawność pliku DOCX; Język dokumentu; Wersja ostateczna (bez zmian śledzonych i komentarzy); Sekcje i ustawienia strony; Numer strony w stopce albo nagłówku; Spis treści w długim dokumencie; Nagłówki jako style, nie formatowanie; Kolejność odczytu (elementy pływające, pola tekstowe); Treść strukturalna; Układ bez tabulatorów i pustych znaków; Listy jako listy; Kontrast tekstu z tłem; Tekst bez długich ciągów wielkich liter; Wyrównanie do lewej (zalecenie); Tekst alternatywny obrazów; Wiersz nagłówkowy tabel; Regularna siatka bez scaleń; Podpis tabeli; Bez tabel zagnieżdżonych i tabel układu; Opisowe i jednoznaczne łącza; Etykiety pól formularza.
+Standard pism firmowych 2.0 (14): Wyrównanie do lewej, bez justowania; Czcionka SUN Me (H1: SUN Display), grubość osobno; Interlinia 1,2; Kolory tylko z palety, użyte zgodnie z przeznaczeniem; Style H1–H5 zgodne z tabelą typografii; Tekst podstawowy 10 pt (12/14 pt warunkowo); Łącza #7724FF z podkreśleniem; Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Tytuł i opis tabeli w tekście alternatywnym; Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka; Język dokumentu ustawiony; Napis WZÓR na każdej stronie, SUN Me Bold 28 pt.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „brak”, autor „brak”, język pl-PL; akapity: 54, nagłówki: 7, tabele: 3, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 1, wysoki: 20, średni: 4, niski: 1.
+Tabela 8. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 90 na 100 | 24 | bez wykrytych problemów: 21 ¶ z ostrzeżeniem: 2 ¶ z błędem: 1 ¶ pominięte (ręczne): 8 | 58,5 z 65 |
+| Standard pism firmowych 2.0 | 56 na 100 | 23 | bez wykrytych problemów: 14 ¶ z ostrzeżeniem: 0 ¶ z błędem: 9 ¶ pominięte (ręczne): 6 | 38 z 68 |
+| Łącznie | 73 na 100 | 47 | bez wykrytych problemów: 35 ¶ z ostrzeżeniem: 2 ¶ z błędem: 10 ¶ pominięte (ręczne): 14 | 96,5 z 133 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 47 (bez wykrytych problemów: 35, z ostrzeżeniem: 2, z błędem: 10); pominięto: 14 (weryfikacja ręczna). Suma wag: 96,5 z 133.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 15

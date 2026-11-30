@@ -3,11 +3,36 @@
 }
 
 .content {
-  max-width: 1180px;
+  // Treść do 1600 px, a po bokach ok. 5 cm odstępu od krawędzi ekranu; na węższych oknach odstęp maleje.
+  max-width: calc(1600px + 10cm);
   margin: 0 auto;
-  padding: 1.25rem 1.25rem 2.5rem;
+  // Dolny odstęp zostawia miejsce na stałą stopkę.
+  padding: 1.25rem clamp(1.25rem, 10vw, 5cm) calc(2.5rem + var(--footer-height));
 
   @media (max-width: 640px) {
     padding: 0.75rem;
+  }
+}
+
+// Stała stopka z zastrzeżeniem: zawsze widoczna u dołu okna.
+.app-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  min-height: var(--footer-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem clamp(1.25rem, 10vw, 5cm);
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-align: center;
+
+  p {
+    margin: 0;
   }
 }

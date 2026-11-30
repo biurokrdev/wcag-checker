@@ -1,0 +1,2274 @@
+{
+  "status": "Invalid",
+  "summary": "21 błędów, 2 ostrzeżenia.",
+  "standards": [
+    {
+      "key": "firmowy/2.0",
+      "id": "firmowy",
+      "version": "2.0",
+      "name": "Standard pism firmowych 2.0",
+      "confirmed": true,
+      "note": ""
+    }
+  ],
+  "document": {
+    "fileName": "audit20-gaps.docx",
+    "title": null,
+    "author": null,
+    "language": "pl-PL",
+    "paragraphs": 54,
+    "headings": 7,
+    "tables": 3,
+    "images": 0
+  },
+  "counts": {
+    "errors": 21,
+    "warnings": 2,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "code": "HEADING_LEVEL_SKIPPED",
+      "label": "Pominięty poziom nagłówka",
+      "severity": "Error",
+      "category": "Headings",
+      "message": "Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji.",
+      "criticality": "High"
+    },
+    {
+      "code": "TABLE_ALIGNMENT_MISMATCH",
+      "label": "Wyrównanie w tabeli niezgodne ze standardem",
+      "severity": "Error",
+      "category": "Tables",
+      "message": "Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku).",
+      "criticality": "High"
+    },
+    {
+      "code": "TABLE_BORDER_MISMATCH",
+      "label": "Krawędzie tabeli inne niż 1 pt czarne",
+      "severity": "Error",
+      "category": "Tables",
+      "message": "Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli).",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "TABLE_EMPTY_CELL",
+      "label": "Pusta komórka tabeli",
+      "severity": "Error",
+      "category": "Tables",
+      "message": "Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki.",
+      "criticality": "High"
+    },
+    {
+      "code": "TABLE_HEADER_NOT_BOLD",
+      "label": "Nagłówek tabeli bez pogrubienia",
+      "severity": "Error",
+      "category": "Tables",
+      "message": "Tabela 2: 1 komórka nagłówka nie jest pogrubiona.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Zaznacz wiersz nagłówka tabeli. 2. Narzędzia główne → Pogrubienie (Ctrl+B). 3. Jeśli pogrubienie ma dawać styl tabeli: Projekt tabeli → zaznacz „Wiersz nagłówka” i sprawdź, że komórka nie ma wyłączonego pogrubienia.",
+      "criticality": "High"
+    },
+    {
+      "code": "TABLE_ROW_CAN_SPLIT",
+      "label": "Wiersz tabeli może dzielić się między strony",
+      "severity": "Error",
+      "category": "Tables",
+      "message": "Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "LIST_BULLET_COLOR_MISMATCH",
+      "label": "Punktor w niedozwolonym kolorze",
+      "severity": "Error",
+      "category": "Lists",
+      "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "VARIANT_SLASH_ALTERNATIVE",
+      "label": "Alternatywa z ukośnikiem zamiast [lub]",
+      "severity": "Error",
+      "category": "Text",
+      "message": "2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066).",
+      "criticality": "High"
+    },
+    {
+      "code": "F20-FOOTER-MISSING",
+      "label": "Brak stopki",
+      "severity": "Error",
+      "category": "Structure",
+      "message": "Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”).",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Wstawianie → Stopka → Edytuj stopkę. 2. Nadaj akapitowi styl „Stopka” (SUN Me 8 pt, #696969, interlinia 1,2). 3. Wpisz „Strona: ”, wstaw pole numeru strony (Wstawianie → Szybkie części → Pole → Page), wpisz „ z ”, wstaw pole NumPages, a po nim „. ” i tytuł dokumentu. 4. Jeśli stopki brakuje tylko w jednej sekcji, włącz w niej Nagłówek i stopka → Połącz z poprzednim. 5. Zamknij stopkę klawiszem Esc.",
+      "criticality": "High"
+    },
+    {
+      "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
+      "label": "Brak pola numeru strony w stopce",
+      "severity": "Error",
+      "category": "Structure",
+      "message": "Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.",
+      "criticality": "High"
+    },
+    {
+      "code": "FOOTER_TITLE_MISSING",
+      "label": "Stopka bez tytułu dokumentu",
+      "severity": "Error",
+      "category": "Structure",
+      "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc.",
+      "criticality": "High"
+    },
+    {
+      "code": "AUTHOR_MISSING",
+      "label": "Brak autora dokumentu",
+      "severity": "Error",
+      "category": "Metadata",
+      "message": "Dokument nie ma autora w metadanych.",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”.",
+      "criticality": "High"
+    },
+    {
+      "code": "TITLE_MISSING",
+      "label": "Brak tytułu dokumentu",
+      "severity": "Error",
+      "category": "Metadata",
+      "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Plik → Informacje → Właściwości → pole Tytuł. 2. Wpisz tytuł w postaci „[Tytuł dokumentu]. Example Company S. A.”.",
+      "criticality": "Critical"
+    },
+    {
+      "code": "F20-REGISTRATION-DATA-FORMAT",
+      "label": "Dane rejestrowe w niewłaściwym formacie",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
+      "criticality": "High"
+    },
+    {
+      "code": "F20-REGISTRATION-DATA-FORMAT",
+      "label": "Dane rejestrowe w niewłaściwym formacie",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
+      "criticality": "High"
+    },
+    {
+      "code": "FOOTER_STYLE_MISMATCH",
+      "label": "Stopka niezgodna ze stylem",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj).",
+      "criticality": "High"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/2.0",
+      "fixable": true,
+      "status": "Required",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "PAGE_FORMAT_NOT_A4",
+      "label": "Strona inna niż A4",
+      "severity": "Error",
+      "category": "Quality",
+      "message": "Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm).",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Required",
+      "fix": "1. Układ → Rozmiar → A4 (21 cm × 29,7 cm). 2. Gdy dokument ma kilka sekcji: Układ → Rozmiar → Więcej rozmiarów papieru → Zastosuj do: Cały dokument → OK.",
+      "criticality": "High"
+    },
+    {
+      "code": "LIST_NUMBER_NOT_BOLD",
+      "label": "Numer listy bez pogrubienia",
+      "severity": "Warning",
+      "category": "Lists",
+      "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK.",
+      "criticality": "Medium"
+    },
+    {
+      "code": "F20-FOOTER-FORMAT",
+      "label": "Stopka w innej postaci niż „Strona: X z Y. Tytuł”",
+      "severity": "Warning",
+      "category": "Structure",
+      "message": "Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
+      "standard": "firmowy/2.0",
+      "fixable": false,
+      "status": "Recommended",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
+      "criticality": "Medium"
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "text": "Luki audytu 2.0"
+    },
+    {
+      "level": 3,
+      "text": "Listy z nadpisaniami"
+    },
+    {
+      "level": 2,
+      "text": "Tabela z nadpisaniami"
+    },
+    {
+      "level": 2,
+      "text": "Dane rejestrowe"
+    },
+    {
+      "level": 2,
+      "text": "Stopka i format strony"
+    },
+    {
+      "level": 2,
+      "text": "Stopka w innej postaci"
+    },
+    {
+      "level": 2,
+      "text": "Stopka wzorcowa"
+    }
+  ],
+  "wcag": null,
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Format strony i ustawienia bazowe",
+      "rows": [
+        {
+          "id": "g01",
+          "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+          "status": "Error",
+          "details": [
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "PAGE_FORMAT_NOT_A4",
+              "label": "Strona inna niż A4",
+              "message": "Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm).",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "g04",
+          "name": "Wyrównanie do lewej, bez justowania",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "fonts",
+          "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "line",
+          "name": "Interlinia 1,2",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Paleta kolorów",
+      "rows": [
+        {
+          "id": "g02",
+          "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Typografia",
+      "rows": [
+        {
+          "id": "g03",
+          "name": "Style H1–H5 zgodne z tabelą typografii",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "body",
+          "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "links",
+          "name": "Łącza #7724FF z podkreśleniem",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g05",
+          "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "g07",
+          "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+          "status": "Error",
+          "details": [
+            {
+              "code": "HEADING_LEVEL_SKIPPED",
+              "label": "Pominięty poziom nagłówka",
+              "message": "Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Spis treści i listy",
+      "rows": [
+        {
+          "id": "g06",
+          "name": "Automatyczny spis treści powyżej 9 stron",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "toc-heading",
+          "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "lists",
+          "name": "Punktory #FF6200/#000000, numery pogrubione",
+          "status": "Error",
+          "details": [
+            {
+              "code": "LIST_BULLET_COLOR_MISMATCH",
+              "label": "Punktor w niedozwolonym kolorze",
+              "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
+              "occurrences": 2,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "LIST_NUMBER_NOT_BOLD",
+              "label": "Numer listy bez pogrubienia",
+              "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
+              "occurrences": 2,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            }
+          ],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Tabele",
+      "rows": [
+        {
+          "id": "g08",
+          "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+          "status": "Error",
+          "details": [
+            {
+              "code": "TABLE_EMPTY_CELL",
+              "label": "Pusta komórka tabeli",
+              "message": "Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "TABLE_ROW_CAN_SPLIT",
+              "label": "Wiersz tabeli może dzielić się między strony",
+              "message": "Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "g09",
+          "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+          "status": "Error",
+          "details": [
+            {
+              "code": "TABLE_ALIGNMENT_MISMATCH",
+              "label": "Wyrównanie w tabeli niezgodne ze standardem",
+              "message": "Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.",
+              "occurrences": 2,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "TABLE_BORDER_MISMATCH",
+              "label": "Krawędzie tabeli inne niż 1 pt czarne",
+              "message": "Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli).",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "TABLE_HEADER_NOT_BOLD",
+              "label": "Nagłówek tabeli bez pogrubienia",
+              "message": "Tabela 2: 1 komórka nagłówka nie jest pogrubiona.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "table-title",
+          "name": "Tytuł i opis tabeli w tekście alternatywnym",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Grafika",
+      "rows": [
+        {
+          "id": "g10",
+          "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Stopka i metadane",
+      "rows": [
+        {
+          "id": "g11",
+          "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+          "status": "Error",
+          "details": [
+            {
+              "code": "F20-FOOTER-MISSING",
+              "label": "Brak stopki",
+              "message": "Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”).",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
+              "label": "Brak pola numeru strony w stopce",
+              "message": "Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "FOOTER_TITLE_MISSING",
+              "label": "Stopka bez tytułu dokumentu",
+              "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "FOOTER_STYLE_MISMATCH",
+              "label": "Stopka niezgodna ze stylem",
+              "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
+              "occurrences": 2,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "F20-FOOTER-FORMAT",
+              "label": "Stopka w innej postaci niż „Strona: X z Y. Tytuł”",
+              "message": "Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "registration",
+          "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+          "status": "Error",
+          "details": [
+            {
+              "code": "F20-REGISTRATION-DATA-FORMAT",
+              "label": "Dane rejestrowe w niewłaściwym formacie",
+              "message": "Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "F20-REGISTRATION-DATA-FORMAT",
+              "label": "Dane rejestrowe w niewłaściwym formacie",
+              "message": "Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "g12",
+          "name": "Title „[Tytuł]. Bank”, Author = bank",
+          "status": "Error",
+          "details": [
+            {
+              "code": "AUTHOR_MISSING",
+              "label": "Brak autora dokumentu",
+              "message": "Dokument nie ma autora w metadanych.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "TITLE_MISSING",
+              "label": "Brak tytułu dokumentu",
+              "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "Critical",
+              "criticalityLabel": "krytyczny"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "g13",
+          "name": "Język dokumentu ustawiony",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Warianty i oznaczenia",
+      "rows": [
+        {
+          "id": "g14",
+          "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+          "status": "Error",
+          "details": [
+            {
+              "code": "VARIANT_SLASH_ALTERNATIVE",
+              "label": "Alternatywa z ukośnikiem zamiast [lub]",
+              "message": "2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.",
+              "occurrences": 2,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "g16",
+          "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    },
+    {
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "section": "Weryfikacja ręczna",
+      "rows": [
+        {
+          "id": "manual-g07",
+          "name": "Hierarchia tagów w wygenerowanym PDF",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie."
+        },
+        {
+          "id": "manual-g10",
+          "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć."
+        },
+        {
+          "id": "manual-g13",
+          "name": "Znaczniki językowe fragmentów w innym języku",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo."
+        },
+        {
+          "id": "manual-g15",
+          "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności."
+        },
+        {
+          "id": "manual-layout",
+          "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie."
+        },
+        {
+          "id": "manual-signatures",
+          "name": "Pola podpisów, separatory i kontrolki formularza",
+          "status": "ManualReview",
+          "details": [],
+          "note": "Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "HEADING_LEVEL_SKIPPED",
+      "label": "Pominięty poziom nagłówka",
+      "severity": "Error",
+      "category": "Headings",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Nagłówek „Listy z nadpisaniami” ma poziom 3 zaraz po poziomie 1; pominięto poziom 2.",
+      "fixable": false,
+      "criteria": [
+        "1.3.1"
+      ],
+      "location": {
+        "key": "body:Paragraph:7",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 7,
+        "subIndex": null,
+        "snippet": "Listy z nadpisaniami"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij nagłówek. 2. Narzędzia główne → Style → wybierz poziom najwyżej o jeden niższy od poprzedniego nagłówka (po „Nagłówek 1” – „Nagłówek 2”). 3. Pierwszy nagłówek dokumentu ma mieć styl „Nagłówek 1”. 4. Kolejność poziomów sprawdź w Widok → Okienko nawigacji."
+    },
+    {
+      "index": 1,
+      "code": "TABLE_ALIGNMENT_MISMATCH",
+      "label": "Wyrównanie w tabeli niezgodne ze standardem",
+      "severity": "Error",
+      "category": "Tables",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:TableCell:1:3",
+        "kind": "TableCell",
+        "story": "body",
+        "index": 1,
+        "subIndex": 3,
+        "snippet": "1,5%"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 2,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
+    },
+    {
+      "index": 2,
+      "code": "TABLE_ALIGNMENT_MISMATCH",
+      "label": "Wyrównanie w tabeli niezgodne ze standardem",
+      "severity": "Error",
+      "category": "Tables",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Tabela 2: 2 komórki nie są wyrównane do lewej i do środka w pionie.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:TableCell:1:5",
+        "kind": "TableCell",
+        "story": "body",
+        "index": 1,
+        "subIndex": 5,
+        "snippet": "0,5%"
+      },
+      "occurrence": 2,
+      "occurrenceCount": 2,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz wskazane komórki. 2. Układ (karta narzędzi tabeli) → grupa Wyrównanie → „Wyrównaj do środka z lewej” (tekst do lewej, w pionie na środku)."
+    },
+    {
+      "index": 3,
+      "code": "TABLE_BORDER_MISMATCH",
+      "label": "Krawędzie tabeli inne niż 1 pt czarne",
+      "severity": "Error",
+      "category": "Tables",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Tabela 1: 1 komórka ma krawędzie inne niż 1 pt w kolorze #000000 (nadpisane w komórce albo w stylu tabeli).",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:TableCell:0:3",
+        "kind": "TableCell",
+        "story": "body",
+        "index": 0,
+        "subIndex": 3,
+        "snippet": "0 zł (krawędzie: górna 0,5 pt #FF0000, lewa 0,5 pt #FF0000, dolna 0,5 pt #FF0000, prawa 0,5 pt #FF0000)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz tabelę albo wskazane komórki. 2. Projekt tabeli → Obramowania → Obramowanie i cieniowanie. 3. Ustawienie: Wszystkie, Styl: linia ciągła, Kolor: czarny, Szerokość: 1 pkt. 4. Zastosuj do: Tabela (albo Komórka) → OK."
+    },
+    {
+      "index": 4,
+      "code": "TABLE_EMPTY_CELL",
+      "label": "Pusta komórka tabeli",
+      "severity": "Error",
+      "category": "Tables",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Tabela 1: 1 pusta komórka; wpisz „Brak danych”, „0” albo inną wartość słowną.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:TableCell:0:5",
+        "kind": "TableCell",
+        "story": "body",
+        "index": 0,
+        "subIndex": 5,
+        "snippet": "(pusta komórka)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij pustą komórkę. 2. Wpisz „Brak danych”, „0” albo inną wartość słowną zgodną ze znaczeniem komórki."
+    },
+    {
+      "index": 5,
+      "code": "TABLE_HEADER_NOT_BOLD",
+      "label": "Nagłówek tabeli bez pogrubienia",
+      "severity": "Error",
+      "category": "Tables",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Tabela 2: 1 komórka nagłówka nie jest pogrubiona.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:TableCell:1:1",
+        "kind": "TableCell",
+        "story": "body",
+        "index": 1,
+        "subIndex": 1,
+        "snippet": "Stawka"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz wiersz nagłówka tabeli. 2. Narzędzia główne → Pogrubienie (Ctrl+B). 3. Jeśli pogrubienie ma dawać styl tabeli: Projekt tabeli → zaznacz „Wiersz nagłówka” i sprawdź, że komórka nie ma wyłączonego pogrubienia."
+    },
+    {
+      "index": 6,
+      "code": "TABLE_ROW_CAN_SPLIT",
+      "label": "Wiersz tabeli może dzielić się między strony",
+      "severity": "Error",
+      "category": "Tables",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Tabela 1: 1 wiersz może dzielić się między strony (brak „Nie dziel wiersza między stronami”).",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Table:0",
+        "kind": "Table",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "tabela 1"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz całą tabelę. 2. Prawy przycisk myszy → Właściwości tabeli → Wiersz. 3. Odznacz „Zezwalaj na dzielenie wierszy między strony” → OK."
+    },
+    {
+      "index": 7,
+      "code": "LIST_BULLET_COLOR_MISMATCH",
+      "label": "Punktor w niedozwolonym kolorze",
+      "severity": "Error",
+      "category": "Lists",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:12",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 12,
+        "subIndex": null,
+        "snippet": "pozycja z zielonym punktorem, (punktor #00AA00)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK."
+    },
+    {
+      "index": 8,
+      "code": "LIST_BULLET_COLOR_MISMATCH",
+      "label": "Punktor w niedozwolonym kolorze",
+      "severity": "Error",
+      "category": "Lists",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 pozycje listy mają punktor w kolorze spoza #FF6200 i #000000.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:13",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 13,
+        "subIndex": null,
+        "snippet": "druga pozycja z zielonym punktorem. (punktor #00AA00)"
+      },
+      "occurrence": 2,
+      "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Punktory (strzałka obok przycisku) → Zdefiniuj nowy punktor → Czcionka. 3. Kolor czcionki → Więcej kolorów → Niestandardowy → FF6200 albo 000000 → OK."
+    },
+    {
+      "index": 9,
+      "code": "VARIANT_SLASH_ALTERNATIVE",
+      "label": "Alternatywa z ukośnikiem zamiast [lub]",
+      "severity": "Error",
+      "category": "Text",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:2",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 2,
+        "subIndex": null,
+        "snippet": "Pani/Pan",
+        "range": {
+          "start": 21,
+          "length": 8
+        }
+      },
+      "occurrence": 1,
+      "occurrenceCount": 2,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066)."
+    },
+    {
+      "index": 10,
+      "code": "VARIANT_SLASH_ALTERNATIVE",
+      "label": "Alternatywa z ukośnikiem zamiast [lub]",
+      "severity": "Error",
+      "category": "Text",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 akapity wewnątrz wariantu mają alternatywę z ukośnikiem (np. „PLN / EUR”); w wariantach separator zastępuje się znacznikiem [lub] w kolorze #AB0066.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:3",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 3,
+        "subIndex": null,
+        "snippet": "PLN / EUR",
+        "range": {
+          "start": 44,
+          "length": 9
+        }
+      },
+      "occurrence": 2,
+      "occurrenceCount": 2,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Usuń ukośnik między alternatywami. 2. Wpisz w jego miejsce „[lub]” ze spacją z obu stron, np. „PLN [lub] EUR”. 3. Zaznacz „[lub]” i wybierz Narzędzia główne → Style → „Znacznik wariantu” (kolor AB0066)."
+    },
+    {
+      "index": 11,
+      "code": "F20-FOOTER-MISSING",
+      "label": "Brak stopki",
+      "severity": "Error",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Sekcja 1 nie ma stopki (własnej ani odziedziczonej z poprzedniej sekcji); standard wymaga stopki z numerem strony i tytułem dokumentu („Strona: X z Y. Tytuł dokumentu”).",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:0",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "Luki audytu 2.0"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Wstawianie → Stopka → Edytuj stopkę. 2. Nadaj akapitowi styl „Stopka” (SUN Me 8 pt, #696969, interlinia 1,2). 3. Wpisz „Strona: ”, wstaw pole numeru strony (Wstawianie → Szybkie części → Pole → Page), wpisz „ z ”, wstaw pole NumPages, a po nim „. ” i tytuł dokumentu. 4. Jeśli stopki brakuje tylko w jednej sekcji, włącz w niej Nagłówek i stopka → Połącz z poprzednim. 5. Zamknij stopkę klawiszem Esc.",
+      "scope": "Section"
+    },
+    {
+      "index": 12,
+      "code": "F20-FOOTER-PAGE-NUMBER-MISSING",
+      "label": "Brak pola numeru strony w stopce",
+      "severity": "Error",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Brak pola numeru strony (PAGE) w treści stopki (sekcja 2, strony: wszystkie); numer ma wstawiać pole, a nie tekst wpisany z klawiatury.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "footer/0:Paragraph:0",
+        "kind": "Paragraph",
+        "story": "footer/0",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "Dokument wewnętrzny"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ustaw kursor w miejscu numeru i wybierz Wstawianie → Szybkie części → Pole → Page (albo Nagłówek i stopka → Numer strony → Bieżąca pozycja → Zwykły numer). 3. Numer wpisany z klawiatury usuń – ma go zastąpić pole. 4. Docelowa postać stopki: „Strona: X z Y. Tytuł dokumentu”.",
+      "scope": "HeaderFooter"
+    },
+    {
+      "index": 13,
+      "code": "FOOTER_TITLE_MISSING",
+      "label": "Stopka bez tytułu dokumentu",
+      "severity": "Error",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Stopka zawiera sam numer strony; standard: numer i tytuł dokumentu, np. „Strona: 2 z 3. Tytuł dokumentu”.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "footer/1:Paragraph:0",
+        "kind": "Paragraph",
+        "story": "footer/1",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(stopka)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Po numerze strony dopisz kropkę, spację i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Zamknij stopkę klawiszem Esc."
+    },
+    {
+      "index": 14,
+      "code": "AUTHOR_MISSING",
+      "label": "Brak autora dokumentu",
+      "severity": "Error",
+      "category": "Metadata",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Dokument nie ma autora w metadanych.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(metadane dokumentu)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Plik → Informacje → Powiązane osoby → Autor. 2. Jeśli wpisany jest autor osobowy, usuń go (prawy przycisk myszy → Usuń osobę). 3. Wpisz „Example Company S. A.”."
+    },
+    {
+      "index": 15,
+      "code": "TITLE_MISSING",
+      "label": "Brak tytułu dokumentu",
+      "severity": "Error",
+      "category": "Metadata",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
+      "fixable": true,
+      "criteria": [
+        "2.4.2"
+      ],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(metadane dokumentu)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "Critical",
+      "criticalityLabel": "krytyczny",
+      "fix": "1. Plik → Informacje → Właściwości → pole Tytuł. 2. Wpisz tytuł w postaci „[Tytuł dokumentu]. Example Company S. A.”."
+    },
+    {
+      "index": 16,
+      "code": "F20-REGISTRATION-DATA-FORMAT",
+      "label": "Dane rejestrowe w niewłaściwym formacie",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Dane rejestrowe „Example Company S. A., oddział w Krakowie, wpisany…”: rozmiar 9 pt zamiast 8 pt; pogrubienie zamiast grubości Regular; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:43",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 43,
+        "subIndex": null,
+        "snippet": "Example Company S. A., oddział w Krakowi…"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "sz",
+          "label": "rozmiar czcionki",
+          "actual": "9 pt",
+          "expected": "8 pt",
+          "source": "formatowanie bezpośrednie"
+        },
+        {
+          "property": "b",
+          "label": "pogrubienie",
+          "actual": "tak",
+          "expected": "nie",
+          "source": "formatowanie bezpośrednie"
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "code": "F20-REGISTRATION-DATA-FORMAT",
+      "label": "Dane rejestrowe w niewłaściwym formacie",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Dane rejestrowe „Example Company S. A., Sąd Rejonowy dla m.st. Wars…”: rozmiar 10 pt zamiast 8 pt; kolor #000000 zamiast #696969; interlinia 1,2 zamiast 1,5; wymagane SUN Me Regular 8 pt #696969, interlinia 1,5.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:44",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 44,
+        "subIndex": null,
+        "snippet": "Example Company S. A., Sąd Rejonowy dla…"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Zaznacz akapit z danymi rejestrowymi (KRS, NIP, REGON, kapitał zakładowy). 2. Narzędzia główne → Style → wybierz styl „Dane rejestrowe”. 3. Jeśli szablon nie ma tego stylu: Narzędzia główne → Style → Utwórz styl, nazwa „Dane rejestrowe”, czcionka SUN Me, 8 pt, bez pogrubienia i kursywy, kolor #696969; Format → Akapit → Interlinia: Wielokrotne 1,5. 4. Formatowanie nadane ręcznie usuń skrótem Ctrl+Spacja (znaki) i Ctrl+Q (akapit).",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "sz",
+          "label": "rozmiar czcionki",
+          "actual": "10 pt",
+          "expected": "8 pt",
+          "source": "ustawienia domyślne dokumentu"
+        },
+        {
+          "property": "color",
+          "label": "kolor czcionki",
+          "actual": "#000000",
+          "expected": "#696969",
+          "source": "ustawienia domyślne dokumentu"
+        },
+        {
+          "property": "p.spacing.line",
+          "label": "interlinia",
+          "actual": "14,4 pt",
+          "expected": "18 pt",
+          "source": "ustawienia domyślne dokumentu"
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "code": "FOOTER_STYLE_MISMATCH",
+      "label": "Stopka niezgodna ze stylem",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "footer/1:Run:0:0",
+        "kind": "Run",
+        "story": "footer/1",
+        "index": 0,
+        "subIndex": 0,
+        "snippet": "Strona: (Arial, pogrubienie)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
+    },
+    {
+      "index": 19,
+      "code": "FOOTER_STYLE_MISMATCH",
+      "label": "Stopka niezgodna ze stylem",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 fragmenty stopki mają styl inny niż SUN Me 8 pt #696969.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "footer/1:Run:0:1",
+        "kind": "Run",
+        "story": "footer/1",
+        "index": 0,
+        "subIndex": 1,
+        "snippet": "3 (Arial, pogrubienie)"
+      },
+      "occurrence": 2,
+      "occurrenceCount": 2,
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Zaznacz jej tekst, usuń formatowanie ręczne skrótem Ctrl+Spacja i wybierz Narzędzia główne → Style → „Stopka”. 3. Styl „Stopka” ma mieć czcionkę SUN Me, 8 pt, bez pogrubienia, kolor 696969 i interlinię 1,2 (prawy przycisk myszy na stylu → Modyfikuj)."
+    },
+    {
+      "index": 20,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+    },
+    {
+      "index": 21,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+    },
+    {
+      "index": 22,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+    },
+    {
+      "index": 23,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Układ → Marginesy → Marginesy niestandardowe. 2. W polach Górny, Dolny, Lewy i Prawy wpisz 1,27 cm. 3. Zastosuj do: Cały dokument → OK."
+    },
+    {
+      "index": 24,
+      "code": "PAGE_FORMAT_NOT_A4",
+      "label": "Strona inna niż A4",
+      "severity": "Error",
+      "category": "Quality",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Strona ma 216 × 279 mm, a wymagany jest format A4 (210 × 297 mm).",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Required",
+      "statusLabel": "WYMAGANE",
+      "criticality": "High",
+      "criticalityLabel": "wysoki",
+      "fix": "1. Układ → Rozmiar → A4 (21 cm × 29,7 cm). 2. Gdy dokument ma kilka sekcji: Układ → Rozmiar → Więcej rozmiarów papieru → Zastosuj do: Cały dokument → OK."
+    },
+    {
+      "index": 25,
+      "code": "LIST_NUMBER_NOT_BOLD",
+      "label": "Numer listy bez pogrubienia",
+      "severity": "Warning",
+      "category": "Lists",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:9",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 9,
+        "subIndex": null,
+        "snippet": "Pierwszy krok z numerem bez pogrubienia."
+      },
+      "occurrence": 1,
+      "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK."
+    },
+    {
+      "index": 26,
+      "code": "LIST_NUMBER_NOT_BOLD",
+      "label": "Numer listy bez pogrubienia",
+      "severity": "Warning",
+      "category": "Lists",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "2 pozycje listy numerowanej mają niepogrubiony numer; guidebook: „Lista numerowana: bold”.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "body:Paragraph:10",
+        "kind": "Paragraph",
+        "story": "body",
+        "index": 10,
+        "subIndex": null,
+        "snippet": "Drugi krok z numerem bez pogrubienia."
+      },
+      "occurrence": 2,
+      "occurrenceCount": 2,
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
+      "fix": "1. Kliknij pozycję listy. 2. Narzędzia główne → Numerowanie (strzałka obok przycisku) → Zdefiniuj nowy format numeracji → Czcionka. 3. Styl czcionki: Pogrubienie → OK."
+    },
+    {
+      "index": 27,
+      "code": "F20-FOOTER-FORMAT",
+      "label": "Stopka w innej postaci niż „Strona: X z Y. Tytuł”",
+      "severity": "Warning",
+      "category": "Structure",
+      "standard": "firmowy/2.0",
+      "standardName": "Standard pism firmowych 2.0",
+      "message": "Stopka ma postać „X / Y – Luki audytu 2.0” (X = pole PAGE, Y = pole NUMPAGES); standard: „Strona: X z Y. Tytuł dokumentu”.",
+      "fixable": false,
+      "criteria": [],
+      "location": {
+        "key": "footer/2:Paragraph:0",
+        "kind": "Paragraph",
+        "story": "footer/2",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "PAGE 4 / 5 – Luki audytu 2.0"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "status": "Recommended",
+      "statusLabel": "REKOMENDOWANE",
+      "criticality": "Medium",
+      "criticalityLabel": "średni",
+      "fix": "1. Kliknij dwukrotnie stopkę. 2. Ułóż treść w jednym akapicie: „Strona: ”, pole Page, „ z ”, pole NumPages, „. ” i tytuł dokumentu, np. „Strona: 2 z 3. Regulamin promocji”. 3. Pola wstawia się przez Wstawianie → Szybkie części → Pole (Page i NumPages).",
+      "scope": "HeaderFooter"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Luki audytu 2.0",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Dokument zbiera przypadki, których standard pism firmowych 2…",
+          "count": 6,
+          "children": [],
+          "key": "body:Paragraph:1",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Listy z nadpisaniami",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Numeracja z nadpisanym poziomem:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:8",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Pierwszy krok z numerem bez pogrubienia.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:9",
+                  "level": 0,
+                  "label": "1)",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Drugi krok z numerem bez pogrubienia.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:10",
+                  "level": 0,
+                  "label": "2)",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:9",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Lista, której numeracja pochodzi ze stylu akapitu:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:11",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja z zielonym punktorem,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:12",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Lista punktowana"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "druga pozycja z zielonym punktorem.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:13",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Lista punktowana"
+                }
+              ],
+              "key": "body:Paragraph:12",
+              "styleName": "Lista punktowana"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Numeracja z nadpisaniem, które zachowuje pogrubienie numeru:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:14",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Pierwszy krok z pogrubionym numerem.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:15",
+                  "level": 0,
+                  "label": "1.",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Drugi krok z pogrubionym numerem.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:16",
+                  "level": 0,
+                  "label": "2.",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:15",
+              "styleName": "Akapit z listą"
+            }
+          ],
+          "key": "body:Paragraph:7",
+          "level": 3,
+          "styleName": "Nagłówek 3"
+        },
+        {
+          "kind": "Heading",
+          "text": "Tabela z nadpisaniami",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Opłaty.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:18",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj opłaty",
+                  "count": 5,
+                  "children": [],
+                  "key": "body:Paragraph:19",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "3 × 2",
+              "styleName": "Tabela z nagłówkiem"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 2. Prowizje – nadpisania w komórkach.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:25",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj prowizji",
+                  "count": 6,
+                  "children": [],
+                  "key": "body:Paragraph:26",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:1",
+              "label": "3 × 2",
+              "styleName": "Tabela niepodzielna"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 3. Limity – krawędzie nadane w komórkach.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:32",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj limitu",
+                  "count": 6,
+                  "children": [],
+                  "key": "body:Paragraph:33",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:2",
+              "label": "3 × 2"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Koniec pierwszej sekcji, która nie ma stopki.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:39",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:17",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Dane rejestrowe",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Poniżej bloki danych rejestrowych: pierwszy w dedykowanym st…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:41",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Example Company S. A. z siedzibą w Warszawie, ul. Przykładow…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:42",
+              "styleName": "Dane rejestrowe"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Example Company S. A., Sąd Rejonowy dla m.st. Warszawy, KRS…",
+              "count": 3,
+              "children": [],
+              "key": "body:Paragraph:44",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:40",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Stopka i format strony",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Ta sekcja ma stronę w formacie Letter, a w stopce sam numer…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:48",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:47",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Stopka w innej postaci",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Stopka tej sekcji ma numer strony i tytuł, ale nie w postaci…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:51",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:50",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Stopka wzorcowa",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Ostatnia sekcja ma stopkę w postaci „Strona: X z Y. Tytuł”,…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:54",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:53",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 1,
+    "high": 20,
+    "medium": 2,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 56,
+    "valueText": "56 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 23,
+      "passed": 14,
+      "warned": 0,
+      "failed": 9,
+      "excluded": 6,
+      "weightTotal": 68,
+      "weightEarned": 38
+    },
+    "parts": [
+      {
+        "key": "firmowy/2.0",
+        "name": "Standard pism firmowych 2.0",
+        "value": 56,
+        "valueText": "56 na 100",
+        "totals": {
+          "counted": 23,
+          "passed": 14,
+          "warned": 0,
+          "failed": 9,
+          "excluded": 6,
+          "weightTotal": 68,
+          "weightEarned": 38
+        },
+        "items": [
+          {
+            "id": "g01",
+            "name": "A4 210 × 297 mm, marginesy 12,7 mm",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g04",
+            "name": "Wyrównanie do lewej, bez justowania",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "fonts",
+            "name": "Czcionka SUN Me (H1: SUN Display), grubość osobno",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "line",
+            "name": "Interlinia 1,2",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g02",
+            "name": "Kolory tylko z palety, użyte zgodnie z przeznaczeniem",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g03",
+            "name": "Style H1–H5 zgodne z tabelą typografii",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "body",
+            "name": "Tekst podstawowy 10 pt (12/14 pt warunkowo)",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "links",
+            "name": "Łącza #7724FF z podkreśleniem",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g05",
+            "name": "Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g06",
+            "name": "Automatyczny spis treści powyżej 9 stron",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "toc-heading",
+            "name": "Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "lists",
+            "name": "Punktory #FF6200/#000000, numery pogrubione",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g07",
+            "name": "Hierarchia nagłówków: start od H1, bez przeskoków",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g08",
+            "name": "Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g09",
+            "name": "Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "table-title",
+            "name": "Tytuł i opis tabeli w tekście alternatywnym",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g10",
+            "name": "Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          },
+          {
+            "id": "g11",
+            "name": "Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "registration",
+            "name": "Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "g12",
+            "name": "Title „[Tytuł]. Bank”, Author = bank",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g13",
+            "name": "Język dokumentu ustawiony",
+            "weight": 4,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g14",
+            "name": "Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika",
+            "weight": 4,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "Critical",
+            "criticalityLabel": "krytyczny"
+          },
+          {
+            "id": "g16",
+            "name": "Napis WZÓR na każdej stronie, SUN Me Bold 28 pt",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "manual-g07",
+            "name": "Hierarchia tagów w wygenerowanym PDF",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g10",
+            "name": "Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g13",
+            "name": "Znaczniki językowe fragmentów w innym języku",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-g15",
+            "name": "Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-layout",
+            "name": "Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe)",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          },
+          {
+            "id": "manual-signatures",
+            "name": "Pola podpisów, separatory i kontrolki formularza",
+            "weight": 0,
+            "outcome": "Excluded",
+            "outcomeLabel": "poza wskaźnikiem",
+            "credit": 0
+          }
+        ]
+      }
+    ]
+  }
+}

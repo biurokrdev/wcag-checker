@@ -1,11 +1,88 @@
-<h1 class="page-title">Walidator dostępności oraz jakości szablonu pisma <sup class="version">v 1.0</sup></h1>
+<h1 class="page-title">Walidator dostępności oraz jakości szablonu pisma <sup class="version">v 3.0</sup></h1>
+
+<!-- Stały region dla czytnika ekranu: zmiana listy standardów po wyborze typu pliku, przebieg audytu Excel. Jest w DOM od początku i poza formularzem, żeby komunikat nie znikał razem z nim. -->
+<p class="visually-hidden" role="status" aria-live="polite" data-testid="live-region">{{ liveMessage() }}</p>
 
 @if (formVisible()) {
-  <form class="setup" (submit)="$event.preventDefault()">
+  <form class="setup" [class.gallery]="galleryMode()" (submit)="$event.preventDefault()">
+    <app-file-type-picker [selected]="fileType()" (selectedChange)="onFileTypeChange($event)" />
+
+    @if (isWord()) {
+    <!-- Co zrobić z plikiem (tylko Word): sprawdzić albo przygotować kopię z Galerią stylów Standardu pism 2.0.
+         Osobna sekcja przed „Standardy” – bramka regresji Word porównuje tylko „Standardy” i „Plik szablonu”. -->
+    <h2 class="field-label action-label">Co zrobić z plikiem</h2>
+    <!-- Ustawienia (tylko Word) to odstępstwa od domyślnych, więc są schowane pod przyciskiem po prawej stronie
+         nagłówka sekcji. Otwarty panel ma własny nagłówek „Ustawienia” z przyciskiem „Ukryj” po prawej, a przycisk
+         przy nagłówku sekcji wtedy znika. -->
+    @if (!settingsOpen()) {
+      <button type="button" class="secondary small settings-toggle" #settingsToggle aria-expanded="false" (click)="openSettings()" data-testid="settings-toggle">Ustawienia…</button>
+    }
+    <div class="action-block">
+    <div class="panel-soft action-panel">
+      <fieldset class="document-kinds" aria-describedby="word-action-hint" data-testid="word-actions">
+        <legend class="visually-hidden">Co zrobić z plikiem</legend>
+        @for (a of wordActions; track a.id) {
+          <label class="document-kind">
+            <input type="radio" name="word-action" [value]="a.id" [checked]="a.id === wordAction()" (change)="wordAction.set(a.id)" [attr.data-testid]="'word-action-' + a.id" />
+            <span>{{ a.label }}</span>
+          </label>
+        }
+      </fieldset>
+      <p class="document-kind-hint" id="word-action-hint" data-testid="word-action-hint">{{ wordActionHint() }}</p>
+    </div>
+
+    @if (settingsOpen()) {
+    <!-- Nagłówek jak przy pozostałych sekcjach („Typ pliku”, „Co zrobić z plikiem”): nad panelem, z przyciskiem po prawej. -->
+    <div class="settings-head">
+      <h3 class="field-label settings-title" id="settings-title" #settingsTitle tabindex="-1">Ustawienia</h3>
+      <button type="button" class="secondary small" aria-expanded="true" aria-controls="settings-panel" (click)="closeSettings()" data-testid="settings-hide">Ukryj</button>
+    </div>
+    <div class="panel-soft settings-panel" id="settings-panel" role="group" aria-labelledby="settings-title" data-testid="settings">
+      <div class="setting-fields">
+        <label class="setting-field">
+          <span class="setting-name">Nazwa firmy</span>
+          <input type="text" maxlength="200" [value]="settings().institution" (input)="setSetting('institution', $any($event.target).value)" aria-describedby="setting-institution-hint" data-testid="setting-institution" />
+          <span class="setting-hint" id="setting-institution-hint">Autor dokumentu i dopisek w tytule według standardu pism 2.0. Puste pole = nazwa domyślna usługi.</span>
+        </label>
+        <!-- Te same trzy pola w obu trybach: przygotowanie wpisuje je do dokumentu, sprawdzanie porównuje z dokumentem. -->
+          <label class="setting-field">
+            <span class="setting-name">Tytuł dokumentu</span>
+            <input type="text" maxlength="500" [value]="settings().title" (input)="setSetting('title', $any($event.target).value)" aria-describedby="setting-title-hint" data-testid="setting-title" />
+            <span class="setting-hint" id="setting-title-hint">{{ galleryMode() ? 'Puste pole = tytuł z pliku, a gdy go nie ma – z nazwy pliku.' : 'Inny tytuł w pliku będzie zgłoszony jako błąd. Puste pole = bez tej kontroli.' }}</span>
+          </label>
+          <label class="setting-field">
+            <span class="setting-name">Tekst stopki</span>
+            <input type="text" maxlength="1000" [value]="settings().footerText" (input)="setSetting('footerText', $any($event.target).value)" aria-describedby="setting-footer-hint" data-testid="setting-footer-text" />
+            <span class="setting-hint" id="setting-footer-hint">{{ galleryMode() ? 'Np. nazwa spółki i adres. Puste pole = sama stopka z numerem strony.' : 'Brak tego tekstu w stopce będzie zgłoszony jako ostrzeżenie. Puste pole = bez tej kontroli.' }}</span>
+          </label>
+      </div>
+      @if (galleryMode()) {
+        <fieldset class="setting-options" data-testid="setting-options">
+          <legend>Co zrobić w dokumencie</legend>
+          @for (o of prepareOptions; track o.id) {
+            <label class="setting-option">
+              <input type="checkbox" [checked]="settings()[o.id]" (change)="toggleOption(o.id, $any($event.target).checked)" [attr.aria-describedby]="'setting-' + o.id + '-hint'" [attr.data-testid]="'setting-' + o.id" />
+              <span class="setting-name">{{ o.label }}</span>
+              <span class="setting-hint" [id]="'setting-' + o.id + '-hint'">{{ o.hint }}</span>
+            </label>
+          }
+        </fieldset>
+      }
+      <div class="settings-actions">
+        <button type="button" class="link" (click)="resetSettings()" [disabled]="!settingsChanged()" data-testid="settings-reset">Przywróć domyślne</button>
+      </div>
+    </div>
+    }
+    </div>
+    }
+
+    @if (!galleryMode()) {
     <h2 class="field-label">Standardy</h2>
+    @if (usesCatalog()) {
+    <!-- Word: blok bez zmian (bramka regresji document-check.word-gate.spec.ts); inny jest tylko stan nieudanego pobrania listy. -->
     <div class="panel-soft">
-      @if (catalogError()) {
-        <div class="box error" role="alert" data-testid="catalog-error">Nie udało się pobrać listy standardów. {{ catalogError() }}</div>
+      @if (catalogError(); as problem) {
+        <app-notice [message]="problem" [dismissible]="false" (action)="loadCatalog()" data-testid="catalog-error" />
       } @else if (catalog().length === 0) {
         <p class="muted">Pobieranie listy standardów…</p>
       } @else {
@@ -26,9 +103,50 @@
         }
       }
     </div>
+    } @else if (fixedStandards(); as fixed) {
+    <!-- Typ ze stałą listą (Excel): standardy Word nie są renderowane. -->
+    <div class="panel-soft fixed-standards" data-testid="fixed-standards">
+      <!-- Jedyna decyzja dla Excela to wersja WCAG: zdanie mówi, co będzie sprawdzane, a każda wersja – kiedy ją wybrać. -->
+      <p class="fixed-intro" id="wcag-version-intro" data-testid="wcag-version-intro">
+        {{ fixed.intro }}
+      </p>
+      <fieldset class="versions" aria-describedby="wcag-version-intro" data-testid="wcag-versions">
+        <legend class="visually-hidden">{{ fixed.versionLegend }}</legend>
+        @for (v of fixed.versions; track v.id) {
+          <label class="wcag-version">
+            <input type="radio" name="wcag-version" [value]="v.id" [checked]="v.id === wcagVersion()" (change)="wcagVersion.set(v.id)" [attr.aria-describedby]="'wcag-version-' + v.id + '-hint'" [attr.data-testid]="'wcag-version-' + v.id" />
+            <span class="version-name">{{ v.label }}</span>
+            <span class="version-hint" [id]="'wcag-version-' + v.id + '-hint'">{{ v.hint }}</span>
+          </label>
+        }
+      </fieldset>
+    </div>
+    }
 
-    <h2 class="field-label">Plik szablonu (*.docx)</h2>
+    }
+
+    @if (isWord() && !galleryMode()) {
+    <!-- Rodzaj dokumentu (tylko Word; Excel nie ma wariantów ani zmiennych). Osobna sekcja między „Standardy”
+         a „Plik szablonu”: bramka regresji Word porównuje tamte dwie sekcje (nagłówek + następny element). -->
+    <h2 class="field-label">Rodzaj dokumentu</h2>
     <div class="panel-soft">
+      <fieldset class="document-kinds" aria-describedby="document-kind-hint" data-testid="document-kinds">
+        <legend class="visually-hidden">Rodzaj dokumentu</legend>
+        @for (k of documentKinds; track k.id) {
+          <label class="document-kind">
+            <input type="radio" name="document-kind" [value]="k.id" [checked]="k.id === documentKind()" (change)="documentKind.set(k.id)" [attr.data-testid]="'document-kind-' + k.id" />
+            <span>{{ k.label }}</span>
+          </label>
+        }
+      </fieldset>
+      <p class="document-kind-hint" id="document-kind-hint" data-testid="document-kind-hint">{{ documentKindHint }}</p>
+    </div>
+    }
+
+    <h2 class="field-label">{{ typeConfig().uploadTitle }}</h2>
+    <!-- Klasa i zmienne kolorów tylko poza Wordem. Atrybut style jest wiązany w całości ([attr.style]: null usuwa atrybut), żeby
+         po powrocie do Worda nie zostawał pusty style="" – DOM Worda jest identyczny jak we wzorcu bramki także po przełączeniu typu. -->
+    <div class="panel-soft" [class.upload-accessible]="!isWord()" [attr.style]="isWord() ? null : uploadStyle">
       <div
         class="dropzone"
         [class.active]="dragging()"
@@ -39,13 +157,36 @@
         data-testid="dropzone"
       >
         <span class="drop-icon" aria-hidden="true">⤓</span>
-        <span>
+        <span [attr.id]="isWord() ? null : 'upload-hint'">
           <b>Przeciągnij i upuść tutaj</b><br />
-          Dopuszczalny format pliku: DOCX, do 20 MB
+          {{ typeConfig().uploadHint }}
         </span>
       </div>
-      <input #fileInput type="file" class="visually-hidden" accept=".docx" (change)="onFileSelected($event)" data-testid="file-input" />
-      <button type="button" class="link pick" (click)="fileInput.click()" [disabled]="!canSelectFile()" data-testid="pick-button">⊕ Wybierz plik</button>
+      @if (isWord()) {
+        <!-- Word: pole dokładnie jak przed wyborem typu pliku (statyczne accept=".docx" – ta sama kolejność atrybutów w DOM). -->
+        <input #fileInput type="file" class="visually-hidden" accept=".docx" (change)="onFileSelected($event)" data-testid="file-input" />
+      } @else {
+        <!-- Pozostałe typy: accept (rozszerzenie + MIME) i nazwa z konfiguracji. Pole jest poza kolejnością tabulacji,
+             bo z klawiatury otwiera je przycisk „Wybierz plik”; błąd jest z nim powiązany przez aria-describedby. -->
+        <input
+          #fileInput
+          type="file"
+          class="visually-hidden"
+          tabindex="-1"
+          [attr.accept]="typeConfig().accept"
+          [attr.aria-label]="typeConfig().uploadTitle"
+          [attr.aria-describedby]="fileError() ? 'upload-hint file-error' : 'upload-hint'"
+          [attr.aria-invalid]="fileError() ? 'true' : null"
+          (change)="onFileSelected($event)"
+          data-testid="file-input"
+        />
+      }
+      <button #pickButton type="button" class="link pick" (click)="openFilePicker()" (keydown.escape)="onPickEscape($event)" [disabled]="!canSelectFile()" [attr.aria-describedby]="pickDescribedBy()" data-testid="pick-button">⊕ Wybierz plik</button>
+      @if (fileError(); as problem) {
+        <!-- Komunikat przy polu pliku (Word i Excel): region z tekstem ma id i data-testid „file-error” (messageId) i opisuje
+             przycisk „Wybierz plik”; formularz zostaje, akcje: „Spróbuj ponownie”, „Wybierz inny plik”, zamknięcie. -->
+        <app-notice class="file-error" [message]="problem" messageId="file-error" (action)="onFileErrorAction($event)" (dismissed)="dismissFileError()" data-testid="upload-notice" />
+      }
     </div>
   </form>
 }
@@ -53,7 +194,12 @@
 @if (busy() || error()) {
   <div class="panel-soft">
     @if (busy()) {
-      <p class="status" role="status" aria-live="polite" data-testid="stage">{{ stage() }}</p>
+      @if (isWord()) {
+        <p class="status" role="status" aria-live="polite" data-testid="stage">{{ stage() }}</p>
+      } @else {
+        <!-- Poza Wordem przebieg ogłasza wyłącznie stały region live-region (jedno źródło ogłoszenia); tu tylko tekst na ekranie. -->
+        <p class="status" data-testid="stage">{{ stage() }}</p>
+      }
     }
     @if (error()) {
       <div class="box error" role="alert" data-testid="error"><b>Nie udało się przetworzyć dokumentu.</b> {{ error() }}</div>
@@ -68,24 +214,109 @@
   </div>
 }
 
-@if (result(); as r) {
-  <section class="report" data-testid="result" [attr.data-status]="r.status">
+@if (galleryResult(); as g) {
+  <!-- Przygotowana kopia dokumentu (tabela stylów tylko wtedy, gdy zaznaczono Galerię): plik czeka w pamięci przeglądarki, „Pobierz plik” go zapisuje. -->
+  <section class="gallery-result" aria-labelledby="gallery-title" data-testid="gallery-result">
     <div class="report-head">
       <div class="title-row">
-        <h2 class="report-title">Raport: {{ r.document.fileName }}</h2>
-        <div class="title-actions" data-testid="export">
-          <button type="button" (click)="exportReport()" [disabled]="exporting() || !r.reportId" data-testid="export-docx">
-            {{ exporting() ? 'Przygotowanie raportu…' : 'Pobierz raport (docx)' }}
-          </button>
-          <button type="button" class="secondary" (click)="next()" [disabled]="busy()" data-testid="next-button">Zakończ</button>
+        <h2 class="report-title" id="gallery-title" #galleryTitle tabindex="-1">Dokument jest przygotowany</h2>
+        <div class="title-actions">
+          <button type="button" (click)="downloadGallery()" data-testid="gallery-download">Pobierz plik</button>
+          <button type="button" class="secondary" (click)="checkPrepared()" data-testid="gallery-check">Sprawdź przygotowany plik</button>
+          <button type="button" class="secondary" (click)="next()" data-testid="next-button">Zakończ</button>
         </div>
       </div>
-      <p class="verdict" [class.status-ok]="r.status === 'Valid'" [class.status-bad]="r.status !== 'Valid'" data-testid="summary">
-        Wynik: {{ outcomeLabel[r.status] }}. {{ r.summary }}
+      <p class="verdict status-ok" data-testid="gallery-summary">{{ gallerySummary() }}</p>
+      <dl class="facts">
+        <dt>Plik</dt><dd data-testid="gallery-file">{{ g.fileName }}</dd>
+        @if (g.styles.length > 0) {
+          <dt>Style</dt><dd>{{ g.standard }}</dd>
+        }
+        <dt>Nazwa firmy</dt><dd data-testid="gallery-institution">{{ g.institution }}</dd>
+      </dl>
+      @if (g.changes.length > 0) {
+        <h3 class="changes-title">Co zmieniono</h3>
+        <ul class="plain" data-testid="gallery-changes">
+          @for (change of g.changes; track $index) {
+            <li>{{ change }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="muted" data-testid="gallery-no-changes">Plik miał już wszystko, co obejmują ustawienia – nic nie zmieniono.</p>
+      }
+      <p class="muted">Style z pliku zostały bez zmian. „Sprawdź przygotowany plik” pokaże, co zostało do poprawienia ręcznie.</p>
+    </div>
+    @if (g.styles.length > 0) {
+    <section class="standard-block">
+      <h3 class="standard-bar">Style standardu w Galerii</h3>
+      <div class="standard-body">
+        <table class="gallery-styles" data-testid="gallery-styles">
+          <thead>
+            <tr><th>Styl</th><th>Rodzaj</th><th>W Galerii stylów</th><th>Zmiana</th></tr>
+          </thead>
+          <tbody>
+            @for (style of g.styles; track style.name) {
+              <tr [attr.data-action]="style.action">
+                <td><b>{{ style.name }}</b></td>
+                <td>{{ galleryKindLabel[style.kind] }}</td>
+                <td>{{ style.inGallery ? 'tak' : 'nie' }}</td>
+                <td>{{ galleryActionLabel[style.action] }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+    }
+  </section>
+}
+
+@if (vm(); as vm) {
+  <section class="report" data-testid="result" [attr.data-format]="vm.format" [attr.data-status]="result()?.status">
+    <div class="report-head">
+      <div class="title-row">
+        <!-- Excel: tabindex="-1" – po wyniku fokus trafia na nagłówek (ogłoszenie wyniku); Word bez atrybutu, jak dotąd. -->
+        <h2 class="report-title" #reportTitle [attr.tabindex]="vm.format === 'xlsx' ? -1 : null">Raport: {{ vm.summary.fileName }}</h2>
+        <div class="title-actions" data-testid="export">
+          @for (a of vm.actions; track a.id) {
+            @switch (a.id) {
+              @case ('export-docx') {
+                <button type="button" (click)="exportReport('docx')" [disabled]="exporting() || !vm.reportId" data-testid="export-docx">
+                  {{ exporting() === 'docx' ? 'Przygotowanie raportu…' : a.label }}
+                </button>
+              }
+              @case ('export-pdf') {
+                <button type="button" (click)="exportReport('pdf')" [disabled]="exporting() || !vm.reportId" data-testid="export-pdf">
+                  {{ exporting() === 'pdf' ? 'Przygotowanie raportu…' : a.label }}
+                </button>
+              }
+              @case ('export-comments') {
+                @if (a.available) {
+                  <app-comment-export-button [reportId]="vm.reportId" [fileName]="vm.summary.fileName" [verified]="verifiedList()" />
+                } @else if (a.comingSoon) {
+                  <!-- Akcja jeszcze nieobsługiwana dla formatu (Excel): przycisk zablokowany, a odznaka „Dostępne niebawem” jest
+                       powiązana z nim przez aria-describedby – czytnik ogłasza stan i powód, nie tylko podpowiedź po najechaniu
+                       (jak kafelek PDF w sekcji „Typ pliku”). -->
+                  <span class="coming-soon-action">
+                    <button type="button" disabled aria-describedby="export-comments-soon" data-testid="export-comments">{{ a.label }}</button>
+                    <span class="badge" id="export-comments-soon" data-testid="export-comments-soon">{{ comingSoonLabel }}</span>
+                  </span>
+                }
+              }
+              @case ('finish') {
+                <button type="button" class="secondary" (click)="next()" [disabled]="busy()" data-testid="next-button">{{ a.label }}</button>
+              }
+            }
+          }
+        </div>
+      </div>
+      <p class="verdict" [class.status-ok]="vm.summary.verdict.tone === 'ok'" [class.status-bad]="vm.summary.verdict.tone === 'bad'" data-testid="summary">
+        {{ vm.summary.verdict.text }}
       </p>
       <dl class="facts">
-        <dt>Standardy</dt><dd data-testid="standards-line">{{ standardsLine(r) }}</dd>
-        <dt>Dokument</dt><dd>{{ documentLine(r) }}</dd>
+        @for (fact of vm.summary.facts; track fact.label) {
+          <dt>{{ fact.label }}</dt><dd [attr.data-testid]="fact.testId ?? null">{{ fact.value }}</dd>
+        }
       </dl>
       <p class="muted">
         Zweryfikowane ręcznie: {{ verifiedCount() }} z {{ findings().length }}.
@@ -93,22 +324,90 @@
       </p>
     </div>
 
-    <div class="tabs" role="tablist" aria-label="Raport">
-      <button type="button" role="tab" [attr.aria-selected]="tab() === 'summary'" [class.active]="tab() === 'summary'" (click)="showTab('summary')" data-testid="tab-summary">Podsumowanie</button>
-      <button type="button" role="tab" [attr.aria-selected]="tab() === 'findings'" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
-        Wyniki walidacji ({{ findings().length }}@if (verifiedCount() > 0) {<span data-testid="verified-count">, zweryfikowane {{ verifiedCount() }}</span>})
+    <!-- Zakładki raportu: wzorzec WAI-ARIA Tabs (roving tabindex, ←/→, Home/End, aktywacja automatyczna).
+         Wszystkie panele są w DOM (aria-controls zawsze wskazuje istniejący element); nieaktywne mają atrybut hidden. -->
+    <div class="tabs" role="tablist" aria-label="Raport" (keydown)="onTabKey($event)">
+      <button type="button" role="tab" id="report-tab-summary" aria-controls="report-panel-summary" [attr.aria-selected]="tab() === 'summary'" [tabindex]="tab() === 'summary' ? 0 : -1" [class.active]="tab() === 'summary'" (click)="showTab('summary')" data-testid="tab-summary">Podsumowanie</button>
+      @if (result() || xlsxResult()) {
+        <button type="button" role="tab" id="report-tab-standards" aria-controls="report-panel-standards" [attr.aria-selected]="tab() === 'standards'" [tabindex]="tab() === 'standards' ? 0 : -1" [class.active]="tab() === 'standards'" (click)="showTab('standards')" data-testid="tab-standards">Standardy</button>
+      }
+      @if (xlsxResult(); as x) {
+        <button type="button" role="tab" id="report-tab-checklist" aria-controls="report-panel-checklist" [attr.aria-selected]="tab() === 'checklist'" [tabindex]="tab() === 'checklist' ? 0 : -1" [class.active]="tab() === 'checklist'" (click)="showTab('checklist')" data-testid="tab-checklist">
+          Ręczna ocena ({{ checkedManualCount() }} z {{ x.manualChecks.length }})
+        </button>
+      }
+      <button type="button" role="tab" id="report-tab-findings" aria-controls="report-panel-findings" [attr.aria-selected]="tab() === 'findings'" [tabindex]="tab() === 'findings' ? 0 : -1" [class.active]="tab() === 'findings'" (click)="showTab('findings')" data-testid="tab-findings">
+        Zgłoszenia (@if (verifiedCount() > 0) {<span data-testid="verified-count">{{ findings().length - verifiedCount() }} z {{ findings().length }}</span>} @else {{{ findings().length }}})
+      </button>
+      <button type="button" role="tab" id="report-tab-hierarchy" aria-controls="report-panel-hierarchy" [attr.aria-selected]="tab() === 'hierarchy'" [tabindex]="tab() === 'hierarchy' ? 0 : -1" [class.active]="tab() === 'hierarchy'" (click)="showTab('hierarchy')" data-testid="tab-hierarchy">
+        Hierarchia dokumentu@if (hierarchyCount(); as count) {<span data-testid="hierarchy-count"> ({{ count }})</span>}
       </button>
     </div>
 
-    @if (tab() === 'summary') {
-      <div role="tabpanel" data-testid="panel-summary">
+    <div role="tabpanel" id="report-panel-hierarchy" aria-labelledby="report-tab-hierarchy" tabindex="0" [hidden]="tab() !== 'hierarchy'" data-testid="panel-hierarchy">
+    <app-hierarchy-panel
+      [hierarchy]="vm.hierarchy"
+      [format]="vm.format"
+      [findings]="vm.findings"
+      [wordNodes]="result()?.structure ?? []"
+      [wordOutline]="result()?.outline ?? []"
+      [wordFindings]="wordFindings()"
+      (showFinding)="showFindingFromHierarchy($event)"
+      (previewPlace)="previewPlace($event)"
+    >
+    <!-- Podgląd miejsca: w kolumnie szczegółów obok drzewa (projekcja treści przez panel do drzewa). -->
+    @if (locationKey()) {
+      <section class="location-preview" data-testid="location-preview" aria-label="Podgląd miejsca w dokumencie">
+        <div class="detail-head">
+          <h3>Miejsce w dokumencie</h3>
+          <button type="button" class="secondary small" (click)="closeLocation()" data-testid="location-close">Zamknij podgląd</button>
+        </div>
+        @if (locationBusy()) {
+          <p class="status" role="status" aria-live="polite" data-testid="location-stage">Przygotowanie podglądu…</p>
+        }
+        @if (locationError()) {
+          <div class="box error" role="alert" data-testid="location-error">{{ locationError() }}</div>
+        }
+        @if (locationPreview(); as p) {
+          <div class="preview">
+            <p class="muted">{{ p.note }}</p>
+            @if (p.zoomDataUri) {
+              <figure>
+                <img [src]="p.zoomDataUri" alt="Powiększenie wskazanego miejsca z łososiową ramką" data-testid="location-zoom" />
+                <figcaption class="muted">Powiększenie</figcaption>
+              </figure>
+            }
+            <figure>
+              <img [src]="p.pageDataUri" [width]="p.widthPx" [height]="p.heightPx" alt="Strona {{ p.page }} z {{ p.pageCount }} ze schematu dokumentu z zaznaczonym miejscem" data-testid="location-page" />
+              <figcaption class="muted">Strona {{ p.page }} z {{ p.pageCount }} (schemat układu, nie wierny wygląd Worda)</figcaption>
+            </figure>
+          </div>
+        }
+      </section>
+    }
+    </app-hierarchy-panel>
+    </div>
+
+    <!-- Standardy (Word i Excel): kontrole każdego standardu w osobnej zakładce – jeden standard naraz, bez przewijania
+         przez wszystkie; pierwsza, domyślna zakładka „Wszystkie” pokazuje je razem. Druga lista zakładek (WAI-ARIA Tabs) wybiera standard; panel pokazuje wybrany. -->
+    @if (result() || xlsxResult()) {
+    <div role="tabpanel" id="report-panel-standards" aria-labelledby="report-tab-standards" tabindex="0" [hidden]="tab() !== 'standards'" data-testid="panel-standards">
+      <div class="subtabs" role="tablist" aria-label="Standard" (keydown)="onStandardKey($event)" data-testid="standard-tabs">
+        @for (s of standardTabs(); track s.id; let i = $index) {
+          <button type="button" role="tab" [id]="'standard-tab-' + i" aria-controls="standard-panel" [attr.aria-selected]="activeStandard() === s.id" [tabindex]="activeStandard() === s.id ? 0 : -1" [class.active]="activeStandard() === s.id" (click)="standardTab.set(s.id)" [attr.data-standard-tab]="s.id">{{ s.name }}</button>
+        }
+      </div>
+      <div role="tabpanel" id="standard-panel" [attr.aria-labelledby]="'standard-tab-' + activeStandardIndex()" data-testid="standard-panel">
+      @if (result(); as r) {
         @for (group of summaryByStandard(); track group.standard) {
-          <section class="standard-block" [attr.data-standard]="group.standard">
-            <h3 class="standard-bar">{{ group.name }}</h3>
+          @if (standardShown(group.standard)) {
+          <!-- Blok standardu da się zwinąć (pasek z nazwą); sekcje w środku są zawsze rozwinięte. -->
+          <details class="standard-block" open [attr.data-standard]="group.standard">
+            <summary class="standard-bar"><h3>{{ group.name }}</h3></summary>
             <div class="standard-body">
               @for (section of group.sections; track section.section) {
-                <details class="section" open [attr.data-section]="section.section">
-                  <summary class="section-bar">{{ section.section }} <span class="muted">({{ sectionSummary(section) }})</span></summary>
+                <div class="section static" [attr.data-section]="section.section">
+                  <h4 class="section-bar">{{ section.section }} <span class="muted">({{ sectionSummary(section) }})</span></h4>
                   <table class="checks">
                     <thead>
                       <tr><th class="col-status">Status</th><th class="col-check">Kontrola</th><th>Szczegóły</th></tr>
@@ -121,6 +420,7 @@
                           <td class="details">
                             @for (d of row.details; track $index) {
                               <div class="detail" [attr.data-code]="d.code" [attr.title]="'Kod ' + d.code">
+                                @if (resultCriticality(d.criticality); as level) { <app-criticality-badge [level]="level" />&ngsp; }
                                 <b>{{ issueLabel(d.code, d.label) }}</b> – {{ d.message }}
                                 @if (d.occurrences > 1) { <span class="muted">({{ d.occurrences }} wystąpień)</span> }
                               </div>
@@ -131,18 +431,20 @@
                       }
                     </tbody>
                   </table>
-                </details>
+                </div>
               }
             </div>
-          </section>
+          </details>
+          }
         }
 
         @if (r.wcag; as w) {
-          <section class="standard-block">
-            <h3 class="standard-bar">Kryteria WCAG 2.1</h3>
+          @if (standardShown(wcagCriteriaTab)) {
+          <details class="standard-block" open data-standard="wcag-criteria">
+            <summary class="standard-bar"><h3>{{ wcagCriteriaName }}</h3></summary>
             <div class="standard-body">
-              <details class="section" data-testid="wcag-report">
-                <summary class="section-bar">Stan kryteriów <span class="muted">({{ w.summary }})</span></summary>
+              <div class="section static" data-testid="wcag-report">
+                <h4 class="section-bar">Stan kryteriów <span class="muted">({{ w.summary }})</span></h4>
                 <p class="muted">
                   Spełnione = kryterium sprawdzane w całości automatycznie, bez zgłoszeń. Do przeglądu = bez błędów, ale ocena wymaga człowieka;
                   ostrzeżenia przy kryterium mówią, na co patrzeć.
@@ -172,31 +474,127 @@
                     }
                   </tbody>
                 </table>
-              </details>
-              @if (r.outline.length > 0) {
-                <details class="section">
-                  <summary class="section-bar">Struktura nagłówków <span class="muted">({{ r.outline.length }})</span></summary>
-                  <ol class="outline" data-testid="outline">
-                    @for (h of r.outline; track $index) {
-                      <li [style.margin-left.rem]="(h.level - 1) * 1.2"><span class="level">H{{ h.level }}</span> {{ h.text }}</li>
-                    }
-                  </ol>
-                </details>
-              }
+              </div>
             </div>
-          </section>
+          </details>
+          }
         }
+      }
+      @if (xlsxResult(); as x) {
+        <!-- Excel: te same bloki co w raporcie Word (pasek zwija blok, sekcje w środku zawsze rozwinięte), wybierane
+             tą samą listą zakładek. Kolory macierzy kryteriów, checklisty i komunikatów – zmienne --xr-* z xlsx-results.colors.ts. -->
+        <div class="xlsx-summary" [style]="xlsxCssVars" data-testid="xlsx-summary">
+          <!-- Uwagi o skoroszycie (pusty, z makrami) – blok jest tylko wtedy, gdy jest o czym powiedzieć. Liczby zgłoszeń
+               według wagi są w nagłówku raportu, więc nie mają tu osobnej tabeli. -->
+          @if (xlsxHasNotes() && standardShown(xlsxWorkbookTab)) {
+          <details class="standard-block" open data-standard="xlsx-workbook">
+            <summary class="standard-bar"><h3>{{ xlsxWorkbookName }}</h3></summary>
+            <div class="standard-body">
+              <div class="section static" data-section="notices">
+                @if (x.workbook.isEmpty) {
+                  <p class="xlsx-notice" data-testid="xlsx-empty">
+                    <span class="mark" aria-hidden="true">i</span>
+                    <b>Skoroszyt jest pusty.</b> Nie zawiera treści do oceny – kryteria zależne od treści mają stan „Nie dotyczy”.
+                  </p>
+                }
+                @if (x.workbook.hasMacros) {
+                  <p class="xlsx-notice" data-testid="xlsx-macros">
+                    <span class="mark" aria-hidden="true">i</span>
+                    <b>Skoroszyt zawiera makra.</b> Makr nie uruchomiono i nie oceniano; formularze i okna tworzone przez makra
+                    wymagają oceny ręcznej.
+                  </p>
+                }
+              </div>
+            </div>
+          </details>
+          }
+
+          @if (standardShown(xlsxCriteriaTab)) {
+          <details class="standard-block" open data-standard="xlsx-criteria">
+            <summary class="standard-bar"><h3>{{ xlsxCriteriaName() }}</h3></summary>
+            <div class="standard-body">
+              <div class="section static" data-section="criteria">
+                <h4 class="section-bar">Stan kryteriów <span class="muted">({{ xlsxCriteriaSummary() }})</span></h4>
+                <app-xlsx-criteria [result]="x" data-testid="xlsx-criteria" />
+              </div>
+            </div>
+          </details>
+          }
+        </div>
+      }
       </div>
+    </div>
     }
 
-    @if (tab() === 'findings') {
+    <!-- Checklista oceny ręcznej (tylko Excel): pytania, na które musi odpowiedzieć człowiek. Odhaczone pytania wchodzą
+         do wskaźnika – kryterium z kompletem odhaczeń liczy się jako spełnione. -->
+    @if (xlsxResult(); as x) {
+    <div role="tabpanel" id="report-panel-checklist" aria-labelledby="report-tab-checklist" tabindex="0" [hidden]="tab() !== 'checklist'" [style]="xlsxCssVars" data-testid="panel-checklist">
+      <section class="standard-block checklist-block">
+        <h3 class="standard-bar">Checklista oceny ręcznej</h3>
+        <div class="standard-body">
+          <app-xlsx-checklist [items]="x.manualChecks" [checked]="checkedManual()" (checkedChange)="setCheckedManual($event)" data-testid="xlsx-checklist" />
+        </div>
+      </section>
+    </div>
+    }
+
+    <div role="tabpanel" id="report-panel-summary" aria-labelledby="report-tab-summary" tabindex="0" [hidden]="tab() !== 'summary'" data-testid="panel-summary">
+      <!-- Wskaźnik automatyczny i liczniki krytyczności – ten sam blok dla Word i Excel; nic nie rysuje, gdy API ich nie podało. -->
+      <app-score-block [score]="vm.summary.score" [counts]="vm.summary.criticalityCounts" />
+    </div>
+
       @if (findings().length === 0) {
-        <div role="tabpanel" class="no-findings" data-testid="panel-findings">
+        <div role="tabpanel" id="report-panel-findings" aria-labelledby="report-tab-findings" tabindex="0" [hidden]="tab() !== 'findings'" class="no-findings" data-testid="panel-findings">
           <p data-testid="no-findings">Brak uwag po walidacji</p>
         </div>
       } @else {
-      <div role="tabpanel" class="findings" data-testid="panel-findings">
+      <div role="tabpanel" id="report-panel-findings" aria-labelledby="report-tab-findings" tabindex="0" [hidden]="tab() !== 'findings'" class="findings" data-testid="panel-findings">
         <nav class="findings-list" aria-label="Wystąpienia">
+          <!-- Nagłówek listy (jak „Szczegóły” po prawej), pod nim zawsze widoczne wyszukiwanie i filtry: tekst (tytuł,
+               komunikat, kod, fragment, miejsce), rodzaj zgłoszenia, krytyczność, stan weryfikacji. Gdy filtr działa,
+               obok nagłówka stoi „Pokazano X z N” z „Wyczyść filtry”. -->
+          <div class="detail-head list-head">
+            <h3 data-testid="findings-list-title">Lista zgłoszeń</h3>
+            @if (filterActive()) {
+              <p class="filter-status" role="status" data-testid="filter-status">
+                Pokazano {{ visibleFindings().length }} z {{ findings().length }}.
+                <button type="button" class="link" (click)="clearFilters()" data-testid="filter-clear">Wyczyść filtry</button>
+              </p>
+            }
+          </div>
+          <div class="findings-filter" role="search" aria-label="Filtrowanie zgłoszeń" data-testid="findings-filter">
+            <!-- Wyszukiwarka jest zawsze widoczna; listy filtrów (rodzaj, krytyczność, weryfikacja) pokazuje ikona filtra. -->
+            <div class="filter-search">
+              <input type="search" placeholder="Szukaj w zgłoszeniach…" aria-label="Szukaj w zgłoszeniach" [value]="filterText()" (input)="setFilterText($any($event.target).value)" data-testid="filter-text" />
+              <button type="button" class="secondary filter-toggle" [class.active]="selectFilterActive()" [attr.aria-expanded]="filtersOpen()" aria-controls="filter-more" [attr.aria-label]="filtersOpen() ? 'Ukryj filtry' : 'Pokaż filtry'" [attr.title]="filtersOpen() ? 'Ukryj filtry' : 'Pokaż filtry'" (click)="filtersOpen.set(!filtersOpen())" data-testid="filter-toggle">
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M1.5 2h13l-5 6.2V13l-3 1.5V8.2z" fill="currentColor" /></svg>
+              </button>
+            </div>
+            @if (filtersOpen()) {
+            <div class="filter-more" id="filter-more" data-testid="filter-more">
+            <select aria-label="Rodzaj zgłoszenia" (change)="setFilterKind($any($event.target).value)" data-testid="filter-kind">
+              <option value="" [selected]="filterKind() === ''">Rodzaj: wszystkie</option>
+              @for (kind of findingKinds(); track kind.code) {
+                <option [value]="kind.code" [selected]="filterKind() === kind.code">{{ kind.title }} ({{ kind.count }})</option>
+              }
+            </select>
+            <div class="filter-row">
+              <select aria-label="Krytyczność" (change)="setFilterCriticality($any($event.target).value)" data-testid="filter-criticality">
+                <option value="" [selected]="filterCriticality() === ''">Krytyczność: wszystkie</option>
+                @for (level of criticalityLevels; track level) {
+                  <option [value]="level" [selected]="filterCriticality() === level">{{ criticalityShort[level] }} – {{ criticalityLabel[level] }}</option>
+                }
+              </select>
+              <select aria-label="Stan weryfikacji" (change)="setFilterState($any($event.target).value)" data-testid="filter-state">
+                <option value="all" [selected]="filterState() === 'all'">Weryfikacja: wszystkie</option>
+                <option value="open" [selected]="filterState() === 'open'">Do przejrzenia</option>
+                <option value="verified" [selected]="filterState() === 'verified'">Zweryfikowane</option>
+              </select>
+            </div>
+            </div>
+            }
+          </div>
           @if (pageCount() > 1) {
             <div class="pager pager-top" data-testid="pager">
               <button type="button" class="secondary small" (click)="goToPage(page() - 1); list.scrollTop = 0" [disabled]="page() === 1" data-testid="pager-prev">‹ Poprzednia</button>
@@ -204,16 +602,20 @@
               <button type="button" class="secondary small" (click)="goToPage(page() + 1); list.scrollTop = 0" [disabled]="page() === pageCount()" data-testid="pager-next">Następna ›</button>
             </div>
           }
+          @if (visibleFindings().length === 0) {
+            <p class="muted filter-empty" data-testid="filter-empty">Żadne zgłoszenie nie pasuje do filtrów.</p>
+          }
           <ol #list class="findings-scroll" data-testid="findings-list">
             @for (f of pageFindings(); track f.index) {
               <li>
                 <button type="button" class="finding" [class.selected]="selectedFinding()?.index === f.index" [class.verified]="isVerified(f)" (click)="select(f)" [attr.data-testid]="'finding-' + f.index" [attr.data-code]="f.code" [attr.data-verified]="isVerified(f)">
                   <span class="nr">{{ f.index + 1 }}.</span>
-                  <span [class]="severityClass(f.severity)">{{ severityLabel[f.severity] }}</span>
-                  <span class="code" [attr.title]="'Kod ' + f.code">{{ issueLabel(f.code, f.label) }}</span>
+                  <span [class]="severityClass(f.severity)">{{ f.severityLabel }}</span>
+                  @if (f.criticality; as level) { &ngsp;<app-criticality-badge [level]="level" data-testid="finding-criticality" />&ngsp; }
+                  <span class="code" [attr.title]="'Kod ' + f.code">{{ f.title }}</span>
                   @if (f.occurrenceCount > 1) { <span class="muted">{{ f.occurrence }}/{{ f.occurrenceCount }}</span> }
                   @if (isVerified(f)) { <span class="status-ok">✓</span> }
-                  <span class="snippet">{{ f.location ? f.location.snippet : 'cały dokument' }}</span>
+                  <span class="snippet">{{ f.listSnippet }}</span>
                 </button>
               </li>
             }
@@ -233,21 +635,54 @@
           </div>
           @if (selectedFinding(); as f) {
             <div class="finding-title">
-              <span class="severity-tag" [class]="'severity-tag ' + severityClass(f.severity)">{{ severityLabel[f.severity] }}</span>
-              <h4>{{ issueLabel(f.code, f.label) }}</h4>
+              <span class="severity-tag" [class]="'severity-tag ' + severityClass(f.severity)">{{ f.severityLabel }}</span>
+              @if (f.criticality; as level) { <app-criticality-badge [level]="level" [full]="true" data-testid="finding-detail-criticality" /> }
+              <h4>{{ f.title }}</h4>
+              @if (f.checkType; as ct) {
+                <span class="check-type-tag" [attr.data-check-type]="ct.id" data-testid="finding-check-type-tag">{{ ct.label }}</span>
+              }
             </div>
             <p class="muted finding-meta">Pozycja {{ f.index + 1 }} z {{ findings().length }} · kod {{ f.code }}</p>
+            <!-- Każda sekcja szczegółów ma prostą etykietę: Opis, Jak naprawić, Informacje, Podgląd. -->
+            <h5 class="section-label">Opis</h5>
             <p class="message" data-testid="finding-message">{{ f.message }}</p>
+            @if (f.fix) {
+              <div class="fix" data-testid="finding-fix">
+                <h5 class="section-label">Jak naprawić</h5>
+                <p>{{ f.fix }}</p>
+              </div>
+            }
+            @if (f.table; as t) {
+              <table class="properties" [attr.data-testid]="t.testId">
+                <caption class="visually-hidden">{{ t.caption }}</caption>
+                <thead>
+                  <tr>@for (c of t.columns; track $index) {<th>{{ c }}</th>}</tr>
+                </thead>
+                <tbody>
+                  @for (row of t.rows; track $index) {
+                    <tr [attr.data-property]="row.key">
+                      @for (cell of row.cells; track $index) {<td>{{ cell }}</td>}
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+            <h5 class="section-label">Informacje</h5>
             <dl class="facts">
-              <dt>Standard</dt><dd>{{ f.standardName ?? f.standard }}</dd>
-              @if (f.criteria.length > 0) { <dt>Kryteria WCAG</dt><dd>{{ f.criteria.join(', ') }}</dd> }
-              <dt>Kategoria</dt><dd>{{ categoryLabel[f.category] }}</dd>
+              @for (fact of f.facts; track fact.label) {
+                <dt>{{ fact.label }}</dt>
+                <dd [attr.data-testid]="fact.testId ?? null" [class.mono]="fact.mono">
+                  @if (fact.links; as links) {
+                    @for (l of links; track l.href; let last = $last) {<a [href]="l.href" target="_blank" rel="noopener">{{ l.text }}<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>@if (!last) {, }}
+                  } @else {{{ fact.value }}}
+                </dd>
+              }
               <dt>Miejsce</dt>
-              <dd>
-                @if (f.location; as l) {
-                  {{ locationKindLabel[l.kind] }} · {{ storyLabel(l.story) }} · „{{ l.snippet }}”
-                  @if (f.occurrenceCount > 1) { (wystąpienie {{ f.occurrence }} z {{ f.occurrenceCount }}) }
-                } @else { cały dokument }
+              <dd [class.mono]="f.locationMono">
+                {{ f.locationLabel }}
+                @if (f.hierarchyRef && hierarchyBrowsable()) {
+                  <button type="button" class="link small" (click)="showInHierarchy(f)" data-testid="show-in-hierarchy">Pokaż w hierarchii</button>
+                }
               </dd>
               <dt>Weryfikacja</dt>
               <dd><span data-testid="verified-state" [class.status-ok]="isVerified(f)">{{ isVerified(f) ? 'zweryfikowano ręcznie' : 'niezweryfikowane' }}</span></dd>
@@ -261,6 +696,7 @@
             }
             @if (preview(); as p) {
               <div class="preview" data-testid="preview">
+                <h5 class="section-label">Podgląd</h5>
                 <p class="muted">{{ p.note }}</p>
                 @if (p.imageDataUri || p.imageDescription) {
                   <figure class="original" data-testid="preview-original">
@@ -288,6 +724,5 @@
         </section>
       </div>
       }
-    }
   </section>
 }

@@ -10,6 +10,8 @@ Biblioteka .NET 8 do sprawdzania dokumentów Word (DOCX) według **wersjonowanyc
 | `wcag/2.1` | dostępność dokumentu Word (poziom AA): nagłówki i fałszywe nagłówki, listy, tabele, obrazy (także w nagłówkach i stopkach), łącza, kontrast, puste znaki, numer strony, spis treści, tytuł, język | potwierdzony; pokrycie kryteriów w sekcji [Pokrycie kryteriów WCAG 2.1](#pokrycie-kryteriów-wcag-21) |
 | `firmowy/1.9` | standard pism firmowych obowiązujący dotąd: fraza instytucji w tytule i autorze, marginesy 36 pt | potwierdzony |
 | `firmowy/2.0` | standard pism firmowych według „Specyfikacji technicznej guidebooka” 1.0: A4 i marginesy 12,7 mm, wyrównanie do lewej, SUN Me / SUN Display, interlinia 1,2, typografia H1–H5, paleta 7 kolorów, łącza, stopka, spis treści, listy, tabele, metadane, warianty, WZÓR (reguły G-01…G-16) | potwierdzony; sekcja [Standard pism firmowych 2.0](#standard-pism-firmowych-20) |
+| `style/1.0` | „Formatowanie z Galerii stylów”: formatowanie nadane ręcznie zamiast stylem, akapity udające nagłówki, style spoza Galerii i kopie stylów (kody `STY-…`) | poza profilem domyślnym; sekcja [Galeria stylów i hierarchia treści](#galeria-stylów-i-hierarchia-treści) |
+| `hierarchia/1.0` | „Hierarchia treści”: przeskoki poziomów nagłówków, treść bez nagłówka nadrzędnego, puste i fałszywe nagłówki, skoki poziomów list, numeracja nagłówków (kody `HIER-…`) | poza profilem domyślnym; ta sama sekcja |
 
 Profil walidacji tylko wybiera standardy (domyślnie `wcag/2.1` + `firmowy/1.9`); parametry reguł są w samych standardach. Wersję 3.0, 4.0, … dokłada się bez zmian w bibliotece: jako nową instancję `CorporateStandard` w kodzie albo w konfiguracji aplikacji, a wymaganie, którego nie da się opisać parametrem, jako własną implementację `IDocumentStandard` (sekcja [Standardy i wersje](#standardy-i-wersje)).
 
@@ -97,7 +99,36 @@ Reguły WCAG też da się dostroić: `new WcagStandard(new WcagStandardOptions {
 
 ## Standard pism firmowych 2.0
 
-`CorporateStandard20` (`firmowy/2.0`) implementuje „Specyfikację techniczną guidebooka” (wersja 1.0, 24.10.2026), rozdz. 20 „Reguły walidacji dokumentu”. Wymagania „WYMAGANE” są błędami, „REKOMENDOWANE” i „WARUNKOWE” ostrzeżeniami. Nazwa instytucji (dopisek w tytule, autor) jest parametrem konstruktora, domyślnie z rozdz. 17.
+`CorporateStandard20` (`firmowy/2.0`) implementuje „Specyfikację techniczną guidebooka” (wersja 1.0, 24.10.2026), rozdz. 20 „Reguły walidacji dokumentu”. Wymagania „WYMAGANE” są błędami. Nowe reguły (kody `F20-…`) biorą wagę z jednej tabeli `SpecStatuses.Severity`: WYMAGANE → błąd, REKOMENDOWANE → ostrzeżenie, WARUNKOWE i DO WERYFIKACJI → informacja; niosą też tytuł, status i instrukcję naprawy krok po kroku (`WcagIssue.Title`, `Status`, `Fix`). Kody wspólne z WCAG i standardem 1.9 dostają w 2.0 wagę ze specyfikacji przez `LegacyStatuses` (marginesy i A4, przeskok poziomu nagłówków, ukośnik zamiast `[lub]`, brak tytułu i autora, brak tytułu w stopce – błędy), a w tamtych standardach zostają przy swojej. Z decyzji właściciela standardu ostrzeżeniami zostają: paleta kolorów (G-02), „WZÓR nie na każdej stronie” (G-16) i tytuł tabeli. Całą tabelę kod → waga pilnuje test `SeverityTableTests`.
+
+Parametry (`CorporateStandard20Options`): `Institution` (dopisek w tytule i autor, domyślnie z rozdz. 17), `Layout` (układ dokumentu z rozdz. 4) i `RegistrationDataStyles` (style akapitu z danymi rejestrowymi). Standard z parametrami rejestruje się pod tym samym kluczem, więc zastępuje wbudowany:
+
+```csharp
+var standard = new CorporateStandard20(new CorporateStandard20Options
+{
+    Layout = DocumentLayout20.TitlePage,                    // null (domyślnie) = bez wyboru, heurystyki
+    RegistrationDataStyles = ["Dane rejestrowe", "Stopka firmowa"],
+});
+var validator = new WcagDocxValidator(catalog: StandardCatalog.Default.With(standard));
+// albo w DI: builder.Services.AddDocumentStandard(standard);
+```
+
+W przykładowym API te same parametry bierze się z konfiguracji – sekcja `Wcag:Corporate20` jest bindowana na `CorporateStandard20Options`; brak sekcji albo `Layout: null` to standard wbudowany, bez wybranego układu. Układu nie wybiera się na ekranie.
+
+```json
+"Wcag": {
+  "Corporate20": { "Layout": "TitlePage", "Institution": null, "RegistrationDataStyles": [ "Dane rejestrowe", "Stopka firmowa" ] }
+}
+```
+
+Status ze specyfikacji przekłada się na wagę zgłoszenia w jednym miejscu (`SpecStatuses.Severity`), wspólnym dla `firmowy/2.0`, `style/1.0` i `hierarchia/1.0`:
+
+| Status (`SpecStatus`) | Etykieta | Waga |
+|---|---|---|
+| `Required` | WYMAGANE | błąd |
+| `Recommended` | REKOMENDOWANE („ZALECANE”) | ostrzeżenie |
+| `Conditional` | WARUNKOWE | informacja |
+| `ToVerify` | DO WERYFIKACJI | informacja |
 
 | Reguła | Co sprawdza w DOCX | Kody |
 |---|---|---|
@@ -105,28 +136,172 @@ Reguły WCAG też da się dostroić: `new WcagStandard(new WcagStandardOptions {
 | G-02 | kolor efektywny każdego fragmentu tekstu z palety #000000, #FF6200, #0000FF, #AB0066, #7724FF, #696969, #4D0020; kolor użyty zgodnie z przeznaczeniem (pomarańcz tylko H1 i punktory, fiolet tylko łącza, szary tylko stopka i dane rejestrowe 8 pt, bordo tylko grafika) | `TEXT_COLOR_NOT_ALLOWED`, `TEXT_COLOR_USAGE_MISMATCH` |
 | G-03 | H1 SUN Display 24 pt (#000000/#FF6200/#0000FF) albo 32 pt (#FF6200); H2 16, H3 14, H4 12, H5 10 pt SUN Me (#000000/#0000FF); wszystkie Bold | `HEADING_STYLE_MISMATCH` |
 | G-04 | brak justowania | `JUSTIFICATION_FORBIDDEN` |
-| G-05 | H1: 42,5 pt nad (w piśmie z polem adresowym ok. 210 pt), 34 pt pod | `HEADING_SPACING_MISMATCH` |
+| G-05 | H1: 42,5 pt nad (w piśmie z polem adresowym ok. 210 pt), 34 pt pod; po wyborze układu dokumentu reguły tego układu (tabela niżej) | `HEADING_SPACING_MISMATCH`, `F20-LAYOUT-H1-SIZE`, `F20-LAYOUT-EFFECTIVE-DATE-SIZE`, `F20-REGISTRATION-DATA-PLACEMENT` |
 | G-06 | automatyczny spis treści powyżej 9 stron (liczba stron z właściwości pliku); „Spis treści” nie jest nagłówkiem, ma styl SUN Me Bold 10 pt | `TOC_REQUIRED`, `TOC_HEADING_IN_TOC`, `TOC_HEADING_STYLE_MISMATCH` |
-| G-07 | hierarchia nagłówków: pierwszy to H1, bez przeskoków poziomów (to samo zgłoszenie co WCAG; walidator scala duplikaty) | `HEADING_LEVEL_SKIPPED` |
-| G-08, G-09 | tabele danych: wiersz nagłówkowy oznaczony (czyli powtarzany na kolejnych stronach), bez pustych komórek, wiersze niepodzielne, krawędzie 1 pt #000000, nagłówki Bold, tekst do lewej i do środka w pionie, tytuł w tekście alternatywnym; brak opisu to informacja | `TABLE_MISSING_HEADERS`, `TABLE_EMPTY_CELL`, `TABLE_ROW_CAN_SPLIT`, `TABLE_BORDER_MISMATCH`, `TABLE_HEADER_NOT_BOLD`, `TABLE_ALIGNMENT_MISMATCH`, `TABLE_TITLE_MISSING`, `TABLE_DESCRIPTION_MISSING` |
+| G-07 | hierarchia nagłówków: pierwszy to H1, bez przeskoków poziomów (ten sam kod co WCAG, ale błąd) | `HEADING_LEVEL_SKIPPED` |
+| G-08, G-09 | tabele danych: wiersz nagłówkowy oznaczony (czyli powtarzany na kolejnych stronach), bez pustych komórek, wiersze niepodzielne, krawędzie 1 pt #000000, nagłówki Bold, tekst do lewej i do środka w pionie, tytuł w tekście alternatywnym; brak opisu to informacja. Krawędzie, pogrubienie, wyrównanie i „nie dziel wiersza” są sprawdzane na wartościach efektywnych: z komórki (`w:tcPr`, `w:tcBorders`), wiersza, tabeli i stylu tabeli razem z `w:tblStylePr`; krawędź nadpisana w jednej komórce jest zgłaszana dla tej komórki | `TABLE_MISSING_HEADERS`, `TABLE_EMPTY_CELL`, `TABLE_ROW_CAN_SPLIT`, `TABLE_BORDER_MISMATCH`, `TABLE_HEADER_NOT_BOLD`, `TABLE_ALIGNMENT_MISMATCH`, `TABLE_TITLE_MISSING`, `TABLE_DESCRIPTION_MISSING` |
 | G-10 | grafika z „logo” w nazwie albo opisie: alt „Example Company S. A. logo”, 44 × 10 mm; „symbol”/„identyfikator”: alt „Symbol graficzny Example Company S. A.”, 22 × 22 mm (±1 mm) | `BRAND_IMAGE_MISMATCH` |
-| G-11 | stopka SUN Me 8 pt #696969, interlinia 1,2, z numerem strony i tytułem; dokument ze stroną tytułową (H1 32 pt) ma „Inną na pierwszej stronie” z pustą stopką | `FOOTER_STYLE_MISMATCH`, `FOOTER_TITLE_MISSING`, `LINE_SPACING_MISMATCH`, `TITLE_PAGE_FOOTER_PRESENT` |
-| G-12 | Title „[Tytuł dokumentu]. Example Company S. A.”, Author = bank | `TITLE_SUFFIX_INVALID`, `AUTHOR_NOT_INSTITUTION` |
+| G-11 | każda sekcja ma stopkę (pusta liczy się jak brak), w stopce jest pole numeru strony (PAGE) i tytuł dokumentu – błędy; postać inna niż dosłowne „Strona: X z Y. Tytuł” (pola PAGE i NUMPAGES) – ostrzeżenie; stopka SUN Me Regular 8 pt #696969, interlinia 1,2 (rodzina czcionki i pogrubienie też sprawdzane); dokument ze stroną tytułową (H1 32 pt albo wybrany układ) ma „Inną na pierwszej stronie” z pustą stopką. Zgłoszenia wskazują akapit albo fragment w stopce (`footer/{i}`), brak stopki – początek sekcji | `F20-FOOTER-MISSING`, `F20-FOOTER-PAGE-NUMBER-MISSING`, `FOOTER_TITLE_MISSING`, `F20-FOOTER-FORMAT`, `FOOTER_STYLE_MISMATCH`, `LINE_SPACING_MISMATCH`, `TITLE_PAGE_FOOTER_PRESENT` |
+| G-12 | Title i Author ustawione; Title „[Tytuł dokumentu]. Example Company S. A.”, Author = bank | `TITLE_MISSING`, `TITLE_GENERIC`, `TITLE_SUFFIX_INVALID`, `AUTHOR_MISSING`, `AUTHOR_NOT_INSTITUTION` |
 | G-13 | język dokumentu ustawiony (to samo zgłoszenie co WCAG) | `LANGUAGE_MISSING`, `LANGUAGE_INVALID` |
-| G-14 | `[wariant N]` … `[koniec wariantu N]` zagnieżdżone i domknięte, znaczniki i `[lub]` w #AB0066, zapisy `<…>` w #0000FF, bez skrótów fleksyjnych („Zostałam [lub] em”); wewnątrz wariantu alternatywa „PLN / EUR” zamiast `[lub]` to ostrzeżenie | `VARIANT_MARKER_UNBALANCED`, `VARIANT_MARKER_COLOR_MISMATCH`, `VARIABLE_COLOR_MISMATCH`, `VARIANT_INFLECTION_SHORTCUT`, `VARIANT_SLASH_ALTERNATIVE` |
+| G-14 | `[wariant N]` … `[koniec wariantu N]` zagnieżdżone i domknięte, znaczniki i `[lub]` w #AB0066, zapisy `<…>` w #0000FF, bez skrótów fleksyjnych („Zostałam [lub] em”); wewnątrz wariantu (także otwartego i zamkniętego w tym samym akapicie) alternatywa „PLN / EUR” albo „Pani/Pan” zamiast `[lub]` to błąd, każdy ukośnik z zakresem znaków; ukośnik w stałym tekście i w zapisie zmiennym `<…>` zostaje | `VARIANT_MARKER_UNBALANCED`, `VARIANT_MARKER_COLOR_MISMATCH`, `VARIABLE_COLOR_MISMATCH`, `VARIANT_INFLECTION_SHORTCUT`, `VARIANT_SLASH_ALTERNATIVE` |
 | G-16 | napis WZÓR w nagłówku strony (czyli na każdej stronie), SUN Me Bold 28 pt #000000 | `SAMPLE_MARK_NOT_ON_EVERY_PAGE`, `SAMPLE_MARK_STYLE_MISMATCH` |
-| rozdz. 1, 3, 4 | rodzina SUN Me (H1 SUN Display), grubość nie w nazwie rodziny; interlinia 1,2; tekst podstawowy 10 pt (12/14 pt warunkowo; zwrot „Szanowni Państwo” 14/16 pt w układzie z polem adresowym) | `FONT_FAMILY_MISMATCH`, `FONT_WEIGHT_IN_FAMILY_NAME`, `LINE_SPACING_MISMATCH`, `BODY_TEXT_SIZE_MISMATCH` |
-| rozdz. 3.2, 7 | łącza #7724FF z podkreśleniem; punktory #FF6200/#000000, numery list pogrubione | `LINK_STYLE_MISMATCH`, `LIST_BULLET_COLOR_MISMATCH`, `LIST_NUMBER_NOT_BOLD` |
+| rozdz. 1, 3, 4 | rodzina SUN Me (H1 SUN Display), grubość nie w nazwie rodziny; interlinia 1,2; tekst podstawowy 10 pt (12/14 pt warunkowo; zwrot „Szanowni Państwo” 14/16 pt w układzie z polem adresowym); blok danych rejestrowych jest z tych reguł wyłączony | `FONT_FAMILY_MISMATCH`, `FONT_WEIGHT_IN_FAMILY_NAME`, `LINE_SPACING_MISMATCH`, `BODY_TEXT_SIZE_MISMATCH` |
+| rozdz. 3.2, 7 | łącza #7724FF z podkreśleniem; punktory #FF6200/#000000, numery list pogrubione – na efektywnym formacie znaku listy: poziom po `w:lvlOverride` i poziom wynikający ze stylu akapitu, kolor i pogrubienie po złożeniu stylu akapitu, znaku akapitu i `w:rPr` poziomu | `LINK_STYLE_MISMATCH`, `LIST_BULLET_COLOR_MISMATCH`, `LIST_NUMBER_NOT_BOLD` |
+| rozdz. 10 | dane rejestrowe („pseudostopka”): SUN Me Regular 8 pt #696969, interlinia 1,5. Blok rozpoznawany po stylu akapitu z listy `RegistrationDataStyles` (domyślnie „Dane rejestrowe”, „Pseudostopka”, „Registration data”; nazwa albo identyfikator, także styl oparty na takim stylu), a bez takiego stylu po treści: co najmniej dwa z określeń KRS, NIP, REGON, „kapitał zakładowy”. Blok może leżeć w treści, w nagłówku strony albo w stopce Worda | `F20-REGISTRATION-DATA-FORMAT` |
 
-Kontrole ręczne w podsumowaniu: G-07 (drzewo tagów w wygenerowanym PDF), G-10 (alt text ikon „tak/nie” i QR z kontekstu, pole na barcode dekoracyjne, zasoby z OrangeSharing), G-13 (język fragmentów), G-15 (sygnatura 270°, SIGNOTEK), wariant układu (dane rejestrowe, pole adresowe), pola podpisów i kontrolki w px. Parametry, które specyfikacja zostawia „do weryfikacji” (odstępy H2–H5, wcięcia list, pozycja WZÓR, próg kontrastu, format numeracji), nie są sprawdzane.
+Układ dokumentu (rozdz. 4) wybiera parametr `Layout`; standard go nie wykrywa. Bez wyboru działają heurystyki: oba odstępy nad H1 dopuszczalne, zwrot grzecznościowy 14/16 pt dopuszczalny, strona tytułowa rozpoznawana po pierwszym nagłówku H1 32 pt. Po wyborze:
 
-Naprawy (tylko jednoznaczne): marginesy 36 pt, wyrównanie do lewej, pierwszy wiersz tabeli jako nagłówkowy (gdy wszystkie komórki wypełnione), „nie dziel wiersza” w tabelach, tytuł z dopiskiem banku, autor = bank. Typografii, kolorów i treści wariantów naprawa nie zmienia.
+| Układ (`DocumentLayout20`) | Reguły |
+|---|---|
+| `WithoutRegistrationData` – bez danych rejestrowych | 42,5 pt nad H1, 34 pt pod; H1 24 pt (32 pt to ostrzeżenie); dane rejestrowe na dole ostatniej strony – ich brak albo położenie tylko w części górnej to informacja |
+| `WithRegistrationData` – z danymi rejestrowymi | jak wyżej, ale dane rejestrowe w części górnej (nagłówek strony albo przed H1) – inaczej informacja |
+| `TitlePage` – strona tytułowa | pierwszy H1 32 pt, „Obowiązuje od” 12 pt, pusta stopka pierwszej strony (reguła strony tytułowej działa niezależnie od rozmiaru H1); 42,5 pt nad H1, 34 pt pod |
+| `AddressField` – pole adresowe | ok. 210 pt (±10) nad pierwszym H1, 34 pt pod; H1 24 albo 32 pt; zwrot „Szanowni Państwo” 14 albo 16 pt |
+
+Kontrole ręczne w podsumowaniu: G-07 (drzewo tagów w wygenerowanym PDF), G-10 (alt text ikon „tak/nie” i QR z kontekstu, pole na barcode dekoracyjne, zasoby z OrangeSharing), G-13 (język fragmentów), G-15 (sygnatura 270°, SIGNOTEK), wariant układu (dobór układu do rodzaju pisma, położenie danych rejestrowych na stronie, pole adresowe), pola podpisów i kontrolki w px. Parametry, które specyfikacja zostawia „do weryfikacji” (odstępy H2–H5, wcięcia list, pozycja WZÓR, próg kontrastu, format numeracji), nie są sprawdzane.
+
+Każde zgłoszenie standardu 2.0 ma instrukcję naprawy krok po kroku w polskim Wordzie (`WcagIssue.Fix`): nowe reguły z deskryptora, kody sprzed rejestru reguł (także wspólne z WCAG i 1.9) z tabeli `IDocumentStandard.LegacyFixes`, którą walidator dopisuje tylko zgłoszeniom tego standardu. Status (`WcagIssue.Status`) mają te kody, dla których specyfikacja podaje go wprost i zgadza się on z wagą; jawną tabelę kod → status trzyma test `FixInstructionTests`.
+
+Naprawy (tylko jednoznaczne): marginesy 36 pt, wyrównanie do lewej, pierwszy wiersz tabeli jako nagłówkowy (gdy wszystkie komórki wypełnione), „nie dziel wiersza” w tabelach, tytuł z dopiskiem banku, autor = bank. Typografii, kolorów i treści wariantów naprawa nie zmienia. Naprawy mają te same warunki co reguły: pomijają puste akapity, tabele układu i wiersze, którym „nie dziel wiersza” daje styl tabeli (test `Fixes20ConsistencyTests`).
+
+**Wartości oczekiwane dla konkretnego dokumentu** (`CorporateStandard20Options.ExpectedTitle`, `ExpectedFooterText`): gdy podano tytuł, tytuł w pliku ma być dokładnie „{tytuł}. {instytucja}” – inaczej błąd `TITLE_NOT_EXPECTED`; gdy podano tekst stopki, stopka ma go zawierać – inaczej ostrzeżenie `FOOTER_TEXT_MISSING` (bez rozróżniania wielkości liter i odstępów). Reguła i jej kontrole w podsumowaniu istnieją tylko wtedy, gdy wartość podano, więc bez nich wynik standardu się nie zmienia. Nazwę instytucji ustawia `Institution`.
 
 Standard 2.0 obejmuje wszystko, co sprawdza 1.9: marginesy 36 pt tą samą regułą i naprawą, a frazę instytucji w tytule i autorze (`TITLE_PHRASE_MISSING`, `AUTHOR_PHRASE_MISSING`) zastępuje ścisły format z rozdz. 17 (`TITLE_SUFFIX_INVALID`, `AUTHOR_NOT_INSTITUTION`). Pilnuje tego test `Standard20_CoversEveryRequirementOf19`. Różnica: 1.9 wymaga frazy `CorporateStandards.Phrase` („SUN Example Company S. A.”), 2.0 nazwy z rozdz. 17 specyfikacji (`CorporateStandard20.DefaultInstitution`, „Example Company S. A.”); każdy standard sprawdza dokument według własnej definicji, więc ten sam tytuł nie przejdzie obu naraz, dopóki nazwy nie zostaną ujednolicone.
 
-Gdy profil łączy `wcag/2.1` z `firmowy/2.0`, zgłoszenia identyczne co do kodu, treści i wystąpień (hierarchia nagłówków, język, wiersz nagłówkowy tabeli) są scalane i przypisane do pierwszego standardu w profilu.
+Gdy profil łączy `wcag/2.1` z `firmowy/2.0`, zgłoszenia identyczne co do kodu, treści, wagi i wystąpień (język, wiersz nagłówkowy tabeli, brak tytułu) są scalane i przypisane do pierwszego standardu w profilu. Gdy ten sam kod ma w obu standardach inną wagę (przeskok poziomu nagłówków, brak autora), zostają oba wpisy: ostrzeżenie WCAG nie zastępuje błędu standardu 2.0.
 
 Uwaga do G-15: biały identyfikator SIGNOTEK, którego wymaga specyfikacja, standard WCAG zgłosi jako `HIDDEN_TEXT_LOW_CONTRAST`; specyfikacja sama każe ocenić to osobno.
+
+## Rodzaj dokumentu: szablon albo dokument finalny
+
+Profil mówi też, czym jest sprawdzany plik: `WcagDocumentKind.Template` (domyślnie) albo `WcagDocumentKind.Final`.
+
+```csharp
+var final = new WcagValidationProfile().WithStandards("wcag/2.1", "firmowy/2.0").WithDocumentKind(WcagDocumentKind.Final);
+var result = validator.Validate(docxBytes, final);
+Console.WriteLine(WcagDocumentKinds.Label(result.DocumentKind));   // „dokument finalny”
+```
+
+- **Szablon** – jak dotąd: plik może zawierać warianty (`[wariant N]`, `[koniec wariantu N]`, `[lub]`), zapisy zmienne (`<…>`) i napis WZÓR, a standard 2.0 sprawdza ich zapis i kolory (G-14, G-16).
+- **Dokument finalny** – gotowe pismo z danymi: reguły G-14 i G-16 nie działają, a każda pozostałość szablonu jest błędem (WYMAGANE) z miejscem w dokumencie i instrukcją naprawy: `FIN-VARIANT-MARKER` (znacznik wariantu), `FIN-VARIABLE` (niewypełniony zapis zmienny), `FIN-SAMPLE-MARK` (napis WZÓR, także znak wodny) oraz – tylko w `firmowy/2.0` – `F20-FINAL-TEMPLATE-COLOR` (tekst w kolorze oznaczeń szablonu #0000FF / #AB0066). Znaczniki i zapisy zmienne są rozpoznawane luźniej niż w szablonie (`[Wariant A]`, `[wariant1]`, `<...>`, `< imię >`, „- WZÓR -”, „WZÓR DOKUMENTU”, WZÓR jako jedyna treść komórki tabeli). Adres e-mail albo WWW w nawiasach ostrych, zapis matematyczny (`a < b`, `<5 i 10>`) i przedział (`<a, b>`) nie są zapisem zmiennym.
+
+Pozostałości wykrywa standard `firmowy/2.0`; gdy nie ma go w profilu, walidator sam dołącza zestaw `dokument-finalny/1.0` („Dokument finalny: pozostałości szablonu”, widoczny w `result.Standards`), więc rodzaj dokumentu działa przy każdym zestawie standardów. Własny standard rozróżnia rodzaje przez `RulesFor(kind)` i `ChecksFor(kind)`.
+
+Przykładowa aplikacja: pole formularza `documentKind` = `template` | `final` w `POST /api/wcag-documents/validate` (i `fix`), w odpowiedzi `documentKind`, w eksporcie raportu wiersz „Rodzaj dokumentu” w tabeli „Sprawdzany plik” (zawsze; bez pola w żądaniu: „szablon”), w kopii z komentarzami wiersz „Rodzaj dokumentu: …”; na ekranie sekcja „Rodzaj dokumentu” w formularzu Word.
+
+## Galeria stylów i hierarchia treści
+
+Dwa standardy poza profilem domyślnym – wybiera się je jawnie (`WithStandards("style/1.0", "hierarchia/1.0")`, pole `standards` w API, pola wyboru na ekranie). Zgłoszenia niosą tytuł, status, instrukcję naprawy w Wordzie i – gdzie to ma sens – tabelę właściwości (`WcagIssue.Title`, `Status`, `Fix`, `Details`); kodów `STY-…` i `HIER-…` nie ma w `IssueCodes`.
+
+**`style/1.0` – „Formatowanie z Galerii stylów”** (`StyleGalleryStandard`). Ocenia treść główną i przypisy na rozwiązanym modelu akapitu (`DocxDocument.ResolvedParagraphs`): każda wartość ma źródło (styl, numeracja, formatowanie bezpośrednie) i wartość, która obowiązywałaby bez ręcznej zmiany.
+
+| Kod | Status domyślny | Co zgłasza |
+|---|---|---|
+| `STY-DIRECT-OVERRIDE` | WYMAGANE | formatowanie nadane ręcznie, inne niż wynika ze stylu (np. pogrubienie, kolor, wcięcie), z listą właściwości |
+| `STY-DIRECT-REDUNDANT` | REKOMENDOWANE | formatowanie ręczne, które tylko powtarza styl (także równe wartości domyślnej Worda) |
+| `STY-FAKE-HEADING` | WYMAGANE | akapit, który wygląda jak nagłówek, a nie ma stylu nagłówka; zamiast listy właściwości jedno zgłoszenie z sugerowanym stylem |
+| `STY-NOT-IN-GALLERY` | REKOMENDOWANE | użyty styl, którego nie ma w Galerii stylów (`w:qFormat`) |
+| `STY-DUPLICATE` | REKOMENDOWANE | użyty styl, który jest kopią innego stylu |
+
+Parametry (`StyleGalleryOptions`; w przykładowym API sekcja `Wcag:StyleGallery`):
+
+| Właściwość | Domyślnie | Znaczenie |
+|---|---|---|
+| `IgnoredProperties` | `null` = `DefaultIgnoredProperties` | właściwości formatowania bezpośredniego, których standard nie zgłasza – nazwy z `FormatProps` (np. `lang`, `noProof`, `p.numPr.numId`), gwiazdka na końcu = prefiks; podana lista zastępuje domyślną |
+| `AllowedStylesOutsideGallery` | `null` = `DefaultAllowedStylesOutsideGallery` | style (`w:name`), które wolno stosować, choć nie ma ich w Galerii: te, które Word nadaje sam (listy, łącza, przypisy, spis treści, nagłówek i stopka strony); podana lista zastępuje domyślną |
+| `IncludeTables` | `false` | czy formatowanie bezpośrednie sprawdzać też w akapitach tabel (style użyte w tabelach są sprawdzane zawsze) |
+| `IncludeHeadersAndFooters` | `false` | czy sprawdzać też nagłówki i stopki stron |
+| `DirectRedundantStatus`, `DirectOverrideStatus`, `FakeHeadingStatus`, `NotInGalleryStatus`, `DuplicateStatus` | jak w tabeli wyżej | status reguły; waga wynika z tabeli status → waga |
+
+```csharp
+var style = new StyleGalleryStandard(new StyleGalleryOptions { IncludeTables = true, NotInGalleryStatus = SpecStatus.Required });
+var validator = new WcagDocxValidator(catalog: StandardCatalog.Default.With(style));   // ten sam klucz zastępuje wbudowany
+```
+
+**`hierarchia/1.0` – „Hierarchia treści”** (`HierarchyStandard`, bez parametrów). Idzie po akapitach treści głównej; poziom nagłówka jest ten sam, co w `Outline`.
+
+| Kod | Status | Co zgłasza |
+|---|---|---|
+| `HIER-SKIP` | WYMAGANE | poziom nagłówka większy o więcej niż 1 od poprzedniego (H1 → H3); powrót na wyższy poziom jest poprawny |
+| `HIER-NO-PARENT` | WYMAGANE | treść przed pierwszym nagłówkiem (poza stylem „Tytuł”), dokument z treścią bez nagłówków, nagłówek poziomu 2 i niższego bez nagłówka wyższego rzędu |
+| `HIER-EMPTY` | WYMAGANE | nagłówek bez tekstu |
+| `HIER-FAKE` | WYMAGANE | akapit udający nagłówek (ten sam detektor co `STY-FAKE-HEADING`) |
+| `HIER-LIST-SKIP` | REKOMENDOWANE | pozycja listy głębiej o więcej niż jeden poziom niż poprzednia albo lista zaczynająca się poniżej pierwszego poziomu |
+| `HIER-NUM-MISMATCH` | REKOMENDOWANE | numer nagłówka z listy wielopoziomowej niezgodny z poziomem nagłówka |
+
+Łączenie standardów: `STY-FAKE-HEADING` i `HIER-FAKE` mają wspólną grupę deduplikacji (`WcagIssue.DedupGroup` = `fake-heading`) i ten sam detektor (`DocxDocument.FakeHeadingCandidates()`), więc przy obu standardach każdy taki akapit dostaje jedno zgłoszenie – od standardu, który jest pierwszy w profilu (test `FakeHeadingDedupTests`). Kody WCAG nie należą do grup: gdy profil zawiera też `wcag/2.1`, obok zostają `FAKE_HEADING` i `HEADING_LEVEL_SKIPPED`, żeby wynik i raport kryteriów WCAG się nie zmieniały.
+
+### Panel hierarchii treści
+
+`WcagValidationResult.Structure` to drzewo treści (`StructureNode`: nagłówek, grupa akapitów, lista, pozycja listy, tabela; z kluczem pierwszego elementu, poziomem, liczbą akapitów albo wierszy i nazwą stylu), budowane zawsze, niezależnie od wybranych standardów. Przykładowe API zwraca je w polu `structure`, a ekran pokazuje w panelu „Struktura dokumentu” nad zakładkami wyników: drzewo z oznaczeniem węzłów, w których są błędy albo ostrzeżenia, filtr „Pokaż tylko problemy”, zwijanie i rozwijanie, obsługa klawiaturą, a po wybraniu węzła – jego zgłoszenia i przejście do miejsca w dokumencie (podgląd po kluczu: `GET /api/wcag-documents/reports/{reportId}/locations/preview?key=`). Gdy drzewa nie ma, panel pokazuje listę nagłówków z `Outline`.
+
+## Eksport z komentarzami
+
+`IWcagCommentWriter` (`WcagCommentWriter`, `D2.Wcag.Docx`) zapisuje zgłoszenia jako natywne komentarze Worda w **kopii** dokumentu; bajty wejściowe pozostają nietknięte, a z pakietu zmieniają się tylko część główna i część komentarzy (reszta przechodzi bajt w bajt, wynik jest deterministyczny).
+
+```csharp
+var result = validator.Validate(docxBytes, profile);
+IWcagCommentWriter writer = new WcagCommentWriter();
+var copy = writer.Annotate(docxBytes, result, new CommentOptions { Date = DateTimeOffset.UtcNow });   // te same bajty, które walidowano
+File.WriteAllBytes("regulamin_z_komentarzami" + copy.FileExtension, copy.Content);   // .docx, a dla szablonu .dotx
+Console.WriteLine($"{copy.Comments.Count} komentarzy, w tym bez miejsca w treści: {copy.UnplacedIssues}");
+```
+
+- Jedno wystąpienie zgłoszenia = jeden komentarz w miejscu wystąpienia: `Tytuł  ·  STATUS → waga  ·  poziom krytyczności  ·  kod KOD` (polska nazwa zgłoszenia na początku, kod reguły na końcu wiersza), `Problem: …`, `Jak naprawić: …` (gdy zgłoszenie niesie instrukcję). Komentarzy jest dokładnie tyle, ile wystąpień zgłoszeń (pozycji listy wyników). Komentarz obejmuje dokładnie wskazany element: akapit, fragment, komórkę, całą tabelę (od pierwszej do ostatniej komórki) albo zakres znaków – wtedy fragment jest dzielony na granicach zakresu (tekst i formatowanie się nie zmieniają), żeby zaznaczenie obejmowało sam błędny tekst, np. zapis zmiennej; komentarze zaczynające się w tym samym miejscu (także komentarz do akapitu i do jego pierwszego fragmentu) są ułożone według wagi, potem kodu.
+- Zgłoszenia bez miejsca w treści (metadane, marginesy, style, nieużywana stopka) też mają osobne komentarze – po jednym na zgłoszenie – na pierwszym akapicie, z pierwszym wierszem „Uwaga do całego dokumentu… – nie dotyczy tylko tego akapitu.” (komentarza zbiorczego nie ma). Word nie pokazuje komentarzy w nagłówkach, stopkach i przypisach, więc takie zgłoszenie jest kotwiczone w treści (początek sekcji, odwołanie do przypisu) z dopiskiem „Dotyczy stopki (sekcja 1, …)”.
+- Kontrolki treści: w kontrolce tekstu sformatowanego komentarz staje w miejscu wystąpienia. Word nie przyjmuje komentarzy wewnątrz kontrolek zwykłego tekstu, daty, listy, pola wyboru, obrazu ani powiązanych z danymi (plik ze znacznikiem w takiej kontrolce nie otwiera się), więc dla kontrolki w wierszu komentarz obejmuje ją całą, a dla kontrolki obejmującej całe akapity staje na najbliższym akapicie poza nią, z dopiskiem. Tak samo w całości obejmowane są pole proste, usunięcie śledzone i tekst z adnotacją ruby.
+- Szablon (`.dotx`) oraz dokument i szablon z makrami (`.docm`, `.dotm`) dostają kopię tego samego typu: `CommentedDocument.FileExtension` i `MediaType` mówią, pod jakim rozszerzeniem ją zapisać (Word nie otwiera szablonu nazwanego `.docx`).
+- Dokument bez zgłoszeń dostaje jeden komentarz „Brak uwag po walidacji” z nazwami standardów.
+- Autor „Audytor szablonów”, inicjały „AS”, data = data analizy (`CommentOptions`). Istniejące komentarze zostają, nowe mają kolejne identyfikatory.
+
+Przykładowa aplikacja: `POST /api/wcag-documents/reports/{reportId}/commented-document` zwraca plik `<nazwa>_z_komentarzami.docx` (dla szablonu `.dotx`, dla plików z makrami `.docm` / `.dotm`, z właściwym typem MIME) zbudowany z dokumentu i wystąpień raportu trzymanego w pamięci (404, gdy raport wygasł; 422 „Nie można przygotować kopii z komentarzami.”, gdy eksport nie jest możliwy), a ekran ma przy wyniku przycisk „Pobierz z komentarzami”.
+
+Ograniczenia:
+
+- format Strict Open XML, plik zaszyfrowany i dokument bez akapitu, w którym Word przyjmuje komentarz, dają `CommentExportException` z wyjaśnieniem po polsku (w API odpowiedź 422);
+- kopia z komentarzami, sprawdzona ponownie z `wcag/2.1`, dostaje ostrzeżenie `COMMENTS_PRESENT` – reguła celowo nie odróżnia komentarzy audytora od innych; pozostałe zgłoszenia są takie same jak dla oryginału.
+
+## Plik z Galerią stylów
+
+`IWcagStyleGalleryWriter` (rejestrowany przez `AddD2Wcag`) dokłada do dokumentu Word style Standardu pism firmowych 2.0, żeby wytycznych guidebooka nie trzeba było przepisywać w każdym pliku – dokument poprawia się wyborem stylu z Galerii stylów:
+
+```csharp
+var writer = new WcagStyleGalleryWriter();
+StyleGalleryDocument copy = writer.Apply(File.ReadAllBytes("pismo.docx"));
+File.WriteAllBytes("pismo_galeria_stylow.docx", copy.Content);
+Console.WriteLine($"dodano {copy.Added}, było już w pliku {copy.Existing}");
+```
+
+- **Tylko dodaje.** Style, które są w pliku, zostają dokładnie takie, jakie były (definicja, nazwa, miejsce w Galerii). Treść dokumentu, formatowanie i istniejące definicje list też zostają bez zmian – dokument po operacji wygląda tak samo.
+- Style standardu mają własne nazwy z przedrostkiem „SUN” (`WcagStyleGalleryWriter.Prefix`) i pełną definicję: nie opierają się na żadnym stylu dokumentu, więc wyglądają tak samo w każdym pliku. W Galerii stoją na początku.
+- Zestaw ma styl na każdy element, którego formatowanie opisuje guidebook:
+
+  | Styl w Galerii | Definicja |
+  | --- | --- |
+  | SUN Tekst | SUN Me 10 pt, czarny, interlinia 1,2, do lewej |
+  | SUN Nagłówek 1 | SUN Display 24 pt, pogrubiony, #FF6200, odstępy 42,5 pt nad i 34 pt pod; poziom konspektu 1 |
+  | SUN Nagłówek 2–5 | SUN Me 16 / 14 / 12 / 10 pt, pogrubione, czarne; poziomy konspektu 2–5 |
+  | SUN Tytuł dokumentu | strona tytułowa: SUN Display 32 pt, #FF6200; poziom konspektu 1 |
+  | SUN Zwrot grzecznościowy | 14 pt („Szanowni Państwo”) |
+  | SUN Obowiązuje od | 12 pt |
+  | SUN Lista punktowana | punktor „•” w #FF6200 (definicja listy idzie razem ze stylem) |
+  | SUN Lista numerowana | numer „1)” pogrubiony |
+  | SUN Nagłówek tabeli | pogrubiony, do lewej |
+  | SUN Nagłówek spisu treści | SUN Me 10 pt, pogrubiony; bez poziomu konspektu, więc nie trafia do spisu |
+  | SUN Hiperłącze (znakowy) | #7724FF, podkreślone |
+  | SUN Dane rejestrowe | 8 pt, #696969, interlinia 1,5 |
+  | SUN Stopka | 8 pt, #696969 |
+  | SUN Napis WZÓR | SUN Me 28 pt, pogrubiony, czarny |
+  | SUN Tabela (styl tabeli) | krawędzie 1 pt czarne, komórki wyśrodkowane w pionie |
+
+- Styl o nazwie z zestawu, który już jest w pliku (np. po wcześniejszym użyciu), nie jest ruszany – ponowne użycie niczego nie zmienia. `StyleGalleryDocument.Styles` mówi, co stało się z każdym stylem (`Added` / `Existing`).
+- Nagłówki standardu są nagłówkami przez poziom konspektu (`w:outlineLvl`): walidator i panel nawigacji Worda traktują je jak nagłówki.
+- Tylko zwykły dokument `.docx`: szablon, plik z makrami, Strict Open XML, plik pusty albo uszkodzony = `StyleGalleryException` z komunikatem po polsku.
+
+Naprawę można zawęzić do wybranych kodów zgłoszeń (`WcagFixOptions.Codes`, np. same metadane albo sama stopka) – przykładowa aplikacja łączy tak Galerię stylów z wybranymi naprawami w jednym kroku „Przygotuj dokument” (`POST /api/wcag-documents/prepare`, ustawienia: nazwa firmy, tytuł, tekst stopki, zakres).
+
+Przykładowa aplikacja: `POST /api/wcag-documents/style-gallery` (`multipart/form-data`, pole `file`) zwraca JSON z plikiem w Base64 i listą stylów, `POST /api/wcag-documents/style-gallery/file` – od razu plik `<nazwa>_galeria_stylow.docx` (liczniki w nagłówkach `X-Styles-Added`, `X-Styles-Existing`). Na ekranie: sekcja „Co zrobić z plikiem” (tylko Word) → „Przygotuj dokument” → ustawienia → wczytanie pliku → przycisk „Pobierz plik”.
 
 ## Wynik
 
@@ -136,13 +311,36 @@ Uwaga do G-15: biały identyfikator SIGNOTEK, którego wymaga specyfikacja, stan
 |---|---|
 | `IsDocumentReadable` | `false`, gdy pliku nie da się otworzyć jako DOCX (pusty, nie ZIP, uszkodzony); jedynym zgłoszeniem jest wtedy `INVALID_DOCUMENT` |
 | `Standards` | standardy, według których sprawdzono dokument: `Key`, `Id`, `Version`, `Name`, `Confirmed`, `Note` |
+| `DocumentKind` | rodzaj dokumentu, dla którego wykonano sprawdzenie: `Template` (szablon) albo `Final` (dokument finalny); sekcja [Rodzaj dokumentu](#rodzaj-dokumentu-szablon-albo-dokument-finalny) |
 | `Outcome`, `IsValid` | `Invalid`, gdy jest choć jeden błąd; ostrzeżenia i informacje nie zmieniają werdyktu |
 | `Issues`, `Errors`, `Warnings`, `Infos`, `For(key)` | zgłoszenia: `Code` (stały), `Severity`, `Category`, `Message` po polsku, `Standard` (klucz), `Locations` (wystąpienia); najpierw błędy, potem ostrzeżenia, na końcu informacje |
 | `Outline` | nagłówki (poziom, tekst) w kolejności występowania |
+| `Structure` | drzewo treści: nagłówki, grupy akapitów, listy i tabele (sekcja [Panel hierarchii treści](#panel-hierarchii-treści)) |
 | `Document` | tytuł, autor, język, liczba akapitów, nagłówków, tabel i obrazów |
 | `Summary` | jedno zdanie, np. „3 błędy, 2 ostrzeżenia, 1 informacja.” |
+| `CriticalityCounts` | liczba zgłoszeń na każdym poziomie krytyczności (krytyczny, wysoki, średni, niski) |
+| `Score` | wskaźnik automatyczny 0–100 z rozbiciem na standardy; nie jest stopniem zgodności ([Krytyczność i wskaźnik automatyczny](#krytyczność-i-wskaźnik-automatyczny)) |
 
 `WcagFixResult`: `Document` (poprawiony DOCX; bez zmian, gdy nie było co naprawiać), `Applied` (kod i opis każdej zmiany), `Changed`, `Before`, `After` (wyniki walidacji tym samym profilem), `Remaining` (co zostało do ręcznej poprawki, bez informacji).
+
+### Krytyczność i wskaźnik automatyczny
+
+Każde zgłoszenie ma krytyczność `Criticality`: krytyczny / wysoki / średni / niski. Wynika z danych zgłoszenia (waga,
+status wymagania, poziom kryterium WCAG), a odstępstwa są w jednej tabeli wyjątków na moduł (`IssueCriticalities.Exceptions`,
+`XlsxCriticalities.Exceptions`). `Score` to wskaźnik automatyczny 0–100: ważony krytycznością udział kontroli automatycznych
+bez zastrzeżeń, łączny i dla każdego standardu, z rozbiciem (`Totals`, `Parts[].Items`).
+
+```csharp
+var result = validator.ValidateFile("pismo.docx");
+foreach (var issue in result.Errors.Where(i => i.Criticality == IssueCriticality.Critical)) { /* najpierw te */ }
+
+Console.WriteLine($"{result.Score!.Label}: {AutomaticScore.ValueText(result.Score.Value)}");   // „… : 27 na 100”
+Console.WriteLine(AutomaticScore.Disclaimer);
+```
+
+Wskaźnik **nie potwierdza zgodności**: zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny
+ręcznej, a wskaźnik nie ma progu zaliczenia. Tabele „kod → krytyczność” i wagi są w kodzie: `IssueCriticalities`
+(Word) i `XlsxCriticalities` (Excel).
 
 ### Wystąpienia
 
@@ -258,7 +456,7 @@ foreach (var c in report.Criteria.Where(c => c.Status == CriterionStatus.Failed)
 
 `WcagFixOptions`: `FileName` (tytuł z nazwy pliku), `Title`, `Author`, `Language`.
 
-Parametry reguł są w standardach: `WcagStandardOptions` (`CapsTextMinLetters` = 8, `SuggestManualCheck` = true) i właściwości `CorporateStandard` (sekcja wyżej).
+Parametry reguł są w standardach: `WcagStandardOptions` (`CapsTextMinLetters` = 8, `SuggestManualCheck` = true), właściwości `CorporateStandard`, `CorporateStandard20Options` (układ dokumentu, instytucja, style danych rejestrowych) i `StyleGalleryOptions` (sekcje wyżej).
 
 ## Jak to działa
 
@@ -282,12 +480,15 @@ wcag-checker/
 ├─ src/D2.Wcag/
 │  ├─ Model/                           WcagValidationProfile (wybór standardów), WcagFixOptions
 │  ├─ Results/                         WcagIssue (+ Locations), IssueLocation, IssueCodes, IssueSeverity, IssueCategory, WcagValidationResult, WcagFixResult
-│  ├─ Standards/                       IDocumentStandard, DocumentStandard, WcagStandard (reguły, macierz kryteriów, raport zgodności), CorporateStandard + CorporateStandards (V19, V25), StandardCatalog
-│  ├─ Rules/                           IDocumentRule; reguły WCAG po jednej na obszar; CorporateRules: fraza, marginesy, A4, czcionka, rozmiar
+│  ├─ Standards/                       IDocumentStandard, DocumentStandard, WcagStandard (reguły, macierz kryteriów, raport zgodności), CorporateStandard + CorporateStandards (V19), CorporateStandard20 (+ Options), StyleGalleryStandard (+ Options), HierarchyStandard, StandardCatalog
+│  ├─ Rules/                           IDocumentRule; reguły WCAG po jednej na obszar; CorporateRules: fraza, marginesy, A4, czcionka, rozmiar; Rule + RuleDescriptor (nowe reguły); Corporate20/, Style/, Hierarchy/
 │  ├─ Fixes/                           IDocumentFix; naprawy WCAG (alt, pusty nagłówek, listy, nagłówek tabeli, stopka, tytuł/autor, język) i firmowe (fraza, marginesy)
 │  ├─ Docx/                            IWcagDocxValidator, WcagDocxValidator, IWcagDocxFixer, WcagDocxFixer; DocxDocument (widok pakietu dla reguł: historie, style, formatowanie efektywne, DocxLocator: numerowanie elementów), DocxOpener
+│  ├─ Comments/                        IWcagCommentWriter, WcagCommentWriter, CommentOptions: kopia dokumentu z komentarzami
+│  ├─ Structure/                       ContentStructure: drzewo treści (WcagValidationResult.Structure)
 │  └─ DependencyInjection/             AddD2Wcag, AddDocumentStandard
 ├─ tests/D2.Wcag.Tests/                xUnit; minimalne DOCX generowane w kodzie (DocxBuilder) + pliki z Worda z samples/
+├─ tests/D2.Wcag.Fixtures/             generator fixtur; tests/fixtures/*.docx (wynik generatora), tests/snapshots/ (wzorce wyników)
 ├─ samples/                            dokumenty do prób, D2.Wcag.Console, TemplateGenerator (wzorcowy szablon 2.0; patrz samples/README.md)
 └─ examples/                           przykładowa aplikacja: API .NET i ekran Angular (examples/README.md)
 ```
@@ -297,3 +498,20 @@ dotnet test D2.Wcag.sln                       # biblioteka
 dotnet test examples/D2.Wcag.Examples.sln     # przykładowe API
 cd examples/ui && npm test                    # ekran
 ```
+
+### Fixtury i snapshoty
+
+Fixtury to pięć dokumentów budowanych w kodzie (`tests/D2.Wcag.Fixtures`: `clean`, `direct-formatting`, `hierarchy-broken`, `audit20-gaps`, `edge`) i zapisanych jako binaria w `tests/fixtures/*.docx`; test `Fixtures_AreUpToDate` porównuje plik z generatorem część po części. Po zmianie generatora:
+
+```
+$env:UPDATE_FIXTURES = '1'; dotnet test tests/D2.Wcag.Tests --filter Fixtures
+```
+
+Snapshoty (`tests/snapshots`, bez dodatkowych bibliotek – `tests/Shared/Snapshot.cs`) utrwalają wyniki dla 3 plików z `samples/` i 5 fixtur w profilach `wcag`, `firmowy19`, `firmowy20`, `wcag+firmowy19`, `wcag+firmowy20`, `style`, `hierarchia`: `lib/{dokument}__{profil}.json` (wynik biblioteki), `lib/{dokument}.structure.json` (drzewo treści), `lib/*.comments.txt` (komentarze eksportu), `api/*.validate.json` (odpowiedź API), `api/*.report.txt` (raport DOCX jako tekst i liczba stron PDF), `api/standards.json`. Rozbieżność kończy test błędem i zapisuje obok plik `*.received.*` (ignorowany przez git). Celową zmianę akceptuje się tak:
+
+```
+$env:UPDATE_SNAPSHOTS = '1'; dotnet test D2.Wcag.sln; dotnet test examples/D2.Wcag.Examples.sln
+git diff tests/snapshots                                                         # przegląd każdej zmiany przed commitem
+```
+
+Po zmianie fixtury trzeba odświeżyć jedno i drugie. Liczba stron w `api/*.report.txt` zależy od czcionek systemu, więc na innej maszynie te pliki mogą wymagać odświeżenia.

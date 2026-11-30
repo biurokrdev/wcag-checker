@@ -1,0 +1,691 @@
+{
+  "outcome": "Invalid",
+  "summary": "6 błędów, 9 ostrzeżeń, 1 informacja.",
+  "standards": [
+    {
+      "key": "wcag/2.1",
+      "id": "wcag",
+      "version": "2.1",
+      "name": "WCAG 2.1 AA (dokument Word)",
+      "confirmed": true
+    },
+    {
+      "key": "firmowy/1.9",
+      "id": "firmowy",
+      "version": "1.9",
+      "name": "Standard pism firmowych 1.9",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "author": "Krzysztof Rybka",
+    "language": "pl-PL",
+    "paragraphs": 13,
+    "headings": 0,
+    "tables": 1,
+    "images": 2
+  },
+  "outline": [],
+  "structure": [
+    {
+      "kind": "Paragraphs",
+      "text": "Jebać TEKOM",
+      "key": "body:Paragraph:0",
+      "count": 1,
+      "styleName": "Header1",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Lubię pierdolić głupoty",
+      "key": "body:Paragraph:1",
+      "count": 1,
+      "styleName": "Text",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Kutas boko też jest spoko",
+      "key": "body:Paragraph:2",
+      "count": 1,
+      "styleName": "Header1",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Jestem sobie dokumentem i mam wszystko w piździe.",
+      "key": "body:Paragraph:3",
+      "count": 2,
+      "styleName": "Text",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "www.dupeczki.pl",
+      "key": "body:Paragraph:6",
+      "count": 1,
+      "styleName": "Normalny",
+      "children": []
+    },
+    {
+      "kind": "List",
+      "text": "Lista punktowana",
+      "key": "body:Paragraph:7",
+      "count": 7,
+      "styleName": "Akapit z listą",
+      "children": [
+        {
+          "kind": "ListItem",
+          "text": "Kobieta",
+          "key": "body:Paragraph:7",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": [
+            {
+              "kind": "ListItem",
+              "text": "Robi mi",
+              "key": "body:Paragraph:8",
+              "level": 1,
+              "count": 1,
+              "label": "o",
+              "styleName": "Akapit z listą",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Laskę",
+                  "key": "body:Paragraph:9",
+                  "level": 2,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "ListItem",
+          "text": "Śniadanie",
+          "key": "body:Paragraph:10",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "Kawkę",
+          "key": "body:Paragraph:11",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "Pierdoli",
+          "key": "body:Paragraph:12",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "głupoty",
+          "key": "body:Paragraph:13",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "Heading",
+      "text": "",
+      "key": "body:Paragraph:14",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Table",
+          "text": "Tabela 2 × 2",
+          "key": "body:Table:0",
+          "count": 2,
+          "label": "2 × 2",
+          "styleName": "Tabela - Siatka",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "IMAGE_MISSING_ALT_TEXT",
+      "severity": "Error",
+      "criticality": "Critical",
+      "category": "Images",
+      "standard": "wcag/2.1",
+      "message": "Obraz nr 2 („Obraz 1”) nie ma tekstu alternatywnego.",
+      "locations": [
+        {
+          "key": "body:Drawing:1",
+          "snippet": "obraz „Obraz 1”"
+        }
+      ]
+    },
+    {
+      "code": "EMPTY_HEADING",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Headings",
+      "standard": "wcag/2.1",
+      "message": "Nagłówek poziomu 1 w akapicie 15 jest pusty.",
+      "locations": [
+        {
+          "key": "body:Paragraph:14",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "code": "TABLE_MISSING_HEADERS",
+      "severity": "Error",
+      "criticality": "Critical",
+      "category": "Tables",
+      "standard": "wcag/2.1",
+      "message": "Tabela 1 nie ma oznaczonego wiersza nagłówkowego (Właściwości tabeli → Powtórz jako wiersz nagłówka).",
+      "locations": [
+        {
+          "key": "body:Table:0",
+          "snippet": "tabela 1"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_HYPERLINK",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Hyperlinks",
+      "standard": "wcag/2.1",
+      "message": "Hiperłącze nr 1 ma jako tekst sam adres „www.dupeczki.pl”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony).",
+      "locations": [
+        {
+          "key": "body:Hyperlink:0",
+          "snippet": "www.dupeczki.pl"
+        }
+      ]
+    },
+    {
+      "code": "TEXT_LOW_CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "wcag/2.1",
+      "message": "2 fragmenty tekstu mają za mały kontrast z tłem (najgorszy 2,8:1, wymagane 4,5:1 albo 3:1 dla dużego tekstu); pierwszy: „Jebać TEKOM”.",
+      "locations": [
+        {
+          "key": "body:Run:0:0",
+          "snippet": "Jebać TEKOM (2,8:1)"
+        },
+        {
+          "key": "body:Run:2:0",
+          "snippet": "Kutas boko też jest spoko (2,8:1)"
+        }
+      ]
+    },
+    {
+      "code": "TITLE_MISSING",
+      "severity": "Error",
+      "criticality": "Critical",
+      "category": "Metadata",
+      "standard": "wcag/2.1",
+      "message": "Dokument nie ma tytułu w metadanych (Plik → Informacje → Tytuł).",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(metadane dokumentu)"
+        }
+      ]
+    },
+    {
+      "code": "CONTENT_BEFORE_HEADING",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Headings",
+      "standard": "wcag/2.1",
+      "message": "Treść zaczyna się przed pierwszym nagłówkiem: „Jebać TEKOM”.",
+      "locations": [
+        {
+          "key": "body:Paragraph:0",
+          "snippet": "Jebać TEKOM"
+        }
+      ]
+    },
+    {
+      "code": "FAKE_HEADING",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Headings",
+      "standard": "wcag/2.1",
+      "message": "2 akapity wyglądają na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Jebać TEKOM”.",
+      "locations": [
+        {
+          "key": "body:Paragraph:0",
+          "snippet": "Jebać TEKOM"
+        },
+        {
+          "key": "body:Paragraph:2",
+          "snippet": "Kutas boko też jest spoko"
+        }
+      ]
+    },
+    {
+      "code": "REPEATED_BLANKS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Text",
+      "standard": "wcag/2.1",
+      "message": "Odstępy robione pustymi znakami: 1 ciąg co najmniej dwóch pustych akapitów; czytnik ekranu czyta je jako „pusty”. Odstępy ustawia się w formatowaniu akapitu.",
+      "locations": [
+        {
+          "key": "body:Paragraph:14",
+          "snippet": "(puste akapity)"
+        }
+      ]
+    },
+    {
+      "code": "UNCLEAR_READING_ORDER",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "wcag/2.1",
+      "message": "Dokument nie ma żadnego nagłówka, więc nie da się po nim nawigować ani ustalić logicznej kolejności odczytu.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": ""
+        }
+      ]
+    },
+    {
+      "code": "AUTHOR_PHRASE_MISSING",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Metadata",
+      "standard": "firmowy/1.9",
+      "message": "Autor „Krzysztof Rybka” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(metadane dokumentu)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": "(ustawienia strony)"
+        }
+      ]
+    },
+    {
+      "code": "MANUAL_CHECK_SUGGESTED",
+      "severity": "Info",
+      "criticality": "Low",
+      "category": "Document",
+      "standard": "wcag/2.1",
+      "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": ""
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 3,
+    "high": 3,
+    "medium": 9,
+    "low": 1
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 62,
+    "totals": {
+      "counted": 26,
+      "passed": 16,
+      "warned": 4,
+      "failed": 6,
+      "excluded": 8,
+      "weightTotal": 70,
+      "weightEarned": 43.5,
+      "value": 62
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 63,
+        "totals": {
+          "counted": 24,
+          "passed": 16,
+          "warned": 2,
+          "failed": 6,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 41,
+          "value": 63
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Failed"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      },
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 50,
+        "totals": {
+          "counted": 2,
+          "passed": 0,
+          "warned": 2,
+          "failed": 0,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2.5,
+          "value": 50
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Warned"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
+}

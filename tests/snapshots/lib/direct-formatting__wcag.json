@@ -1,0 +1,470 @@
+{
+  "outcome": "Valid",
+  "summary": "1 ostrzeżenie, 1 informacja.",
+  "standards": [
+    {
+      "key": "wcag/2.1",
+      "id": "wcag",
+      "version": "2.1",
+      "name": "WCAG 2.1 AA (dokument Word)",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "title": "Formatowanie bezpośrednie. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 22,
+    "headings": 4,
+    "tables": 1,
+    "images": 0
+  },
+  "outline": [
+    {
+      "level": 1,
+      "text": "Formatowanie bezpośrednie"
+    },
+    {
+      "level": 2,
+      "text": "Akapity"
+    },
+    {
+      "level": 2,
+      "text": "Style znakowe"
+    },
+    {
+      "level": 2,
+      "text": "Lista i tabela"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Formatowanie bezpośrednie",
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma rozmiar i czcionkę nadane ręcznie, choć są tak…",
+          "key": "body:Paragraph:1",
+          "count": 3,
+          "styleName": "Normalny",
+          "children": []
+        },
+        {
+          "kind": "Heading",
+          "text": "Akapity",
+          "key": "body:Paragraph:4",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit wyśrodkowany, z odstępami i wcięciem ustawionymi ręcz…",
+              "key": "body:Paragraph:5",
+              "count": 4,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit we własnym stylu, którego nie ma w Galerii stylów.",
+              "key": "body:Paragraph:9",
+              "count": 1,
+              "styleName": "Mój styl",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Style znakowe",
+          "key": "body:Paragraph:10",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Styl znakowy z ręcznym wyłączeniem pogrubienia: niepogrubion…",
+              "key": "body:Paragraph:11",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit pogrubiony stylem, a to słowo odwrócone przez drugi s…",
+              "key": "body:Paragraph:12",
+              "count": 1,
+              "styleName": "Mocny",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Lista i tabela",
+          "key": "body:Paragraph:13",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "key": "body:Paragraph:14",
+              "count": 2,
+              "styleName": "Normalny",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja listy 1 z ręcznym wcięciem,",
+                  "key": "body:Paragraph:14",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Normalny",
+                  "children": []
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja listy 2 z ręcznym wcięciem,",
+                  "key": "body:Paragraph:15",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Formatowanie w komórkach.",
+              "key": "body:Paragraph:16",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 2 × 2",
+              "key": "body:Table:0",
+              "count": 2,
+              "label": "2 × 2",
+              "styleName": "Tabela standardowa",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Element",
+                  "key": "body:Paragraph:17",
+                  "count": 4,
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Koniec dokumentu.",
+              "key": "body:Paragraph:21",
+              "count": 1,
+              "styleName": "Normalny1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "FAKE_HEADING",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Headings",
+      "standard": "wcag/2.1",
+      "message": "1 akapit wygląda na nagłówek (krótki, pogrubiony albo dużą czcionką), ale bez stylu nagłówka, więc poza konspektem dokumentu; pierwszy: „Warunki dodatkowe”.",
+      "locations": [
+        {
+          "key": "body:Paragraph:7",
+          "snippet": "Warunki dodatkowe"
+        }
+      ]
+    },
+    {
+      "code": "MANUAL_CHECK_SUGGESTED",
+      "severity": "Info",
+      "criticality": "Low",
+      "category": "Document",
+      "standard": "wcag/2.1",
+      "message": "Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.",
+      "locations": [
+        {
+          "key": "body:Document:0",
+          "snippet": ""
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 1
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 98,
+    "totals": {
+      "counted": 24,
+      "passed": 23,
+      "warned": 1,
+      "failed": 0,
+      "excluded": 8,
+      "weightTotal": 65,
+      "weightEarned": 64,
+      "value": 98
+    },
+    "parts": [
+      {
+        "key": "wcag/2.1",
+        "name": "WCAG 2.1 AA (dokument Word)",
+        "value": 98,
+        "totals": {
+          "counted": 24,
+          "passed": 23,
+          "warned": 1,
+          "failed": 0,
+          "excluded": 8,
+          "weightTotal": 65,
+          "weightEarned": 64,
+          "value": 98
+        },
+        "items": [
+          {
+            "id": "file",
+            "name": "Poprawność pliku DOCX",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "title",
+            "name": "Tytuł dokumentu w metadanych",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "author",
+            "name": "Autor w metadanych",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "language",
+            "name": "Język dokumentu",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "final",
+            "name": "Wersja ostateczna (bez zmian śledzonych i komentarzy)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sections",
+            "name": "Sekcje i ustawienia strony",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "page-numbers",
+            "name": "Numer strony w stopce albo nagłówku",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "toc",
+            "name": "Spis treści w długim dokumencie",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "headings",
+            "name": "Hierarchia nagłówków",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "fake-headings",
+            "name": "Nagłówki jako style, nie formatowanie",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "reading-order",
+            "name": "Kolejność odczytu (elementy pływające, pola tekstowe)",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "content",
+            "name": "Treść strukturalna",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "blanks",
+            "name": "Układ bez tabulatorów i pustych znaków",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "lists",
+            "name": "Listy jako listy",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "contrast",
+            "name": "Kontrast tekstu z tłem",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "caps",
+            "name": "Tekst bez długich ciągów wielkich liter",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "justified",
+            "name": "Wyrównanie do lewej (zalecenie)",
+            "criticality": "Low",
+            "weight": 1,
+            "outcome": "Passed"
+          },
+          {
+            "id": "alt",
+            "name": "Tekst alternatywny obrazów",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-headers",
+            "name": "Wiersz nagłówkowy tabel",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-structure",
+            "name": "Regularna siatka bez scaleń",
+            "criticality": "Critical",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-caption",
+            "name": "Podpis tabeli",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "table-layout",
+            "name": "Bez tabel zagnieżdżonych i tabel układu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "links",
+            "name": "Opisowe i jednoznaczne łącza",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "forms",
+            "name": "Etykiety pól formularza",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "manual-1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-3.1.2",
+            "name": "3.1.2 Język części",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-alt",
+            "name": "Treść tekstów alternatywnych",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-links",
+            "name": "Sens tekstów łączy",
+            "weight": 0,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "manual-order",
+            "name": "Logiczna kolejność treści",
+            "weight": 0,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  }
+}

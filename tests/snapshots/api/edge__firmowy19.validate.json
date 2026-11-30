@@ -1,0 +1,311 @@
+{
+  "status": "Invalid",
+  "summary": "1 błąd, 1 ostrzeżenie.",
+  "standards": [
+    {
+      "key": "firmowy/1.9",
+      "id": "firmowy",
+      "version": "1.9",
+      "name": "Standard pism firmowych 1.9",
+      "confirmed": true,
+      "note": null
+    }
+  ],
+  "document": {
+    "fileName": "edge.docx",
+    "title": "Przypadki brzegowe. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 21,
+    "headings": 3,
+    "tables": 1,
+    "images": 1
+  },
+  "counts": {
+    "errors": 1,
+    "warnings": 1,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "code": "TITLE_PHRASE_MISSING",
+      "label": "Tytuł bez wymaganej nazwy instytucji",
+      "severity": "Error",
+      "category": "Metadata",
+      "message": "Tytuł „Przypadki brzegowe. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "High"
+    },
+    {
+      "code": "AUTHOR_PHRASE_MISSING",
+      "label": "Autor bez wymaganej nazwy instytucji",
+      "severity": "Warning",
+      "category": "Metadata",
+      "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "Medium"
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "text": "Przypadki brzegowe"
+    },
+    {
+      "level": 2,
+      "text": "Tabela ze stylem tabeli"
+    },
+    {
+      "level": 2,
+      "text": "Druga sekcja"
+    }
+  ],
+  "wcag": null,
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "section": "Standard pism firmowych 1.9",
+      "rows": [
+        {
+          "id": "phrase",
+          "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+          "status": "Error",
+          "details": [
+            {
+              "code": "TITLE_PHRASE_MISSING",
+              "label": "Tytuł bez wymaganej nazwy instytucji",
+              "message": "Tytuł „Przypadki brzegowe. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+              "occurrences": 1,
+              "severity": "Error",
+              "criticality": "High",
+              "criticalityLabel": "wysoki"
+            },
+            {
+              "code": "AUTHOR_PHRASE_MISSING",
+              "label": "Autor bez wymaganej nazwy instytucji",
+              "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            }
+          ],
+          "note": null
+        },
+        {
+          "id": "margins",
+          "name": "Marginesy 36 pt",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "TITLE_PHRASE_MISSING",
+      "label": "Tytuł bez wymaganej nazwy instytucji",
+      "severity": "Error",
+      "category": "Metadata",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Tytuł „Przypadki brzegowe. Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(metadane dokumentu)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "High",
+      "criticalityLabel": "wysoki"
+    },
+    {
+      "index": 1,
+      "code": "AUTHOR_PHRASE_MISSING",
+      "label": "Autor bez wymaganej nazwy instytucji",
+      "severity": "Warning",
+      "category": "Metadata",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Autor „Example Company S. A.” nie zawiera wymaganej frazy „SUN Example Company S. A.”.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(metadane dokumentu)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Przypadki brzegowe",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma fragment z istniejącym komentarzem recenzenta.",
+          "count": 6,
+          "children": [],
+          "key": "body:Paragraph:1",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Tabela ze stylem tabeli",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Terminy.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:10",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Etap",
+                  "count": 6,
+                  "children": [],
+                  "key": "body:Paragraph:11",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "3 × 2",
+              "styleName": "Tabela brzegowa"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Ostatni akapit pierwszej sekcji.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:17",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:9",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Druga sekcja",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Druga sekcja ma własną stopkę domyślną. Szczegóły: Regulamin…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:19",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:18",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 40,
+    "valueText": "40 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 2,
+      "passed": 1,
+      "warned": 0,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 2
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 40,
+        "valueText": "40 na 100",
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 0,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 2
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "weight": 3,
+            "outcome": "Failed",
+            "outcomeLabel": "błąd",
+            "credit": 0,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "weight": 2,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
+}

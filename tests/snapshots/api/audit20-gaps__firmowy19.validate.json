@@ -1,0 +1,655 @@
+{
+  "status": "Valid",
+  "summary": "4 ostrzeżenia.",
+  "standards": [
+    {
+      "key": "firmowy/1.9",
+      "id": "firmowy",
+      "version": "1.9",
+      "name": "Standard pism firmowych 1.9",
+      "confirmed": true,
+      "note": null
+    }
+  ],
+  "document": {
+    "fileName": "audit20-gaps.docx",
+    "title": null,
+    "author": null,
+    "language": "pl-PL",
+    "paragraphs": 54,
+    "headings": 7,
+    "tables": 3,
+    "images": 0
+  },
+  "counts": {
+    "errors": 0,
+    "warnings": 4,
+    "infos": 0
+  },
+  "issues": [
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "Medium"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "Medium"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "Medium"
+    },
+    {
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+      "standard": "firmowy/1.9",
+      "fixable": true,
+      "criticality": "Medium"
+    }
+  ],
+  "outline": [
+    {
+      "level": 1,
+      "text": "Luki audytu 2.0"
+    },
+    {
+      "level": 3,
+      "text": "Listy z nadpisaniami"
+    },
+    {
+      "level": 2,
+      "text": "Tabela z nadpisaniami"
+    },
+    {
+      "level": 2,
+      "text": "Dane rejestrowe"
+    },
+    {
+      "level": 2,
+      "text": "Stopka i format strony"
+    },
+    {
+      "level": 2,
+      "text": "Stopka w innej postaci"
+    },
+    {
+      "level": 2,
+      "text": "Stopka wzorcowa"
+    }
+  ],
+  "wcag": null,
+  "reportId": "<id>",
+  "summaryTable": [
+    {
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "section": "Standard pism firmowych 1.9",
+      "rows": [
+        {
+          "id": "phrase",
+          "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+          "status": "Passed",
+          "details": [],
+          "note": null
+        },
+        {
+          "id": "margins",
+          "name": "Marginesy 36 pt",
+          "status": "Warning",
+          "details": [
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            },
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            },
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            },
+            {
+              "code": "INVALID_MARGINS",
+              "label": "Marginesy inne niż wymagane",
+              "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+              "occurrences": 1,
+              "severity": "Warning",
+              "criticality": "Medium",
+              "criticalityLabel": "średni"
+            }
+          ],
+          "note": null
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "index": 0,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Margines górny ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
+    },
+    {
+      "index": 1,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Margines dolny ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
+    },
+    {
+      "index": 2,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Margines lewy ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
+    },
+    {
+      "index": 3,
+      "code": "INVALID_MARGINS",
+      "label": "Marginesy inne niż wymagane",
+      "severity": "Warning",
+      "category": "Quality",
+      "standard": "firmowy/1.9",
+      "standardName": "Standard pism firmowych 1.9",
+      "message": "Margines prawy ma 70,9 pt, a wymagane jest 36 pt.",
+      "fixable": true,
+      "criteria": [],
+      "location": {
+        "key": "body:Document:0",
+        "kind": "Document",
+        "story": "body",
+        "index": 0,
+        "subIndex": null,
+        "snippet": "(ustawienia strony)"
+      },
+      "occurrence": 1,
+      "occurrenceCount": 1,
+      "criticality": "Medium",
+      "criticalityLabel": "średni"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Luki audytu 2.0",
+      "count": 1,
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Dokument zbiera przypadki, których standard pism firmowych 2…",
+          "count": 6,
+          "children": [],
+          "key": "body:Paragraph:1",
+          "styleName": "Normalny"
+        },
+        {
+          "kind": "Heading",
+          "text": "Listy z nadpisaniami",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Numeracja z nadpisanym poziomem:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:8",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Pierwszy krok z numerem bez pogrubienia.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:9",
+                  "level": 0,
+                  "label": "1)",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Drugi krok z numerem bez pogrubienia.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:10",
+                  "level": 0,
+                  "label": "2)",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:9",
+              "styleName": "Akapit z listą"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Lista, której numeracja pochodzi ze stylu akapitu:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:11",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja z zielonym punktorem,",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:12",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Lista punktowana"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "druga pozycja z zielonym punktorem.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:13",
+                  "level": 0,
+                  "label": "•",
+                  "styleName": "Lista punktowana"
+                }
+              ],
+              "key": "body:Paragraph:12",
+              "styleName": "Lista punktowana"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Numeracja z nadpisaniem, które zachowuje pogrubienie numeru:",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:14",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "List",
+              "text": "Lista numerowana",
+              "count": 2,
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Pierwszy krok z pogrubionym numerem.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:15",
+                  "level": 0,
+                  "label": "1.",
+                  "styleName": "Akapit z listą"
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "Drugi krok z pogrubionym numerem.",
+                  "count": 1,
+                  "children": [],
+                  "key": "body:Paragraph:16",
+                  "level": 0,
+                  "label": "2.",
+                  "styleName": "Akapit z listą"
+                }
+              ],
+              "key": "body:Paragraph:15",
+              "styleName": "Akapit z listą"
+            }
+          ],
+          "key": "body:Paragraph:7",
+          "level": 3,
+          "styleName": "Nagłówek 3"
+        },
+        {
+          "kind": "Heading",
+          "text": "Tabela z nadpisaniami",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Opłaty.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:18",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj opłaty",
+                  "count": 5,
+                  "children": [],
+                  "key": "body:Paragraph:19",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:0",
+              "label": "3 × 2",
+              "styleName": "Tabela z nagłówkiem"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 2. Prowizje – nadpisania w komórkach.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:25",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj prowizji",
+                  "count": 6,
+                  "children": [],
+                  "key": "body:Paragraph:26",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:1",
+              "label": "3 × 2",
+              "styleName": "Tabela niepodzielna"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 3. Limity – krawędzie nadane w komórkach.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:32",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 3 × 2",
+              "count": 3,
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Rodzaj limitu",
+                  "count": 6,
+                  "children": [],
+                  "key": "body:Paragraph:33",
+                  "styleName": "Normalny"
+                }
+              ],
+              "key": "body:Table:2",
+              "label": "3 × 2"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Koniec pierwszej sekcji, która nie ma stopki.",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:39",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:17",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Dane rejestrowe",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Poniżej bloki danych rejestrowych: pierwszy w dedykowanym st…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:41",
+              "styleName": "Normalny"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Example Company S. A. z siedzibą w Warszawie, ul. Przykładow…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:42",
+              "styleName": "Dane rejestrowe"
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Example Company S. A., Sąd Rejonowy dla m.st. Warszawy, KRS…",
+              "count": 3,
+              "children": [],
+              "key": "body:Paragraph:44",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:40",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Stopka i format strony",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Ta sekcja ma stronę w formacie Letter, a w stopce sam numer…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:48",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:47",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Stopka w innej postaci",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Stopka tej sekcji ma numer strony i tytuł, ale nie w postaci…",
+              "count": 2,
+              "children": [],
+              "key": "body:Paragraph:51",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:50",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        },
+        {
+          "kind": "Heading",
+          "text": "Stopka wzorcowa",
+          "count": 1,
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Ostatnia sekcja ma stopkę w postaci „Strona: X z Y. Tytuł”,…",
+              "count": 1,
+              "children": [],
+              "key": "body:Paragraph:54",
+              "styleName": "Normalny"
+            }
+          ],
+          "key": "body:Paragraph:53",
+          "level": 2,
+          "styleName": "Nagłówek 2"
+        }
+      ],
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "styleName": "Nagłówek 1"
+    }
+  ],
+  "criticality": {
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 80,
+    "valueText": "80 na 100",
+    "disclaimer": "Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.",
+    "formula": "Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0.",
+    "weights": {
+      "critical": 4,
+      "high": 3,
+      "medium": 2,
+      "low": 1,
+      "passed": 1,
+      "warned": 0.5,
+      "failed": 0
+    },
+    "totals": {
+      "counted": 2,
+      "passed": 1,
+      "warned": 1,
+      "failed": 0,
+      "excluded": 0,
+      "weightTotal": 5,
+      "weightEarned": 4
+    },
+    "parts": [
+      {
+        "key": "firmowy/1.9",
+        "name": "Standard pism firmowych 1.9",
+        "value": 80,
+        "valueText": "80 na 100",
+        "totals": {
+          "counted": 2,
+          "passed": 1,
+          "warned": 1,
+          "failed": 0,
+          "excluded": 0,
+          "weightTotal": 5,
+          "weightEarned": 4
+        },
+        "items": [
+          {
+            "id": "phrase",
+            "name": "Fraza „SUN Example Company S. A.” w tytule i autorze",
+            "weight": 3,
+            "outcome": "Passed",
+            "outcomeLabel": "bez wykrytych problemów",
+            "credit": 1,
+            "criticality": "High",
+            "criticalityLabel": "wysoki"
+          },
+          {
+            "id": "margins",
+            "name": "Marginesy 36 pt",
+            "weight": 2,
+            "outcome": "Warned",
+            "outcomeLabel": "ostrzeżenie",
+            "credit": 0.5,
+            "criticality": "Medium",
+            "criticalityLabel": "średni"
+          }
+        ]
+      }
+    ]
+  }
+}

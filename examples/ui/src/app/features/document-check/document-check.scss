@@ -1,28 +1,71 @@
-// Ekran wczytania: pomarańczowy cienki tytuł, indygo etykiety pól, szary panel ze strefą upuszczania.
+// Ekran wczytania: tytuł na białej belce z paskiem akcentu, drobne etykiety sekcji wersalikami, białe karty sekcji. Na szerokim ekranie dwie kolumny:
+// po lewej ustawienia (standardy, rodzaj dokumentu), po prawej duża strefa pliku. Układ robi sam arkusz stylów –
+// struktura strony się nie zmienia (bramka regresji ścieżki Word porównuje DOM sekcji znak po znaku).
 .page-title {
-  font-size: 2rem;
-  font-weight: 300;
-  color: var(--orange);
-  margin: 0.5rem 0 1.5rem;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--heading);
+  // Tytuł stoi wprost na tle strony, bez karty i paska – najlżejszy element ekranu.
+  margin: 0.25rem 0 1.5rem;
+  padding: 0;
 
   .version {
     font-size: 0.7rem;
     font-weight: 600;
+    letter-spacing: 0;
+    color: var(--muted);
     vertical-align: super;
     margin-left: 0.2rem;
   }
 }
 
+.setup {
+  // Jedna kolumna: sekcje stoją jedna pod drugą, a sekcja pliku jest ostatnia, na całą szerokość. Druga, wąska
+  // kolumna służy tylko przyciskowi „Ustawienia…” w wierszu nagłówka „Co zrobić z plikiem”.
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  > .action-label {
+    grid-column: 1;
+  }
+
+  > .settings-toggle {
+    grid-column: 2;
+    justify-self: end;
+    align-self: center;
+    margin-bottom: 0.55rem;
+  }
+
+  > .panel-soft:last-child {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 860px) {
+    display: block;
+  }
+}
+
+// Etykieta sekcji jak etykieta pola w D2: 15 px, półgruba, w kolorze nagłówków.
 .field-label {
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--indigo);
-  margin: 0 0 0.6rem;
+  color: var(--heading);
+  margin: 0 0 0.55rem;
 }
 
 .panel-soft {
-  background: var(--surface-2);
-  padding: 1.25rem 1.5rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
+  padding: 1.1rem 1.25rem 1.2rem;
   margin: 0 0 1.5rem;
 }
 
@@ -30,6 +73,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
 }
 
 .standard {
@@ -38,15 +85,20 @@
   grid-template-areas:
     'box name draft'
     'box note note';
-  column-gap: 0.7rem;
+  column-gap: 0.75rem;
   align-items: center;
-  padding: 0.35rem 0;
+  padding: 0.6rem 0.5rem;
+  border-radius: 6px;
   cursor: pointer;
+
+  &:hover {
+    background: #f6f5fb;
+  }
 
   input {
     grid-area: box;
-    width: 1.05rem;
-    height: 1.05rem;
+    width: 1.15rem;
+    height: 1.15rem;
     margin: 0;
     accent-color: var(--indigo);
   }
@@ -66,24 +118,47 @@
   }
 }
 
+// Strefa pliku: ciemny tekst i szare przerywane obramowanie (kontrast ≥ 4,5:1 i ≥ 3:1 na białej karcie), ikona w pomarańczowym
+// kółku jest ozdobą. Te same wartości co w document-check.colors.ts (stan Excel bierze je ze zmiennych --dc-*).
 .dropzone {
+  flex: 1 1 auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  min-height: 7.5rem;
-  padding: 1rem;
-  border: 2px dashed var(--orange);
-  color: var(--orange);
-  background: transparent;
+  gap: 0.9rem;
+  min-height: 13rem;
+  padding: 1.5rem 1rem;
+  border: 1.5px dashed #6b6b6b;
+  border-radius: 16px;
+  color: var(--ink);
+  background: #fafafa;
+  text-align: center;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+
+  b {
+    font-size: 1.1rem;
+  }
 
   .drop-icon {
-    font-size: 2.4rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    border-radius: 50%;
+    background: #fff1e8;
+    color: var(--accent);
+    font-size: 2rem;
     line-height: 1;
   }
 
   &.active {
-    background: #ffe9da;
+    background: #edecf6;
+    border-color: var(--indigo);
+    border-style: solid;
   }
 
   &.disabled {
@@ -91,9 +166,26 @@
   }
 }
 
+// „Wybierz plik” wygląda jak główny przycisk strony (w szablonie ma klasę łącza), wyśrodkowany pod strefą.
 .pick {
-  margin-top: 0.8rem;
+  align-self: center;
+  margin-top: 1rem;
+  padding: 0.55rem 1.5rem;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  color: #fff;
   font-weight: 600;
+
+  &:hover:not(:disabled) {
+    background: var(--primary-hover);
+    border-color: var(--primary-hover);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline-color: var(--indigo);
+  }
 }
 
 .visually-hidden {
@@ -117,6 +209,7 @@
 .box {
   padding: 0.6rem 0.8rem;
   margin: 0 0 0.75rem;
+  border-radius: 6px;
 
   &.error {
     background: #fcebe9;
@@ -136,7 +229,7 @@
     width: 0.9rem;
     height: 0.9rem;
     border: 2px solid var(--line);
-    border-top-color: var(--orange);
+    border-top-color: var(--accent);
     border-radius: 50%;
     animation: spin 0.9s linear infinite;
   }
@@ -151,6 +244,11 @@
 // ---- Raport: nagłówek z werdyktem i faktami, zakładki, bloki standardów z pomarańczowym paskiem.
 .report-head {
   margin: 0 0 1rem;
+  padding: 1.1rem 1.25rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
 }
 
 .title-row {
@@ -163,21 +261,39 @@
 }
 
 .report-title {
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: var(--indigo);
+  color: var(--ink);
   margin: 0;
 }
 
+// Przyciski raportu stoją po prawej stronie także wtedy, gdy nie mieszczą się w wierszu tytułu (Excel ma ich więcej).
 .title-actions {
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-left: auto;
 }
 
+// Werdykt jako pasek: kolor tekstu ze statusu, do tego tło i krawędź (nie sam kolor).
 .verdict {
   font-size: 1.05rem;
-  margin: 0 0 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  padding: 0.55rem 0.85rem;
+  border-left: 4px solid var(--line-strong);
+  border-radius: 0 6px 6px 0;
+  background: var(--page);
+
+  &.status-bad {
+    background: #fcebe9;
+    border-left-color: var(--bad);
+  }
+
+  &.status-ok {
+    background: #e9f6ee;
+    border-left-color: var(--ok);
+  }
 }
 
 .facts {
@@ -209,7 +325,7 @@
     background: transparent;
     color: var(--muted);
     border: 0;
-    border-bottom: 3px solid transparent;
+    border-bottom: 2px solid transparent;
     border-radius: 0;
     margin-bottom: -1px;
     padding: 0.6rem 1rem;
@@ -221,28 +337,193 @@
 
     &.active {
       color: var(--ink);
-      border-bottom-color: var(--orange);
+      border-bottom-color: var(--accent);
     }
   }
+}
+
+// Lista standardów w zakładce „Standardy”: zakładki drugiego poziomu jako pigułki, zawijane przy wąskim oknie.
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+
+  button {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    font-weight: 500;
+
+    &:hover:not(:disabled) {
+      background: var(--surface);
+      border-color: var(--indigo);
+    }
+
+    &.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+  }
+}
+
+.filter-empty {
+  margin: 0.75rem 0 0.25rem;
+}
+
+// Nagłówek listy zgłoszeń (oprawa jak „Szczegóły”): tytuł po lewej, stan filtrów po prawej (gdy działają).
+.list-head {
+  flex: none;
+  // Ta sama wysokość co nagłówek „Szczegóły” z przyciskami, żeby pomarańczowe linie obu paneli stały równo.
+  min-height: 2.35rem;
+  margin-top: 0.4rem;
+
+  .filter-status {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+}
+
+// Wyszukiwanie i filtry nad listą zgłoszeń.
+.findings-filter {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+
+  input[type='search'],
+  select {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 0.35rem 0.5rem;
+
+    &:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 1px;
+    }
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  // Wyszukiwarka z ikoną filtra po prawej.
+  .filter-search {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .filter-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.6rem;
+    border-radius: 6px;
+
+    // Któraś z list filtruje (także przy schowanych listach) albo listy są otwarte.
+    &.active,
+    &[aria-expanded='true'] {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+  }
+
+  .filter-more {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
+
+// Panele zakładek są zawsze w DOM; nieaktywny ma atrybut hidden, który musi wygrać z display: grid (.findings).
+[role='tabpanel'] {
+  &[hidden] {
+    display: none !important;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.mono {
+  font-family: Consolas, 'Courier New', monospace;
 }
 
 .standard-block {
   background: var(--surface);
   margin: 0 0 1.25rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
+  overflow: hidden;
 }
 
+// Pasek standardu: ciemny tekst na białym z pomarańczową krawędzią (biały tekst na pomarańczu miał kontrast 3:1).
 .standard-bar {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
-  padding: 0.75rem 1.25rem;
-  background: var(--orange);
-  color: #fff;
-  border-radius: 4px 4px 0 0;
+  padding: 0.8rem 1.25rem;
+  background: var(--surface);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 
 .standard-body {
   padding: 1rem 1.25rem 1.25rem;
+}
+
+// Zakładka „Standardy”: pasek standardu zwija i rozwija cały blok.
+summary.standard-bar {
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: '▸';
+    display: inline-block;
+    width: 1.2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  h3 {
+    display: inline;
+    margin: 0;
+    font: inherit;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: -2px;
+  }
+}
+
+details.standard-block[open] > summary.standard-bar::before {
+  content: '▾';
+}
+
+details.standard-block:not([open]) > summary.standard-bar {
+  border-bottom: 0;
 }
 
 // Sekcja: zwijany blok z szarym paskiem tytułu, jak w produkcyjnym rozwiązaniu.
@@ -252,11 +533,12 @@
   .section-bar {
     list-style: none;
     cursor: pointer;
-    font-size: 1.05rem;
+    font-size: 0.98rem;
     font-weight: 600;
-    padding: 0.55rem 1rem;
-    background: var(--surface-2);
+    padding: 0.5rem 0.85rem;
+    background: var(--page);
     color: var(--ink);
+    border-radius: 8px;
 
     &::-webkit-details-marker {
       display: none;
@@ -273,6 +555,16 @@
 
   &[open] > .section-bar::before {
     content: '▾';
+  }
+
+  // Sekcja zawsze rozwinięta (zakładka „Standardy”): ten sam pasek, bez znacznika zwijania.
+  &.static > .section-bar {
+    margin: 0;
+    cursor: default;
+
+    &::before {
+      content: none;
+    }
   }
 
   table {
@@ -307,22 +599,40 @@
   }
 }
 
-.outline {
-  margin: 0.6rem 1rem 0.4rem;
-  padding-left: 0;
-  list-style: none;
+// ---- Podgląd miejsca wskazanego w panelu struktury (bez zgłoszenia).
+// Podgląd miejsca stoi w kolumnie szczegółów obok drzewa hierarchii (ramkę daje kolumna).
+.location-preview {
+  margin: 0.9rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--line);
 
-  .level {
-    display: inline-block;
-    min-width: 2rem;
-    font-weight: 600;
-    color: var(--muted);
+  img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--line-strong);
   }
 }
 
-// ---- Wyniki walidacji: lista jako wiersze (numer, waga, kod, fragment); po prawej szczegóły i podgląd.
+// ---- Szczegóły zgłoszenia nowych reguł: instrukcja naprawy i tabela właściwości.
+// „Jak naprawić”: zwykła sekcja szczegółów, w tym samym stylu co „Opis” i „Informacje” (bez tła i paska).
+.fix {
+  margin: 0 0 0.6rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.properties {
+  margin: 0 0 0.8rem;
+  font-size: 0.93rem;
+}
+
+// ---- Zgłoszenia: lista jako wiersze (numer, waga, kod, fragment); po prawej szczegóły i podgląd.
 .no-findings {
   background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
   padding: 2rem 1.25rem;
   text-align: center;
 
@@ -348,10 +658,13 @@
 // Kolumna listy przyklejona do okna: stronicowanie na górze i na dole stoi w miejscu, przewija się tylko lista.
 .findings-list {
   background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
   padding: 0.5rem 0.75rem;
   position: sticky;
   top: 0.5rem;
-  max-height: calc(100vh - 1rem);
+  max-height: calc(100vh - 1rem - var(--footer-height));
   display: flex;
   flex-direction: column;
 
@@ -374,15 +687,17 @@
   .finding {
     width: 100%;
     display: grid;
-    grid-template-columns: 2.4rem auto auto auto auto;
+    // Waga, krytyczność i tytuł stoją obok siebie od lewej krawędzi; numeru pozycji na liście nie ma (jest
+    // w szczegółach: „Pozycja N z M”). Elementy są wyrównane do pierwszego wiersza tytułu.
+    grid-template-columns: auto auto minmax(0, 1fr) auto auto;
+    align-items: start;
     grid-template-areas:
-      'nr severity code occ check'
-      'nr snippet snippet snippet snippet';
-    column-gap: 0.6rem;
-    justify-content: start;
+      'severity crit code occ check'
+      'snippet snippet snippet snippet snippet';
+    column-gap: 0.5rem;
     text-align: left;
     font-weight: 400;
-    padding: 0.45rem 0.5rem 0.45rem 0.3rem;
+    padding: 0.5rem 0.5rem 0.5rem 0.6rem;
     border: 0;
     border-bottom: 1px solid var(--line);
     border-left: 3px solid transparent;
@@ -398,7 +713,7 @@
 
     &.selected {
       background: var(--select-bg);
-      border-left-color: var(--orange);
+      border-left-color: var(--accent);
     }
 
     &.verified {
@@ -406,14 +721,33 @@
     }
 
     .nr {
-      grid-area: nr;
-      color: var(--muted);
-      font-size: 0.85rem;
+      display: none;
     }
 
     .code {
       grid-area: code;
       font-weight: 600;
+    }
+
+    // Odznaka krytyczności stoi zaraz za wagą. Pozostałe elementy wiersza mają pola nazwane wprost, żeby brak odznaki
+    // (starsze API) nie przesuwał ich w wolną kolumnę.
+    app-criticality-badge {
+      grid-area: crit;
+      // W pierwszym wierszu tytułu (nie w połowie wysokości zawiniętego tytułu).
+      align-self: start;
+      margin-top: 0.1rem;
+    }
+
+    > span:nth-child(2) {
+      grid-area: severity;
+    }
+
+    > .muted {
+      grid-area: occ;
+    }
+
+    > .status-ok {
+      grid-area: check;
     }
 
     .snippet {
@@ -439,9 +773,22 @@
   }
 }
 
+// Etykieta sekcji w szczegółach zgłoszenia (wygląd jak „Jak naprawić”).
+.section-label {
+  margin: 0.7rem 0 0.25rem;
+  font-size: 0.95rem;
+}
+
+.preview > .section-label {
+  margin-top: 0;
+}
+
 .finding-detail {
-  padding: 0.9rem 1rem 1rem;
+  padding: 0.9rem 1.1rem 1.1rem;
   background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(28 28 28 / 8%);
   min-height: 10rem;
 
   h3 {
@@ -475,6 +822,7 @@
     letter-spacing: 0.03em;
     padding: 0.1rem 0.45rem;
     border: 1px solid currentColor;
+    border-radius: 4px;
   }
 
   .finding-meta {
@@ -493,7 +841,7 @@
   gap: 0.75rem;
   flex-wrap: wrap;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--orange);
+  border-bottom: 1px solid var(--line);
 
   h3 {
     margin: 0;
@@ -526,6 +874,346 @@
   .original img {
     max-height: 320px;
     width: auto;
-    border-color: var(--orange);
+    border-color: var(--accent);
   }
+}
+
+// ---- Typ pliku: informacja pod kafelkami, standard stały (Excel) z wyborem wersji, komunikaty przy polu pliku.
+// Nowe reguły dotyczą tylko nowych elementów; style ścieżki Word powyżej zostają bez zmian.
+.fixed-standards {
+  // Fokus na szarym panelu w indygo (pomarańczowy z reguły globalnej ma tu za niski kontrast).
+  input:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+
+  // Wiersz z polem ma co najmniej 24 px wysokości (cel dotykowy).
+  .standard,
+  .version {
+    min-height: 1.75rem;
+  }
+
+  .standard {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: 'box name';
+    // Pole jest wymagane – kursor nie sugeruje, że da się je przełączyć.
+    cursor: default;
+  }
+}
+
+// Sekcja „Rodzaj dokumentu” (Word): dwa pola wyboru w fieldset jako kafelki obok siebie i zdanie wyjaśnienia.
+.document-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.75rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+
+  // Fokus na szarym panelu w indygo (pomarańczowy z reguły globalnej ma tu za niski kontrast).
+  input:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.document-kind {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  // Cały kafelek jest celem kliknięcia (dużo ponad 24 × 24 px).
+  min-height: 3.1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--indigo);
+  }
+
+  // Wybór pokazuje samo pole (natywne radio), a kafelek dodatkowo tłem i obramowaniem.
+  &:has(input:checked) {
+    border-color: var(--indigo);
+    background: #edecf6;
+    box-shadow: inset 0 0 0 1px var(--indigo);
+    font-weight: 600;
+  }
+
+  input {
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--indigo);
+  }
+}
+
+.document-kind-hint {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: #4d4d4d;
+}
+
+// ---- Ustawienia (Word): odstępstwa od domyślnych schowane pod przyciskiem przy nagłówku „Co zrobić z plikiem”.
+.action-block {
+  margin: 0 0 1.5rem;
+
+  .action-panel {
+    margin-bottom: 0;
+  }
+
+  .settings-panel {
+    margin: 0;
+  }
+}
+
+// Nagłówek sekcji ustawień (wygląd jak .field-label pozostałych sekcji) z przyciskiem „Ukryj” po prawej, nad panelem.
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.1rem 0 0.55rem;
+}
+
+.settings-title {
+  margin: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+// Pola tekstowe w kolumnach i lista opcji przygotowania dokumentu.
+.setting-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.9rem 1.25rem;
+}
+
+.setting-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  input {
+    width: 100%;
+  }
+}
+
+.setting-name {
+  font-weight: 600;
+}
+
+.setting-hint {
+  font-size: 0.88rem;
+  color: #4d4d4d;
+}
+
+.setting-options {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1rem 0 0;
+  padding: 0.9rem 0 0;
+  min-width: 0;
+
+  legend {
+    padding: 0 0.5rem 0 0;
+    font-weight: 600;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.setting-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+  padding: 0.45rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: #f6f5fb;
+  }
+
+  input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0;
+    accent-color: var(--indigo);
+  }
+
+  .setting-hint {
+    grid-column: 2;
+  }
+}
+
+.changes-title {
+  font-size: 1rem;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.required-note {
+  margin: 0 0 0.9rem 1.75rem;
+  font-size: 0.9rem;
+}
+
+.fixed-intro {
+  margin: 0 0 0.75rem;
+}
+
+// Wersje WCAG jako dwa kafelki wyboru (jak „Rodzaj dokumentu”), każdy z nazwą i zdaniem „kiedy wybrać”.
+.versions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+
+  input:focus-visible {
+    outline: 2px solid var(--indigo);
+    outline-offset: 2px;
+  }
+}
+
+.wcag-version {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.7rem;
+  row-gap: 0.15rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--indigo);
+  }
+
+  &:has(input:checked) {
+    border-color: var(--indigo);
+    background: #edecf6;
+    box-shadow: inset 0 0 0 1px var(--indigo);
+  }
+
+  input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--indigo);
+  }
+
+  .version-name {
+    font-weight: 600;
+  }
+
+  .version-hint {
+    grid-column: 2;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+}
+
+.file-error {
+  margin: 0.8rem 0 0;
+  // Komunikat nie rozciąga się na całą szerokość panelu – czyta się jak dymek przy przycisku „Wybierz plik”.
+  max-width: 46rem;
+}
+
+// Strefa pliku poza ścieżką Word (klasa .upload-accessible i zmienne --dc-* tylko w tym stanie; kolory i test kontrastu:
+// document-check.colors.ts). Reguły Worda powyżej zostają bez zmian. Tekst ≥ 4,5:1, obramowanie i fokus ≥ 3:1 na panelu;
+// stan aktywny (plik nad strefą) zmienia też styl obramowania na ciągły – nie tylko kolor tła.
+.upload-accessible {
+  .dropzone {
+    color: var(--dc-drop-text);
+    border-color: var(--dc-drop-border);
+
+    &.active {
+      background: var(--dc-drop-active-bg);
+      border-style: solid;
+    }
+  }
+
+  .pick:focus-visible {
+    outline-color: var(--dc-focus);
+  }
+}
+
+// ---- Raport Excel: różnice dozwolone wobec raportu Word (reszta to te same klasy i bloki).
+
+// Nagłówek raportu Excel dostaje fokus programowo (tabindex="-1") – obwódka tylko przy fokusie z klawiatury.
+.report-title[tabindex='-1']:focus-visible {
+  outline: 3px solid var(--indigo);
+  outline-offset: 3px;
+}
+
+// Akcja jeszcze nieobsługiwana dla formatu: zablokowany przycisk i odznaka „Dostępne niebawem” (opis przycisku
+// przez aria-describedby). Kolory odznaki jak w kafelku PDF sekcji „Typ pliku” (#fff na #333333, 12,6:1).
+.coming-soon-action {
+  // Odznaka leży na górnej krawędzi przycisku, nie obok niego: rząd przycisków ma wtedy ten sam układ i szerokość
+  // co w raporcie Word i mieści się w wierszu tytułu.
+  position: relative;
+  display: inline-flex;
+
+  .badge {
+    position: absolute;
+    top: -0.65rem;
+    right: 0.5rem;
+    padding: 0 0.4rem;
+    border-radius: 4px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+}
+
+// Typ sprawdzenia (automatycznie / heurystyka / do oceny ręcznej) obok tytułu zgłoszenia – tekstem, nie kolorem.
+.finding-detail .check-type-tag {
+  flex: none;
+  font-size: 0.8rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--indigo);
+  color: var(--ink);
+  background: var(--surface);
+}
+
+// Sekcje Excela w „Podsumowaniu”: komunikaty i zastrzeżenie (kolory --xr-* z xlsx-results.colors.ts).
+.xlsx-summary {
+  .xlsx-notice {
+    background: var(--xr-notice);
+    border: 1px solid var(--xr-notice-border);
+    color: var(--xr-text);
+    padding: 0.6rem 0.9rem;
+    margin: 0.6rem 0 0;
+
+    .mark {
+      display: inline-block;
+      min-width: 1.1em;
+      font-weight: 700;
+      text-align: center;
+    }
+  }
+
 }

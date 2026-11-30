@@ -1,0 +1,85 @@
+Tytuł: Raport z automatycznej analizy: clean.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „clean.docx”
+W skrócie
+Kontrole automatyczne nie zgłosiły żadnych pozycji.
+Człowiek musi jeszcze sprawdzić 6 pozycji – rozdział „Do sprawdzenia przez człowieka”.
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Policzono 23 z 29 kontroli; 6 wymaga sprawdzenia przez człowieka.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | clean.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | Standard pism firmowych 2.0 |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 0 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | – | 0 | 0 |
+| wysoki | – | 0 | 0 |
+| średni | – | 0 | 0 |
+| niski | – | 0 | 0 |
+| Razem | – | 0 | 0 |
+
+Co poprawić w pierwszej kolejności
+Kontrole automatyczne nic nie zgłosiły. Zacznij od rozdziału „Do sprawdzenia przez człowieka”.
+Zgłoszenia
+Kontrole automatyczne nie zgłosiły żadnych pozycji. Pozycje z rozdziału „Do sprawdzenia przez człowieka” nadal wymagają sprawdzenia.
+Do sprawdzenia przez człowieka
+Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
+Tabela 3. Pozycje do sprawdzenia przez człowieka
+| Nr | Co sprawdzić | Wskazówka | Wymaganie |
+| 1 | Hierarchia tagów w wygenerowanym PDF | Sprawdzić na wygenerowanym PDF/UA (drzewo tagów); w DOCX hierarchia nagłówków jest sprawdzana automatycznie. | Standard pism firmowych 2.0 |
+| 2 | Alt text ikon i QR zależny od kontekstu, dekoracje wyłączone | Ikony „tak/nie” i informacji z opisem z kontekstu; QR z przeznaczeniem; pole na naklejkę barcode dekoracyjne; zasoby z OrangeSharing, nie ze zdjęć. | Standard pism firmowych 2.0 |
+| 3 | Znaczniki językowe fragmentów w innym języku | Cytaty, tytuły i rozwinięcia skrótów w innym języku oznaczone miejscowo. | Standard pism firmowych 2.0 |
+| 4 | Sygnatura (SUN Me 8 pt, 270°, prawy dolny róg) i SIGNOTEK | Zgodność z integracją; biały identyfikator SIGNOTEK ocenić osobno pod kątem dostępności. | Standard pism firmowych 2.0 |
+| 5 | Wariant układu (dane rejestrowe, strona tytułowa, pole adresowe) | Dobór układu do rodzaju pisma i położenie danych rejestrowych na stronie ocenić na wydruku; pole adresowe najlepiej puste. Format danych rejestrowych i reguły wybranego układu są sprawdzane automatycznie. | Standard pism firmowych 2.0 |
+| 6 | Pola podpisów, separatory i kontrolki formularza | Linia podpisu 1 px #000000 60 mm; inputy 1 px #696969, 24 px wysokości; checkbox 20 × 20 px. | Standard pism firmowych 2.0 |
+
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+Standard pism firmowych 2.0
+Kontrole ze zgłoszeniami: 0; bez uwag z kontroli automatycznej: 23; do sprawdzenia przez człowieka: 6.
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+Standard pism firmowych 2.0 (23): A4 210 × 297 mm, marginesy 12,7 mm; Wyrównanie do lewej, bez justowania; Czcionka SUN Me (H1: SUN Display), grubość osobno; Interlinia 1,2; Kolory tylko z palety, użyte zgodnie z przeznaczeniem; Style H1–H5 zgodne z tabelą typografii; Tekst podstawowy 10 pt (12/14 pt warunkowo); Łącza #7724FF z podkreśleniem; Odstępy H1: 42,5 pt nad, 34 pt pod; układ dokumentu; Hierarchia nagłówków: start od H1, bez przeskoków; Automatyczny spis treści powyżej 9 stron; Nagłówek „Spis treści” poza spisem, SUN Me Bold 10 pt; Punktory #FF6200/#000000, numery pogrubione; Wiersz nagłówkowy powtarzany, bez pustych komórek, wiersze niepodzielne; Krawędzie 1 pt #000000, nagłówki Bold, lewo/środek w pionie; Tytuł i opis tabeli w tekście alternatywnym; Logo 44 × 10 mm i symbol 22 × 22 mm z tekstem alternatywnym z guidebooka; Stopka SUN Me 8 pt #696969 interlinia 1,2, numer i tytuł („Strona: X z Y. Tytuł”), bez stopki na stronie tytułowej; Dane rejestrowe SUN Me 8 pt #696969, interlinia 1,5; Title „[Tytuł]. Bank”, Author = bank; Język dokumentu ustawiony; Warianty zagnieżdżone i domknięte, kolory znaczników, [lub] zamiast ukośnika; Napis WZÓR na każdej stronie, SUN Me Bold 28 pt.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 30, nagłówki: 7, tabele: 1, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 0, niski: 0.
+Tabela 4. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Standard pism firmowych 2.0 | 100 na 100 | 23 | bez wykrytych problemów: 23 ¶ z ostrzeżeniem: 0 ¶ z błędem: 0 ¶ pominięte (ręczne): 6 | 68 z 68 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 23 (bez wykrytych problemów: 23, z ostrzeżeniem: 0, z błędem: 0); pominięto: 6 (weryfikacja ręczna). Suma wag: 68 z 68.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 4

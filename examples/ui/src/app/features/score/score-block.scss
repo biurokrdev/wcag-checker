@@ -1,0 +1,146 @@
+// Kolory wyłącznie ze zmiennych --sc-* (score.colors.ts); kontrast liczy score.colors.spec.ts.
+:host {
+  display: block;
+}
+
+.score-block {
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.25rem;
+  // Ramka karty jak w pozostałych kartach ekranu (globalne --line); ciemne obramowanie ma tylko tor paska.
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--sc-surface);
+  color: var(--sc-text);
+}
+
+.score-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--sc-text);
+}
+
+.score-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+.score-value {
+  margin: 0;
+  white-space: nowrap;
+
+  .number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .of {
+    font-size: 1rem;
+    color: var(--sc-text-soft);
+  }
+
+  .no-data {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+}
+
+.no-data-note {
+  margin: 0;
+  color: var(--sc-text-soft);
+}
+
+// Pasek: tor z obramowaniem (3:1 względem tła bloku) i wypełnienie w neutralnym indygo (3:1 względem toru).
+.meter {
+  flex: 1 1 14rem;
+  min-width: 10rem;
+  height: 1rem;
+  border: 1px solid var(--sc-meter-border);
+  border-radius: 0.5rem;
+  background: var(--sc-meter-track);
+  overflow: hidden;
+
+  .fill {
+    height: 100%;
+    background: var(--sc-meter-fill);
+  }
+}
+
+// Pokrycie wskaźnika: zwykłe zdanie tuż pod wartością, zawsze widoczne.
+.score-coverage {
+  margin: 0.5rem 0 0;
+  color: var(--sc-text);
+}
+
+.score-disclaimer {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid var(--sc-disclaimer-border);
+  background: var(--sc-disclaimer-bg);
+  color: var(--sc-text);
+  font-weight: 600;
+}
+
+.crit-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.75rem;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .count {
+    font-weight: 700;
+  }
+}
+
+table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+
+  caption {
+    padding: 0.25rem 0;
+    text-align: left;
+    font-weight: 600;
+    color: var(--sc-text);
+  }
+
+  th,
+  td {
+    padding: 0.3rem 0.5rem;
+    border-bottom: 1px solid var(--sc-meter-border);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+
+  thead th {
+    font-weight: 600;
+    color: var(--sc-text-soft);
+  }
+}
+
+.score-how {
+  margin-top: 0.75rem;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--sc-text);
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+  }
+}

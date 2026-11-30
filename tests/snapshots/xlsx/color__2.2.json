@@ -1,0 +1,2069 @@
+{
+  "isReadable": true,
+  "failure": "None",
+  "wcagVersion": "2.2",
+  "profileName": "WCAG 2.2 AA (arkusz Excel)",
+  "summary": "Wykryto automatycznie problemy (błędy: 9, ostrzeżenia: 7, do weryfikacji: 4). 13 kryteriów wymaga oceny ręcznej (w całości lub w części).",
+  "disclaimer": "Wynik automatyczny nie potwierdza zgodności z WCAG",
+  "workbook": {
+    "title": "Paleta kolorów – przypadki kontrastu",
+    "language": "pl-PL",
+    "sheets": 4,
+    "hiddenSheets": 0,
+    "cells": 214,
+    "tables": 4,
+    "images": 0,
+    "charts": 3,
+    "hasMacros": false,
+    "isStrict": false,
+    "isEmpty": false
+  },
+  "counts": {
+    "errors": 9,
+    "warnings": 7,
+    "needsReview": 4,
+    "info": 0,
+    "manualChecks": 15
+  },
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 9,
+    "medium": 7,
+    "low": 4
+  },
+  "score": {
+    "label": "Wskaźnik automatyczny",
+    "value": 54,
+    "totals": {
+      "counted": 4,
+      "passed": 1,
+      "warned": 2,
+      "failed": 1,
+      "excluded": 51,
+      "weightTotal": 14,
+      "weightEarned": 7.5,
+      "value": 54
+    },
+    "parts": [
+      {
+        "key": "wcag/2.2",
+        "name": "WCAG 2.2 AA (arkusz Excel)",
+        "value": 54,
+        "totals": {
+          "counted": 4,
+          "passed": 1,
+          "warned": 2,
+          "failed": 1,
+          "excluded": 51,
+          "weightTotal": 14,
+          "weightEarned": 7.5,
+          "value": 54
+        },
+        "items": [
+          {
+            "id": "1.1.1",
+            "name": "1.1.1 Treść nietekstowa",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.1",
+            "name": "1.2.1 Tylko audio lub tylko wideo (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.2",
+            "name": "1.2.2 Napisy rozszerzone (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.3",
+            "name": "1.2.3 Audiodeskrypcja lub alternatywa tekstowa dla mediów (nagranie)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.4",
+            "name": "1.2.4 Napisy rozszerzone (na żywo)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.2.5",
+            "name": "1.2.5 Audiodeskrypcja (nagranie)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.1",
+            "name": "1.3.1 Informacje i relacje",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.2",
+            "name": "1.3.2 Zrozumiała kolejność",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.3",
+            "name": "1.3.3 Właściwości zmysłowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.4",
+            "name": "1.3.4 Orientacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.3.5",
+            "name": "1.3.5 Określenie pożądanej wartości",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.1",
+            "name": "1.4.1 Użycie koloru",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Warned"
+          },
+          {
+            "id": "1.4.2",
+            "name": "1.4.2 Kontrola odtwarzania dźwięku",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.3",
+            "name": "1.4.3 Kontrast (minimum)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "1.4.4",
+            "name": "1.4.4 Zmiana rozmiaru tekstu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.5",
+            "name": "1.4.5 Obrazy tekstu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.10",
+            "name": "1.4.10 Dopasowanie do ekranu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.11",
+            "name": "1.4.11 Kontrast elementów nietekstowych",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Warned"
+          },
+          {
+            "id": "1.4.12",
+            "name": "1.4.12 Odstępy w tekście",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "1.4.13",
+            "name": "1.4.13 Treść spod kursora lub fokusu",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.1",
+            "name": "2.1.1 Klawiatura",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.2",
+            "name": "2.1.2 Bez pułapki na klawiaturę",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.1.4",
+            "name": "2.1.4 Jednoznakowe skróty klawiaturowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.2.1",
+            "name": "2.2.1 Dostosowanie czasu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.2.2",
+            "name": "2.2.2 Pauza, zatrzymanie, ukrycie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.3.1",
+            "name": "2.3.1 Trzy błyski lub wartości poniżej progu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.1",
+            "name": "2.4.1 Możliwość pominięcia bloków",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.2",
+            "name": "2.4.2 Tytuł strony",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Passed"
+          },
+          {
+            "id": "2.4.3",
+            "name": "2.4.3 Kolejność fokusu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.4",
+            "name": "2.4.4 Cel łącza (w kontekście)",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.5",
+            "name": "2.4.5 Wiele dróg",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.6",
+            "name": "2.4.6 Nagłówki i etykiety",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.7",
+            "name": "2.4.7 Widoczny fokus",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.4.11",
+            "name": "2.4.11 Fokus niezasłonięty (minimum)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.1",
+            "name": "2.5.1 Gesty dotykowe",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.2",
+            "name": "2.5.2 Rezygnacja ze wskazania",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.3",
+            "name": "2.5.3 Etykieta w nazwie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.4",
+            "name": "2.5.4 Aktywowanie ruchem",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.7",
+            "name": "2.5.7 Ruchy przeciągania",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "2.5.8",
+            "name": "2.5.8 Rozmiar celu (minimum)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.1.1",
+            "name": "3.1.1 Język strony",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.1.2",
+            "name": "3.1.2 Język części",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.1",
+            "name": "3.2.1 Po otrzymaniu fokusu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.2",
+            "name": "3.2.2 Podczas wprowadzania danych",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.3",
+            "name": "3.2.3 Spójna nawigacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.4",
+            "name": "3.2.4 Spójna identyfikacja",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.2.6",
+            "name": "3.2.6 Spójna pomoc",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.1",
+            "name": "3.3.1 Identyfikacja błędu",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.2",
+            "name": "3.3.2 Etykiety lub instrukcje",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.3",
+            "name": "3.3.3 Sugestie korekty błędów",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.4",
+            "name": "3.3.4 Zapobieganie błędom (prawnym, finansowym, w danych)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.7",
+            "name": "3.3.7 Zbędne ponowne wprowadzanie",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "3.3.8",
+            "name": "3.3.8 Dostępne uwierzytelnianie (minimum)",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.2",
+            "name": "4.1.2 Nazwa, rola, wartość",
+            "level": "A",
+            "weight": 4,
+            "outcome": "Excluded"
+          },
+          {
+            "id": "4.1.3",
+            "name": "4.1.3 Komunikaty o stanie",
+            "level": "AA",
+            "weight": 3,
+            "outcome": "Excluded"
+          }
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #999999 na tle #FFFFFF ma kontrast 2,8:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #767676 (kontrast 4,5:1).",
+      "location": "Kontrast!B2",
+      "key": "0000|Cell|0000002|00002|B2|",
+      "snippet": "Szary tekst na białym tle",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "2,8:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#999999"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#767676"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #C0C0C0 na tle #FFFFFF ma kontrast 1,8:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #757575 (kontrast 4,6:1).",
+      "location": "Kontrast!B5",
+      "key": "0000|Cell|0000005|00002|B5|",
+      "snippet": "Srebrny z palety indeksowanej",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "1,8:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#C0C0C0"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "indeks 22"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#757575"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #959595 na tle #FFFFFF ma kontrast 2,9:1, a wymagane jest co najmniej 3:1 (duży tekst: 14 pt, pogrubiony). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #949494 (kontrast 3,0:1).",
+      "location": "Kontrast!B8",
+      "key": "0000|Cell|0000008|00002|B8|",
+      "snippet": "Duży tekst pod progiem",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "2,9:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "3:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#959595"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "14 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "tak"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#949494"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #949494 na tle #FFFFFF ma kontrast 3,0:1, a wymagane jest co najmniej 4,5:1 (tekst 14 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #767676 (kontrast 4,5:1).",
+      "location": "Kontrast!B9",
+      "key": "0000|Cell|0000009|00002|B9|",
+      "snippet": "Tekst 14 pt bez pogrubienia",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "3,0:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#949494"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "14 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#767676"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #777777 na tle #FFFFFF ma kontrast 4,4:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #767676 (kontrast 4,5:1).",
+      "location": "Kontrast!B12",
+      "key": "0000|Cell|0000012|00002|B12|",
+      "snippet": "Tekst tuż pod progiem",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "4,4:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#777777"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#767676"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #FFFFFF na tle #FFC000 ma kontrast 1,6:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #545454 (kontrast 4,6:1).",
+      "location": "Kontrast!B13",
+      "key": "0000|Cell|0000013|00002|B13|",
+      "snippet": "Biały tekst na jasnym wypełnieniu",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "1,6:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFC000"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "RGB"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#545454"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Fragment tekstu „pilne” #FF0000 na tle #FFFFFF ma kontrast 3,9:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #ED0000 (kontrast 4,5:1).",
+      "location": "Kontrast!B17",
+      "key": "0000|Cell|0000017|00002|B17|",
+      "snippet": "pilne",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "3,9:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#FF0000"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Fragment tekstu",
+          "value": "pilne"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#ED0000"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #1F3864 na tle #203764 ma kontrast 1,0:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #96A1B6 (kontrast 4,5:1).",
+      "location": "Kontrast!B18",
+      "key": "0000|Cell|0000018|00002|B18|",
+      "snippet": "Ciemny tekst na ciemnym tle",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "1,0:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#1F3864"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#203764"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "RGB"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#96A1B6"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Error",
+      "criticality": "High",
+      "checkType": "Auto",
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #999999 na tle #FFFFFF ma kontrast 2,8:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest pewna: oba kolory są zapisane w pliku wprost.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #767676 (kontrast 4,5:1).",
+      "location": "'Zakres szarości'!A2:C39",
+      "key": "0001|Range|0000002|00001|A2:C39|",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "2,8:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#999999"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "pewna"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "114"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#767676"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.9,
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst #8EA9DB na tle #FFFFFF ma kontrast 2,3:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Para kolorów jest przybliżona – wymaga potwierdzenia: kolor motywu albo kolor z odcieniem jest przeliczany i może nieznacznie różnić się od koloru wyświetlanego w Excelu.",
+      "fixInstruction": "Zmień kolor czcionki albo wypełnienia tak, aby kontrast wynosił co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego): zaznacz komórki i użyj Narzędzia główne → Kolor czcionki albo Narzędzia główne → Kolor wypełnienia. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #637699 (kontrast 4,5:1).",
+      "location": "Kontrast!B3",
+      "key": "0000|Cell|0000003|00002|B3|",
+      "snippet": "Tekst w kolorze motywu z tint",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "2,3:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#8EA9DB"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "motyw 4 (akcent 1) z odcieniem +40%"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "przybliżona"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#637699"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST-CF",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.8,
+      "title": "Za niski kontrast tekstu po zadziałaniu formatowania warunkowego",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Gdy zadziała reguła formatowania warunkowego (wartość komórki mniejsza niż próg, priorytet 1), tekst #FF0000 na tle #FFFFFF ma kontrast 3,9:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Kolor czcionki nadaje reguła, a tło pochodzi ze stylu komórek zakresu (najgorszy przypadek). Wynik jest warunkowy – zależy od danych w komórkach.",
+      "fixInstruction": "Zmień format nadawany przez regułę: Narzędzia główne → Formatowanie warunkowe → Zarządzaj regułami → Edytuj regułę → Formatuj, a potem wybierz kolor czcionki i wypełnienia o kontraście co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego). Jeżeli reguła zmienia tylko jeden z kolorów, ustaw w niej oba, żeby wynik nie zależał od stylu komórki. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #ED0000 (kontrast 4,5:1).",
+      "location": "'Formatowanie warunkowe'!B2:B6",
+      "key": "0002|Range|0000002|00002|B2:B6|",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "3,9:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#FF0000"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "styl różnicowy reguły: RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "styl komórki: brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Reguła",
+          "value": "wartość komórki mniejsza niż próg, priorytet 1"
+        },
+        {
+          "name": "Zakres reguły",
+          "value": "B2:B6"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "5 z 5 komórek z treścią"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#ED0000"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST-CF",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.8,
+      "title": "Za niski kontrast tekstu po zadziałaniu formatowania warunkowego",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Gdy zadziała reguła formatowania warunkowego (tekst zawiera „błąd”, priorytet 4), tekst #FFFFFF na tle #FFFF00 ma kontrast 1,0:1, a wymagane jest co najmniej 4,5:1 (tekst 11 pt). Oba kolory nadaje reguła. Wynik jest warunkowy – zależy od danych w komórkach.",
+      "fixInstruction": "Zmień format nadawany przez regułę: Narzędzia główne → Formatowanie warunkowe → Zarządzaj regułami → Edytuj regułę → Formatuj, a potem wybierz kolor czcionki i wypełnienia o kontraście co najmniej 4,5:1 (3:1 dla tekstu od 18 pt albo od 14 pt pogrubionego). Jeżeli reguła zmienia tylko jeden z kolorów, ustaw w niej oba, żeby wynik nie zależał od stylu komórki. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu. Najbliższy kolor czcionki spełniający próg na tym tle: #707070 (kontrast 4,6:1).",
+      "location": "'Formatowanie warunkowe'!D2:D6",
+      "key": "0002|Range|0000002|00004|D2:D6|",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "1,0:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFF00"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "styl różnicowy reguły: RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "styl różnicowy reguły: RGB"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Reguła",
+          "value": "tekst zawiera „błąd”, priorytet 4"
+        },
+        {
+          "name": "Zakres reguły",
+          "value": "D2:D6"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "5 z 5 komórek z treścią"
+        },
+        {
+          "name": "Proponowany kolor tekstu",
+          "value": "#707070"
+        }
+      ]
+    },
+    {
+      "code": "XL-CHART-COLOR",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.8,
+      "title": "Serie wykresu rozróżnione wyłącznie kolorem",
+      "wcag": [
+        "1.4.1"
+      ],
+      "message": "Serie wykresu są rozróżnione wyłącznie kolorem: „Produkt A” (#FF0000) i „Produkt B” (#00B050) – kontrast 1,3:1; „Produkt B” (#00B050) i „Produkt C” (#FFFF00) – kontrast 2,6:1. Serie nie mają wypełnienia deseniem, różnych znaczników, różnych stylów linii ani etykiet danych, a ich kolory różnią się jasnością mniej niż 3:1.",
+      "fixInstruction": "Dodaj wyróżnik inny niż kolor: zaznacz serię i wybierz Formatuj serię danych → Wypełnienie → Wypełnienie deseniem (wykres liniowy: Formatuj serię danych → Znacznik oraz Typ kreski) albo włącz Dodaj element wykresu → Etykiety danych. Kolory o wyraźnie różnej jasności ustawisz w Projekt wykresu → Zmień kolory. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "Wykres „Wykres 1” na arkuszu „Wykresy kolorów”",
+      "key": "0003|Chart|0000001|00006|Wykres 1|2",
+      "snippet": "Sprzedaż produktów – kolumny",
+      "evidence": [
+        {
+          "name": "Typ wykresu",
+          "value": "bar"
+        },
+        {
+          "name": "Liczba serii",
+          "value": "3"
+        },
+        {
+          "name": "Liczba par bez wyróżnika innego niż kolor",
+          "value": "2"
+        },
+        {
+          "name": "Para serii",
+          "value": "„Produkt A” (#FF0000) i „Produkt B” (#00B050) – kontrast 1,3:1"
+        },
+        {
+          "name": "Para serii",
+          "value": "„Produkt B” (#00B050) i „Produkt C” (#FFFF00) – kontrast 2,6:1"
+        }
+      ]
+    },
+    {
+      "code": "XL-CHART-CONTRAST",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.8,
+      "title": "Za niski kontrast serii wykresu",
+      "wcag": [
+        "1.4.11"
+      ],
+      "message": "Kontrast serii wykresu jest niższy od 3:1: „Produkt B” #00B050 względem tła #FFFFFF: 2,8:1; „Produkt C” #FFFF00 względem tła #FFFFFF: 1,0:1; „Produkt A” #FF0000 względem sąsiedniej serii „Produkt B” #00B050: 1,3:1; „Produkt B” #00B050 względem sąsiedniej serii „Produkt C” #FFFF00: 2,6:1. Serie te nie mają etykiet danych niosących tę samą informację. Wymaga potwierdzenia, czy elementy te są niezbędne do zrozumienia wykresu.",
+      "fixInstruction": "Zmień kolory serii tak, aby każda miała kontrast co najmniej 3:1 względem tła obszaru kreślenia i sąsiedniej serii: Projekt wykresu → Zmień kolory albo Formatuj serię danych → Wypełnienie (na wykresie liniowym: Linia). Zamiast tego możesz dodać obramowanie serii (Formatuj serię danych → Obramowanie), Wypełnienie deseniem albo Dodaj element wykresu → Etykiety danych. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "Wykres „Wykres 1” na arkuszu „Wykresy kolorów”",
+      "key": "0003|Chart|0000001|00006|Wykres 1|2",
+      "snippet": "Sprzedaż produktów – kolumny",
+      "evidence": [
+        {
+          "name": "Najniższy kontrast",
+          "value": "1,0:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "3:1"
+        },
+        {
+          "name": "Tło obszaru kreślenia",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Typ wykresu",
+          "value": "bar"
+        },
+        {
+          "name": "Liczba elementów poniżej progu",
+          "value": "4"
+        },
+        {
+          "name": "Element",
+          "value": "„Produkt B” #00B050 względem tła #FFFFFF: 2,8:1"
+        },
+        {
+          "name": "Element",
+          "value": "„Produkt C” #FFFF00 względem tła #FFFFFF: 1,0:1"
+        },
+        {
+          "name": "Element",
+          "value": "„Produkt A” #FF0000 względem sąsiedniej serii „Produkt B” #00B050: 1,3:1"
+        },
+        {
+          "name": "Element",
+          "value": "„Produkt B” #00B050 względem sąsiedniej serii „Produkt C” #FFFF00: 2,6:1"
+        }
+      ]
+    },
+    {
+      "code": "XL-CHART-COLOR",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.8,
+      "title": "Serie wykresu rozróżnione wyłącznie kolorem",
+      "wcag": [
+        "1.4.1"
+      ],
+      "message": "Serie wykresu są rozróżnione wyłącznie kolorem: „Produkt A” (#FF0000) i „Produkt B” (#00B050) – kontrast 1,3:1; „Produkt A” (#FF0000) i „Produkt C” (#0070C0) – kontrast 1,2:1; „Produkt B” (#00B050) i „Produkt C” (#0070C0) – kontrast 1,7:1. Serie nie mają wypełnienia deseniem, różnych znaczników, różnych stylów linii ani etykiet danych, a ich kolory różnią się jasnością mniej niż 3:1.",
+      "fixInstruction": "Dodaj wyróżnik inny niż kolor: zaznacz serię i wybierz Formatuj serię danych → Wypełnienie → Wypełnienie deseniem (wykres liniowy: Formatuj serię danych → Znacznik oraz Typ kreski) albo włącz Dodaj element wykresu → Etykiety danych. Kolory o wyraźnie różnej jasności ustawisz w Projekt wykresu → Zmień kolory. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "Wykres „Wykres 2” na arkuszu „Wykresy kolorów”",
+      "key": "0003|Chart|0000017|00006|Wykres 2|3",
+      "snippet": "Sprzedaż produktów – linie",
+      "evidence": [
+        {
+          "name": "Typ wykresu",
+          "value": "line"
+        },
+        {
+          "name": "Liczba serii",
+          "value": "3"
+        },
+        {
+          "name": "Liczba par bez wyróżnika innego niż kolor",
+          "value": "3"
+        },
+        {
+          "name": "Para serii",
+          "value": "„Produkt A” (#FF0000) i „Produkt B” (#00B050) – kontrast 1,3:1"
+        },
+        {
+          "name": "Para serii",
+          "value": "„Produkt A” (#FF0000) i „Produkt C” (#0070C0) – kontrast 1,2:1"
+        },
+        {
+          "name": "Para serii",
+          "value": "„Produkt B” (#00B050) i „Produkt C” (#0070C0) – kontrast 1,7:1"
+        }
+      ]
+    },
+    {
+      "code": "XL-CHART-CONTRAST",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "checkType": "Heuristic",
+      "confidence": 0.8,
+      "title": "Za niski kontrast serii wykresu",
+      "wcag": [
+        "1.4.11"
+      ],
+      "message": "Kontrast serii wykresu jest niższy od 3:1: „Produkt B” #00B050 względem tła #FFFFFF: 2,8:1. Serie te nie mają etykiet danych niosących tę samą informację. Wymaga potwierdzenia, czy elementy te są niezbędne do zrozumienia wykresu.",
+      "fixInstruction": "Zmień kolory serii tak, aby każda miała kontrast co najmniej 3:1 względem tła obszaru kreślenia i sąsiedniej serii: Projekt wykresu → Zmień kolory albo Formatuj serię danych → Wypełnienie (na wykresie liniowym: Linia). Zamiast tego możesz dodać obramowanie serii (Formatuj serię danych → Obramowanie), Wypełnienie deseniem albo Dodaj element wykresu → Etykiety danych. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "Wykres „Wykres 2” na arkuszu „Wykresy kolorów”",
+      "key": "0003|Chart|0000017|00006|Wykres 2|3",
+      "snippet": "Sprzedaż produktów – linie",
+      "evidence": [
+        {
+          "name": "Najniższy kontrast",
+          "value": "2,8:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "3:1"
+        },
+        {
+          "name": "Tło obszaru kreślenia",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Typ wykresu",
+          "value": "line"
+        },
+        {
+          "name": "Liczba elementów poniżej progu",
+          "value": "1"
+        },
+        {
+          "name": "Element",
+          "value": "„Produkt B” #00B050 względem tła #FFFFFF: 2,8:1"
+        }
+      ]
+    },
+    {
+      "code": "XL-CONTRAST",
+      "severity": "NeedsReview",
+      "criticality": "Low",
+      "checkType": "Heuristic",
+      "confidence": 0.5,
+      "title": "Za niski kontrast tekstu względem tła komórki",
+      "wcag": [
+        "1.4.3"
+      ],
+      "message": "Tekst ma ten sam kolor co tło komórki (#FFFFFF, kontrast 1:1) – treść jest niewidoczna. Jeżeli ukryto ją celowo (np. instrukcję przeznaczoną dla czytników ekranu), kryterium 1.4.3 jej nie dotyczy; w przeciwnym razie zmień kolor czcionki.",
+      "fixInstruction": "Jeżeli tekst ma być widoczny, nadaj mu kolor kontrastujący z tłem: Narzędzia główne → Kolor czcionki (np. Automatyczny). Jeżeli jest ukryty celowo, nic nie zmieniaj. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "Kontrast!B19",
+      "key": "0000|Cell|0000019|00002|B19|",
+      "snippet": "Tekst niewidoczny",
+      "evidence": [
+        {
+          "name": "Kontrast",
+          "value": "1,0:1"
+        },
+        {
+          "name": "Wymagany kontrast",
+          "value": "4,5:1"
+        },
+        {
+          "name": "Kolor tekstu",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Kolor tła",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Zapis koloru tekstu",
+          "value": "RGB"
+        },
+        {
+          "name": "Zapis koloru tła",
+          "value": "brak wypełnienia (przyjęto białe tło)"
+        },
+        {
+          "name": "Rozmiar czcionki",
+          "value": "11 pt"
+        },
+        {
+          "name": "Pogrubienie",
+          "value": "nie"
+        },
+        {
+          "name": "Para kolorów",
+          "value": "tekst w kolorze tła"
+        },
+        {
+          "name": "Liczba komórek",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "code": "XL-COLOR-ONLY",
+      "severity": "NeedsReview",
+      "criticality": "Low",
+      "checkType": "Heuristic",
+      "confidence": 0.6,
+      "title": "Informacja może być przekazywana wyłącznie kolorem",
+      "wcag": [
+        "1.4.1"
+      ],
+      "message": "Reguła formatowania warunkowego (wartość komórki mniejsza niż próg, priorytet 1) zmienia wyłącznie kolor czcionki (#FF0000). Jeżeli kolor niesie tu informację, której nie ma w tekście komórki ani obok, osoby nierozróżniające kolorów jej nie odbiorą – wymaga oceny człowieka.",
+      "fixInstruction": "Dodaj wyróżnik inny niż kolor: Narzędzia główne → Formatowanie warunkowe → Zarządzaj regułami → Edytuj regułę → Formatuj (np. pogrubienie, obramowanie albo format liczbowy z dopiskiem) albo zastąp regułę zestawem ikon o różnych kształtach; możesz też podać tę samą informację tekstem w sąsiedniej kolumnie. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "'Formatowanie warunkowe'!B2:B6",
+      "key": "0002|Range|0000002|00002|B2:B6|",
+      "evidence": [
+        {
+          "name": "Sposób użycia koloru",
+          "value": "formatowanie warunkowe zmieniające tylko kolor"
+        },
+        {
+          "name": "Reguła",
+          "value": "wartość komórki mniejsza niż próg, priorytet 1"
+        },
+        {
+          "name": "Zakres reguły",
+          "value": "B2:B6"
+        },
+        {
+          "name": "Kolor czcionki reguły",
+          "value": "#FF0000"
+        }
+      ]
+    },
+    {
+      "code": "XL-COLOR-ONLY",
+      "severity": "NeedsReview",
+      "criticality": "Low",
+      "checkType": "Heuristic",
+      "confidence": 0.5,
+      "title": "Informacja może być przekazywana wyłącznie kolorem",
+      "wcag": [
+        "1.4.1"
+      ],
+      "message": "Reguła formatowania warunkowego (skala kolorów, priorytet 3) koloruje komórki skalą kolorów (#F8696B, #FFEB84, #63BE7B) – jedynym wyróżnikiem jest kolor tła. Jeżeli kolor niesie tu informację, której nie ma w tekście komórki ani obok, osoby nierozróżniające kolorów jej nie odbiorą – wymaga oceny człowieka.",
+      "fixInstruction": "Dodaj wyróżnik inny niż kolor: Narzędzia główne → Formatowanie warunkowe → Zarządzaj regułami → Edytuj regułę → Formatuj (np. pogrubienie, obramowanie albo format liczbowy z dopiskiem) albo zastąp regułę zestawem ikon o różnych kształtach; możesz też podać tę samą informację tekstem w sąsiedniej kolumnie. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "'Formatowanie warunkowe'!C2:C6",
+      "key": "0002|Range|0000002|00003|C2:C6|",
+      "evidence": [
+        {
+          "name": "Sposób użycia koloru",
+          "value": "skala kolorów"
+        },
+        {
+          "name": "Reguła",
+          "value": "skala kolorów, priorytet 3"
+        },
+        {
+          "name": "Zakres reguły",
+          "value": "C2:C6"
+        },
+        {
+          "name": "Kolory skali",
+          "value": "#F8696B, #FFEB84, #63BE7B"
+        }
+      ]
+    },
+    {
+      "code": "XL-COLOR-ONLY",
+      "severity": "NeedsReview",
+      "criticality": "Low",
+      "checkType": "Heuristic",
+      "confidence": 0.6,
+      "title": "Informacja może być przekazywana wyłącznie kolorem",
+      "wcag": [
+        "1.4.1"
+      ],
+      "message": "Reguła formatowania warunkowego (tekst zawiera „błąd”, priorytet 4) zmienia wyłącznie kolor czcionki (#FFFFFF) i kolor wypełnienia (#FFFF00). Jeżeli kolor niesie tu informację, której nie ma w tekście komórki ani obok, osoby nierozróżniające kolorów jej nie odbiorą – wymaga oceny człowieka.",
+      "fixInstruction": "Dodaj wyróżnik inny niż kolor: Narzędzia główne → Formatowanie warunkowe → Zarządzaj regułami → Edytuj regułę → Formatuj (np. pogrubienie, obramowanie albo format liczbowy z dopiskiem) albo zastąp regułę zestawem ikon o różnych kształtach; możesz też podać tę samą informację tekstem w sąsiedniej kolumnie. Wynik sprawdź w Recenzja → Sprawdź ułatwienia dostępu.",
+      "location": "'Formatowanie warunkowe'!D2:D6",
+      "key": "0002|Range|0000002|00004|D2:D6|",
+      "evidence": [
+        {
+          "name": "Sposób użycia koloru",
+          "value": "formatowanie warunkowe zmieniające tylko kolor"
+        },
+        {
+          "name": "Reguła",
+          "value": "tekst zawiera „błąd”, priorytet 4"
+        },
+        {
+          "name": "Zakres reguły",
+          "value": "D2:D6"
+        },
+        {
+          "name": "Kolor czcionki reguły",
+          "value": "#FFFFFF"
+        },
+        {
+          "name": "Kolor wypełnienia reguły",
+          "value": "#FFFF00"
+        }
+      ]
+    }
+  ],
+  "manualChecks": [
+    {
+      "id": "manual-1.1.1:nontext",
+      "wcag": [
+        "1.1.1"
+      ],
+      "question": "Czy tekst alternatywny każdego obrazu, kształtu i wykresu oddaje jego treść i funkcję, a obiekty czysto dekoracyjne są oznaczone jako dekoracyjne?",
+      "hint": "Kliknij obiekt prawym przyciskiem myszy → Wyświetl tekst alternatywny (starsze wersje: Edytuj tekst alternatywny)."
+    },
+    {
+      "id": "manual-1.3.1:structure",
+      "wcag": [
+        "1.3.1"
+      ],
+      "question": "Czy dla każdego zestawu danych da się ustalić – programowo albo z tekstu – które komórki są nagłówkami wierszy i kolumn i do których danych się odnoszą?",
+      "hint": "Zaznacz komórkę w danych: karta Projekt tabeli pojawia się tylko dla Tabeli Excela; pole „Wiersz nagłówka” pokazuje, czy tabela ma nagłówki."
+    },
+    {
+      "id": "manual-1.3.2:nontext",
+      "wcag": [
+        "1.3.2"
+      ],
+      "question": "Czy treść czytana w kolejności komórek i obiektów (od A1, arkusz po arkuszu) zachowuje sens, także tam, gdzie użyto pól tekstowych i obiektów pływających?"
+    },
+    {
+      "id": "manual-1.3.3:structure",
+      "wcag": [
+        "1.3.3"
+      ],
+      "question": "Czy instrukcje w skoroszycie są zrozumiałe bez odwoływania się wyłącznie do koloru, kształtu, rozmiaru lub położenia (np. „wypełnij żółte pola”, „tabela po prawej”)?"
+    },
+    {
+      "id": "manual-1.4.1:color",
+      "wcag": [
+        "1.4.1"
+      ],
+      "code": "XL-COLOR-ONLY",
+      "question": "Czy każda informacja przekazana kolorem (statusy, wartości ujemne, serie wykresu, wyróżnienia), także kolorem wypełnienia albo czcionki nadanym komórkom ręcznie, jest dostępna także w inny widoczny sposób: tekstem, znakiem, wzorem, etykietą?",
+      "hint": "Skoroszyt ma komórki z ręcznie nadanym kolorem wypełnienia albo czcionki (np. pokolorowane wiersze, statusy, pola do wypełnienia) – narzędzie nie rozpoznaje znaczenia takich kolorów. Obejrzyj arkusz bez kolorów, np. w podglądzie wydruku czarno-białego (Układ strony → Ustawienia strony → Arkusz → Czarno-biały): jeżeli jakaś informacja znika, dopisz ją tekstem w komórce albo obok."
+    },
+    {
+      "id": "manual-1.4.3:color",
+      "wcag": [
+        "1.4.3"
+      ],
+      "code": "XL-CONTRAST",
+      "question": "Czy tekst na tle z obrazu, gradientu, wzoru lub w kolorach automatycznych, a także tekst w tabelach ze stylem tabeli, w kształtach, na wykresach i w obrazach (obrazy tekstu), jest wyraźnie czytelny (kontrast co najmniej 4,5:1, dla dużego tekstu 3:1)?",
+      "hint": "Narzędzie ocenia kontrast tylko z formatowania komórek; nie ocenia stylów tabel, obrazów tła arkusza (Układ strony → Tło), tekstu w obiektach ani tekstu w obrazach. W tym skoroszycie: tekst w kształtach, polach tekstowych i na wykresach (tytuły, etykiety osi i danych, legenda) – zaznacz obiekt i sprawdź Formatuj kształt → Opcje tekstu → Wypełnienie tekstu oraz wypełnienie kształtu lub obszaru wykresu; komórki z wypełnieniem deseniem albo gradientem, ocenione w przybliżeniu – sprawdź Formatuj komórki → Wypełnienie (Kolor deseniu, Styl deseniu, Efekty wypełnienia). Kolory oceń też w Recenzja → Sprawdź ułatwienia dostępu."
+    },
+    {
+      "id": "manual-1.4.3:exceptions",
+      "wcag": [
+        "1.4.3"
+      ],
+      "code": "XL-CONTRAST",
+      "question": "Czy teksty zgłoszone jako mające za niski kontrast są objęte wyjątkiem z kryterium 1.4.3: należą do nieaktywnego elementu, są czystą dekoracją, logotypem albo treścią celowo niewidoczną? Narzędzie nie rozpoznaje tych wyjątków – pozostałe zgłoszone teksty wymagają poprawy kolorów.",
+      "hint": "Przejrzyj zgłoszenia XL-CONTRAST i XL-CONTRAST-CF. Tekst, który ma być czytany, musi mieć kontrast co najmniej 4,5:1 (duży tekst 3:1)."
+    },
+    {
+      "id": "manual-1.4.10",
+      "wcag": [
+        "1.4.10"
+      ],
+      "question": "Czy przy dużym powiększeniu treść pojedynczych komórek (zwłaszcza długie teksty) da się przeczytać bez przewijania w dwóch kierunkach?"
+    },
+    {
+      "id": "manual-1.4.11:color",
+      "wcag": [
+        "1.4.11"
+      ],
+      "code": "XL-CHART-CONTRAST",
+      "question": "Czy elementy wykresów i grafik niezbędne do zrozumienia treści (linie, słupki, wycinki, ikony) odróżniają się od tła i od siebie kontrastem co najmniej 3:1 albo mają etykiety tekstowe niosące tę samą informację?",
+      "hint": "Narzędzie ocenia tylko serie wykresów o kolorach zapisanych w pliku (względem tła obszaru kreślenia i serii sąsiednich). Sprawdź ręcznie wycinki wykresów kołowych, serie w kolorach automatycznych, znaczniki, linie i osie, kształty oraz ikony i paski danych formatowania warunkowego: zaznacz element i porównaj jego kolory z sąsiednimi w Formatuj kształt albo Formatuj serię danych → Wypełnienie i linia."
+    },
+    {
+      "id": "manual-2.4.2",
+      "wcag": [
+        "2.4.2"
+      ],
+      "question": "Czy tytuł we właściwościach dokumentu opisuje nazwę, temat lub cel skoroszytu?",
+      "hint": "Plik → Informacje → Właściwości → Tytuł."
+    },
+    {
+      "id": "manual-2.4.3",
+      "wcag": [
+        "2.4.3"
+      ],
+      "question": "Czy przechodzenie klawiszem Tab po kontrolkach, obiektach i polach do wypełnienia odbywa się w kolejności zgodnej z logiką arkusza?"
+    },
+    {
+      "id": "manual-2.4.6:structure",
+      "wcag": [
+        "2.4.6"
+      ],
+      "question": "Czy nazwy arkuszy, nagłówki kolumn i wierszy, tytuły wykresów i etykiety pól opisują temat lub cel tego, co oznaczają?"
+    },
+    {
+      "id": "manual-2.4.11",
+      "wcag": [
+        "2.4.11"
+      ],
+      "question": "Czy żaden obraz, kształt ani pole tekstowe nie zakrywa całkowicie komórek lub kontrolek, do których użytkownik przechodzi klawiaturą?"
+    },
+    {
+      "id": "manual-3.1.1:structure",
+      "wcag": [
+        "3.1.1"
+      ],
+      "question": "Czy główny język treści skoroszytu jest poprawnie odczytywany przez czytnik ekranu (ustawienia języka dokumentu i tekstu w obiektach)?"
+    },
+    {
+      "id": "manual-3.1.2",
+      "wcag": [
+        "3.1.2"
+      ],
+      "question": "Czy skoroszyt zawiera fragmenty w innym języku niż główny i czy da się je oznaczyć (w komórkach może to być niemożliwe – wtedy odnotować ograniczenie formatu)?"
+    }
+  ],
+  "criteria": [
+    {
+      "sc": "1.1.1",
+      "name": "Treść nietekstowa",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Sprawdzono automatycznie: tekst alternatywny obiektów pod kątem opisów ogólnych, nazw plików i bardzo krótkich (XL-ALT-POOR); obecność opisu alternatywnego wykresów (XL-CHART-ALT) – nie wykryto problemów. Pozostała część kryterium wymaga oceny ręcznej – 1 pozycja na liście kontroli ręcznych. WCAG2ICT: kryterium stosuje się wprost. Każdy obraz, kształt, wykres i obiekt osadzony wymaga alternatywy tekstowej albo oznaczenia jako dekoracyjny.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.2.1",
+      "name": "Tylko audio lub tylko wideo (nagranie)",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera osadzonych nagrań audio ani wideo. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.2.2",
+      "name": "Napisy rozszerzone (nagranie)",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera osadzonych nagrań audio ani wideo. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.2.3",
+      "name": "Audiodeskrypcja lub alternatywa tekstowa dla mediów (nagranie)",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera osadzonych nagrań audio ani wideo. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.2.4",
+      "name": "Napisy rozszerzone (na żywo)",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy mediów nadawanych na żywo; statyczny plik XLSX ich nie zawiera (interpretacja na podstawie modelu zgodności opisanego w WCAG2ICT, „Comments on Conformance”). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.2.5",
+      "name": "Audiodeskrypcja (nagranie)",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera osadzonych nagrań audio ani wideo. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.3.1",
+      "name": "Informacje i relacje",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Sprawdzono automatycznie: puste wiersze i kolumny dzielące dane (XL-BLANK-LAYOUT); scalone komórki w obszarach danych (XL-MERGED); wiersze nagłówka Tabel Excela (XL-TABLE-HEADER); obszary danych z wierszem nagłówkowym poza Tabelami Excela (XL-TABLE-MISSING) – nie wykryto problemów. Pozostała część kryterium wymaga oceny ręcznej – 1 pozycja na liście kontroli ręcznych. WCAG2ICT: kryterium stosuje się wprost. Relacje komórka–nagłówek, grupowanie i struktura przekazane wyglądem muszą być określone programowo albo dostępne w tekście.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.3.2",
+      "name": "Zrozumiała kolejność",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Kryterium wymaga oceny ręcznej. Kontrole automatyczne tego kryterium nie znalazły w skoroszycie treści do sprawdzenia: treść pól tekstowych i kształtów leżącą poza siatką komórek (XL-TEXTBOX). WCAG2ICT: kryterium stosuje się wprost. Wymagane tylko tam, gdzie kolejność wpływa na znaczenie treści.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.3.3",
+      "name": "Właściwości zmysłowe",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Sprawdzono automatycznie: teksty odwołujące się do koloru, położenia lub kształtu (XL-SENSORY) – nie wykryto problemów. Pozostała część kryterium wymaga oceny ręcznej – 1 pozycja na liście kontroli ręcznych. Dotyczy, gdy skoroszyt zawiera instrukcje dla użytkownika (czego nie da się ustalić z samego pliku). WCAG2ICT: stosuje się wprost. Instrukcje nie mogą polegać wyłącznie na kształcie, kolorze, rozmiarze ani położeniu.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.3.4",
+      "name": "Orientacja",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Format XLSX nie ma mechanizmu blokowania orientacji wyświetlania (orientacja wydruku to nie orientacja ekranu); o obrocie decyduje oprogramowanie (interpretacja – WCAG2ICT nie omawia arkuszy). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.3.5",
+      "name": "Określenie pożądanej wartości",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "WCAG2ICT (Note 1): technologie dokumentów bez atrybutów określających oczekiwane znaczenie danych formularza są poza zakresem kryterium; format arkusza nie ma takich atrybutów. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.4.1",
+      "name": "Użycie koloru",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Możliwy problem – wymaga weryfikacji przez człowieka: XL-CHART-COLOR, XL-COLOR-ONLY. WCAG2ICT: kryterium stosuje się wprost. Kolor nie może być jedynym wizualnym nośnikiem informacji (statusy, liczby ujemne, serie wykresu, łącza).",
+      "findingCodes": [
+        "XL-CHART-COLOR",
+        "XL-COLOR-ONLY"
+      ],
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.4.2",
+      "name": "Kontrola odtwarzania dźwięku",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera osadzonych nagrań audio ani wideo. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.4.3",
+      "name": "Kontrast (minimum)",
+      "level": "AA",
+      "status": "Failed",
+      "reason": "Wykryto niespełnienie kryterium (kontrola automatyczna): XL-CONTRAST.",
+      "findingCodes": [
+        "XL-CONTRAST",
+        "XL-CONTRAST-CF"
+      ],
+      "manualChecks": 2
+    },
+    {
+      "sc": "1.4.4",
+      "name": "Zmiana rozmiaru tekstu",
+      "level": "AA",
+      "status": "SoftwareDependent",
+      "softwareDependent": true,
+      "reason": "Powiększanie tekstu zapewnia program, którym otwiera się plik (np. powiększenie widoku w Excelu); wg WCAG2ICT (Note 2) o wyniku decyduje to, czy treść działa z taką funkcją programu. Narzędzie tego nie sprawdza – ocena ręczna jest potrzebna tylko wtedy, gdy treść nie daje się czytać przy powiększeniu widoku do 200%. Kryterium realizuje oprogramowanie użyte do otwarcia pliku (np. Excel), a nie autor pliku – narzędzie go nie oceniało."
+    },
+    {
+      "sc": "1.4.5",
+      "name": "Obrazy tekstu",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera obrazów. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.4.10",
+      "name": "Dopasowanie do ekranu",
+      "level": "AA",
+      "status": "ManualReview",
+      "softwareDependent": true,
+      "reason": "Kryterium wymaga oceny ręcznej – nie zostało ocenione przez narzędzie. Zależy od oprogramowania; siatka danych jest objęta wyjątkiem kryterium (układ dwuwymiarowy). WCAG2ICT (Note 4): jeśli typ dokumentu i jego programy nie obsługują zawijania, spełnienie kryterium może być niemożliwe. Do oceny pozostaje czytelność treści pojedynczych komórek przy powiększeniu.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.4.11",
+      "name": "Kontrast elementów nietekstowych",
+      "level": "AA",
+      "status": "ManualReview",
+      "reason": "Możliwy problem – wymaga weryfikacji przez człowieka: XL-CHART-CONTRAST. WCAG2ICT: kryterium stosuje się wprost. Obejmuje serie wykresów, ikony i kształty niosące informację; wygląd standardowych kontrolek i siatki ustala oprogramowanie (wyjątek).",
+      "findingCodes": [
+        "XL-CHART-CONTRAST"
+      ],
+      "manualChecks": 1
+    },
+    {
+      "sc": "1.4.12",
+      "name": "Odstępy w tekście",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "WCAG2ICT (Note 1): kryterium dotyczy wyłącznie dokumentów w językach znaczników, które pozwalają użytkownikowi zmieniać odstępy w tekście; arkusz nie daje takiego mechanizmu. Uwaga: EN 301 549 V3.2.1 (10.1.4.12) formułuje warunek inaczej. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "1.4.13",
+      "name": "Treść spod kursora lub fokusu",
+      "level": "AA",
+      "status": "SoftwareDependent",
+      "softwareDependent": true,
+      "reason": "Wyjątek w kryterium: dymki notatek i komentarzy, komunikat wejściowy walidacji i etykietkę łącza prezentuje oprogramowanie, a autor nie zmienia ich zachowania. Kryterium realizuje oprogramowanie użyte do otwarcia pliku (np. Excel), a nie autor pliku – narzędzie go nie oceniało."
+    },
+    {
+      "sc": "2.1.1",
+      "name": "Klawiatura",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek, obiektów osadzonych ani klikalnych kształtów. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.1.2",
+      "name": "Bez pułapki na klawiaturę",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek ActiveX ani obiektów osadzonych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.1.4",
+      "name": "Jednoznakowe skróty klawiaturowe",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy skrótów zaimplementowanych w treści; plik XLSX bez makr nie definiuje skrótów klawiaturowych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.2.1",
+      "name": "Dostosowanie czasu",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy limitów czasu ustawionych przez dokument; plik XLSX bez makr nie ustawia limitów czasu. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.2.2",
+      "name": "Pauza, zatrzymanie, ukrycie",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto animowanych obrazów, osadzonych multimediów ani połączeń danych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.3.1",
+      "name": "Trzy błyski lub wartości poniżej progu",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto animowanych obrazów ani osadzonych multimediów. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.4.1",
+      "name": "Możliwość pominięcia bloków",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "WCAG2ICT (Note 2): kryterium dotyczy bloków treści powtarzanych w zestawie dokumentów; pojedynczy skoroszyt takich bloków nie ma. W EN 301 549 klauzula 10.2.4.1 jest pusta. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.4.2",
+      "name": "Tytuł strony",
+      "level": "A",
+      "status": "NoIssuesDetected",
+      "reason": "Sprawdzono automatycznie: tytuł we właściwościach dokumentu (XL-TITLE) – nie wykryto problemów. Do oceny ręcznej pozostaje (pozycja na liście kontroli ręcznych): Czy tytuł we właściwościach dokumentu opisuje nazwę, temat lub cel skoroszytu?",
+      "manualChecks": 1
+    },
+    {
+      "sc": "2.4.3",
+      "name": "Kolejność fokusu",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Kryterium wymaga oceny ręcznej – nie zostało ocenione przez narzędzie. Dotyczy, gdy skoroszyt zawiera obiekty pływające, kontrolki albo arkusz chroniony z komórkami do wypełnienia. Kolejność w siatce ustala Excel; autor wpływa na kolejność obiektów i komórek odblokowanych.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "2.4.4",
+      "name": "Cel łącza (w kontekście)",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Skoroszyt nie zawiera hiperłączy. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.4.5",
+      "name": "Wiele dróg",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy odnajdywania dokumentu w zestawie dokumentów; nie dotyczy pojedynczego skoroszytu. W EN 301 549 klauzula 10.2.4.5 jest pusta. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.4.6",
+      "name": "Nagłówki i etykiety",
+      "level": "AA",
+      "status": "ManualReview",
+      "reason": "Sprawdzono automatycznie: tytuły wykresów (XL-CHART-TITLE-POOR); nazwy arkuszy (XL-SHEET-NAME); nazwy kolumn Tabel Excela (XL-TABLE-HEADER-NAME) – nie wykryto problemów. Pozostała część kryterium wymaga oceny ręcznej – 1 pozycja na liście kontroli ręcznych. WCAG2ICT: kryterium stosuje się wprost. Kryterium nie wymaga nagłówków ani etykiet – wymaga, by istniejące opisywały temat lub cel.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "2.4.7",
+      "name": "Widoczny fokus",
+      "level": "AA",
+      "status": "SoftwareDependent",
+      "softwareDependent": true,
+      "reason": "Nie wykryto kontrolek ActiveX ani obiektów osadzonych; wskaźnik fokusu rysuje oprogramowanie. Kryterium realizuje oprogramowanie użyte do otwarcia pliku (np. Excel), a nie autor pliku – narzędzie go nie oceniało."
+    },
+    {
+      "sc": "2.4.11",
+      "name": "Fokus niezasłonięty (minimum)",
+      "level": "AA",
+      "status": "ManualReview",
+      "reason": "Kryterium wymaga oceny ręcznej – nie zostało ocenione przez narzędzie. Dotyczy, gdy obiekty pływające mogą zakrywać komórki lub kontrolki. Kryterium mówi o zasłonięciu przez treść utworzoną przez autora; zastosowanie do komórek arkusza to interpretacja własna autorów macierzy.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "2.5.1",
+      "name": "Gesty dotykowe",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "WCAG2ICT (Note 2): gesty wielopunktowe i oparte na ścieżce są w dokumentach rzadkie; format XLSX nie pozwala autorowi ich definiować – gesty obsługuje oprogramowanie. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.5.2",
+      "name": "Rezygnacja ze wskazania",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "WCAG2ICT (Note 3): treść interpretująca zdarzenia wskaźnika jest w dokumentach rzadka; w pliku XLSX bez makr zdarzenia obsługuje oprogramowanie. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.5.3",
+      "name": "Etykieta w nazwie",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek ani klikalnych kształtów. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.5.4",
+      "name": "Aktywowanie ruchem",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Plik XLSX nie udostępnia funkcji uruchamianych ruchem urządzenia. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.5.7",
+      "name": "Ruchy przeciągania",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "WCAG2ICT (Note 2): przeciąganie jest w dokumentach rzadkie; wyjątek w kryterium obejmuje funkcje określone przez oprogramowanie i niezmienione przez autora. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "2.5.8",
+      "name": "Rozmiar celu (minimum)",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek ani klikalnych obiektów. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.1.1",
+      "name": "Język strony",
+      "level": "A",
+      "status": "ManualReview",
+      "reason": "Sprawdzono automatycznie: język we właściwościach dokumentu (XL-LANG) – nie wykryto problemów. Pozostała część kryterium wymaga oceny ręcznej – 1 pozycja na liście kontroli ręcznych. WCAG2ICT: „each web page” → dokument nie-webowy. Nie potwierdzono w źródłach, czy Excel i czytniki ekranu korzystają z właściwości języka zapisanej w pliku, dlatego wynik jest zawsze do weryfikacji.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "3.1.2",
+      "name": "Język części",
+      "level": "AA",
+      "status": "ManualReview",
+      "reason": "Kryterium wymaga oceny ręcznej – nie zostało ocenione przez narzędzie. Dotyczy, gdy skoroszyt zawiera fragmenty w innym języku niż główny (czego audyt nie ustala). WCAG2ICT (Note 1): w niektórych technologiach dokumentów nie ma metody oznaczania języka fragmentów i spełnienie kryterium może być niemożliwe.",
+      "manualChecks": 1
+    },
+    {
+      "sc": "3.2.1",
+      "name": "Po otrzymaniu fokusu",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek ActiveX ani obiektów osadzonych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.2.2",
+      "name": "Podczas wprowadzania danych",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek formularza ani ActiveX. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.2.3",
+      "name": "Spójna nawigacja",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy mechanizmów powtarzanych w wielu dokumentach zestawu; nie dotyczy pojedynczego skoroszytu (arkusze jednego skoroszytu nie są zestawem dokumentów). Jeśli plik jest częścią zestawu dokumentów w rozumieniu WCAG2ICT, spójność trzeba ocenić ręcznie. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.2.4",
+      "name": "Spójna identyfikacja",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy zestawu dokumentów; nie dotyczy pojedynczego skoroszytu. Jeśli plik jest częścią zestawu dokumentów w rozumieniu WCAG2ICT, spójność trzeba ocenić ręcznie. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.2.6",
+      "name": "Spójna pomoc",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy mechanizmów pomocy powtarzanych w wielu dokumentach zestawu; nie dotyczy pojedynczego skoroszytu. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.3.1",
+      "name": "Identyfikacja błędu",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto reguł walidacji danych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.3.2",
+      "name": "Etykiety lub instrukcje",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto pól do wypełnienia (walidacji danych, kontrolek ani arkuszy chronionych). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.3.3",
+      "name": "Sugestie korekty błędów",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto reguł walidacji danych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.3.4",
+      "name": "Zapobieganie błędom (prawnym, finansowym, w danych)",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy dokumentów, które powodują zobowiązania prawne lub transakcje, modyfikują dane w systemach albo wysyłają odpowiedzi testowe; sam plik XLSX tego nie robi (interpretacja własna autorów macierzy). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.3.7",
+      "name": "Zbędne ponowne wprowadzanie",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto pól do wypełnienia (walidacji danych, kontrolek ani arkuszy chronionych). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "3.3.8",
+      "name": "Dostępne uwierzytelnianie (minimum)",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Kryterium dotyczy procesu uwierzytelniania. Oceniany plik nie jest zaszyfrowany hasłem otwarcia (takich plików narzędzie nie analizuje), a hasło ochrony arkusza nie służy weryfikacji tożsamości, tylko odblokowaniu edycji (interpretacja własna autorów macierzy). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "4.1.2",
+      "name": "Nazwa, rola, wartość",
+      "level": "A",
+      "status": "NotApplicable",
+      "reason": "Nie wykryto kontrolek ani obiektów interaktywnych. Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    },
+    {
+      "sc": "4.1.3",
+      "name": "Komunikaty o stanie",
+      "level": "AA",
+      "status": "NotApplicable",
+      "reason": "Komunikaty o stanie w pliku XLSX bez makr generuje oprogramowanie, nie treść dokumentu (interpretacja własna autorów macierzy). Zgodnie z WCAG2ICT (Comments on Conformance) kryterium nie jest naruszane, gdy treść, której dotyczy, nie występuje."
+    }
+  ]
+}

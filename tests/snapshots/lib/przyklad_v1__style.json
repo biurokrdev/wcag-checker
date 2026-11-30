@@ -1,0 +1,337 @@
+{
+  "outcome": "Invalid",
+  "summary": "2 błędy, 1 ostrzeżenie.",
+  "standards": [
+    {
+      "key": "style/1.0",
+      "id": "style",
+      "version": "1.0",
+      "name": "Formatowanie z Galerii stylów",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "author": "Krzysztof Rybka",
+    "language": "pl-PL",
+    "paragraphs": 13,
+    "headings": 0,
+    "tables": 1,
+    "images": 2
+  },
+  "outline": [],
+  "structure": [
+    {
+      "kind": "Paragraphs",
+      "text": "Jebać TEKOM",
+      "key": "body:Paragraph:0",
+      "count": 1,
+      "styleName": "Header1",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Lubię pierdolić głupoty",
+      "key": "body:Paragraph:1",
+      "count": 1,
+      "styleName": "Text",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Kutas boko też jest spoko",
+      "key": "body:Paragraph:2",
+      "count": 1,
+      "styleName": "Header1",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "Jestem sobie dokumentem i mam wszystko w piździe.",
+      "key": "body:Paragraph:3",
+      "count": 2,
+      "styleName": "Text",
+      "children": []
+    },
+    {
+      "kind": "Paragraphs",
+      "text": "www.dupeczki.pl",
+      "key": "body:Paragraph:6",
+      "count": 1,
+      "styleName": "Normalny",
+      "children": []
+    },
+    {
+      "kind": "List",
+      "text": "Lista punktowana",
+      "key": "body:Paragraph:7",
+      "count": 7,
+      "styleName": "Akapit z listą",
+      "children": [
+        {
+          "kind": "ListItem",
+          "text": "Kobieta",
+          "key": "body:Paragraph:7",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": [
+            {
+              "kind": "ListItem",
+              "text": "Robi mi",
+              "key": "body:Paragraph:8",
+              "level": 1,
+              "count": 1,
+              "label": "o",
+              "styleName": "Akapit z listą",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "Laskę",
+                  "key": "body:Paragraph:9",
+                  "level": 2,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Akapit z listą",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "ListItem",
+          "text": "Śniadanie",
+          "key": "body:Paragraph:10",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "Kawkę",
+          "key": "body:Paragraph:11",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "Pierdoli",
+          "key": "body:Paragraph:12",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        },
+        {
+          "kind": "ListItem",
+          "text": "głupoty",
+          "key": "body:Paragraph:13",
+          "level": 0,
+          "count": 1,
+          "label": "•",
+          "styleName": "Akapit z listą",
+          "children": []
+        }
+      ]
+    },
+    {
+      "kind": "Heading",
+      "text": "",
+      "key": "body:Paragraph:14",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Table",
+          "text": "Tabela 2 × 2",
+          "key": "body:Table:0",
+          "count": 2,
+          "label": "2 × 2",
+          "styleName": "Tabela - Siatka",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "STY-FAKE-HEADING",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Headings",
+      "standard": "style/1.0",
+      "message": "Akapit „Jebać TEKOM” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 28 pt), ale ma styl „Header1” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 1.",
+      "locations": [
+        {
+          "key": "body:Paragraph:0",
+          "snippet": "Jebać TEKOM"
+        }
+      ],
+      "status": "Required",
+      "title": "Akapit udaje nagłówek",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "actual": "Header1",
+          "expected": "Nagłówek 1"
+        },
+        {
+          "property": "b",
+          "actual": "1",
+          "source": "wygląd nagłówka"
+        },
+        {
+          "property": "sz",
+          "actual": "28",
+          "source": "wygląd nagłówka"
+        }
+      ],
+      "dedupGroup": "fake-heading"
+    },
+    {
+      "code": "STY-FAKE-HEADING",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Headings",
+      "standard": "style/1.0",
+      "message": "Akapit „Kutas boko też jest spoko” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 28 pt), ale ma styl „Header1” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 1.",
+      "locations": [
+        {
+          "key": "body:Paragraph:2",
+          "snippet": "Kutas boko też jest spoko"
+        }
+      ],
+      "status": "Required",
+      "title": "Akapit udaje nagłówek",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "actual": "Header1",
+          "expected": "Nagłówek 1"
+        },
+        {
+          "property": "b",
+          "actual": "1",
+          "source": "wygląd nagłówka"
+        },
+        {
+          "property": "sz",
+          "actual": "28",
+          "source": "wygląd nagłówka"
+        }
+      ],
+      "dedupGroup": "fake-heading"
+    },
+    {
+      "code": "STY-DUPLICATE",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "style/1.0",
+      "message": "Styl akapitowy „Header1” ma takie samo formatowanie jak styl „Nagłówki” – wygląda na jego kopię (np. po wklejeniu treści z innego dokumentu); użyty w 2 akapitach.",
+      "locations": [
+        {
+          "key": "body:Paragraph:0",
+          "snippet": "Jebać TEKOM"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Kopia stylu",
+      "fix": "Zaznacz tekst w stylu „Header1” (okienko Style, Alt+Ctrl+Shift+S → menu stylu → Zaznacz wszystkie wystąpienia) → wybierz z Galerii stylów styl „Nagłówki” → usuń zbędny styl „Header1” (menu stylu → Usuń).",
+      "scope": "Styles",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "actual": "Header1",
+          "expected": "Nagłówki"
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 67,
+    "totals": {
+      "counted": 5,
+      "passed": 3,
+      "warned": 1,
+      "failed": 1,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 8,
+      "value": 67
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 67,
+        "totals": {
+          "counted": 5,
+          "passed": 3,
+          "warned": 1,
+          "failed": 1,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 8,
+          "value": 67
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Passed"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
+}

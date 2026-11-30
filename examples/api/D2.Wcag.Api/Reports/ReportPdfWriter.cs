@@ -11,7 +11,7 @@ public static class ReportPdfWriter
 
     public static byte[] FromDocx(byte[] docx, string title, string? author)
     {
-        using var renderer = new SchematicDocxRenderer(docx, showContentFrame: false);
+        using var renderer = new SchematicDocxRenderer(docx, showContentFrame: false, reportMode: true);
         using var stream = new MemoryStream();
         using (var document = SKDocument.CreatePdf(stream, new SKDocumentPdfMetadata
         {

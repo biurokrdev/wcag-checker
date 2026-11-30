@@ -1,0 +1,147 @@
+// Komunikat przy polu („chmurka”). Kolory wyłącznie ze zmiennych --nt-* (notice.colors.ts).
+:host {
+  display: block;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.8rem 0.8rem 0.9rem;
+  background: var(--nt-bg);
+  color: var(--nt-text);
+  border: 1px solid var(--nt-accent);
+  border-left-width: 5px;
+  border-radius: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  animation: notice-in 160ms ease-out;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
+}
+
+.notice-icon {
+  flex: none;
+  display: inline-flex;
+  color: var(--nt-accent);
+  margin-top: 0.05rem;
+}
+
+.notice-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.notice-message p {
+  margin: 0 0 0.3rem;
+  overflow-wrap: anywhere;
+}
+
+.notice-message .notice-title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--nt-accent);
+}
+
+.notice-message .notice-next {
+  font-weight: 600;
+}
+
+.notice-details {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+
+  summary {
+    display: inline-block;
+    cursor: pointer;
+    color: var(--nt-button);
+    font-weight: 600;
+    text-decoration: underline;
+    padding: 0.15rem 0;
+    // Znacznik rozwinięcia rysowany tekstem – ten sam w każdej przeglądarce.
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::before {
+      content: '▸ ';
+    }
+  }
+
+  &[open] summary::before {
+    content: '▾ ';
+  }
+
+  p {
+    margin: 0.3rem 0 0;
+    color: var(--nt-detail);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+
+  button {
+    background: var(--nt-button);
+    border-color: var(--nt-button);
+    color: var(--nt-on-button);
+
+    &.secondary {
+      background: var(--nt-button-secondary);
+      color: var(--nt-button);
+    }
+  }
+}
+
+.notice-close {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--nt-text);
+
+  &:hover:not(:disabled) {
+    background: transparent;
+    border-color: var(--nt-text);
+  }
+}
+
+// Pomarańczowa obwódka fokusu z arkusza globalnego nie ma kontrastu 3:1 na tłach komunikatu – tu indygo.
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--nt-button);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

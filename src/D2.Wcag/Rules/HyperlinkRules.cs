@@ -110,15 +110,16 @@ internal sealed partial class HyperlinkRules : IDocumentRule
     {
         if (text.Length == 0)
         {
-            return Issue(index, where, $"nie ma tekstu; cel: {target}");
+            return Issue(index, where, $"nie ma tekstu (cel: {target}): czytnik ekranu nie ma czego odczytać – wpisz tekst, który mówi, dokąd prowadzi łącze");
         }
 
         if (LooksLikeUrl(text, target))
         {
-            return Issue(index, where, $"ma jako tekst sam adres „{DocxDocument.Snippet(text, 50)}”");
+            // Sam adres nie mówi, co jest pod łączem, a czytnik ekranu odczytuje go znak po znaku (WCAG 2.4.4).
+            return Issue(index, where, $"ma jako tekst sam adres „{DocxDocument.Snippet(text, 50)}”: czytnik ekranu odczyta go znak po znaku – zamiast adresu wpisz opis, dokąd prowadzi łącze (np. tytuł strony)");
         }
 
-        return VagueTexts.Contains(text.TrimEnd('.', '!', ':')) ? Issue(index, where, $"ma nieopisowy tekst „{text}”") : null;
+        return VagueTexts.Contains(text.TrimEnd('.', '!', ':')) ? Issue(index, where, $"ma nieopisowy tekst „{text}”: poza zdaniem nie wiadomo, dokąd prowadzi – wpisz tekst, który to mówi") : null;
     }
 
     private static WcagIssue Issue(int index, string where, string what) => new(

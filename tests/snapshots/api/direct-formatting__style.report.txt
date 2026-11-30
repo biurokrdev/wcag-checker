@@ -1,0 +1,190 @@
+Tytuł: Raport z automatycznej analizy: direct-formatting.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „direct-formatting.docx”
+W skrócie
+Kontrole automatyczne wykryły 14 problemów w 14 miejscach (błędy: 8, ostrzeżenia: 6, informacje: 0).
+Najpierw popraw problemy krytyczne (0) i wysokie (8).
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 25 na 100.
+Policzono 5 z 5 kontroli.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | direct-formatting.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | Formatowanie z Galerii stylów |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 14 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | – | 0 | 0 |
+| wysoki | błąd | 8 | 8 |
+| średni | ostrzeżenie | 6 | 6 |
+| niski | – | 0 | 0 |
+| Razem | – | 14 | 14 |
+
+Co poprawić w pierwszej kolejności
+Akapit udaje nagłówek – akapit: „Warunki dodatkowe” (zgłoszenie nr 1, poziom wysoki).
+Formatowanie ręczne inne niż w stylu – akapit: „W tym zdaniu jedno słowo jest wyróżnione…” (zgłoszenie nr 2, poziom wysoki).
+Formatowanie ręczne inne niż w stylu – akapit: „Umowa nr <numer umowy> ma zapis zmienny…” (zgłoszenie nr 3, poziom wysoki).
+Formatowanie ręczne inne niż w stylu – Akapit wyśrodkowany, z odstępami i wcięc… (zgłoszenie nr 4, poziom wysoki).
+Formatowanie ręczne inne niż w stylu – Akapit z formatowaniem znaku akapitu i k… (zgłoszenie nr 5, poziom wysoki).
+Pozostałe zgłoszenia (9) opisuje rozdział „Zgłoszenia”.
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Wysokie (8)
+Nr 1. Akapit udaje nagłówek
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 14 pt), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 3.
+styl akapitu: jest „Normalny”, powinno być „Nagłówek 3”.
+pogrubienie: jest „tak” (źródło: wygląd nagłówka).
+rozmiar czcionki: jest „14 pt” (źródło: wygląd nagłówka).
+Gdzie: akapit: „Warunki dodatkowe”.
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 3” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.
+Nr 2. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (tak, w stylu: nie), kursywa (tak, w stylu: nie).
+pogrubienie: jest „tak”, powinno być „nie” (źródło: tekst: „wyróżnione”).
+kursywa: jest „tak”, powinno być „nie” (źródło: tekst: „wyróżnione”).
+Gdzie: akapit: „W tym zdaniu jedno słowo jest wyróżnione…”.
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Nr 3. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: kolor czcionki (#0000FF wpisany ręcznie – użyj koloru motywu „Akcent 2”; w stylu: #000000).
+kolor czcionki: jest „#0000FF”, powinno być „#000000” (źródło: tekst: „<numer umowy>”; kolor wpisany ręcznie – użyj koloru motywu „Akcent 2”).
+Gdzie: akapit: „Umowa nr <numer umowy> ma zapis zmienny…”.
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Nr 4. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wyrównanie (do środka, w stylu: do lewej), odstęp przed akapitem (12 pt, w stylu: 0 pt), odstęp po akapicie (12 pt, w stylu: 6 pt), wcięcie z lewej (28,35 pt, w stylu: 0 pt), wcięcie pierwszego wiersza (14,2 pt, w stylu: 0 pt).
+wyrównanie: jest „do środka”, powinno być „do lewej” (źródło: akapit).
+odstęp przed akapitem: jest „12 pt”, powinno być „0 pt” (źródło: akapit).
+odstęp po akapicie: jest „12 pt”, powinno być „6 pt” (źródło: akapit).
+wcięcie z lewej: jest „28,35 pt”, powinno być „0 pt” (źródło: akapit).
+wcięcie pierwszego wiersza: jest „14,2 pt”, powinno być „0 pt” (źródło: akapit).
+Gdzie: Akapit wyśrodkowany, z odstępami i wcięc…
+Jak naprawić: Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Nr 5. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: rozmiar czcionki (12 pt, w stylu: 10 pt), kerning (28).
+rozmiar czcionki: jest „12 pt”, powinno być „10 pt” (źródło: znak akapitu).
+kerning: jest „28” (źródło: cały tekst akapitu).
+Gdzie: Akapit z formatowaniem znaku akapitu i k…
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Nr 6. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (nie, w stylu: tak).
+pogrubienie: jest „nie”, powinno być „tak” (źródło: tekst: „niepogrubione”).
+Gdzie: akapit: „Styl znakowy z ręcznym wyłączeniem pogru…”.
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Nr 7. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wcięcie z lewej (56,7 pt, w stylu: 18 pt).
+wcięcie z lewej: jest „56,7 pt”, powinno być „18 pt” (źródło: akapit).
+Gdzie: akapit: „pozycja listy 1 z ręcznym wcięciem,”.
+Jak naprawić: Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Nr 8. Formatowanie ręczne inne niż w stylu
+Krytyczność: wysoki. Waga: błąd. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: WYMAGANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wcięcie z lewej (56,7 pt, w stylu: 18 pt).
+wcięcie z lewej: jest „56,7 pt”, powinno być „18 pt” (źródło: akapit).
+Gdzie: akapit: „pozycja listy 2 z ręcznym wcięciem,”.
+Jak naprawić: Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.
+Średnie (6)
+Nr 9. Formatowanie ręczne takie samo jak w stylu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Akapit w stylu „Nagłówek 1” ma formatowanie nadane ręcznie, takie samo jak w stylu: pogrubienie (tak), kolor czcionki (#FF6200 wpisany ręcznie – użyj koloru motywu „Akcent 1”).
+pogrubienie: jest „tak”, powinno być „tak” (źródło: cały tekst akapitu).
+kolor czcionki: jest „#FF6200”, powinno być „#FF6200” (źródło: cały tekst akapitu; kolor wpisany ręcznie – użyj koloru motywu „Akcent 1”).
+Gdzie: akapit: „Formatowanie bezpośrednie”.
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.
+Nr 10. Formatowanie ręczne takie samo jak w stylu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: rozmiar czcionki (10 pt), czcionka (SUN Me).
+rozmiar czcionki: jest „10 pt”, powinno być „10 pt” (źródło: cały tekst akapitu).
+czcionka: jest „SUN Me”, powinno być „SUN Me” (źródło: cały tekst akapitu).
+Gdzie: akapit: „Ten akapit ma rozmiar i czcionkę nadane…”.
+Jak naprawić: Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.
+Nr 11. Formatowanie ręczne takie samo jak w stylu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: wysunięcie (18 pt).
+wysunięcie: jest „18 pt”, powinno być „18 pt” (źródło: akapit).
+Gdzie: akapit: „pozycja listy 1 z ręcznym wcięciem,”.
+Jak naprawić: Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.
+Nr 12. Formatowanie ręczne takie samo jak w stylu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: wysunięcie (18 pt).
+wysunięcie: jest „18 pt”, powinno być „18 pt” (źródło: akapit).
+Gdzie: akapit: „pozycja listy 2 z ręcznym wcięciem,”.
+Jak naprawić: Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.
+Nr 13. Kopia stylu
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Styl akapitowy „Normalny1” to kopia stylu „Normalny” (Word dopisuje cyfrę do nazwy stylu wklejonego z innego dokumentu); użyty w 1 akapicie.
+styl akapitu: jest „Normalny1”, powinno być „Normalny”.
+Gdzie: akapit: „Koniec dokumentu.”.
+Jak naprawić: Zaznacz tekst w stylu „Normalny1” (okienko Style, Alt+Ctrl+Shift+S → menu stylu → Zaznacz wszystkie wystąpienia) → wybierz z Galerii stylów styl „Normalny” → usuń zbędny styl „Normalny1” (menu stylu → Usuń).
+Nr 14. Styl spoza Galerii stylów
+Krytyczność: średni. Waga: ostrzeżenie. Miejsc: 1. Wymaganie: Formatowanie z Galerii stylów; status wymagania w standardzie: REKOMENDOWANE.
+Co jest nie tak: Styl akapitowy „Mój styl” jest stylem niestandardowym, którego nie ma w Galerii stylów; użyty w 1 akapicie.
+styl akapitu: jest „Mój styl” (źródło: styl niestandardowy bez w:qFormat).
+Gdzie: Akapit we własnym stylu, którego nie ma…
+Jak naprawić: Zaznacz tekst w stylu „Mój styl” i wybierz właściwy styl z Galerii stylów (Narzędzia główne → Style). Jeśli styl „Mój styl” jest potrzebny, dodaj go do Galerii: okienko Style (Alt+Ctrl+Shift+S) → menu stylu → Dodaj do galerii stylów.
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 14. W kartach mają dopisek „sprawdzono ręcznie”.
+Wybrane standardy nie mają pozycji, które ocenia wyłącznie człowiek.
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+Formatowanie z Galerii stylów
+Kontrole ze zgłoszeniami: 5; bez uwag z kontroli automatycznej: 0; do sprawdzenia przez człowieka: 0.
+Tabela 3. Kontrole ze zgłoszeniami – Formatowanie z Galerii stylów
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Formatowanie bezpośrednie | Brak formatowania ręcznego innego niż w stylu | błąd | nr 2–8 |
+| Formatowanie bezpośrednie | Brak formatowania ręcznego powtarzającego styl | ostrzeżenie | nr 9–12 |
+| Style | Nagłówki mają styl nagłówka, a nie tylko wygląd | błąd | nr 1 |
+| Style | Użyte style są w Galerii stylów | ostrzeżenie | nr 14 |
+| Style | Brak kopii stylów po wklejeniu z innego dokumentu | ostrzeżenie | nr 13 |
+
+Zgłoszenia według miejsca
+Tabela 4. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| akapit | 14 | nr 1–14 |
+
+Załącznik A. Kontrole bez uwag
+Każda kontrola automatyczna coś zgłosiła albo wymaga sprawdzenia przez człowieka.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Formatowanie bezpośrednie. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 22, nagłówki: 4, tabele: 1, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 8, średni: 6, niski: 0.
+Tabela 5. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Formatowanie z Galerii stylów | 25 na 100 | 5 | bez wykrytych problemów: 0 ¶ z ostrzeżeniem: 3 ¶ z błędem: 2 ¶ pominięte (ręczne): 0 | 3 z 12 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 5 (bez wykrytych problemów: 0, z ostrzeżeniem: 3, z błędem: 2); pominięto: 0 (weryfikacja ręczna). Suma wag: 3 z 12.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 7

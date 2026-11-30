@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using D2.Wcag.Standards;
 
 namespace D2.Wcag.Api.Contracts;
@@ -18,11 +19,49 @@ public sealed record WcagCriterionDto(string Id, string Name, string Level, Crit
 
 public sealed record IssueDto(string Code, string Label, IssueSeverity Severity, IssueCategory Category, string Message, string? Standard, bool Fixable)
 {
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public SpecStatus? Status { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Fix { get; init; }
+
+    /// <summary>Krytyczność względem standardu: Critical / High / Medium / Low.</summary>
+    public IssueCriticality Criticality { get; init; }
+
     public static IssueDto From(WcagIssue issue, IReadOnlySet<string> fixable) =>
-        new(issue.Code, IssueLabels.Of(issue.Code), issue.Severity, issue.Category, issue.Message, issue.Standard, fixable.Contains(issue.Code));
+        new(issue.Code, ReportBuilder.LabelOf(issue), issue.Severity, issue.Category, issue.Message, issue.Standard, fixable.Contains(issue.Code))
+        {
+            Status = issue.Status,
+            Fix = issue.Fix,
+            Criticality = issue.Criticality,
+        };
 }
 
 public sealed record OutlineEntryDto(int Level, string Text);
+
+// Węzeł drzewa treści (D2.Wcag.StructureNode): pola opcjonalne są pomijane w JSON, gdy puste.
+public sealed record StructureNodeDto(StructureNodeKind Kind, string Text, int Count, IReadOnlyList<StructureNodeDto> Children)
+{
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Key { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? Level { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Label { get; init; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? StyleName { get; init; }
+
+    public static StructureNodeDto From(StructureNode node) => new(node.Kind, node.Text, node.Count, node.Children.Select(From).ToList())
+    {
+        Key = node.Key,
+        Level = node.Level,
+        Label = node.Label,
+        StyleName = node.StyleName,
+    };
+}
 
 public sealed record DocumentDto(string FileName, string? Title, string? Author, string? Language, int Paragraphs, int Headings, int Tables, int Images);
 
@@ -58,6 +97,28 @@ public sealed record ValidationResponse(
     // Każde wystąpienie zgłoszenia osobno, do listy wyników i podglądów.
     IReadOnlyList<FindingDto> Findings)
 {
+    // Drzewo treści dokumentu (panel „Hierarchia treści”); pomijane w JSON, gdy puste.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<StructureNodeDto>? Structure { get; init; }
+
+    // Liczba zgłoszeń (jak w „counts”) na każdym poziomie krytyczności.
+    public CriticalityCountsDto Criticality { get; init; } = new(0, 0, 0, 0);
+
+    // Wskaźnik automatyczny 0–100 z rozbiciem; nie jest stopniem zgodności (pole „disclaimer”). Pomijany, gdy brak.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ScoreDto? Score { get; init; }
+    // Rodzaj dokumentu, dla którego wykonano sprawdzenie: "template" albo "final". Pomijane w JSON, gdy żądanie nie
+    // podało pola documentKind (wtedy szablon, odpowiedź jak przed wprowadzeniem rodzaju dokumentu).
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? DocumentKind { get; init; }
+
+    // declaredKind: rodzaj podany w żądaniu (null = pominięty). Rodzaj inny niż szablon jest podawany zawsze.
+    public static ValidationResponse From(WcagValidationResult result, string fileName, IReadOnlySet<string> fixable, StandardCatalog catalog, WcagDocumentKind? declaredKind)
+        => From(result, fileName, fixable, catalog) with
+        {
+            DocumentKind = declaredKind is not null || result.DocumentKind != WcagDocumentKind.Template ? WcagDocumentKinds.Value(result.DocumentKind) : null,
+        };
+
     public static ValidationResponse From(WcagValidationResult result, string fileName, IReadOnlySet<string> fixable, StandardCatalog catalog, string? reportId = null)
     {
         var document = result.Document!;
@@ -73,7 +134,12 @@ public sealed record ValidationResponse(
             wcagApplied ? WcagReportDto.From(WcagStandard.Report(result), fixable) : null,
             reportId,
             ReportBuilder.Summary(result, catalog),
-            ReportBuilder.Findings(result, fixable));
+            ReportBuilder.Findings(result, fixable))
+        {
+            Structure = result.Structure.Count == 0 ? null : result.Structure.Select(StructureNodeDto.From).ToList(),
+            Criticality = CriticalityCountsDto.From(result.CriticalityCounts),
+            Score = result.Score is { } score ? ScoreDto.From(score, ScoreLabels.WordFormula) : null,
+        };
     }
 
     public ValidationResponse WithReportId(string reportId) => this with { ReportId = reportId };

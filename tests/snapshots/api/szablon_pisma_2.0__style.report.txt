@@ -1,0 +1,75 @@
+Tytuł: Raport z automatycznej analizy: szablon_pisma_2.0.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „szablon_pisma_2.0.docx”
+W skrócie
+Kontrole automatyczne nie zgłosiły żadnych pozycji.
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Policzono 5 z 5 kontroli.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | szablon_pisma_2.0.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | Formatowanie z Galerii stylów |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 0 miejsc |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | – | 0 | 0 |
+| wysoki | – | 0 | 0 |
+| średni | – | 0 | 0 |
+| niski | – | 0 | 0 |
+| Razem | – | 0 | 0 |
+
+Co poprawić w pierwszej kolejności
+Kontrole automatyczne nic nie zgłosiły. Zacznij od rozdziału „Do sprawdzenia przez człowieka”.
+Zgłoszenia
+Kontrole automatyczne nie zgłosiły żadnych pozycji. Pozycje z rozdziału „Do sprawdzenia przez człowieka” nadal wymagają sprawdzenia.
+Do sprawdzenia przez człowieka
+Wybrane standardy nie mają pozycji, które ocenia wyłącznie człowiek.
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+Formatowanie z Galerii stylów
+Kontrole ze zgłoszeniami: 0; bez uwag z kontroli automatycznej: 5; do sprawdzenia przez człowieka: 0.
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+Formatowanie z Galerii stylów (5): Brak formatowania ręcznego innego niż w stylu; Brak formatowania ręcznego powtarzającego styl; Nagłówki mają styl nagłówka, a nie tylko wygląd; Użyte style są w Galerii stylów; Brak kopii stylów po wklejeniu z innego dokumentu.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 30, nagłówki: 7, tabele: 1, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 0, niski: 0.
+Tabela 3. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| Formatowanie z Galerii stylów | 100 na 100 | 5 | bez wykrytych problemów: 5 ¶ z ostrzeżeniem: 0 ¶ z błędem: 0 ¶ pominięte (ręczne): 0 | 12 z 12 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 5 (bez wykrytych problemów: 5, z ostrzeżeniem: 0, z błędem: 0); pominięto: 0 (weryfikacja ręczna). Suma wag: 12 z 12.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 3

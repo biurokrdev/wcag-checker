@@ -1,0 +1,680 @@
+{
+  "outcome": "Invalid",
+  "summary": "8 błędów, 6 ostrzeżeń.",
+  "standards": [
+    {
+      "key": "style/1.0",
+      "id": "style",
+      "version": "1.0",
+      "name": "Formatowanie z Galerii stylów",
+      "confirmed": true
+    }
+  ],
+  "document": {
+    "title": "Formatowanie bezpośrednie. Example Company S. A.",
+    "author": "Example Company S. A.",
+    "language": "pl-PL",
+    "paragraphs": 22,
+    "headings": 4,
+    "tables": 1,
+    "images": 0
+  },
+  "outline": [
+    {
+      "level": 1,
+      "text": "Formatowanie bezpośrednie"
+    },
+    {
+      "level": 2,
+      "text": "Akapity"
+    },
+    {
+      "level": 2,
+      "text": "Style znakowe"
+    },
+    {
+      "level": 2,
+      "text": "Lista i tabela"
+    }
+  ],
+  "structure": [
+    {
+      "kind": "Heading",
+      "text": "Formatowanie bezpośrednie",
+      "key": "body:Paragraph:0",
+      "level": 1,
+      "count": 1,
+      "styleName": "Nagłówek 1",
+      "children": [
+        {
+          "kind": "Paragraphs",
+          "text": "Ten akapit ma rozmiar i czcionkę nadane ręcznie, choć są tak…",
+          "key": "body:Paragraph:1",
+          "count": 3,
+          "styleName": "Normalny",
+          "children": []
+        },
+        {
+          "kind": "Heading",
+          "text": "Akapity",
+          "key": "body:Paragraph:4",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit wyśrodkowany, z odstępami i wcięciem ustawionymi ręcz…",
+              "key": "body:Paragraph:5",
+              "count": 4,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit we własnym stylu, którego nie ma w Galerii stylów.",
+              "key": "body:Paragraph:9",
+              "count": 1,
+              "styleName": "Mój styl",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Style znakowe",
+          "key": "body:Paragraph:10",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "Paragraphs",
+              "text": "Styl znakowy z ręcznym wyłączeniem pogrubienia: niepogrubion…",
+              "key": "body:Paragraph:11",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Akapit pogrubiony stylem, a to słowo odwrócone przez drugi s…",
+              "key": "body:Paragraph:12",
+              "count": 1,
+              "styleName": "Mocny",
+              "children": []
+            }
+          ]
+        },
+        {
+          "kind": "Heading",
+          "text": "Lista i tabela",
+          "key": "body:Paragraph:13",
+          "level": 2,
+          "count": 1,
+          "styleName": "Nagłówek 2",
+          "children": [
+            {
+              "kind": "List",
+              "text": "Lista punktowana",
+              "key": "body:Paragraph:14",
+              "count": 2,
+              "styleName": "Normalny",
+              "children": [
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja listy 1 z ręcznym wcięciem,",
+                  "key": "body:Paragraph:14",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Normalny",
+                  "children": []
+                },
+                {
+                  "kind": "ListItem",
+                  "text": "pozycja listy 2 z ręcznym wcięciem,",
+                  "key": "body:Paragraph:15",
+                  "level": 0,
+                  "count": 1,
+                  "label": "•",
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Tabela 1. Formatowanie w komórkach.",
+              "key": "body:Paragraph:16",
+              "count": 1,
+              "styleName": "Normalny",
+              "children": []
+            },
+            {
+              "kind": "Table",
+              "text": "Tabela 2 × 2",
+              "key": "body:Table:0",
+              "count": 2,
+              "label": "2 × 2",
+              "styleName": "Tabela standardowa",
+              "children": [
+                {
+                  "kind": "Paragraphs",
+                  "text": "Element",
+                  "key": "body:Paragraph:17",
+                  "count": 4,
+                  "styleName": "Normalny",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "kind": "Paragraphs",
+              "text": "Koniec dokumentu.",
+              "key": "body:Paragraph:21",
+              "count": 1,
+              "styleName": "Normalny1",
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "code": "STY-FAKE-HEADING",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Headings",
+      "standard": "style/1.0",
+      "message": "Akapit „Warunki dodatkowe” wygląda jak nagłówek (krótki, w osobnym wierszu, pogrubiony, 14 pt), ale ma styl „Normalny” bez poziomu konspektu, więc nie należy do struktury dokumentu. Sugerowany styl: Nagłówek 3.",
+      "locations": [
+        {
+          "key": "body:Paragraph:7",
+          "snippet": "Warunki dodatkowe"
+        }
+      ],
+      "status": "Required",
+      "title": "Akapit udaje nagłówek",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 3” z Galerii stylów (Narzędzia główne → Style). Wygląd nagłówków zmieniaj w stylu, nie w akapicie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "actual": "Normalny",
+          "expected": "Nagłówek 3"
+        },
+        {
+          "property": "b",
+          "actual": "1",
+          "source": "wygląd nagłówka"
+        },
+        {
+          "property": "sz",
+          "actual": "14",
+          "source": "wygląd nagłówka"
+        }
+      ],
+      "dedupGroup": "fake-heading"
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (tak, w stylu: nie), kursywa (tak, w stylu: nie).",
+      "locations": [
+        {
+          "key": "body:Paragraph:2",
+          "snippet": "W tym zdaniu jedno słowo jest wyróżnione…"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "b",
+          "actual": "1",
+          "expected": "0",
+          "source": "tekst: „wyróżnione”"
+        },
+        {
+          "property": "i",
+          "actual": "1",
+          "expected": "0",
+          "source": "tekst: „wyróżnione”"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: kolor czcionki (#0000FF wpisany ręcznie – użyj koloru motywu „Akcent 2”; w stylu: #000000).",
+      "locations": [
+        {
+          "key": "body:Paragraph:3",
+          "snippet": "Umowa nr <numer umowy> ma zapis zmienny…"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "color",
+          "actual": "0000FF",
+          "expected": "000000",
+          "source": "tekst: „<numer umowy>”; kolor wpisany ręcznie – użyj koloru motywu „Akcent 2”"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wyrównanie (do środka, w stylu: do lewej), odstęp przed akapitem (12 pt, w stylu: 0 pt), odstęp po akapicie (12 pt, w stylu: 6 pt), wcięcie z lewej (28,35 pt, w stylu: 0 pt), wcięcie pierwszego wiersza (14,2 pt, w stylu: 0 pt).",
+      "locations": [
+        {
+          "key": "body:Paragraph:5",
+          "snippet": "Akapit wyśrodkowany, z odstępami i wcięc…"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.jc",
+          "actual": "center",
+          "expected": "left",
+          "source": "akapit"
+        },
+        {
+          "property": "p.spacing.before",
+          "actual": "12",
+          "expected": "0",
+          "source": "akapit"
+        },
+        {
+          "property": "p.spacing.after",
+          "actual": "12",
+          "expected": "6",
+          "source": "akapit"
+        },
+        {
+          "property": "p.ind.left",
+          "actual": "28.35",
+          "expected": "0",
+          "source": "akapit"
+        },
+        {
+          "property": "p.ind.firstLine",
+          "actual": "14.2",
+          "expected": "0",
+          "source": "akapit"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: rozmiar czcionki (12 pt, w stylu: 10 pt), kerning (28).",
+      "locations": [
+        {
+          "key": "body:Paragraph:6",
+          "snippet": "Akapit z formatowaniem znaku akapitu i k…"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "sz",
+          "actual": "12",
+          "expected": "10",
+          "source": "znak akapitu"
+        },
+        {
+          "property": "kern",
+          "actual": "28",
+          "source": "cały tekst akapitu"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: pogrubienie (nie, w stylu: tak).",
+      "locations": [
+        {
+          "key": "body:Paragraph:11",
+          "snippet": "Styl znakowy z ręcznym wyłączeniem pogru…"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "b",
+          "actual": "0",
+          "expected": "1",
+          "source": "tekst: „niepogrubione”"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wcięcie z lewej (56,7 pt, w stylu: 18 pt).",
+      "locations": [
+        {
+          "key": "body:Paragraph:14",
+          "snippet": "pozycja listy 1 z ręcznym wcięciem,"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.ind.left",
+          "actual": "56.7",
+          "expected": "18",
+          "source": "akapit"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-OVERRIDE",
+      "severity": "Error",
+      "criticality": "High",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, inne niż w stylu: wcięcie z lewej (56,7 pt, w stylu: 18 pt).",
+      "locations": [
+        {
+          "key": "body:Paragraph:15",
+          "snippet": "pozycja listy 2 z ręcznym wcięciem,"
+        }
+      ],
+      "status": "Required",
+      "title": "Formatowanie ręczne inne niż w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Jeśli odstępstwo od stylu jest zamierzone, użyj innego stylu z Galerii (np. znakowego „Pogrubienie”) albo zmień sam styl – nie formatuj ręcznie.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.ind.left",
+          "actual": "56.7",
+          "expected": "18",
+          "source": "akapit"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-REDUNDANT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Nagłówek 1” ma formatowanie nadane ręcznie, takie samo jak w stylu: pogrubienie (tak), kolor czcionki (#FF6200 wpisany ręcznie – użyj koloru motywu „Akcent 1”).",
+      "locations": [
+        {
+          "key": "body:Paragraph:0",
+          "snippet": "Formatowanie bezpośrednie"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Formatowanie ręczne takie samo jak w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Nagłówek 1” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "b",
+          "actual": "1",
+          "expected": "1",
+          "source": "cały tekst akapitu"
+        },
+        {
+          "property": "color",
+          "actual": "FF6200",
+          "expected": "FF6200",
+          "source": "cały tekst akapitu; kolor wpisany ręcznie – użyj koloru motywu „Akcent 1”"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-REDUNDANT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: rozmiar czcionki (10 pt), czcionka (SUN Me).",
+      "locations": [
+        {
+          "key": "body:Paragraph:1",
+          "snippet": "Ten akapit ma rozmiar i czcionkę nadane…"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Formatowanie ręczne takie samo jak w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Spacja (wyczyść formatowanie znaków) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "sz",
+          "actual": "10",
+          "expected": "10",
+          "source": "cały tekst akapitu"
+        },
+        {
+          "property": "rFonts",
+          "actual": "SUN Me",
+          "expected": "SUN Me",
+          "source": "cały tekst akapitu"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-REDUNDANT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: wysunięcie (18 pt).",
+      "locations": [
+        {
+          "key": "body:Paragraph:14",
+          "snippet": "pozycja listy 1 z ręcznym wcięciem,"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Formatowanie ręczne takie samo jak w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.ind.hanging",
+          "actual": "18",
+          "expected": "18",
+          "source": "akapit"
+        }
+      ]
+    },
+    {
+      "code": "STY-DIRECT-REDUNDANT",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Text",
+      "standard": "style/1.0",
+      "message": "Akapit w stylu „Normalny” ma formatowanie nadane ręcznie, takie samo jak w stylu: wysunięcie (18 pt).",
+      "locations": [
+        {
+          "key": "body:Paragraph:15",
+          "snippet": "pozycja listy 2 z ręcznym wcięciem,"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Formatowanie ręczne takie samo jak w stylu",
+      "fix": "Zaznacz akapit → Ctrl+Q (wyczyść formatowanie akapitu) → wybierz styl „Normalny” z Galerii stylów (Narzędzia główne → Style). Wygląd się nie zmieni – ręczne ustawienia tylko powtarzają styl.",
+      "scope": "Paragraph",
+      "details": [
+        {
+          "property": "p.ind.hanging",
+          "actual": "18",
+          "expected": "18",
+          "source": "akapit"
+        }
+      ]
+    },
+    {
+      "code": "STY-DUPLICATE",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "style/1.0",
+      "message": "Styl akapitowy „Normalny1” to kopia stylu „Normalny” (Word dopisuje cyfrę do nazwy stylu wklejonego z innego dokumentu); użyty w 1 akapicie.",
+      "locations": [
+        {
+          "key": "body:Paragraph:21",
+          "snippet": "Koniec dokumentu."
+        }
+      ],
+      "status": "Recommended",
+      "title": "Kopia stylu",
+      "fix": "Zaznacz tekst w stylu „Normalny1” (okienko Style, Alt+Ctrl+Shift+S → menu stylu → Zaznacz wszystkie wystąpienia) → wybierz z Galerii stylów styl „Normalny” → usuń zbędny styl „Normalny1” (menu stylu → Usuń).",
+      "scope": "Styles",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "actual": "Normalny1",
+          "expected": "Normalny"
+        }
+      ]
+    },
+    {
+      "code": "STY-NOT-IN-GALLERY",
+      "severity": "Warning",
+      "criticality": "Medium",
+      "category": "Structure",
+      "standard": "style/1.0",
+      "message": "Styl akapitowy „Mój styl” jest stylem niestandardowym, którego nie ma w Galerii stylów; użyty w 1 akapicie.",
+      "locations": [
+        {
+          "key": "body:Paragraph:9",
+          "snippet": "Akapit we własnym stylu, którego nie ma…"
+        }
+      ],
+      "status": "Recommended",
+      "title": "Styl spoza Galerii stylów",
+      "fix": "Zaznacz tekst w stylu „Mój styl” i wybierz właściwy styl z Galerii stylów (Narzędzia główne → Style). Jeśli styl „Mój styl” jest potrzebny, dodaj go do Galerii: okienko Style (Alt+Ctrl+Shift+S) → menu stylu → Dodaj do galerii stylów.",
+      "scope": "Styles",
+      "details": [
+        {
+          "property": "p.pStyle",
+          "actual": "Mój styl",
+          "source": "styl niestandardowy bez w:qFormat"
+        }
+      ]
+    }
+  ],
+  "criticalityCounts": {
+    "critical": 0,
+    "high": 8,
+    "medium": 6,
+    "low": 0
+  },
+  "score": {
+    "label": "Wskaźnik zgodności z wybranymi standardami (automatyczny)",
+    "value": 25,
+    "totals": {
+      "counted": 5,
+      "passed": 0,
+      "warned": 3,
+      "failed": 2,
+      "excluded": 0,
+      "weightTotal": 12,
+      "weightEarned": 3,
+      "value": 25
+    },
+    "parts": [
+      {
+        "key": "style/1.0",
+        "name": "Formatowanie z Galerii stylów",
+        "value": 25,
+        "totals": {
+          "counted": 5,
+          "passed": 0,
+          "warned": 3,
+          "failed": 2,
+          "excluded": 0,
+          "weightTotal": 12,
+          "weightEarned": 3,
+          "value": 25
+        },
+        "items": [
+          {
+            "id": "sty-override",
+            "name": "Brak formatowania ręcznego innego niż w stylu",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-redundant",
+            "name": "Brak formatowania ręcznego powtarzającego styl",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "sty-fake-heading",
+            "name": "Nagłówki mają styl nagłówka, a nie tylko wygląd",
+            "criticality": "High",
+            "weight": 3,
+            "outcome": "Failed"
+          },
+          {
+            "id": "sty-gallery",
+            "name": "Użyte style są w Galerii stylów",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          },
+          {
+            "id": "sty-duplicate",
+            "name": "Brak kopii stylów po wklejeniu z innego dokumentu",
+            "criticality": "Medium",
+            "weight": 2,
+            "outcome": "Warned"
+          }
+        ]
+      }
+    ]
+  }
+}

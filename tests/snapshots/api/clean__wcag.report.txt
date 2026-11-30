@@ -1,0 +1,135 @@
+Tytuł: Raport z automatycznej analizy: clean.docx. Example Company S. A.
+Autor: Example Company S. A.
+Język: pl-PL
+Obrazy: 0
+
+Raport z automatycznej analizy dokumentu „clean.docx”
+W skrócie
+Kontrole automatyczne nie wykryły błędów ani ostrzeżeń. Przekazały 1 informację.
+Człowiek musi jeszcze sprawdzić 18 pozycji – rozdział „Do sprawdzenia przez człowieka”.
+Wskaźnik zgodności z wybranymi standardami (automatyczny): 100 na 100.
+Policzono 24 z 32 kontroli; 8 wymaga sprawdzenia przez człowieka.
+Wskaźnik automatyczny – nie potwierdza zgodności. Zgodność z WCAG wymaga spełnienia wszystkich kryteriów poziomu A i AA oraz oceny ręcznej.
+Tabela 1. Sprawdzany plik
+| Pozycja | Wartość |
+| Plik | clean.docx |
+| Rodzaj dokumentu | szablon |
+| Sprawdzono według | WCAG 2.1 AA (dokument Word) |
+| Data analizy | <data> |
+| Sprawdzenie ręczne | sprawdzono ręcznie 0 z 1 miejsca |
+
+Tabela 2. Zgłoszenia według krytyczności
+| Krytyczność | Waga | Zgłoszenia | Miejsca |
+| krytyczny | – | 0 | 0 |
+| wysoki | – | 0 | 0 |
+| średni | – | 0 | 0 |
+| niski | informacja | 1 | 1 |
+| Razem | – | 1 | 1 |
+
+Co poprawić w pierwszej kolejności
+Kontrole automatyczne zgłosiły tylko pozycje o niskiej krytyczności. Przejrzyj je w rozdziale „Zgłoszenia”, a potem przejdź do rozdziału „Do sprawdzenia przez człowieka”.
+Zgłoszenia
+Jedna karta opisuje jeden problem i wszystkie miejsca, w których występuje. Numery (Nr) są takie same jak na ekranie aplikacji. Karty są ułożone od najważniejszych.
+Niskie (1)
+Nr 1. Zalecane sprawdzenie ręczne
+Krytyczność: niski. Waga: informacja. Miejsc: 1. Wymaganie: WCAG 2.1 AA (dokument Word).
+Co jest nie tak: Zalecane jest ręczne sprawdzenie dostępności w Wordzie (Recenzja → Sprawdź ułatwienia dostępu): treść tekstów alternatywnych, kontrast kolorów i zrozumiałość języka nie są oceniane automatycznie.
+Gdzie: cały dokument.
+Do sprawdzenia przez człowieka
+Miejsca zgłoszeń oznaczone w aplikacji jako sprawdzone ręcznie: 0 z 1. W kartach mają dopisek „sprawdzono ręcznie”.
+Tych pozycji narzędzie nie ocenia albo ocenia tylko częściowo. Sprawdź je w dokumencie.
+Tabela 3. Pozycje do sprawdzenia przez człowieka
+| Nr | Co sprawdzić | Wskazówka | Wymaganie |
+| 1 | 1.3.3 Właściwości zmysłowe | Odwołania typu „zielone pole po prawej” wymagają lektury. | WCAG 2.1 AA (dokument Word) |
+| 2 | 1.4.1 Użycie koloru | Czy kolor jest jedynym nośnikiem informacji, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 3 | 1.4.5 Obrazy tekstu | Czy obraz zawiera tekst, który powinien być tekstem, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 4 | 1.4.10 Dopasowanie do ekranu | Nie dotyczy dokumentu Word wprost; tabele i pola tekstowe o stałej szerokości ogląda człowiek. | WCAG 2.1 AA (dokument Word) |
+| 5 | 3.1.2 Język części | Fragmenty w innym języku powinny mieć oznaczony język (w:lang); automat nie rozpozna języka tekstu. | WCAG 2.1 AA (dokument Word) |
+| 6 | Treść tekstów alternatywnych | Czy opisy obrazów oddają ich treść i funkcję. | WCAG 2.1 AA (dokument Word) |
+| 7 | Sens tekstów łączy | Czy tekst każdego łącza mówi, dokąd prowadzi. | WCAG 2.1 AA (dokument Word) |
+| 8 | Logiczna kolejność treści | Czy kolejność czytania odpowiada zamierzonej, zwłaszcza przy elementach pływających. | WCAG 2.1 AA (dokument Word) |
+| 9 | Kryterium 1.1.1 Treść nietekstowa (A) | Automat sprawdza, czy każda grafika (DrawingML, VML, także w nagłówkach, stopkach i przypisach) ma tekst alternatywny albo jest oznaczona jako dekoracyjna i czy opis nie jest tymczasowy. Czy opis oddaje treść obrazu, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 10 | Kryterium 1.3.1 Informacje i relacje (A) | Nagłówki jako style (także fałszywe nagłówki rozpoznawane po formatowaniu efektywnym), listy jako listy, tabele danych z wierszem nagłówkowym, tabele układu wskazane osobno, bez układu robionego tabulatorami i pustymi akapitami. Czy hierarchia nagłówków odpowiada treści, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 11 | Kryterium 1.3.2 Zrozumiała kolejność (A) | Automat wskazuje elementy pływające, pola tekstowe i tabele z opływaniem, których miejsce w kolejności odczytu nie wynika z treści, oraz brak nagłówków. Sam porządek treści ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 12 | Kryterium 1.4.3 Kontrast (minimum) (AA) | Automat liczy kontrast dla kolorów wynikających z pliku (kolor czcionki ze stylu albo bezpośredni, cieniowanie tekstu, akapitu i komórki, wyróżnienie). Kolory motywu bez wartości, tekst na obrazach i grafiki ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 13 | Kryterium 1.4.8 Prezentacja wizualna (zalecenie) (AAA) | Wyjustowanie tekstu zgłaszane jako informacja; poziom AAA, nie wpływa na wynik. | WCAG 2.1 AA (dokument Word) |
+| 14 | Kryterium 2.4.4 Cel łącza (w kontekście) (A) | Automat wykrywa łącza bez celu, bez tekstu, z samym adresem, z tekstem w rodzaju „tutaj” i ten sam tekst prowadzący do różnych miejsc. Czy tekst łącza opisuje cel, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 15 | Kryterium 2.4.5 Wiele dróg (AA) | Spis treści w długim dokumencie i numery stron. | WCAG 2.1 AA (dokument Word) |
+| 16 | Kryterium 2.4.6 Nagłówki i etykiety (AA) | Nagłówki istnieją, nie są puste ani nadmiernie długie; pola formularza mają etykiety. Czy opisują treść, ocenia człowiek. | WCAG 2.1 AA (dokument Word) |
+| 17 | Kryterium 3.3.2 Etykiety lub instrukcje (A) | Pola FORMTEXT i formanty zawartości mają tekst etykiety albo tytuł. | WCAG 2.1 AA (dokument Word) |
+| 18 | Kryterium 4.1.2 Nazwa, rola, wartość (A) | Formanty mają nazwę (etykietę albo tytuł); rola i wartość wynikają z typu formantu w Wordzie. | WCAG 2.1 AA (dokument Word) |
+
+Wynik według wymagań
+Tabele pokazują kontrole, które coś zgłosiły, z numerami zgłoszeń z rozdziału „Zgłoszenia”. Kontrole bez uwag wymienia załącznik A.
+WCAG 2.1 AA (dokument Word)
+Kontrole ze zgłoszeniami: 1; bez uwag z kontroli automatycznej: 24; do sprawdzenia przez człowieka: 8.
+Tabela 4. Kontrole ze zgłoszeniami – WCAG 2.1 AA (dokument Word)
+| Sekcja | Kontrola | Stan | Zgłoszenia |
+| Inne | Zalecane sprawdzenie ręczne | informacja | nr 1 |
+
+Kryteria WCAG 2.1
+Niespełnione: 0; do sprawdzenia przez człowieka: 15; bez uwag z kontroli automatycznej: 3; niesprawdzone: 0. „Bez uwag z kontroli automatycznej” znaczy tylko, że narzędzie nic nie zgłosiło.
+Tabela 5. Stan kryteriów WCAG 2.1
+| Kryterium | Poziom | Zakres kontroli | Stan | Zgłoszenia i uwagi |
+| 1.1.1 Treść nietekstowa | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.3.1 Informacje i relacje | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.3.2 Zrozumiała kolejność | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.3.3 Właściwości zmysłowe | A | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.1 Użycie koloru | A | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.3 Kontrast (minimum) | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.5 Obrazy tekstu | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.8 Prezentacja wizualna (zalecenie) | AAA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 1.4.10 Dopasowanie do ekranu | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.2 Tytuł strony | A | automatycznie | bez uwag z kontroli automatycznej | Tytuł w metadanych, inny niż nazwa domyślna albo nazwa pliku. |
+| 2.4.4 Cel łącza (w kontekście) | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.5 Wiele dróg | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 2.4.6 Nagłówki i etykiety | AA | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 3.1.1 Język strony | A | automatycznie | bez uwag z kontroli automatycznej | Język dokumentu ustawiony (właściwości pakietu albo domyślne ustawienia stylów) i zapisany jako kod języka. |
+| 3.1.2 Język części | AA | ręcznie | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 3.3.2 Etykiety lub instrukcje | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+| 4.1.1 Poprawność kodu | A | automatycznie | bez uwag z kontroli automatycznej | Pakiet DOCX otwiera się i ma część główną. |
+| 4.1.2 Nazwa, rola, wartość | A | częściowo | do sprawdzenia przez człowieka | wskazówka w rozdziale „Do sprawdzenia przez człowieka” |
+
+Zgłoszenia według miejsca
+Tabela 6. Zgłoszenia według rodzaju miejsca
+| Miejsce | Liczba miejsc | Numery zgłoszeń |
+| cały dokument | 1 | nr 1 |
+
+Załącznik A. Kontrole bez uwag
+Kontrole automatyczne, które nic nie zgłosiły. Nie jest to potwierdzenie spełnienia wymagania – tylko brak zgłoszeń narzędzia.
+WCAG 2.1 AA (dokument Word) (24): Poprawność pliku DOCX; Tytuł dokumentu w metadanych; Autor w metadanych; Język dokumentu; Wersja ostateczna (bez zmian śledzonych i komentarzy); Sekcje i ustawienia strony; Numer strony w stopce albo nagłówku; Spis treści w długim dokumencie; Hierarchia nagłówków; Nagłówki jako style, nie formatowanie; Kolejność odczytu (elementy pływające, pola tekstowe); Treść strukturalna; Układ bez tabulatorów i pustych znaków; Listy jako listy; Kontrast tekstu z tłem; Tekst bez długich ciągów wielkich liter; Wyrównanie do lewej (zalecenie); Tekst alternatywny obrazów; Wiersz nagłówkowy tabel; Regularna siatka bez scaleń; Podpis tabeli; Bez tabel zagnieżdżonych i tabel układu; Opisowe i jednoznaczne łącza; Etykiety pól formularza.
+Załącznik B. Metoda i ograniczenia
+Raport powstał automatycznie w aplikacji D2.Wcag. Narzędzie czyta plik DOCX; nie otwiera go w Wordzie i nie ogląda wydruku.
+Sprawdzany dokument: tytuł „Wzór pisma firmowego. Example Company S. A.”, autor „Example Company S. A.”, język pl-PL; akapity: 30, nagłówki: 7, tabele: 1, obrazy: 0.
+Narzędzie nie ocenia sensu tekstów alternatywnych, zrozumiałości języka, kolejności odczytu na stronie ani działania dokumentu z czytnikiem ekranu. Raport nie zastępuje audytu dostępności ani testów z technologiami wspomagającymi.
+Wersja PDF tego raportu powstaje z uproszczonego układu stron i jest PDF bez znaczników struktury – dla czytnika ekranu przeznaczona jest wersja DOCX.
+Jak policzono wskaźnik
+Zgłoszenia według krytyczności: krytyczny: 0, wysoki: 0, średni: 0, niski: 1.
+Tabela 7. Wskaźnik automatyczny według standardów
+| Standard | Wskaźnik | Policzone kontrole | Wyniki kontroli | Suma wag |
+| WCAG 2.1 AA (dokument Word) | 100 na 100 | 24 | bez wykrytych problemów: 24 ¶ z ostrzeżeniem: 0 ¶ z błędem: 0 ¶ pominięte (ręczne): 8 | 65 z 65 |
+
+Jak to policzono. Wskaźnik = 100 × (suma wag kontroli pomnożonych przez wynik) / (suma wag kontroli). Liczone są kontrole automatyczne wybranych standardów; kontrole do weryfikacji ręcznej są pominięte. Waga kontroli wynika z jej krytyczności: krytyczny 4, wysoki 3, średni 2, niski 1. Wynik kontroli: bez zgłoszeń albo same informacje – 1; tylko ostrzeżenia – 0,5; błąd – 0. Policzono kontroli: 24 (bez wykrytych problemów: 24, z ostrzeżeniem: 0, z błędem: 0); pominięto: 8 (weryfikacja ręczna). Suma wag: 65 z 65.
+Załącznik C. Legenda i słowniczek
+Legenda
+Krytyczność mówi, jak pilna jest poprawka.
+krytyczny – problem odcina od treści albo od obsługi, np. obraz bez tekstu alternatywnego, tabela bez nagłówków, brak języka albo tytułu.
+wysoki – poważna bariera, przy której treść pozostaje dostępna, albo naruszenie wymaganej reguły standardu.
+średni – zalecenie albo usterka, którą warto poprawić: każde ostrzeżenie.
+niski – informacja albo dobra praktyka.
+Waga mówi, jak pewne jest zgłoszenie.
+błąd – kontrola automatyczna stwierdziła naruszenie wymagania.
+ostrzeżenie – zalecenie albo usterka, która nie jest naruszeniem wymagania.
+informacja – wiadomość bez oceny, np. dobra praktyka.
+Problem i miejsce. Problem to jedno zgłoszenie reguły; miejsce to jedno wystąpienie problemu w pliku. Jeden problem może mieć wiele miejsc.
+Słowniczek
+Czytnik ekranu – program, który odczytuje treść na głos osobom niewidomym i słabowidzącym.
+Tekst alternatywny – opis obrazu, wykresu albo kształtu odczytywany przez czytnik ekranu zamiast grafiki.
+Kontrast – różnica jasności tekstu i tła; przy zbyt małej tekst jest nieczytelny dla osób słabowidzących.
+Kryterium WCAG – pojedyncze wymaganie standardu dostępności WCAG; ma numer, np. 1.1.1, i poziom.
+Poziom A i AA – poziomy wymagań WCAG; przepisy o dostępności cyfrowej wymagają spełnienia obu.
+Styl nagłówka – styl „Nagłówek 1”, „Nagłówek 2”… w Wordzie; dzięki niemu czytnik ekranu zna strukturę dokumentu.
+Wiersz nagłówkowy tabeli – pierwszy wiersz oznaczony w Wordzie jako nagłówek; czytnik ekranu odczytuje go przy komórkach.
+Wariant – fragment szablonu pisma w nawiasach kwadratowych, wybierany przy tworzeniu pisma.
+
+PDF: %PDF-, strony: 6
